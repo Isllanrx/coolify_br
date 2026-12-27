@@ -33,10 +33,10 @@ class RecoveryFailed extends CustomEmailNotification
         $this->resourceName = $resource?->name ?? 'Unknown resource';
         $this->target = $backup ? $backup->targetType().' '.$backup->targetName() : 'Unknown storage';
         $this->reason = match ($execution->recovery_error) {
-            VolumeBackupRecoveryJob::CATEGORY_S3_AUTH => 'S3 credentials were rejected',
-            VolumeBackupRecoveryJob::CATEGORY_S3_BUCKET => 'S3 bucket is missing',
-            VolumeBackupRecoveryJob::CATEGORY_REMOTE_COMMAND => 'A command on the server failed',
-            default => 'Unknown error',
+            VolumeBackupRecoveryJob::CATEGORY_S3_AUTH => __('notifications.s3_credentials_were_rejected'),
+            VolumeBackupRecoveryJob::CATEGORY_S3_BUCKET => __('notifications.s3_bucket_is_missing'),
+            VolumeBackupRecoveryJob::CATEGORY_REMOTE_COMMAND => __('notifications.a_command_on_the_server_failed'),
+            default => __('notifications.unknown_error'),
         };
         $this->containersStopped = (bool) $execution->stop_recovery_pending;
 
@@ -55,17 +55,17 @@ class RecoveryFailed extends CustomEmailNotification
 
     public function summary(): string
     {
-        $summary = "Recovery after the storage backup of {$this->target} ({$this->resourceName}) failed: {$this->reason}.";
+        $summary = __('notifications.recovery_after_the_storage_backup_of', ['target' => $this->target, 'resource' => $this->resourceName, 'reason' => $this->reason]);
 
         return $this->containersStopped
-            ? $summary.' The containers stopped for the backup are still stopped, and new backups of this storage are skipped until you retry the recovery.'
-            : $summary.' The partial S3 upload was not removed. Retry the recovery after fixing the S3 storage.';
+            ? $summary.' '.__('notifications.the_containers_stopped_for_the_backup')
+            : $summary.' '.__('notifications.the_partial_s3_upload_was_not');
     }
 
     public function toMail(): MailMessage
     {
         $mail = new MailMessage;
-        $mail->subject("Coolify: [ACTION REQUIRED] Storage backup recovery FAILED for {$this->resourceName}");
+        $mail->subject(__('notifications.coolify_action_required_storage_backup_recovery_failed', ['name' => $this->resourceName]));
         $mail->view('emails.volume-backup-recovery-failed', [
             'summary' => $this->summary(),
             'url' => $this->url,
@@ -77,14 +77,14 @@ class RecoveryFailed extends CustomEmailNotification
     public function toDiscord(): DiscordMessage
     {
         $message = new DiscordMessage(
-            title: ':cross_mark: Storage backup recovery failed',
+            title: ':cross_mark: '.__('notifications.storage_backup_recovery_failed'),
             description: $this->summary(),
             color: DiscordMessage::errorColor(),
             isCritical: $this->containersStopped,
         );
 
         if ($this->url) {
-            $message->addField('Resource', '[Link]('.$this->url.')');
+            $message->addField(__('common.resource'), '['.__('common.link').']('.$this->url.')');
         }
 
         return $message;
@@ -92,10 +92,10 @@ class RecoveryFailed extends CustomEmailNotification
 
     public function toTelegram(): array
     {
-        $data = ['message' => "Coolify: [ACTION REQUIRED] {$this->summary()}"];
+        $data = ['message' => __('notifications.coolify_action_required_summary', ['summary' => $this->summary()])];
 
         if ($this->url) {
-            $data['buttons'] = [['text' => 'Open resource in Coolify', 'url' => $this->url]];
+            $data['buttons'] = [['text' => __('notifications.open_resource_in_coolify_2'), 'url' => $this->url]];
         }
 
         return $data;
@@ -104,19 +104,19 @@ class RecoveryFailed extends CustomEmailNotification
     public function toPushover(): PushoverMessage
     {
         return new PushoverMessage(
-            title: 'Storage backup recovery failed',
+            title: __('notifications.storage_backup_recovery_failed'),
             level: 'error',
-            message: "[ACTION REQUIRED] {$this->summary()}",
-            buttons: $this->url ? [['text' => 'Open resource in Coolify', 'url' => $this->url]] : [],
+            message: __('notifications.summary', ['summary' => $this->summary()]),
+            buttons: $this->url ? [['text' => __('notifications.open_resource_in_coolify_2'), 'url' => $this->url]] : [],
         );
     }
 
     public function toNtfy(): NtfyMessage
     {
         return new NtfyMessage(
-            title: 'Storage backup recovery failed',
+            title: __('notifications.storage_backup_recovery_failed'),
             level: 'error',
-            message: "[ACTION REQUIRED] {$this->summary()}",
+            message: __('notifications.summary', ['summary' => $this->summary()]),
             buttons: $this->url ? [['text' => 'Open resource in Coolify', 'url' => $this->url]] : [],
         );
     }
@@ -124,9 +124,9 @@ class RecoveryFailed extends CustomEmailNotification
     public function toGotify(): GotifyMessage
     {
         return new GotifyMessage(
-            title: 'Storage backup recovery failed',
+            title: __('notifications.storage_backup_recovery_failed'),
             level: 'error',
-            message: "[ACTION REQUIRED] {$this->summary()}",
+            message: __('notifications.summary', ['summary' => $this->summary()]),
             buttons: $this->url ? [['text' => 'Open resource in Coolify', 'url' => $this->url]] : [],
         );
     }
@@ -134,8 +134,8 @@ class RecoveryFailed extends CustomEmailNotification
     public function toSlack(): SlackMessage
     {
         return new SlackMessage(
-            title: 'Coolify: [ACTION REQUIRED] Storage backup recovery failed',
-            description: $this->summary().($this->url ? "\n\n<{$this->url}|Open resource in Coolify>" : ''),
+            title: __('notifications.coolify_action_required_storage_backup_recovery'),
+            description: $this->summary().($this->url ? "\n\n<{$this->url}|".__('notifications.open_resource_in_coolify_2').'>' : ''),
             color: SlackMessage::errorColor(),
         );
     }

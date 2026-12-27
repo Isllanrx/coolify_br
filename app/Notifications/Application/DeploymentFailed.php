@@ -98,12 +98,12 @@ class DeploymentFailed extends CustomEmailNotification
         $pull_request_id = data_get($this->preview, 'pull_request_id', 0);
         $fqdn = $this->fqdn;
         if ($this->blockedTitle !== null) {
-            $mail->subject('Coolify: '.$this->blockedTitle.' ('.$this->application_name.').');
+            $mail->subject(__('notifications.coolify_blocked_title_application_name', ['blocked_title' => $this->blockedTitle, 'application_name' => $this->application_name]));
         } elseif ($pull_request_id === 0) {
-            $mail->subject('Coolify: Deployment failed of '.$this->application_name.'.');
+            $mail->subject(__('notifications.coolify_deployment_failed_of_name', ['name' => $this->application_name]));
         } else {
             $fqdn = $this->preview->fqdn;
-            $mail->subject('Coolify: Deployment failed of pull request #'.$this->preview->pull_request_id.' of '.$this->application_name.'.');
+            $mail->subject(__('notifications.coolify_deployment_failed_of_pull_request', ['id' => $this->preview->pull_request_id, 'name' => $this->application_name]));
         }
         $mail->view('emails.application-deployment-failed', [
             'commit' => $this->deploymentCommitDetailsForMail($notifiable),
@@ -122,22 +122,22 @@ class DeploymentFailed extends CustomEmailNotification
         if ($this->preview) {
             $message = new DiscordMessage(
                 title: $this->blockedChatTitle ?? ':cross_mark: Deployment failed',
-                description: 'Pull request: '.$this->preview->pull_request_id,
+                description: __('notifications.pull_request_id', ['id' => $this->preview->pull_request_id]),
                 color: DiscordMessage::errorColor(),
                 isCritical: true,
             );
 
-            $message->addField('Project', data_get($this->application, 'environment.project.name'), true);
-            $message->addField('Environment', $this->environment_name, true);
-            $message->addField('Name', $this->application_name, true);
+            $message->addField(__('common.project'), data_get($this->application, 'environment.project.name'), true);
+            $message->addField(__('common.environment'), $this->environment_name, true);
+            $message->addField(__('common.name'), $this->application_name, true);
 
-            $message->addField('Deployment Logs', '[Link]('.$this->deployment_url.')');
+            $message->addField(__('common.deployment_logs'), '['.__('common.link').']('.$this->deployment_url.')');
             if ($this->fqdn) {
-                $message->addField('Domain', $this->fqdn, true);
+                $message->addField(__('common.domain'), $this->fqdn, true);
             }
         } else {
             if ($this->fqdn) {
-                $description = '[Open application]('.$this->fqdn.')';
+                $description = '['.__('notifications.open_application_2').']('.$this->fqdn.')';
             } else {
                 $description = '';
             }
@@ -148,11 +148,11 @@ class DeploymentFailed extends CustomEmailNotification
                 isCritical: true,
             );
 
-            $message->addField('Project', data_get($this->application, 'environment.project.name'), true);
-            $message->addField('Environment', $this->environment_name, true);
-            $message->addField('Name', $this->application_name, true);
+            $message->addField(__('common.project'), data_get($this->application, 'environment.project.name'), true);
+            $message->addField(__('common.environment'), $this->environment_name, true);
+            $message->addField(__('common.name'), $this->application_name, true);
 
-            $message->addField('Deployment Logs', '[Link]('.$this->deployment_url.')');
+            $message->addField(__('common.deployment_logs'), '['.__('common.link').']('.$this->deployment_url.')');
         }
 
         return $message;
@@ -163,12 +163,12 @@ class DeploymentFailed extends CustomEmailNotification
         if ($this->blockedChatTitle !== null) {
             $message = 'Coolify: '.$this->blockedChatTitle.' ('.$this->application_name.'): ';
         } elseif ($this->preview) {
-            $message = 'Coolify: Pull request #'.$this->preview->pull_request_id.' of '.$this->application_name.' ('.$this->preview->fqdn.') deployment failed: ';
+            $message = __('notifications.coolify_pull_request_id_of_name', ['id' => $this->preview->pull_request_id, 'name' => $this->application_name, 'fqdn' => $this->preview->fqdn]);
         } else {
-            $message = 'Coolify: Deployment failed of '.$this->application_name.' ('.$this->fqdn.'): ';
+            $message = __('notifications.coolify_deployment_failed_of_name_fqdn', ['name' => $this->application_name, 'fqdn' => $this->fqdn]);
         }
         $buttons[] = [
-            'text' => 'Deployment logs',
+            'text' => __('common.deployment_logs_2'),
             'url' => $this->deployment_url,
         ];
 
@@ -186,15 +186,15 @@ class DeploymentFailed extends CustomEmailNotification
             $title = $this->blockedChatTitle;
             $message = 'The image scan blocked the deployment of '.NotificationText::html($this->application_name).'.';
         } elseif ($this->preview) {
-            $title = "Pull request #{$this->preview->pull_request_id} deployment failed";
-            $message = "Pull request deployment failed for {$this->application_name}";
+            $title = __('notifications.pull_request_id_deployment_failed', ['id' => $this->preview->pull_request_id]);
+            $message = __('notifications.pull_request_deployment_failed_for_name', ['name' => $this->application_name]);
         } else {
-            $title = 'Deployment failed';
-            $message = "Deployment failed for {$this->application_name}";
+            $title = __('notifications.deployment_failed');
+            $message = __('notifications.deployment_failed_for_name', ['name' => $this->application_name]);
         }
 
         $buttons[] = [
-            'text' => 'Deployment logs',
+            'text' => __('common.deployment_logs_2'),
             'url' => $this->deployment_url,
         ];
 
@@ -261,16 +261,16 @@ class DeploymentFailed extends CustomEmailNotification
     public function toSlack(): SlackMessage
     {
         if ($this->preview) {
-            $title = "Pull request #{$this->preview->pull_request_id} deployment failed";
-            $description = "Pull request deployment failed for {$this->application_name}";
+            $title = __('notifications.pull_request_id_deployment_failed', ['id' => $this->preview->pull_request_id]);
+            $description = __('notifications.pull_request_deployment_failed_for_name', ['name' => $this->application_name]);
             if ($this->preview->fqdn) {
-                $description .= "\nPreview URL: {$this->preview->fqdn}";
+                $description .= "\n".__('notifications.preview_url_url', ['url' => $this->preview->fqdn]);
             }
         } else {
-            $title = 'Deployment failed';
-            $description = "Deployment failed for {$this->application_name}";
+            $title = __('notifications.deployment_failed');
+            $description = __('notifications.deployment_failed_for_name', ['name' => $this->application_name]);
             if ($this->fqdn) {
-                $description .= "\nApplication URL: {$this->fqdn}";
+                $description .= "\n".__('notifications.application_url_url', ['url' => $this->fqdn]);
             }
         }
 
@@ -279,9 +279,9 @@ class DeploymentFailed extends CustomEmailNotification
             $description = 'The image scan blocked the deployment of '.NotificationText::slack($this->application_name).'.';
         }
 
-        $description .= "\n\n*Project:* ".data_get($this->application, 'environment.project.name');
-        $description .= "\n*Environment:* {$this->environment_name}";
-        $description .= "\n*<{$this->deployment_url}|Deployment Logs>*";
+        $description .= "\n\n*".__('notifications.project').'* '.data_get($this->application, 'environment.project.name');
+        $description .= "\n*".__('notifications.environment').'* '.$this->environment_name;
+        $description .= "\n*<{$this->deployment_url}|".__('common.deployment_logs').'>*';
 
         return new SlackMessage(
             title: $title,

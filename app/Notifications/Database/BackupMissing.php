@@ -36,14 +36,14 @@ class BackupMissing extends CustomEmailNotification
     public function toMail(): MailMessage
     {
         return (new MailMessage)
-            ->subject("Coolify: [ACTION REQUIRED] No recent backup for {$this->databaseName}")
+            ->subject(__('notifications.coolify_action_required_no_recent_backup', ['name' => $this->databaseName]))
             ->view('emails.backup-missing', $this->messageData());
     }
 
     public function toDiscord(): DiscordMessage
     {
         return new DiscordMessage(
-            title: ':warning: Scheduled database backup missing',
+            title: ':warning: '.__('notifications.scheduled_database_backup_missing'),
             description: $this->description(),
             color: DiscordMessage::errorColor(),
             isCritical: true,
@@ -57,22 +57,22 @@ class BackupMissing extends CustomEmailNotification
 
     public function toPushover(): PushoverMessage
     {
-        return new PushoverMessage(title: 'Scheduled database backup missing', level: 'error', message: $this->description());
+        return new PushoverMessage(title: __('notifications.scheduled_database_backup_missing'), level: 'error', message: $this->description());
     }
 
     public function toNtfy(): NtfyMessage
     {
-        return new NtfyMessage(title: 'Scheduled database backup missing', level: 'error', message: $this->description());
+        return new NtfyMessage(title: __('notifications.scheduled_database_backup_missing'), level: 'error', message: $this->description());
     }
 
     public function toGotify(): GotifyMessage
     {
-        return new GotifyMessage(title: 'Scheduled database backup missing', level: 'error', message: $this->description());
+        return new GotifyMessage(title: __('notifications.scheduled_database_backup_missing'), level: 'error', message: $this->description());
     }
 
     public function toSlack(): SlackMessage
     {
-        return new SlackMessage(title: 'Scheduled database backup missing', description: $this->description(), color: SlackMessage::errorColor());
+        return new SlackMessage(title: __('notifications.scheduled_database_backup_missing'), description: $this->description(), color: SlackMessage::errorColor());
     }
 
     public function toWebhook(): array
@@ -87,7 +87,7 @@ class BackupMissing extends CustomEmailNotification
 
     private function description(): string
     {
-        return "The enabled backup schedule for {$this->databaseName} has produced no executions in the last {$this->backup->missing_backup_notification_days} day(s).";
+        return __('common.the_enabled_backup_schedule_for_name', ['name' => $this->databaseName, 'days' => $this->backup->missing_backup_notification_days]);
     }
 
     private function messageData(): array

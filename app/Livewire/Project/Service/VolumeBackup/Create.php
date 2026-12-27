@@ -60,12 +60,12 @@ class Create extends Component
         $target = $this->selectedTarget();
 
         if (! $target) {
-            $this->addError('targetKey', 'Select a volume or directory owned by this service.');
+            $this->addError('targetKey', __('service.select_a_volume_or_directory_owned'));
 
             return;
         }
         if (! validate_cron_expression($this->frequency)) {
-            $this->addError('frequency', 'The frequency must be a valid cron or human expression.');
+            $this->addError('frequency', __('common.the_frequency_must_be_a_valid'));
 
             return;
         }
@@ -73,7 +73,7 @@ class Create extends Component
         try {
             $backup = CreateVolumeBackupSchedule::run($this->service, $target, $this->frequency);
 
-            $this->dispatch('success', $backup->wasRecentlyCreated ? 'Scheduled storage backup created.' : 'Scheduled storage backup updated.');
+            $this->dispatch('success', $backup->wasRecentlyCreated ? __('common.scheduled_storage_backup_created') : __('common.scheduled_storage_backup_updated'));
             redirectRoute($this, 'project.service.volume-backups.show', [
                 'project_uuid' => $this->service->project()->uuid,
                 'environment_uuid' => $this->service->environment->uuid,

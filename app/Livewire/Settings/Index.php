@@ -94,7 +94,7 @@ class Index extends Component
         SaveInstanceSettings::make()->fill($this->settings, $this->formValues());
         if ($isSave) {
             $this->saveAndAudit();
-            $this->dispatch('success', 'Settings updated!');
+            $this->dispatch('success', __('settings.settings_updated'));
         }
     }
 
@@ -141,13 +141,13 @@ class Index extends Component
 
             if (! validate_timezone($this->instance_timezone)) {
                 $this->instance_timezone = config('app.timezone');
-                throw new \Exception('Invalid timezone.');
+                throw new \Exception(__('settings.invalid_timezone'));
             } else {
                 $this->settings->instance_timezone = $this->instance_timezone;
             }
 
             if ($this->settings->public_port_min > $this->settings->public_port_max) {
-                $this->addError('settings.public_port_min', 'The minimum port must be lower than the maximum port.');
+                $this->addError('settings.public_port_min', __('settings.the_minimum_port_must_be_lower'));
 
                 return;
             }
@@ -176,7 +176,7 @@ class Index extends Component
             }
 
             if (! $error_show) {
-                $this->dispatch('success', 'Instance settings updated successfully!');
+                $this->dispatch('success', __('common.instance_settings_updated_successfully'));
             }
         } catch (\Exception $e) {
             return handleError($e, $this);
@@ -193,14 +193,14 @@ class Index extends Component
 
             $detected = SaveInstanceSettings::detectPublicIps($this->settings);
             if ($detected === []) {
-                $this->dispatch('error', 'Could not detect a public IP address.');
+                $this->dispatch('error', __('settings.could_not_detect_a_public_ip'));
 
                 return;
             }
 
             $this->public_ipv4 = $this->settings->public_ipv4;
             $this->public_ipv6 = $this->settings->public_ipv6;
-            $this->dispatch('success', 'Detected '.implode(' and ', $detected).'.');
+            $this->dispatch('success', __('settings.detected_addresses', ['addresses' => implode(' and ', $detected)]));
         } catch (\Throwable $e) {
             return handleError($e, $this);
         }

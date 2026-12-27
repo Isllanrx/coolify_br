@@ -245,7 +245,7 @@ class Change extends Component
             $this->validate();
 
             $this->syncData(true);
-            $this->dispatch('success', 'Gitea / Forgejo App updated.');
+            $this->dispatch('success', __('source.gitea_forgejo_app_updated'));
             $this->dispatch('name-changed', uuid: $this->gitea_app->uuid, name: $this->gitea_app->name);
         } catch (\Throwable $e) {
             return handleError($e, $this);

@@ -2,12 +2,12 @@
 {{ $summary }}
 
 @if ($last_execution_at)
-The last execution was at {{ $last_execution_at }}.
+{{ __('emails.the_last_execution_was_at_time', ['time' => $last_execution_at]) }}
 @else
-This schedule has never produced an execution.
+{{ __('emails.this_schedule_has_never_produced_an') }}
 @endif
 
 @if ($url)
-Click [here]({{ $url }}) to open the resource.
+{{ __('emails.click_here_url_to_open_the', ['url' => $url]) }}
 @endif
 </x-emails.layout>

@@ -58,7 +58,7 @@ class PreviewApprovalRequired extends CustomEmailNotification
     public function toMail(?object $notifiable = null): MailMessage
     {
         return (new MailMessage)
-            ->subject("Coolify: Pull request #{$this->preview->pull_request_id} of {$this->application_name} waits for approval")
+            ->subject(__('notifications.coolify_pull_request_pull_request_id', ['pull_request_id' => $this->preview->pull_request_id, 'application_name' => $this->application_name]))
             ->view('emails.application-preview-approval-required', [
                 'name' => $this->application_name,
                 'pull_request_id' => $this->preview->pull_request_id,
@@ -71,14 +71,14 @@ class PreviewApprovalRequired extends CustomEmailNotification
     public function toDiscord(): DiscordMessage
     {
         $message = new DiscordMessage(
-            title: ':raised_hand: Preview waits for approval',
-            description: "Pull request #{$this->preview->pull_request_id} comes from a fork. An admin must approve commit {$this->commit}.",
+            title: __('notifications.raised_hand_preview_waits_for_approval'),
+            description: __('notifications.pull_request_pull_request_id_comes', ['pull_request_id' => $this->preview->pull_request_id, 'commit' => $this->commit]),
             color: DiscordMessage::warningColor(),
         );
-        $message->addField('Project', data_get($this->application, 'environment.project.name'), true);
-        $message->addField('Environment', data_get($this->application, 'environment.name'), true);
-        $message->addField('Name', $this->application_name, true);
-        $message->addField('Approve', '[Link]('.$this->previews_url.')');
+        $message->addField(__('common.project'), data_get($this->application, 'environment.project.name'), true);
+        $message->addField(__('common.environment'), data_get($this->application, 'environment.name'), true);
+        $message->addField(__('common.name'), $this->application_name, true);
+        $message->addField(__('notifications.approve'), '[Link]('.$this->previews_url.')');
 
         return $message;
     }
@@ -99,9 +99,9 @@ class PreviewApprovalRequired extends CustomEmailNotification
     public function toPushover(): PushoverMessage
     {
         return new PushoverMessage(
-            title: "Pull request #{$this->preview->pull_request_id} waits for approval",
+            title: __('notifications.pull_request_pull_request_id_waits', ['pull_request_id' => $this->preview->pull_request_id]),
             level: 'warning',
-            message: "A fork pull request of {$this->application_name} waits for an admin approval of commit {$this->commit}.",
+            message: __('notifications.a_fork_pull_request_of_application', ['application_name' => $this->application_name, 'commit' => $this->commit]),
             buttons: [
                 ['text' => 'Approve', 'url' => $this->previews_url],
             ],
@@ -111,9 +111,9 @@ class PreviewApprovalRequired extends CustomEmailNotification
     public function toNtfy(): NtfyMessage
     {
         return new NtfyMessage(
-            title: "Pull request #{$this->preview->pull_request_id} waits for approval",
+            title: __('notifications.pull_request_pull_request_id_waits', ['pull_request_id' => $this->preview->pull_request_id]),
             level: 'warning',
-            message: "A fork pull request of {$this->application_name} waits for an admin approval of commit {$this->commit}.",
+            message: __('notifications.a_fork_pull_request_of_application', ['application_name' => $this->application_name, 'commit' => $this->commit]),
             buttons: [
                 ['text' => 'Approve', 'url' => $this->previews_url],
             ],
@@ -123,9 +123,9 @@ class PreviewApprovalRequired extends CustomEmailNotification
     public function toGotify(): GotifyMessage
     {
         return new GotifyMessage(
-            title: "Pull request #{$this->preview->pull_request_id} waits for approval",
+            title: __('notifications.pull_request_pull_request_id_waits', ['pull_request_id' => $this->preview->pull_request_id]),
             level: 'warning',
-            message: "A fork pull request of {$this->application_name} waits for an admin approval of commit {$this->commit}.",
+            message: __('notifications.a_fork_pull_request_of_application', ['application_name' => $this->application_name, 'commit' => $this->commit]),
             buttons: [
                 ['text' => 'Approve', 'url' => $this->previews_url],
             ],
@@ -140,7 +140,7 @@ class PreviewApprovalRequired extends CustomEmailNotification
         $description .= "\n*<{$this->previews_url}|Approve>*";
 
         return new SlackMessage(
-            title: "Pull request #{$this->preview->pull_request_id} waits for approval",
+            title: __('notifications.pull_request_pull_request_id_waits', ['pull_request_id' => $this->preview->pull_request_id]),
             description: $description,
             color: SlackMessage::warningColor(),
         );

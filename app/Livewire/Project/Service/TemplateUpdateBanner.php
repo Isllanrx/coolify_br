@@ -32,7 +32,7 @@ class TemplateUpdateBanner extends Component
         try {
             $this->authorize('update', $this->service);
             TemplateUpdateChecker::dismiss($this->service);
-            $this->dispatch('success', 'Update dismissed. You will be notified when a newer version ships.');
+            $this->dispatch('success', __('service.update_dismissed_you_will_be_notified'));
             $this->dispatch('refreshServices');
         } catch (\Throwable $e) {
             handleError($e, $this);

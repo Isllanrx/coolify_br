@@ -1,6 +1,6 @@
 <div class="flex flex-col gap-4">
     <div class="grid gap-4 sm:grid-cols-2">
-        <x-forms.listbox id="connectSourceType" label="Source" live :options="[
+        <x-forms.listbox id="connectSourceType" :label="__('common.source')" live :options="[
             ['value' => 'public', 'label' => 'Public repository'],
             ['value' => 'github_app', 'label' => 'GitHub App', 'disabled' => empty($connectSources['github_app'] ?? [])],
             ['value' => 'gitlab_app', 'label' => 'GitLab App', 'disabled' => empty($connectSources['gitlab_app'] ?? [])],
@@ -12,11 +12,11 @@
                 :options="collect($connectSources[$connectSourceType] ?? [])->map(fn ($item) => ['value' => $item['uuid'], 'label' => $item['name']])->all()" />
         @endif
     </div>
-    <x-forms.input id="connectRepository" label="Repository" placeholder="https://github.com/acme/infra or acme/infra" required />
+    <x-forms.input id="connectRepository" :label="__('common.repository')" placeholder="https://github.com/acme/infra or acme/infra" required />
     <div class="grid gap-4 sm:grid-cols-3">
-        <x-forms.input id="connectBranch" label="Branch" required />
-        <x-forms.input id="connectFilePath" label="File" helper="Path in the repository." />
-        <x-forms.listbox id="connectDestinationUuid" label="Server" helper="Coolify reads the file on this server. Resources that name no server in the file run on it."
+        <x-forms.input id="connectBranch" :label="__('common.branch')" required />
+        <x-forms.input id="connectFilePath" :label="__('common.file')" :helper="__('project.path_in_the_repository')" />
+        <x-forms.listbox id="connectDestinationUuid" :label="__('common.server')" :helper="__('project.coolify_reads_the_file_on_this')"
             :options="collect($connectServers)->map(fn ($server) => ['value' => $server['uuid'], 'label' => $server['name']])->all()" />
     </div>
 
@@ -34,15 +34,15 @@
             @endforeach
             <x-project-config.plan-groups :changes="$connectPlan['changes'] ?? []" compact values />
         </div>
-        <x-callout type="warning" title="Who can change this environment">
-            Anyone who can push to {{ $connectBranch }} of {{ $connectRepository }} can change these resources and use the shared variables of this team.
+        <x-callout type="warning" :title="__('project.who_can_change_this_environment')">
+            {{ __('project.anyone_who_can_push_to_connect', ['connect_branch' => $connectBranch, 'connect_repository' => $connectRepository]) }}
         </x-callout>
     @endif
 
     <div class="flex justify-end gap-2">
-        <x-forms.button wire:click="previewConnect" wire:target="previewConnect">Show plan</x-forms.button>
+        <x-forms.button wire:click="previewConnect" wire:target="previewConnect">{{ __('common.show_plan') }}</x-forms.button>
         @if ($connectPlan && empty($connectPlan['errors']))
-            <x-forms.button isHighlighted wire:click="connect" wire:target="connect">Connect</x-forms.button>
+            <x-forms.button isHighlighted wire:click="connect" wire:target="connect">{{ __('project.connect') }}</x-forms.button>
         @endif
     </div>
 </div>

@@ -94,12 +94,12 @@ class Heading extends Component
 
             $loaded = $this->application->loadComposeFile(loadedOnPageOpen: $isInit);
             if (is_null(data_get($loaded, 'parsedServices'))) {
-                $this->dispatch('error', 'Failed to parse your docker-compose file. Please check the syntax and try again.');
+                $this->dispatch('error', __('application.failed_to_parse_your_docker_compose'));
 
                 return;
             }
 
-            $this->dispatch('success', 'Docker compose file loaded.');
+            $this->dispatch('success', __('application.docker_compose_file_loaded'));
             $this->dispatch('composeFileLoaded')->to(General::class);
             $this->dispatch('storageCountsChanged')->to(Storage::class);
             $this->dispatch('refreshEnvs')->to(All::class);
@@ -129,7 +129,7 @@ class Heading extends Component
         if ($this->application->destination->server->isFunctional()) {
             GetContainersStatus::dispatch($this->application->destination->server);
         } else {
-            $this->dispatch('error', 'Server is not functional.');
+            $this->dispatch('error', __('common.server_is_not_functional'));
         }
     }
 
@@ -145,7 +145,7 @@ class Heading extends Component
             return;
         }
 
-        $this->dispatch('error', 'Failed to stop the application.', $event['message']);
+        $this->dispatch('error', __('application.failed_to_stop_the_application'), $event['message']);
     }
 
     public function manualCheckStatus()
@@ -227,22 +227,22 @@ class Heading extends Component
             $this->authorize('deploy', $this->application);
 
             if ($this->needsComposeFile()) {
-                $this->dispatch('error', 'Failed to deploy', 'Please load a Compose file first.');
+                $this->dispatch('error', __('application.failed_to_deploy'), __('application.please_load_a_compose_file_first'));
 
                 return;
             }
             if ($this->application->destination->server->isSwarm() && str($this->application->docker_registry_image_name)->isEmpty()) {
-                $this->dispatch('error', 'Failed to deploy.', 'To deploy to a Swarm cluster you must set a Docker image name first.');
+                $this->dispatch('error', __('application.failed_to_deploy_2'), __('application.to_deploy_to_a_swarm_cluster'));
 
                 return;
             }
             if ($this->application->isBuildServerEnabled() && str($this->application->docker_registry_image_name)->isEmpty()) {
-                $this->dispatch('error', 'Failed to deploy.', 'To use a build server, you must first set a Docker image.<br>More information here: <a target="_blank" class="underline" href="https://coolify.io/docs/knowledge-base/server/build-server">documentation</a>');
+                $this->dispatch('error', __('application.failed_to_deploy_2'), __('application.to_use_a_build_server_you'));
 
                 return;
             }
             if ($this->application->additional_servers->count() > 0 && str($this->application->docker_registry_image_name)->isEmpty()) {
-                $this->dispatch('error', 'Failed to deploy.', 'Before deploying to multiple servers, you must first set a Docker image in the General tab.<br>More information here: <a target="_blank" class="underline" href="https://coolify.io/docs/knowledge-base/server/multiple-servers">documentation</a>');
+                $this->dispatch('error', __('application.failed_to_deploy_2'), __('application.before_deploying_to_multiple_servers_you'));
 
                 return;
             }
@@ -253,12 +253,12 @@ class Heading extends Component
                 force_rebuild: $force_rebuild,
             );
             if ($result['status'] === 'queue_full') {
-                $this->dispatch('error', 'Deployment queue full', $result['message']);
+                $this->dispatch('error', __('application.deployment_queue_full'), $result['message']);
 
                 return;
             }
             if ($result['status'] === 'skipped') {
-                $this->dispatch('error', 'Deployment skipped', $result['message']);
+                $this->dispatch('error', __('application.deployment_skipped'), $result['message']);
 
                 return;
             }
@@ -285,7 +285,7 @@ class Heading extends Component
         try {
             $this->authorize('deploy', $this->application);
 
-            $this->dispatch('info', 'Gracefully stopping application.<br/>It could take a while depending on the application.');
+            $this->dispatch('info', __('application.gracefully_stopping_application_it_could_take'));
             StopProgress::start($this->application, $this->application->settings->stopGracePeriodSeconds());
             StopApplication::dispatch($this->application, false, $this->docker_cleanup);
             $this->dispatch('resourceStopStarted');
@@ -305,7 +305,7 @@ class Heading extends Component
             $this->authorize('deploy', $this->application);
 
             if ($this->application->additional_servers->count() > 0 && str($this->application->docker_registry_image_name)->isEmpty()) {
-                $this->dispatch('error', 'Failed to deploy', 'Before deploying to multiple servers, you must first set a Docker image in the General tab.<br>More information here: <a target="_blank" class="underline" href="https://coolify.io/docs/knowledge-base/server/multiple-servers">documentation</a>');
+                $this->dispatch('error', __('application.failed_to_deploy'), __('application.before_deploying_to_multiple_servers_you'));
 
                 return;
             }
@@ -317,12 +317,12 @@ class Heading extends Component
                 restart_only: true,
             );
             if ($result['status'] === 'queue_full') {
-                $this->dispatch('error', 'Deployment queue full', $result['message']);
+                $this->dispatch('error', __('application.deployment_queue_full'), $result['message']);
 
                 return;
             }
             if ($result['status'] === 'skipped') {
-                $this->dispatch('success', 'Deployment skipped', $result['message']);
+                $this->dispatch('success', __('application.deployment_skipped'), $result['message']);
 
                 return;
             }

@@ -149,7 +149,7 @@ class TemplateUpdate extends Component
         try {
             $this->authorize('update', $this->service);
             TemplateUpdateChecker::dismiss($this->service);
-            $this->dispatch('success', 'Update dismissed. You will be notified when a newer version ships.');
+            $this->dispatch('success', __('service.update_dismissed_you_will_be_notified'));
             $this->dispatch('refreshServices');
         } catch (\Throwable $e) {
             handleError($e, $this);
@@ -168,7 +168,7 @@ class TemplateUpdate extends Component
 
         $this->reviewedTemplateHash = TemplateUpdateChecker::currentHash($this->service->service_type);
         $this->resetReviewState();
-        $this->dispatch('error', 'The template changed while you were reviewing it. Review the latest changes and try again.');
+        $this->dispatch('error', __('service.the_template_changed_while_you_were'));
 
         return true;
     }

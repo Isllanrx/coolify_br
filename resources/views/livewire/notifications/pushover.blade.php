@@ -1,14 +1,14 @@
 <div>
     <x-slot:title>
-        Pushover Notifications | Coolify
+        {{ __('notification_settings.pushover_notifications') }} | Coolify
     </x-slot>
 
     <x-notification.settings-layout>
     <div class="application-settings-form flex flex-col gap-6">
         <form wire:submit="submit">
             <x-unsaved-bar action="submit" />
-            <x-application.settings-section title="Pushover"
-                description="Deliver team alerts through your Pushover application.">
+            <x-application.settings-section :title="__('common.pushover')"
+                :description="__('notification_settings.deliver_team_alerts_through_your_pushover')">
                 <x-slot:actions>
                     <x-notification.channel-actions :enabled="$pushoverEnabled" enabledProperty="pushoverEnabled"
                         toggleMethod="instantSavePushoverEnabled" :canUpdate="auth()->user()->can('update', $settings)"
@@ -17,13 +17,13 @@
 
                 <div class="grid gap-4 lg:grid-cols-2">
                     @can('update', $settings)
-                        <x-forms.input type="password" :required="$pushoverEnabled" id="pushoverUserKey" label="User key"
-                            helper="Find this in the Pushover dashboard." />
-                        <x-forms.input type="password" :required="$pushoverEnabled" id="pushoverApiToken" label="API token"
-                            helper="Create an application in Pushover to generate this token." />
+                        <x-forms.input type="password" :required="$pushoverEnabled" id="pushoverUserKey" :label="__('notification_settings.user_key')"
+                            :helper="__('notification_settings.find_this_in_the_pushover_dashboard')" />
+                        <x-forms.input type="password" :required="$pushoverEnabled" id="pushoverApiToken" :label="__('common.api_token')"
+                            :helper="__('notification_settings.create_an_application_in_pushover_to')" />
                     @else
-                        <x-forms.input disabled label="User key" value="Hidden (only admins can view)" />
-                        <x-forms.input disabled label="API token" value="Hidden (only admins can view)" />
+                        <x-forms.input disabled :label="__('notification_settings.user_key')" value="Hidden (only admins can view)" />
+                        <x-forms.input disabled :label="__('common.api_token')" value="Hidden (only admins can view)" />
                     @endcan
                 </div>
             </x-application.settings-section>

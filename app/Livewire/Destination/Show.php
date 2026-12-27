@@ -63,7 +63,7 @@ class Show extends Component
             $this->authorize('update', $this->destination);
 
             $this->syncData(true);
-            $this->dispatch('success', 'Destination saved.');
+            $this->dispatch('success', __('destination.destination_saved'));
         } catch (\Throwable $e) {
             return handleError($e, $this);
         }

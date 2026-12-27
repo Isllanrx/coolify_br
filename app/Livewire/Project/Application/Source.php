@@ -159,7 +159,7 @@ class Source extends Component
             $this->authorize('update', $this->application);
             FetchApplicationHostKeys::remove($this->application, $id);
             $this->syncKnownHostsFromModel();
-            $this->dispatch('success', 'Host key removed.');
+            $this->dispatch('success', __('common.host_key_removed'));
         } catch (\Throwable $e) {
             handleError($e, $this);
         }
@@ -198,7 +198,7 @@ class Source extends Component
             FetchApplicationHostKeys::accept($this->application, $this->fetchedHostKeys);
             $this->fetchedHostKeys = [];
             $this->syncKnownHostsFromModel();
-            $this->dispatch('success', 'Host keys saved. Later deployments accept only these keys.');
+            $this->dispatch('success', __('application.host_keys_saved_later_deployments_accept'));
         } catch (\Throwable $e) {
             handleError($e, $this);
         }
@@ -255,7 +255,7 @@ class Source extends Component
             $this->getPrivateKeys();
             $this->application->refresh();
             $this->privateKeyName = $this->application->private_key->name;
-            $this->dispatch('success', 'Private key updated!');
+            $this->dispatch('success', __('application.private_key_updated'));
             $this->dispatch('configurationChanged');
         } catch (\Throwable $e) {
             return handleError($e, $this);
@@ -272,7 +272,7 @@ class Source extends Component
             }
             SaveApplicationSource::validateSubmit($this->gitSshKnownHosts, $this->loadedGitSshKnownHosts, $this->gitHttpsUsername, $this->gitHttpsPassword, $this->hasGitHttpsPassword);
             $this->syncData(true);
-            $this->dispatch('success', 'Application source updated!');
+            $this->dispatch('success', __('application.application_source_updated'));
             $this->dispatch('configurationChanged');
         } catch (ValidationException $e) {
             if (array_key_exists('gitSshKnownHosts', $e->errors())) {
@@ -295,7 +295,7 @@ class Source extends Component
             $this->authorize('update', $this->application);
             SaveApplicationSource::removeHttpsCredential($this->application);
             $this->syncData();
-            $this->dispatch('success', 'HTTPS credentials removed.');
+            $this->dispatch('success', __('application.https_credentials_removed'));
             $this->dispatch('configurationChanged');
         } catch (\Throwable $e) {
             return handleError($e, $this);
@@ -312,7 +312,7 @@ class Source extends Component
                 $this->dispatch('configurationChanged');
                 $this->getSources();
             });
-            $this->dispatch('success', 'Source updated!');
+            $this->dispatch('success', __('application.source_updated'));
         } catch (\Throwable $e) {
             return handleError($e, $this);
         }

@@ -2,7 +2,7 @@
 <div @class(['min-w-0', 'hidden' => $items->isEmpty()])>
     @if ($items->isNotEmpty())
         <section class="mb-0! min-w-0">
-            <x-section-heading title="Needs attention" subtitle="The most urgent items of all dashboard tabs" />
+            <x-section-heading :title="__('common.needs_attention')" :subtitle="__('common.the_most_urgent_items_of_all')" />
             <div class="overflow-x-auto rounded-xl border border-neutral-200 bg-white shadow-sm dark:border-white/[0.08] dark:bg-white/[0.05]">
                 @foreach ($items as $item)
                     <div wire:key="attention-{{ $item->key }}"

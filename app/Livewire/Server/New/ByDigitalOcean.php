@@ -164,8 +164,8 @@ class ByDigitalOcean extends Component
     protected function messages(): array
     {
         return [
-            'selected_token_id.required' => 'Please select a DigitalOcean token.',
-            'selected_token_id.exists' => 'Selected token not found.',
+            'selected_token_id.required' => __('server.please_select_a_digitalocean_token'),
+            'selected_token_id.exists' => __('server.selected_token_not_found'),
         ];
     }
 
@@ -245,7 +245,7 @@ class ByDigitalOcean extends Component
 
         if (! $token) {
             $this->loading_data = false;
-            $this->dispatch('error', 'Please select a valid DigitalOcean token.');
+            $this->dispatch('error', __('server.please_select_a_valid_digitalocean_token'));
 
             return;
         }
@@ -343,15 +343,15 @@ class ByDigitalOcean extends Component
         $summary = [];
 
         if (count($this->selectedDigitalOceanSshKeyIds) > 0) {
-            $summary[] = count($this->selectedDigitalOceanSshKeyIds).' extra SSH '.str('key')->plural(count($this->selectedDigitalOceanSshKeyIds));
+            $summary[] = trans_choice('server.count_extra_ssh_key_count_extra', count($this->selectedDigitalOceanSshKeyIds));
         }
 
         if (! $this->enable_ipv6) {
-            $summary[] = 'IPv4 only';
+            $summary[] = __('server.ipv4_only');
         }
 
         if (! $this->monitoring) {
-            $summary[] = 'Monitoring off';
+            $summary[] = __('server.monitoring_off');
         }
 
         if ($this->show_cloud_init_script || filled($this->cloud_init_script) || filled($this->selected_cloud_init_script_id)) {
@@ -378,7 +378,7 @@ class ByDigitalOcean extends Component
             $this->authorize('create', Server::class);
 
             if (Team::serverLimitReached()) {
-                return $this->dispatch('error', 'You have reached the server limit for your subscription.');
+                return $this->dispatch('error', __('common.you_have_reached_the_server_limit'));
             }
 
             $input = [

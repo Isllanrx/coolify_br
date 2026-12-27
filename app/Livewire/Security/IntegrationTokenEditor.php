@@ -116,7 +116,7 @@ class IntegrationTokenEditor extends Component
             name: $this->integrationToken->name,
             capabilities: $this->integrationToken->capabilities,
         );
-        $this->dispatch('success', 'Integration token updated successfully.');
+        $this->dispatch('success', __('security.integration_token_updated_successfully'));
     }
 
     public function delete(string $password = ''): void
@@ -131,7 +131,7 @@ class IntegrationTokenEditor extends Component
 
         $this->dispatch('integration-token-deleted', uuid: $this->integrationToken->uuid);
         $this->dispatch('close-modal');
-        $this->dispatch('success', 'Integration token deleted successfully.');
+        $this->dispatch('success', __('security.integration_token_deleted_successfully'));
     }
 
     public function refreshZones(DnsRecordManager $dnsRecords): void
@@ -141,7 +141,7 @@ class IntegrationTokenEditor extends Component
             $dnsRecords->syncZones($this->integrationToken);
             $this->integrationToken->refresh();
             $this->loadZones();
-            $this->dispatch('success', "{$this->integrationToken->providerName()} zones refreshed. {$this->zoneCount} accessible zones found.");
+            $this->dispatch('success', __('security.provider_name_zones_refreshed_zone_count', ['provider_name' => $this->integrationToken->providerName(), 'zone_count' => $this->zoneCount]));
         } catch (\Throwable $e) {
             handleError($e, $this);
         }

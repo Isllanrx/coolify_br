@@ -1,27 +1,26 @@
 <div class="w-full">
     <x-slot:title>
-        Docker Registries | Coolify
+        {{ __('server.docker_registries') }} | Coolify
     </x-slot>
 
     <div class="mb-5 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div class="flex min-w-0 flex-col gap-1">
-            <h1 class="min-w-0 text-[24px]! leading-7! font-semibold! tracking-tight!">Docker Registries</h1>
+            <h1 class="min-w-0 text-[24px]! leading-7! font-semibold! tracking-tight!">{{ __('server.docker_registries') }}</h1>
             <p class="text-[12px] text-neutral-500 dark:text-fg-dim">
-                Registry logins on each server, read from the Docker config that deployments use. Use <b>Multi-server login</b>,
-                or run <code>docker login &lt;registry&gt;</code> on a server.
+                {!! __('server.registry_logins_on_each_server_read', ['multi' => '<b>'.e(__('server.multi_server_login')).'</b>', 'command' => '<code>docker login &lt;registry&gt;</code>']) !!}
             </p>
         </div>
         @if ($servers->isNotEmpty())
-            <x-modal-input buttonTitle="Multi-server login" title="Log in on multiple servers" isHighlightedButton
-                subtitle="Runs docker login on each server that you choose.">
+            <x-modal-input :buttonTitle="__('server.multi_server_login')" :title="__('server.log_in_on_multiple_servers')" isHighlightedButton
+                :subtitle="__('server.runs_docker_login_on_each_server')">
                 <livewire:server.docker-registries.login key="registry-login-overview" />
             </x-modal-input>
         @endif
     </div>
 
     @if ($servers->isEmpty())
-        <x-empty title="No servers yet"
-            description="Add a server to manage its Docker registry logins."
+        <x-empty :title="__('common.no_servers_yet')"
+            :description="__('server.add_a_server_to_manage_its')"
             icon-name="servers" />
     @else
         <div class="flex flex-col gap-4">

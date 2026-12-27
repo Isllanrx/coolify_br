@@ -89,7 +89,7 @@ class ScanSettings extends Component
         $this->validate(['appScanEnabled' => ['required', 'in:1,0']]);
 
         $settings->saveAppScanEnabled($application, (string) $this->appScanEnabled);
-        $this->dispatch('success', 'Saved.');
+        $this->dispatch('success', __('common.saved'));
     }
 
     public function updatedBuildsByTeam(): void
@@ -101,7 +101,7 @@ class ScanSettings extends Component
         $this->validate(['buildsByTeam' => ['nullable', 'in:1,0']]);
 
         $settings->saveBuildsByTeam($application, $this->buildsByTeam);
-        $this->dispatch('success', 'Saved.');
+        $this->dispatch('success', __('common.saved'));
     }
 
     public function updatedScanNewServers(): void
@@ -113,7 +113,7 @@ class ScanSettings extends Component
         $this->validate(['scanNewServers' => ['required', 'in:1,0']]);
 
         $settings->saveScanNewServers($team, (string) $this->scanNewServers);
-        $this->dispatch('success', 'Saved.');
+        $this->dispatch('success', __('common.saved'));
     }
 
     /**
@@ -124,7 +124,7 @@ class ScanSettings extends Component
     {
         $settings = $this->settings();
         $settings->removeIgnore($settings->load(), $uuid);
-        $this->dispatch('success', 'Removed.');
+        $this->dispatch('success', __('image_scan.removed'));
     }
 
     private function saveRule(string $column, string $property): void
@@ -143,7 +143,7 @@ class ScanSettings extends Component
 
             return;
         }
-        $this->dispatch('success', 'Saved.');
+        $this->dispatch('success', __('common.saved'));
     }
 
     private function settings(): ScanSettingsScope

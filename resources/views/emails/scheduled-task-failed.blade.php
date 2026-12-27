@@ -4,12 +4,12 @@
 {{ $summary ?? '' }}
 
 @isset($output)
-Last error:
+{{ __('common.last_error') }}
 
 <pre>
 {{ $output }}
 </pre>
 @endisset
 
-Click [here]({{ $url }}) to view the task.
+{{ __('emails.click_here_url_to_view_the', ['url' => $url]) }}
 </x-emails.layout>

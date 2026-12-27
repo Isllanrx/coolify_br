@@ -81,7 +81,7 @@ class Previews extends Component
 
         SavePreviewSettings::run($this->application, $this->isPreviewDeploymentsEnabled, $this->isPrDeploymentsPublicEnabled, $this->useProductionValuesInPreviews);
 
-        $this->dispatch('success', 'Settings saved.');
+        $this->dispatch('success', __('common.settings_saved'));
         $this->dispatch('configurationChanged');
     }
 
@@ -95,7 +95,7 @@ class Previews extends Component
 
         SavePreviewSettings::make()->saveForkApproval($this->application, $this->isPrDeploymentsPublicApprovalRequired);
 
-        $this->dispatch('success', 'Settings saved.');
+        $this->dispatch('success', __('common.settings_saved'));
         $this->dispatch('configurationChanged');
     }
 
@@ -126,7 +126,7 @@ class Previews extends Component
         try {
             $this->authorize('update', $this->application);
             if (! $this->application->isGithubAppSource()) {
-                throw new \Exception('Loading pull requests is only supported for GitHub App sources.');
+                throw new \Exception(__('application.loading_pull_requests_is_only_supported'));
             }
             ['rate_limit_remaining' => $rate_limit_remaining, 'data' => $data] = githubApi(source: $this->application->source, endpoint: '/repos/'.gitRepositorySlug($this->application->git_repository).'/pulls');
             $this->rate_limit_remaining = $rate_limit_remaining;
@@ -145,12 +145,12 @@ class Previews extends Component
             $preview = $this->application->previews->find($preview_id);
 
             if (! $preview) {
-                throw new \Exception('Preview not found');
+                throw new \Exception(__('application.preview_not_found'));
             }
 
             $this->validateOnly("previewDockerTags.{$preview->id}");
             SavePreviewDockerTag::run($preview, $this->previewDockerTags[$preview->id] ?? null);
-            $this->dispatch('success', 'Preview saved.<br><br>Do not forget to redeploy the preview to apply the changes.');
+            $this->dispatch('success', __('application.preview_saved_do_not_forget_to'));
         } catch (\Throwable $e) {
             return handleError($e, $this);
         }
@@ -166,7 +166,7 @@ class Previews extends Component
             $this->syncDockerTags();
             if ($this->application->build_pack !== 'dockercompose') {
                 $this->dispatch('update_links');
-                $this->dispatch('success', 'Preview added.');
+                $this->dispatch('success', __('application.preview_added'));
             }
         } catch (\Throwable $e) {
             return handleError($e, $this);
@@ -207,12 +207,12 @@ class Previews extends Component
             $this->deployment_uuid = $result['deployment_uuid'];
             $this->parameters['deployment_uuid'] = $this->deployment_uuid;
             if ($result['status'] === 'queue_full') {
-                $this->dispatch('error', 'Deployment queue full', $result['message']);
+                $this->dispatch('error', __('application.deployment_queue_full'), $result['message']);
 
                 return;
             }
             if ($result['status'] === 'skipped') {
-                $this->dispatch('success', 'Deployment skipped', $result['message']);
+                $this->dispatch('success', __('application.deployment_skipped'), $result['message']);
 
                 return;
             }
@@ -240,12 +240,12 @@ class Previews extends Component
             $result = ApproveForkPreviewCommit::run($preview, $commit);
             $this->application->refresh();
             if ($result['status'] === 'queue_full') {
-                $this->dispatch('error', 'Deployment queue full', $result['message']);
+                $this->dispatch('error', __('application.deployment_queue_full'), $result['message']);
 
                 return;
             }
             if ($result['status'] === 'skipped') {
-                $this->dispatch('success', 'Deployment skipped', $result['message']);
+                $this->dispatch('success', __('application.deployment_skipped'), $result['message']);
 
                 return;
             }
@@ -276,13 +276,13 @@ class Previews extends Component
         $this->validateOnly('manualDockerTag');
 
         if ($this->application->build_pack !== 'dockerimage') {
-            $this->dispatch('error', 'Manual Docker Image previews are only available for Docker Image applications.');
+            $this->dispatch('error', __('application.manual_docker_image_previews_are_only'));
 
             return;
         }
 
         if ($this->manualPullRequestId === null || str($this->manualDockerTag)->isEmpty()) {
-            $this->dispatch('error', 'Both pull request id and docker tag are required.');
+            $this->dispatch('error', __('application.both_pull_request_id_and_docker'));
 
             return;
         }
@@ -299,7 +299,7 @@ class Previews extends Component
             $this->authorize('deploy', $this->application);
             StopApplicationPreviewDeployment::run($this->application, $pull_request_id);
             $this->dispatch('containerStatusUpdated');
-            $this->dispatch('success', 'Preview Deployment stopped.');
+            $this->dispatch('success', __('application.preview_deployment_stopped'));
         } catch (\Throwable $e) {
             return handleError($e, $this);
         }
@@ -312,14 +312,14 @@ class Previews extends Component
             $preview = DeleteApplicationPreview::run($this->application, $pull_request_id);
 
             if (! $preview) {
-                $this->dispatch('error', 'Preview not found.');
+                $this->dispatch('error', __('application.preview_not_found_2'));
 
                 return;
             }
 
             unset($this->previewDockerTags[$preview->id]);
             $this->dispatch('update_links');
-            $this->dispatch('success', 'Preview deletion started. It may take a few moments to complete.');
+            $this->dispatch('success', __('application.preview_deletion_started_it_may_take'));
         } catch (\Throwable $e) {
             return handleError($e, $this);
         }

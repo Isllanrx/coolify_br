@@ -35,7 +35,7 @@ class Form extends Component
             $this->resetErrorBag();
             $this->validate();
             UpdatePreviewUrlTemplate::run($this->application, $this->previewUrlTemplate);
-            $this->dispatch('success', 'Preview url template updated.');
+            $this->dispatch('success', __('application.preview_url_template_updated'));
             $this->generateRealUrl();
         } catch (\Throwable $e) {
             return handleError($e, $this);
@@ -49,7 +49,7 @@ class Form extends Component
             UpdatePreviewUrlTemplate::run($this->application, null);
             $this->previewUrlTemplate = $this->application->preview_url_template;
             $this->generateRealUrl();
-            $this->dispatch('success', 'Preview url template updated.');
+            $this->dispatch('success', __('application.preview_url_template_updated'));
         } catch (\Throwable $e) {
             return handleError($e, $this);
         }

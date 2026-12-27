@@ -126,7 +126,7 @@ class Patches extends Component
             $this->authorize('update', $this->server);
             $packages = array_values(array_intersect($this->savedPackages(), $this->selectedPackages));
             if ($packages === []) {
-                $this->dispatch('error', message: 'Select the packages to update.');
+                $this->dispatch('error', message: __('server.select_the_packages_to_update'));
 
                 return;
             }
@@ -174,7 +174,7 @@ class Patches extends Component
         try {
             $this->authorize('update', $this->server);
             if (! in_array($package, $this->savedPackages(), true)) {
-                $this->dispatch('error', message: 'This package has no update in the last check.');
+                $this->dispatch('error', message: __('server.this_package_has_no_update_in'));
 
                 return;
             }
@@ -190,7 +190,7 @@ class Patches extends Component
             $this->authorize('update', $this->server);
             SaveServerPatchSettings::run($this->server, $this->patchCheckFrequency, $this->autoSecurityUpdatesTime);
             $this->syncSettings();
-            $this->dispatch('success', 'Patch settings saved.');
+            $this->dispatch('success', __('server.patch_settings_saved'));
         } catch (\Throwable $e) {
             $this->server->settings->refresh();
             $this->syncSettings();
@@ -208,7 +208,7 @@ class Patches extends Component
             $this->authorize('update', $this->server);
             $enabled = SaveServerPatchSettings::toggleAutomaticSecurityUpdates($this->server, $this->autoSecurityUpdatesTime);
             $this->syncSettings();
-            $this->dispatch('success', $enabled ? 'Automatic security updates turned on.' : 'Automatic security updates turned off.');
+            $this->dispatch('success', $enabled ? __('server.automatic_security_updates_turned_on') : __('server.automatic_security_updates_turned_off'));
         } catch (\Throwable $e) {
             $this->server->settings->refresh();
             $this->syncSettings();
@@ -242,7 +242,7 @@ class Patches extends Component
     public function sendTestEmail()
     {
         if (! isDev()) {
-            $this->dispatch('error', message: 'Test email functionality is only available in development mode.');
+            $this->dispatch('error', message: __('server.test_email_functionality_is_only_available'));
 
             return;
         }
@@ -250,9 +250,9 @@ class Patches extends Component
         try {
             $this->server->team->notify(new ServerPatchCheck($this->server, $this->createTestPatchData()));
 
-            $this->dispatch('success', 'Test email sent successfully! Check your email inbox.');
+            $this->dispatch('success', __('server.test_email_sent_successfully_check_your'));
         } catch (\Exception $e) {
-            $this->dispatch('error', message: 'Failed to send test email: '.$e->getMessage());
+            $this->dispatch('error', message: __('server.failed_to_send_test_email_error', ['error' => $e->getMessage()]));
         }
     }
 

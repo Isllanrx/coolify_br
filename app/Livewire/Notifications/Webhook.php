@@ -152,7 +152,7 @@ class Webhook extends Component
             $this->validate([
                 'webhookUrl' => 'required',
             ], [
-                'webhookUrl.required' => 'Webhook URL is required.',
+                'webhookUrl.required' => __('notification_settings.webhook_url_is_required'),
             ]);
             $this->saveModel();
         } catch (\Throwable $e) {
@@ -173,7 +173,7 @@ class Webhook extends Component
                 $this->validate([
                     'webhookUrl' => 'required',
                 ], [
-                    'webhookUrl.required' => 'Webhook URL is required.',
+                    'webhookUrl.required' => __('notification_settings.webhook_url_is_required'),
                 ]);
                 $this->webhookEnabled = true;
             }
@@ -215,7 +215,7 @@ class Webhook extends Component
         $this->syncData(true);
         refreshSession();
 
-        $this->dispatch('success', 'Settings saved.');
+        $this->dispatch('success', __('common.settings_saved'));
     }
 
     public function sendTestNotification()

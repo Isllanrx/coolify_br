@@ -1,6 +1,6 @@
 <div>
     <x-slot:title>
-        {{ data_get_str($project, 'name')->limit(10) }} > New | Coolify
+        {{ data_get_str($project, 'name')->limit(10) }} > {{ __('common.new_2') }} | Coolify
     </x-slot>
     <x-session-toasts />
     @if ($pendingType)
@@ -11,16 +11,16 @@
                 <x-reicon name="database" class="mb-4 size-8 text-neutral-400 dark:text-fg-faint" />
             @endif
             @if ($createOnLoad)
-                <h2 class="empty-state-title">Creating {{ $pendingName }}</h2>
-                <p class="empty-state-description text-[13px]">Setting up the resource. You will be redirected when it is ready.</p>
+                <h2 class="empty-state-title">{{ __('project.creating_pending_name', ['pending_name' => $pendingName]) }}</h2>
+                <p class="empty-state-description text-[13px]">{{ __('project.setting_up_the_resource_you_will') }}</p>
                 <x-loading text="Creating..." class="mt-4" />
             @else
-                <h2 class="empty-state-title">Create {{ $pendingName }}?</h2>
-                <p class="empty-state-description text-[13px]">This link creates a new resource. Nothing is created until you confirm.</p>
+                <h2 class="empty-state-title">{{ __('project.create_pending_name', ['pending_name' => $pendingName]) }}</h2>
+                <p class="empty-state-description text-[13px]">{{ __('project.this_link_creates_a_new_resource') }}</p>
                 @if ($databaseImage)
                     <p class="empty-state-description font-mono text-[13px] break-all">{{ $databaseImage }}</p>
                 @endif
-                <x-forms.button isHighlighted wire:click="createResource" class="mt-4">Create</x-forms.button>
+                <x-forms.button isHighlighted wire:click="createResource" class="mt-4">{{ __('project.create') }}</x-forms.button>
             @endif
         </div>
     @elseif ($type === 'public')

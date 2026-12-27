@@ -20,13 +20,13 @@ class Passkeys extends Component
     public function registered(): void
     {
         $this->show_form = false;
-        $this->dispatch('success', 'Passkey added.');
+        $this->dispatch('success', __('profile.passkey_added'));
     }
 
     public function rename(int $id, string $name): bool
     {
         ManageUserPasskey::make()->rename(Auth::user(), $id, $name);
-        $this->dispatch('success', 'Passkey renamed.');
+        $this->dispatch('success', __('profile.passkey_renamed'));
 
         return true;
     }
@@ -34,10 +34,10 @@ class Passkeys extends Component
     public function delete(int $id, mixed $password = null): mixed
     {
         if (! ManageUserPasskey::make()->delete(Auth::user(), $id, $password, $this)) {
-            return 'The provided password is incorrect.';
+            return __('common.the_provided_password_is_incorrect');
         }
 
-        $this->dispatch('success', 'Passkey deleted.');
+        $this->dispatch('success', __('profile.passkey_deleted'));
 
         return true;
     }

@@ -91,12 +91,12 @@
                 x-data="{ hasPageSearch: false }"
                 x-init="$nextTick(() => hasPageSearch = (window.currentPageSearchItems?.() ?? []).length > 0)"
                 :title="hasPageSearch
-                    ? 'Search this page and everything (Press / or ' + modKeyLabel + 'K, then Tab to switch)'
-                    : 'Search (Press / or ' + modKeyLabel + 'K)'"
+                    ? @js(__('common.search_this_page_and_everything_press')).replace(':key', modKeyLabel + 'K')
+                    : @js(__('common.search_press_or_key')).replace(':key', modKeyLabel + 'K')"
                 class="menu-item menu-search justify-between !rounded-lg !bg-neutral-100 dark:!bg-white/[0.04] hover:!bg-neutral-200 dark:hover:!bg-white/[0.07] !text-fg-faint">
                 <span class="flex items-center gap-2.5 min-w-0">
                     <x-reicon name="search" class="menu-item-icon" />
-                    <span class="menu-item-label truncate" :class="collapsed && 'lg:hidden'">Search</span>
+                    <span class="menu-item-label truncate" :class="collapsed && 'lg:hidden'">{{ __('nav.search') }}</span>
                 </span>
                 <kbd class="px-1.5 py-0.5 text-[11px] font-medium text-fg-faint bg-neutral-200 dark:bg-white/[0.06] rounded-lg border border-transparent dark:border-white/5"
                     :class="collapsed && 'lg:hidden'" x-text="modKeyLabel + 'K'"></kbd>
@@ -153,7 +153,7 @@
                     @if (! $submenuItem['active'] || $navContext) x-cloak @endif class="contents">
                     <ul role="list" class="flex flex-col gap-y-0.5" :class="navSwap && 'nav-swap-' + navSwap">
                         <li class="mb-1">
-                            <button type="button" @click="submenu = ''; navSwap = 'back'" title="Back to the main menu" aria-label="Back to the main menu"
+                            <button type="button" @click="submenu = ''; navSwap = 'back'" title="{{ __('common.back_to_the_main_menu') }}" aria-label="{{ __('common.back_to_the_main_menu') }}"
                                 class="menu-item menu-back bg-transparent! hover:bg-neutral-100! dark:hover:bg-white/[0.06]!" :class="collapsed && 'lg:justify-center lg:px-0'">
                                 {{-- As wide as a menu icon (with its tile), so the chevron lines up with the icons below. --}}
                                 <span class="menu-back-icon flex shrink-0 items-center justify-center">
@@ -252,11 +252,11 @@
         @if ($navigation->admin)
             {{-- Part of the main menu: hidden while a submenu or a resource menu shows. --}}
             <li x-show="navLevel === -1 && !submenu" @if (($activeSubmenu ?? null) || ($navContext ?? [])) x-cloak @endif>
-                <a title="Admin" {{ wireNavigate() }}
+                <a title="{{ __('common.admin') }}" {{ wireNavigate() }}
                     class="nav-admin {{ $navigation->admin['active'] ? 'menu-item-active menu-item' : 'menu-item' }}"
                     :class="collapsed && 'lg:justify-center lg:px-0'" href="{{ $navigation->admin['href'] }}">
                     <x-reicon name="fire" class="menu-item-icon" />
-                    <span class="menu-item-label" :class="collapsed && 'lg:hidden'">Admin</span>
+                    <span class="menu-item-label" :class="collapsed && 'lg:hidden'">{{ __('common.admin') }}</span>
                 </a>
             </li>
         @endif
@@ -264,14 +264,14 @@
             {{-- Unsubscribed cloud has no workspace items — keep these at the top of the list. --}}
             <li class="nav-section" aria-hidden="true"
                 :class="collapsed && 'lg:mx-2.5 lg:my-2 lg:h-0 lg:overflow-hidden lg:border-t lg:border-neutral-200 lg:p-0 lg:text-transparent dark:lg:border-white/10'">
-                Account</li>
+                {{ __('common.account') }}</li>
             <li>
-                <a title="Subscription" {{ wireNavigate() }}
+                <a title="{{ __('common.subscription') }}" {{ wireNavigate() }}
                     class="{{ $navigation->subscription['active'] ? 'menu-item-active menu-item' : 'menu-item' }}"
                     :class="collapsed && 'lg:justify-center lg:px-0'"
                     href="{{ $navigation->subscription['href'] }}">
                     <x-reicon name="subscription" class="menu-item-icon" />
-                    <span class="menu-item-label" :class="collapsed && 'lg:hidden'">Subscription</span>
+                    <span class="menu-item-label" :class="collapsed && 'lg:hidden'">{{ __('common.subscription') }}</span>
                 </a>
             </li>
             @if ($navigation->subscription['canDeleteTeam'])
@@ -288,7 +288,7 @@
     <div class="sidebar-footer shrink-0 -mx-2 hidden flex-col gap-1 bg-neutral-50 px-2 py-2 dark:bg-transparent lg:-mx-3 lg:flex lg:px-3">
         <div class="flex items-center gap-1" :class="collapsed ? 'flex-col justify-center' : 'justify-between'">
             <x-top-user-menu sidebar />
-            <button type="button" @click="toggleSidebar()" title="Toggle sidebar" aria-label="Toggle sidebar"
+            <button type="button" @click="toggleSidebar()" title="{{ __('common.toggle_sidebar') }}" aria-label="{{ __('common.toggle_sidebar') }}"
                 class="menu-item sidebar-toggle w-8 shrink-0 justify-center px-0">
                 <svg class="menu-item-icon" viewBox="0 0 24 24" fill="none">
                     <rect x="3" y="5" width="18" height="14" rx="4" stroke="currentColor" stroke-width="1.6" />

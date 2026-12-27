@@ -48,7 +48,7 @@ class LogDrains extends Component
             SaveServerLogDrains::validateConfig($this->logDrainConfig);
             SaveServerLogDrains::run($this->server, $this->logDrainConfig);
             SaveServerLogDrains::audit($this->server, 'updated');
-            $this->dispatch('success', 'Settings saved.');
+            $this->dispatch('success', __('common.settings_saved'));
         } catch (ValidationException $e) {
             return $this->handleValidationError($e);
         } catch (\Throwable $e) {

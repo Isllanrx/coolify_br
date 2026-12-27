@@ -1,6 +1,6 @@
 <div>
     <x-slot:title>
-        Image Scanning | Coolify
+        {{ __('image_scan.image_scanning_coolify') }}
     </x-slot>
 
     <x-settings.layout>

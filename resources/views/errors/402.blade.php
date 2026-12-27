@@ -5,7 +5,7 @@
         <x-toast />
         <x-error-page
             code="402"
-            title="Payment required"
-            description="A valid subscription or payment is required to continue." />
+            :title="__('errors.402_title')"
+            :description="__('errors.402_desc')" />
     </body>
 @endsection

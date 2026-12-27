@@ -3,16 +3,16 @@
     <section class="application-settings-section">
         <div class="application-settings-section-header">
             <div>
-                <h2>Color theme</h2>
-                <p>Choose the color scheme used in this browser.</p>
+                <h2>{{ __('common.color_theme') }}</h2>
+                <p>{{ __('common.choose_the_color_scheme_used_in') }}</p>
             </div>
         </div>
         <div class="application-settings-section-body grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             @foreach ([
-                ['value' => 'light', 'label' => 'Light', 'description' => 'Bright surfaces and dark text.', 'preview' => 'bg-white'],
-                ['value' => 'system', 'label' => 'System', 'description' => 'Follow your operating system.', 'preview' => 'bg-gradient-to-r from-white via-neutral-400 to-[#050505]'],
-                ['value' => 'dark', 'label' => 'Dark', 'description' => 'Dark surfaces and soft contrast.', 'preview' => 'bg-[#181818]'],
-                ['value' => 'custom', 'label' => 'Custom', 'description' => 'Pick a preset or your own colors.', 'preview' => ''],
+                ['value' => 'light', 'label' => __('common.light'), 'description' => __('common.bright_surfaces_and_dark_text'), 'preview' => 'bg-white'],
+                ['value' => 'system', 'label' => __('common.system'), 'description' => __('common.follow_your_operating_system'), 'preview' => 'bg-gradient-to-r from-white via-neutral-400 to-[#050505]'],
+                ['value' => 'dark', 'label' => __('common.dark'), 'description' => __('common.dark_surfaces_and_soft_contrast'), 'preview' => 'bg-[#181818]'],
+                ['value' => 'custom', 'label' => __('common.custom'), 'description' => __('common.pick_a_preset_or_your_own'), 'preview' => ''],
             ] as $option)
                 @if ($option['value'] === 'custom')
                     <div role="button" tabindex="0" @click="openCustomDialog()" @keydown.enter.prevent="openCustomDialog()"
@@ -74,7 +74,7 @@
                             ? 'You use the default theme of this instance. Pick another theme to use your own.'
                             : 'This instance has a default theme. Your own choice replaces it in this browser.'"></p>
                     <button type="button" x-show="!usesInstanceTheme" @click="useInstanceTheme()" class="button shrink-0">
-                        Use instance default
+                        {{ __('common.use_instance_default') }}
                     </button>
                 </div>
             </template>
@@ -84,8 +84,8 @@
     <section class="application-settings-section">
         <div class="application-settings-section-header">
             <div>
-                <h2>UI scale</h2>
-                <p>Choose the size of text and controls. Phones always use 100%.</p>
+                <h2>{{ __('common.ui_scale') }}</h2>
+                <p>{{ __('common.choose_the_size_of_text_and') }}</p>
             </div>
         </div>
         <div class="application-settings-section-body grid gap-3 sm:grid-cols-3">
@@ -118,14 +118,14 @@
     <section class="application-settings-section">
         <div class="application-settings-section-header">
             <div>
-                <h2>Page width</h2>
-                <p>Choose how content uses the available browser width.</p>
+                <h2>{{ __('common.page_width') }}</h2>
+                <p>{{ __('common.choose_how_content_uses_the_available') }}</p>
             </div>
         </div>
         <div class="application-settings-section-body grid gap-3 sm:grid-cols-2">
             @foreach ([
-                ['value' => 'full', 'label' => 'Full width', 'description' => 'Use all available space for page content.'],
-                ['value' => 'centered', 'label' => 'Centered', 'description' => 'Keep content centered at a comfortable maximum width.'],
+                ['value' => 'full', 'label' => __('common.full_width'), 'description' => __('common.use_all_available_space_for_page')],
+                ['value' => 'centered', 'label' => __('common.centered'), 'description' => __('common.keep_content_centered_at_a_comfortable')],
             ] as $option)
                 <button type="button" @click="setWidth('{{ $option['value'] }}')"
                     class="group overflow-hidden rounded-[10px] border border-neutral-200 bg-white text-left transition-[border-color,box-shadow] hover:border-neutral-300 hover:shadow-sm dark:border-white/[0.07] dark:bg-white/[0.05] dark:hover:border-white/[0.12]"
@@ -158,14 +158,14 @@
     <section class="application-settings-section">
         <div class="application-settings-section-header">
             <div>
-                <h2>Navigation style</h2>
-                <p>Choose how the top bar and sidebars sit on the page.</p>
+                <h2>{{ __('common.navigation_style') }}</h2>
+                <p>{{ __('common.choose_how_the_top_bar_and') }}</p>
             </div>
         </div>
         <div class="application-settings-section-body grid gap-3 sm:grid-cols-2">
             @foreach ([
-                ['value' => 'default', 'label' => 'Default', 'description' => 'Top bar and sidebars run edge to edge.'],
-                ['value' => 'floating', 'label' => 'Floating', 'description' => 'Framed panels float on a dotted backdrop, like the canvas.'],
+                ['value' => 'default', 'label' => __('common.default'), 'description' => __('common.top_bar_and_sidebars_run_edge')],
+                ['value' => 'floating', 'label' => __('common.floating'), 'description' => __('common.framed_panels_float_on_a_dotted')],
             ] as $option)
                 <button type="button" @click="setNavStyle('{{ $option['value'] }}')"
                     class="group overflow-hidden rounded-[10px] border border-neutral-200 bg-white text-left transition-[border-color,box-shadow] hover:border-neutral-300 hover:shadow-sm dark:border-white/[0.07] dark:bg-white/[0.05] dark:hover:border-white/[0.12]"
@@ -210,14 +210,14 @@
     <section class="application-settings-section">
         <div class="application-settings-section-header">
             <div>
-                <h2>Style</h2>
-                <p>Choose how buttons and sidebar items look.</p>
+                <h2>{{ __('common.style') }}</h2>
+                <p>{{ __('common.choose_how_buttons_and_sidebar_items') }}</p>
             </div>
         </div>
         <div class="application-settings-section-body grid gap-3 sm:grid-cols-2">
             @foreach ([
-                ['value' => '3d', 'label' => '3D', 'description' => 'Buttons and sidebar icons sit on a raised edge that lifts on hover.'],
-                ['value' => 'flat', 'label' => 'Flat', 'description' => 'No raised edges. Sidebar items are plain rows with a highlight for the current page.'],
+                ['value' => '3d', 'label' => '3D', 'description' => __('common.buttons_and_sidebar_icons_sit_on')],
+                ['value' => 'flat', 'label' => __('common.flat'), 'description' => __('common.no_raised_edges_sidebar_items_are')],
             ] as $option)
                 <button type="button" @click="setNavItems('{{ $option['value'] }}')"
                     class="group overflow-hidden rounded-[10px] border border-neutral-200 bg-white text-left transition-[border-color,box-shadow] hover:border-neutral-300 hover:shadow-sm dark:border-white/[0.07] dark:bg-white/[0.05] dark:hover:border-white/[0.12]"
@@ -258,14 +258,14 @@
     <section class="application-settings-section">
         <div class="application-settings-section-header">
             <div>
-                <h2>Chart times</h2>
-                <p>Choose which times chart tooltips show.</p>
+                <h2>{{ __('common.chart_times') }}</h2>
+                <p>{{ __('common.choose_which_times_chart_tooltips_show') }}</p>
             </div>
         </div>
         <div class="application-settings-section-body grid gap-3 sm:grid-cols-2">
             @foreach ([
-                ['value' => 'local', 'label' => 'Your time', 'description' => 'Show the time in the time zone of this browser.', 'lines' => ['Oct 24, 12:30:33']],
-                ['value' => 'utc', 'label' => 'Your time and UTC', 'description' => 'Also show the UTC time. Use it to compare with server logs.', 'lines' => ['Your time: Oct 24, 12:30:33 GMT+2', 'UTC: Oct 24, 10:30:33 UTC']],
+                ['value' => 'local', 'label' => __('common.your_time'), 'description' => __('common.show_the_time_in_the_time'), 'lines' => ['Oct 24, 12:30:33']],
+                ['value' => 'utc', 'label' => __('common.your_time_and_utc'), 'description' => __('common.also_show_the_utc_time_use'), 'lines' => [__('common.your_time_2').' Oct 24, 12:30:33 GMT+2', 'UTC: Oct 24, 10:30:33 UTC']],
             ] as $option)
                 <button type="button" @click="setChartTimes('{{ $option['value'] }}')"
                     class="group overflow-hidden rounded-[10px] border border-neutral-200 bg-white text-left transition-[border-color,box-shadow] hover:border-neutral-300 hover:shadow-sm dark:border-white/[0.07] dark:bg-white/[0.05] dark:hover:border-white/[0.12]"
@@ -296,5 +296,5 @@
     {{ $slot }}
 
     <x-theme-controls.custom-dialog
-        description="Colors of Coolify in this browser. Text stays readable on every color." />
+        :description="__('common.colors_of_coolify_in_this_browser')" />
 </div>

@@ -1,4 +1,4 @@
-@props(['text' => "Loading..."])
+@props(['text' => __('common.loading_2')])
 <div class="inline-flex items-center justify-center" {{ $attributes }}>
     @if (isset($text))
         <div>{{ $text }}</div>

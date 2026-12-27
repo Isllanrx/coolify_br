@@ -107,7 +107,7 @@ class IntegrationTokenForm extends Component
                 $this->dispatch('close-modal');
             }
 
-            $this->dispatch('success', 'Integration token added successfully.');
+            $this->dispatch('success', __('security.integration_token_added_successfully'));
         } catch (ConnectionException) {
             $this->dispatch('error', $validator->connectionErrorMessage($validated['provider']));
         } catch (\Throwable $e) {

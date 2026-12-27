@@ -111,7 +111,7 @@ class Proxy extends Component
             $this->authorize('update', $this->server);
             $this->validate();
             UpdateProxySettings::run($this->server, $this->generateExactLabels, $this->certificateResolver);
-            $this->dispatch('success', 'Settings saved.');
+            $this->dispatch('success', __('common.settings_saved'));
         } catch (\Throwable $e) {
             return handleError($e, $this);
         }
@@ -122,7 +122,7 @@ class Proxy extends Component
         try {
             $this->authorize('update', $this->server);
             UpdateProxySettings::saveRedirectEnabled($this->server, $this->redirectEnabled);
-            $this->dispatch('success', 'Proxy configuration saved.');
+            $this->dispatch('success', __('server.proxy_configuration_saved'));
         } catch (\Throwable $e) {
             return handleError($e, $this);
         }
@@ -134,7 +134,7 @@ class Proxy extends Component
             $this->authorize('update', $this->server);
             $this->validate(['unknownHostStatus' => 'required|integer|in:404,503']);
             UpdateProxySettings::saveUnknownHostStatus($this->server, $this->unknownHostStatus);
-            $this->dispatch('success', 'Proxy configuration saved.');
+            $this->dispatch('success', __('server.proxy_configuration_saved'));
         } catch (\Throwable $e) {
             handleError($e, $this);
         }
@@ -146,7 +146,7 @@ class Proxy extends Component
             $this->authorize('update', $this->server);
             UpdateProxySettings::resetCustomErrorPage($this->server);
             $this->customErrorPage = null;
-            $this->dispatch('success', 'Default error page restored.');
+            $this->dispatch('success', __('server.default_error_page_restored'));
         } catch (\Throwable $e) {
             handleError($e, $this);
         }
@@ -159,7 +159,7 @@ class Proxy extends Component
             $this->validate();
             UpdateProxySettings::saveConfiguration($this->server, $this->proxySettings, $this->redirectUrl, $this->customErrorPage, $this->generateExactLabels, $this->certificateResolver);
             $this->dispatch('refreshServerShow');
-            $this->dispatch('success', 'Proxy configuration saved.');
+            $this->dispatch('success', __('server.proxy_configuration_saved'));
         } catch (\Throwable $e) {
             return handleError($e, $this);
         }
@@ -173,7 +173,7 @@ class Proxy extends Component
             $this->proxySettings = GetProxyConfiguration::run($this->server, forceRegenerate: true);
             UpdateProxySettings::saveDefaultConfiguration($this->server, $this->proxySettings);
             $this->dispatch('refreshServerShow');
-            $this->dispatch('success', 'Proxy configuration reset to default.');
+            $this->dispatch('success', __('server.proxy_configuration_reset_to_default'));
         } catch (\Throwable $e) {
             return handleError($e, $this);
         }
@@ -232,7 +232,7 @@ class Proxy extends Component
             UpdateProxySettings::restoreConfigurationVersion($this->server, $version);
             $this->proxySettings = $version->configuration;
             $this->dispatch('refreshServerShow');
-            $this->dispatch('success', 'Proxy configuration restored. Restart the proxy to apply it.');
+            $this->dispatch('success', __('server.proxy_configuration_restored_restart_the_proxy'));
         } catch (\Throwable $e) {
             return handleError($e, $this);
         }

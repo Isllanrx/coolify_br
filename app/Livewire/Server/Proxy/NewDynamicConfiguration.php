@@ -60,7 +60,7 @@ class NewDynamicConfiguration extends Component
             $this->dispatch('close-modal');
             $this->dispatch('loadDynamicConfigurations');
             $this->dispatch('dynamic-configuration-added');
-            $this->dispatch('success', 'Dynamic configuration saved.');
+            $this->dispatch('success', __('server.dynamic_configuration_saved'));
         } catch (\Throwable $e) {
             return handleError($e, $this);
         }

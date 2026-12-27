@@ -174,7 +174,7 @@ class Discord extends Component
             $this->validate([
                 'discordWebhookUrl' => 'required',
             ], [
-                'discordWebhookUrl.required' => 'Discord Webhook URL is required.',
+                'discordWebhookUrl.required' => __('notification_settings.discord_webhook_url_is_required'),
             ]);
             $this->saveModel();
         } catch (\Throwable $e) {
@@ -195,7 +195,7 @@ class Discord extends Component
                 $this->validate([
                     'discordWebhookUrl' => 'required',
                 ], [
-                    'discordWebhookUrl.required' => 'Discord Webhook URL is required.',
+                    'discordWebhookUrl.required' => __('notification_settings.discord_webhook_url_is_required'),
                 ]);
                 $this->discordEnabled = true;
             }
@@ -236,7 +236,7 @@ class Discord extends Component
 
         $this->syncData(true);
         refreshSession();
-        $this->dispatch('success', 'Settings saved.');
+        $this->dispatch('success', __('common.settings_saved'));
     }
 
     public function sendTestNotification()

@@ -161,7 +161,7 @@ class Advanced extends Component
                 if (! $this->application->destination->server->isLogDrainEnabled()) {
                     $this->isLogDrainEnabled = false;
                     $this->syncData(true);
-                    $this->dispatch('error', 'Log drain is not enabled on this server.');
+                    $this->dispatch('error', __('application.log_drain_is_not_enabled_on'));
 
                     return;
                 }
@@ -184,7 +184,7 @@ class Advanced extends Component
                 $this->resetDefaultLabels();
             }
 
-            $this->dispatch('success', 'Settings saved.');
+            $this->dispatch('success', __('common.settings_saved'));
             $this->dispatch('configurationChanged');
         } catch (\Throwable $e) {
             return handleError($e, $this);
@@ -203,7 +203,7 @@ class Advanced extends Component
                 return;
             }
             $this->syncData(true);
-            $this->dispatch('success', 'Settings saved.');
+            $this->dispatch('success', __('common.settings_saved'));
             $this->dispatch('configurationChanged');
         } catch (\Throwable $e) {
             return handleError($e, $this);
@@ -222,19 +222,19 @@ class Advanced extends Component
             }
             if (is_null($this->customInternalName)) {
                 $this->syncData(true);
-                $this->dispatch('success', 'Custom name saved.');
+                $this->dispatch('success', __('application.custom_name_saved'));
                 $this->dispatch('configurationChanged');
 
                 return;
             }
             if (ApplicationSetting::isContainerNamePrefixInUse($this->customInternalName, $this->application->destination->server, $this->application->id)) {
                 $this->customInternalName = $this->application->settings->custom_internal_name;
-                $this->dispatch('error', 'This custom container name is already in use by another application on this server.');
+                $this->dispatch('error', __('application.this_custom_container_name_is_already'));
 
                 return;
             }
             $this->syncData(true);
-            $this->dispatch('success', 'Custom name saved.');
+            $this->dispatch('success', __('application.custom_name_saved'));
             $this->dispatch('configurationChanged');
         } catch (\Throwable $e) {
             return handleError($e, $this);
@@ -250,13 +250,13 @@ class Advanced extends Component
 
             if ($this->customContainerNamePrefix && ApplicationSetting::isContainerNamePrefixInUse($this->customContainerNamePrefix, $this->application->destination->server, $this->application->id)) {
                 $this->customContainerNamePrefix = $this->application->settings->custom_container_name_prefix;
-                $this->dispatch('error', 'This container name prefix is already in use by another application on this Coolify instance.');
+                $this->dispatch('error', __('application.this_container_name_prefix_is_already'));
 
                 return;
             }
 
             $this->syncData(true);
-            $this->dispatch('success', 'Container name prefix saved.');
+            $this->dispatch('success', __('application.container_name_prefix_saved'));
             $this->dispatch('configurationChanged');
         } catch (\Throwable $e) {
             return handleError($e, $this);
@@ -291,7 +291,7 @@ class Advanced extends Component
             SaveApplicationCertificateResolver::run($this->application, $this->certificateResolverMode, $this->certificateResolverName);
             $this->syncCertificateResolverFromModel();
 
-            $this->dispatch('success', 'Certificate resolver saved.');
+            $this->dispatch('success', __('application.certificate_resolver_saved'));
             $this->dispatch('configurationChanged');
         } catch (ValidationException $e) {
             throw $e;
@@ -316,7 +316,7 @@ class Advanced extends Component
                 ? null
                 : (int) $validated['stopGracePeriod']);
 
-            $this->dispatch('success', 'Stop grace period updated.');
+            $this->dispatch('success', __('application.stop_grace_period_updated'));
             $this->dispatch('configurationChanged');
         } catch (ValidationException $e) {
             throw $e;
@@ -338,7 +338,7 @@ class Advanced extends Component
 
             SaveApplicationAdvancedSettings::saveSetting($this->application, 'rolling_update_drain_seconds', (int) $validated['rollingUpdateDrainSeconds']);
 
-            $this->dispatch('success', 'Rolling update drain time updated.');
+            $this->dispatch('success', __('application.rolling_update_drain_time_updated'));
         } catch (ValidationException $e) {
             throw $e;
         } catch (\Throwable $e) {
@@ -355,7 +355,7 @@ class Advanced extends Component
             ]);
             $this->application->max_restart_count = $this->maxRestartCount;
             $this->application->save();
-            $this->dispatch('success', 'Max restart count saved.');
+            $this->dispatch('success', __('common.max_restart_count_saved'));
         } catch (\Throwable $e) {
             return handleError($e, $this);
         }

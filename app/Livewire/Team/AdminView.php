@@ -68,7 +68,7 @@ class AdminView extends Component
         }
 
         if (! verifyPasswordConfirmation($password, $this)) {
-            return 'The provided password is incorrect.';
+            return __('common.the_provided_password_is_incorrect');
         }
 
         if ($error = DeleteInstanceUser::run(auth()->user(), $id)) {

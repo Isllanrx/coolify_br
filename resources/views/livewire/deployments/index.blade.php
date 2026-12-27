@@ -1,12 +1,12 @@
 <div class="application-settings-form w-full" wire:poll.5000ms>
     <x-slot:title>
-        Deployments | Coolify
+        {{ __('common.deployments_coolify') }}
     </x-slot>
 
     <header class="mb-5">
-        <h1 class="truncate text-[24px]! leading-7! font-semibold! tracking-tight!">Deployments</h1>
+        <h1 class="truncate text-[24px]! leading-7! font-semibold! tracking-tight!">{{ __('common.deployments') }}</h1>
         <p class="mt-1 text-[13px] text-neutral-500 dark:text-fg-dim">
-            Every deployment across the current team, newest first.
+            {{ __('common.every_deployment_across_the_current_team') }}
         </p>
     </header>
 
@@ -18,7 +18,7 @@
                 <x-reicon name="search"
                     class="pointer-events-none absolute top-1/2 left-2.5 z-10 size-3.5 -translate-y-1/2 text-neutral-400 dark:text-fg-faint" />
                 <input wire:model.live.debounce.300ms="search" type="search"
-                    placeholder="Search application, server or commit" aria-label="Search deployments"
+                    placeholder="{{ __('common.search_application_server_or_commit') }}" aria-label="{{ __('common.search_deployments') }}"
                     class="h-8! w-full rounded-lg! border-neutral-200! bg-white! py-0! pr-8! pl-8! text-[12px]! shadow-none! placeholder:text-neutral-400 focus:border-accent! focus:ring-0! dark:border-white/[0.08]! dark:bg-white/[0.035]! dark:text-fg! dark:placeholder:text-fg-faint">
             </div>
             <div class="grid grid-cols-2 gap-2 sm:flex">
@@ -51,11 +51,11 @@
                 <div>
                     <div
                         class="dashboard-deployment-table-grid hidden items-center gap-4 border-b border-neutral-200 bg-neutral-50 px-4 py-2.5 text-[11px] font-medium text-neutral-500 md:grid dark:border-white/[0.08] dark:bg-white/[0.05] dark:text-fg-faint">
-                        <span>Application</span>
-                        <span>Environment</span>
-                        <span>Server</span>
-                        <span>Status</span>
-                        <span>Started</span>
+                        <span>{{ __('common.application') }}</span>
+                        <span>{{ __('common.environment') }}</span>
+                        <span>{{ __('common.server') }}</span>
+                        <span>{{ __('common.status') }}</span>
+                        <span>{{ __('common.started') }}</span>
                     </div>
 
                     @foreach ($deployments as $deployment)
@@ -75,7 +75,7 @@
                                 </p>
                                 @if ($deployment->pull_request_id)
                                     <p class="mt-0.5 text-[11px] text-neutral-500 dark:text-fg-faint">
-                                        Pull request #{{ $deployment->pull_request_id }}
+                                        {{ __('common.pull_request_pull_request_id', ['pull_request_id' => $deployment->pull_request_id]) }}
                                     </p>
                                 @endif
                             </div>
@@ -115,8 +115,8 @@
                     </x-slot:pageSize>
                 </x-table-pagination>
             @else
-                <x-empty title="No deployments found"
-                    description="Deployments of this team's applications will appear here." icon-name="time-back" size="sm" />
+                <x-empty :title="__('common.no_deployments_found')"
+                    :description="__('common.deployments_of_this_teams_applications_will')" icon-name="time-back" size="sm" />
             @endif
         </div>
     </div>

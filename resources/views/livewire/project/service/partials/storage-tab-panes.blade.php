@@ -29,7 +29,7 @@
                 @if ($pane['has'])
                     <livewire:project.shared.storages.all wire:key="{{ $volumesKey }}" :resource="$resource" />
                 @else
-                    <x-empty size="sm" title="No volumes configured" :description="$emptyVolumesDescription"
+                    <x-empty size="sm" :title="__('service.no_volumes_configured')" :description="$emptyVolumesDescription"
                         icon-name="storages" />
                 @endif
             @elseif ($pane['has'])
@@ -44,16 +44,16 @@
                         'data-table-header',
                         $hasPreviewSuffix ? 'file-mounts-table-grid-with-pr' : 'file-mounts-table-grid',
                     ])>
-                        <span>Source Path</span>
-                        <span>Destination Path</span>
+                        <span>{{ __('common.source_path') }}</span>
+                        <span>{{ __('common.destination_path') }}</span>
                         @if ($hasPreviewSuffix)
                             <div class="flex items-center gap-1.5">
-                                <span>PR suffix</span>
-                                <x-helper helper="Adds -pr-N to the path so each preview uses isolated files. Disabling it shares the production files with previews." />
+                                <span>{{ __('common.pr_suffix') }}</span>
+                                <x-helper :helper="__('service.adds_pr_n_to_the_path')" />
                             </div>
                         @endif
-                        <span>Status</span>
-                        <span class="text-right">Actions</span>
+                        <span>{{ __('common.status') }}</span>
+                        <span class="text-right">{{ __('common.actions') }}</span>
                     </div>
                     {{-- The key has the save time, so a row that changed elsewhere mounts again with the saved data and status. --}}
                     @foreach ($pane['storages'] as $fs)

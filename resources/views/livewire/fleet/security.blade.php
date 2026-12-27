@@ -11,15 +11,15 @@
 
 <div class="flex w-full min-w-0 flex-col gap-6">
     <x-slot:title>
-        Security | Coolify
+        {{ __('security.security_coolify') }}
     </x-slot>
 
     <livewire:dashboard.tabs active="security" />
 
     <div class="min-w-0">
-        <h1 class="min-w-0 text-[24px]! leading-7! font-semibold! tracking-tight!">Security</h1>
+        <h1 class="min-w-0 text-[24px]! leading-7! font-semibold! tracking-tight!">{{ __('common.security') }}</h1>
         <p class="mt-1 text-[13px] text-neutral-500 dark:text-fg-dim">
-            What to fix on your servers, resources, and team, most severe first.
+            {{ __('security.what_to_fix_on_your_servers') }}
         </p>
     </div>
 
@@ -27,12 +27,12 @@
     <div class="min-w-0 overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-sm dark:border-white/[0.08] dark:bg-white/[0.05]">
         <x-table.toolbar class="border-b border-neutral-200 p-3 dark:border-white/[0.08]">
             <x-slot:search>
-                <x-table.search placeholder="Search findings" loading-target="search"
+                <x-table.search :placeholder="__('security.search_findings')" loading-target="search"
                     wire:model.live.debounce.300ms="search" />
             </x-slot:search>
 
             <x-table.filter :active-count="count($severities) + count($categories)" reset-action="resetFilters">
-                <span class="{{ $groupLabel }}">Severity</span>
+                <span class="{{ $groupLabel }}">{{ __('common.severity') }}</span>
                 @foreach (\App\Enums\SecurityFindingSeverity::cases() as $option)
                     @php
                         $selected = in_array($option->value, $severities, true);
@@ -54,7 +54,7 @@
                         </span>
                     </button>
                 @endforeach
-                <span class="{{ $groupLabel }}">Category</span>
+                <span class="{{ $groupLabel }}">{{ __('security.category') }}</span>
                 @foreach ($categoryLabels as $value => $label)
                     @php
                         $selected = in_array($value, $categories, true);
@@ -81,19 +81,19 @@
 
             @if ($items->isEmpty())
                 @if (! $hasFindings)
-                    <x-empty size="sm" icon-name="check-circle" title="No findings"
-                        description="Your servers, resources, and team pass every security check." />
+                    <x-empty size="sm" icon-name="check-circle" :title="__('security.no_findings')"
+                        :description="__('security.your_servers_resources_and_team_pass')" />
                 @elseif ($hasFilters)
-                    <x-empty size="sm" title="No matching findings" description="Try other filters, or reset them." />
+                    <x-empty size="sm" :title="__('common.no_matching_findings')" :description="__('common.try_other_filters_or_reset_them')" />
                 @endif
             @else
                 <div class="data-table">
                     <div class="data-table-header security-fleet-grid">
-                        <span>Severity</span>
-                        <span>Finding</span>
-                        <span class="security-fleet-tertiary">Subject</span>
-                        <span class="security-fleet-secondary">Category</span>
-                        <span class="security-fleet-tertiary">Action</span>
+                        <span>{{ __('common.severity') }}</span>
+                        <span>{{ __('common.finding') }}</span>
+                        <span class="security-fleet-tertiary">{{ __('common.subject') }}</span>
+                        <span class="security-fleet-secondary">{{ __('security.category') }}</span>
+                        <span class="security-fleet-tertiary">{{ __('common.action') }}</span>
                     </div>
                     @foreach ($items as $finding)
                         <div wire:key="finding-{{ $finding['key'] }}"

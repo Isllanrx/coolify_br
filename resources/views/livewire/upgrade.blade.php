@@ -1,4 +1,4 @@
-<div @if ($isUpgradeAvailable) title="New version available" @else title="No upgrade available" @endif
+<div @if ($isUpgradeAvailable) title="{{ __('common.new_version_available') }}" @else title="{{ __('common.no_upgrade_available') }}" @endif
     x-init="$wire.checkUpdate" x-data="upgradeModal({
         currentVersion: @js($currentVersion),
         latestVersion: @js($latestVersion),
@@ -8,21 +8,21 @@
         <div :class="{ 'z-40': modalOpen }" class="relative w-auto h-auto">
             @if ($fullButton)
                 <x-forms.button type="button" @click="modalOpen=true" x-show="!showProgress" x-cloak isHighlighted>
-                    Upgrade now
+                    {{ __('common.upgrade_now') }}
                 </x-forms.button>
                 <x-forms.button type="button" @click="modalOpen=true" x-show="showProgress" x-cloak isHighlighted>
-                    Updating…
+                    {{ __('common.updating_2') }}
                 </x-forms.button>
             @else
-            <button type="button" title="Upgrade in progress" aria-label="Upgrade in progress"
+            <button type="button" title="{{ __('common.upgrade_in_progress') }}" aria-label="{{ __('common.upgrade_in_progress') }}"
                 @click="modalOpen=true" x-show="showProgress" x-cloak
                 class="inline-flex h-[18px] cursor-pointer items-center rounded-full bg-coollabs/10 px-1.5 text-[9.5px] font-semibold leading-none text-coollabs ring-1 ring-inset ring-coollabs/25 transition-colors hover:bg-coollabs/15 dark:bg-warning/15 dark:text-warning dark:ring-warning/25 dark:hover:bg-warning/20">
-                Updating
+                {{ __('common.updating') }}
             </button>
-            <button type="button" title="Update available" aria-label="Update available"
+            <button type="button" title="{{ __('common.update_available') }}" aria-label="{{ __('common.update_available') }}"
                 @click="modalOpen=true" x-show="!showProgress" x-cloak
                 class="inline-flex h-[18px] cursor-pointer items-center rounded-full bg-coollabs/10 px-1.5 text-[9.5px] font-semibold leading-none text-coollabs ring-1 ring-inset ring-coollabs/25 transition-colors hover:bg-coollabs/15 dark:bg-warning/15 dark:text-warning dark:ring-warning/25 dark:hover:bg-warning/20">
-                Update available
+                {{ __('common.update_available') }}
             </button>
             @endif
             <template x-teleport="body">
@@ -47,7 +47,7 @@
                         <header class="flex-nowrap!">
                             <div class="min-w-0 flex-1">
                                 <h3 id="{{ $this->getId() }}-upgrade-title" class="truncate"
-                                    x-text="upgradeComplete ? 'Upgrade complete' : (showProgress ? 'Upgrading…' : 'Upgrade available')">
+                                    x-text="upgradeComplete ? @js(__('common.upgrade_complete')) : (showProgress ? @js(__('common.upgrading')) : @js(__('common.upgrade_available')))">
                                 </h3>
                                 <p class="mt-0.5 text-[12px] leading-4"
                                     style="color: var(--coollabs-subtle)">
@@ -60,14 +60,13 @@
                                     <span class="mx-0.5">&middot;</span>
                                     <a href="{{ route('settings.updates') }}" {{ wireNavigate() }}
                                         @click="modalOpen=false"
-                                        class="font-medium text-coollabs underline decoration-coollabs/30 underline-offset-2 hover:decoration-coollabs dark:text-brand-light dark:decoration-brand-light/30 dark:hover:decoration-brand-light">Change
-                                        channel</a>
+                                        class="font-medium text-coollabs underline decoration-coollabs/30 underline-offset-2 hover:decoration-coollabs dark:text-brand-light dark:decoration-brand-light/30 dark:hover:decoration-brand-light">{{ __('common.change_channel') }}</a>
                                 </p>
                             </div>
                             <button type="button" x-show="!showProgress || upgradeError"
                                 @click="upgradeError ? closeErrorModal() : modalOpen=false"
                                 class="flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-md text-neutral-500 outline-0 transition-colors hover:bg-neutral-100 hover:text-black focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent dark:text-fg-faint dark:hover:bg-white/[0.06] dark:hover:text-fg"
-                                aria-label="Close">
+                                aria-label="{{ __('common.close') }}">
                                 <x-reicon name="x" class="size-4" />
                             </button>
                         </header>
@@ -80,7 +79,7 @@
 
                                     <div class="flex items-center justify-center gap-1.5 text-[12px]"
                                         style="color: var(--coollabs-subtle)">
-                                        <span>Elapsed time</span>
+                                        <span>{{ __('common.elapsed_time') }}</span>
                                         <span class="font-mono text-neutral-700 dark:text-fg"
                                             x-text="formatElapsedTime()"></span>
                                     </div>
@@ -113,17 +112,17 @@
                                     <template x-if="upgradeComplete">
                                         <div class="flex flex-col items-center gap-3">
                                             <p class="text-[12px]" style="color: var(--coollabs-subtle)">
-                                                Reloading in
+                                                {{ __('common.reloading_in') }}
                                                 <span x-text="successCountdown"
                                                     class="font-semibold text-coollabs dark:text-brand-light"></span>
-                                                seconds…
+                                                {{ __('common.seconds') }}
                                             </p>
                                             <p class="text-center text-[11px] leading-4"
                                                 style="color: var(--coollabs-subtle)">
-                                                If the page does not reload automatically, reload it manually.
+                                                {{ __('common.if_the_page_does_not_reload') }}
                                             </p>
                                             <x-forms.button @click="reloadNow()" type="button" isHighlighted>
-                                                Reload now
+                                                {{ __('common.reload_now') }}
                                             </x-forms.button>
                                         </div>
                                     </template>
@@ -131,13 +130,13 @@
                                     <template x-if="upgradeError">
                                         <div class="flex flex-col gap-3">
                                             <p class="text-[12px] leading-5" style="color: var(--coollabs-subtle)">
-                                                Check the logs on the server at
-                                                <span class="font-mono text-neutral-700 dark:text-fg">/data/coolify/source/upgrade*</span>.
+                                                {{ __('common.check_the_logs_on_the_server') }}
+                                                <span class="font-mono text-neutral-700 dark:text-fg">{{ __('common.data_coolify_source_upgrade') }}</span>.
                                             </p>
                                             <div
                                                 class="flex flex-wrap justify-end gap-2 border-t border-neutral-200 pt-4 dark:border-white/[0.08]">
                                                 <x-forms.button @click="closeErrorModal()" type="button">
-                                                    Close
+                                                    {{ __('common.close') }}
                                                 </x-forms.button>
                                             </div>
                                         </div>
@@ -148,39 +147,38 @@
                             {{-- Confirmation View --}}
                             <template x-if="!showProgress">
                                 <div class="flex flex-col gap-4">
-                                    <x-callout type="warning" title="Caution">
-                                        <p>Any deployments running during the update process will fail.</p>
+                                    <x-callout type="warning" :title="__('common.caution')">
+                                        <p>{{ __('common.any_deployments_running_during_the_update') }}</p>
                                     </x-callout>
 
                                     @unless (in_array($updateChannel, ['nightly', 'custom'], true))
                                         <p class="text-[13px] leading-5 text-neutral-700 dark:text-fg">
-                                            Read the
+                                            {{ __('common.read_the') }}
                                             <a class="font-medium text-coollabs underline decoration-coollabs/30 underline-offset-2 hover:decoration-coollabs dark:text-brand-light dark:decoration-brand-light/30 dark:hover:decoration-brand-light"
                                                 href="https://github.com/coollabsio/coolify/releases/tag/v{{ $latestVersion }}"
-                                                target="_blank" rel="noopener noreferrer">release notes of
-                                                {{ $latestVersion }}</a>
-                                            before you upgrade.
+                                                target="_blank" rel="noopener noreferrer">{{ __('common.release_notes_of_latest_version', ['latest_version' => $latestVersion]) }}</a>
+                                            {{ __('common.before_you_upgrade') }}
                                         </p>
                                     @endunless
 
                                     <p class="text-[12px] leading-5" style="color: var(--coollabs-subtle)">
-                                        If something goes wrong, check the
+                                        {{ __('common.if_something_goes_wrong_check_the') }}
                                         <a class="font-medium text-coollabs underline decoration-coollabs/30 underline-offset-2 hover:decoration-coollabs dark:text-brand-light dark:decoration-brand-light/30 dark:hover:decoration-brand-light"
                                             href="https://coolify.io/docs/upgrade" target="_blank"
-                                            rel="noopener noreferrer">upgrade guide</a>
-                                        or the logs on the server at
-                                        <span class="font-mono text-neutral-700 dark:text-fg">/data/coolify/source/upgrade*</span>.
+                                            rel="noopener noreferrer">{{ __('common.upgrade_guide') }}</a>
+                                        {{ __('common.or_the_logs_on_the_server') }}
+                                        <span class="font-mono text-neutral-700 dark:text-fg">{{ __('common.data_coolify_source_upgrade') }}</span>.
                                     </p>
 
                                     <div
                                         class="flex flex-wrap items-center justify-end gap-2 border-t border-neutral-200 pt-4 dark:border-white/[0.08]">
                                         <template x-if="devMode">
                                             <x-forms.button @click="simulateUpgrade" type="button">
-                                                Simulate
+                                                {{ __('common.simulate') }}
                                             </x-forms.button>
                                         </template>
                                         <x-forms.button @click="confirmed" isHighlighted type="button">
-                                            Upgrade now
+                                            {{ __('common.upgrade_now') }}
                                         </x-forms.button>
                                     </div>
                                 </div>
@@ -191,7 +189,7 @@
             </template>
         </div>
     @elseif ($fullButton)
-        <p class="text-sm text-neutral-600 dark:text-fg-dim">Coolify is up to date.</p>
+        <p class="text-sm text-neutral-600 dark:text-fg-dim">{{ __('common.coolify_is_up_to_date') }}</p>
     @endif
 </div>
 
@@ -256,7 +254,7 @@
             confirmed() {
                 this.showProgress = true;
                 this.currentStep = 1;
-                this.currentStatus = 'Starting upgrade...';
+                this.currentStatus = @js(__('common.starting_upgrade'));
                 this.startTimer();
                 // Coolify restarts during the upgrade, so do not show failed Livewire requests as error pages.
                 window.coolifyUpgradeInProgress = true;
@@ -290,7 +288,7 @@
             withTimeout(promise, ms) {
                 return Promise.race([
                     promise,
-                    new Promise((_, reject) => setTimeout(() => reject(new Error('Request timed out')), ms)),
+                    new Promise((_, reject) => setTimeout(() => reject(new Error(@js(__('common.request_timed_out')))), ms)),
                 ]);
             },
 
@@ -397,15 +395,15 @@
 
             getReviveStatusMessage(elapsedMinutes, attempts) {
                 if (elapsedMinutes === 0) {
-                    return `Waiting for Coolify to come back online... (attempt ${attempts})`;
+                    return @js(__('common.waiting_for_coolify_to_come_back_online_attempt')).replace(':attempts', attempts);
                 } else if (elapsedMinutes < 2) {
-                    return `Waiting for Coolify to come back online... (${elapsedMinutes} minute${elapsedMinutes !== 1 ? 's' : ''} elapsed)`;
+                    return (elapsedMinutes !== 1 ? @js(__('common.waiting_for_coolify_to_come_back_online')) : @js(__('common.waiting_for_coolify_to_come_back'))).replace(':minutes', elapsedMinutes);
                 } else if (elapsedMinutes < 5) {
-                    return `Update in progress, this may take several minutes... (${elapsedMinutes} minutes elapsed)`;
+                    return @js(__('common.update_in_progress_this_may_take')).replace(':minutes', elapsedMinutes);
                 } else if (elapsedMinutes < 10) {
-                    return `Large updates can take 10+ minutes. Please be patient... (${elapsedMinutes} minutes elapsed)`;
+                    return @js(__('common.large_updates_can_take_10_minutes')).replace(':minutes', elapsedMinutes);
                 } else {
-                    return `Still updating. If this takes longer than 15 minutes, please check server logs... (${elapsedMinutes} minutes elapsed)`;
+                    return @js(__('common.still_updating_if_this_takes_longer')).replace(':minutes', elapsedMinutes);
                 }
             },
 
@@ -439,7 +437,7 @@
 
                 this.upgradeComplete = true;
                 this.currentStep = 5;
-                this.currentStatus = `Successfully upgraded to ${this.latestVersion}`;
+                this.currentStatus = @js(__('common.successfully_upgraded_to_version')).replace(':version', this.latestVersion);
                 this.successCountdown = 3;
 
                 const countdownInterval = setInterval(() => {
@@ -477,7 +475,7 @@
 
                 window.coolifyUpgradeInProgress = false;
                 this.upgradeError = true;
-                this.currentStatus = `Error: ${message}`;
+                this.currentStatus = @js(__('common.error_message')).replace(':message', message);
             },
 
             closeErrorModal() {
@@ -491,7 +489,7 @@
             upgrade() {
                 if (this.checkUpgradeStatusInterval) return true;
                 this.currentStep = 1;
-                this.currentStatus = 'Starting upgrade...';
+                this.currentStatus = @js(__('common.starting_upgrade'));
                 this.serviceDown = false;
                 this.instanceWentDown = false;
                 this.livewireFailures = 0;
@@ -524,7 +522,7 @@
                         }
                         this.livewireFailures++;
                         if (this.livewireFailures < 3) {
-                            this.currentStatus = 'Reconnecting. This is expected during an upgrade...';
+                            this.currentStatus = @js(__('common.reconnecting_this_is_expected_during_an'));
                             return;
                         }
                         // Repeated Livewire failures usually mean the instance is restarting
@@ -533,7 +531,7 @@
                             this.serviceDown = true;
                             this.instanceWentDown = true;
                             this.currentStep = 4;
-                            this.currentStatus = 'Coolify is restarting with the new version...';
+                            this.currentStatus = @js(__('common.coolify_is_restarting_with_the_new'));
                             if (this.checkUpgradeStatusInterval) {
                                 clearInterval(this.checkUpgradeStatusInterval);
                                 this.checkUpgradeStatusInterval = null;

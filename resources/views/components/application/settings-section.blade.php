@@ -33,7 +33,7 @@
                 </h3>
             @elseif (filled($description ?? $helper))
                 <h3>
-                    <x-helper :helper="$description ?? $helper" :label="'More information about '.$title">
+                    <x-helper :helper="$description ?? $helper" :label="__('settings.more_information_about_title', ['title' => $title])">
                         <x-slot:trigger>
                             <span class="underline underline-offset-4">{{ $title }}</span>
                         </x-slot:trigger>

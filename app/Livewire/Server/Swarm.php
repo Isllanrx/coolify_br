@@ -50,7 +50,7 @@ class Swarm extends Component
         try {
             $this->authorize('update', $this->server);
             $this->syncData(true);
-            $this->dispatch('success', 'Swarm settings updated.');
+            $this->dispatch('success', __('common.swarm_settings_updated'));
         } catch (\Throwable $e) {
             return handleError($e, $this);
         }

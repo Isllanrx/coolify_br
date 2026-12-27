@@ -1,11 +1,11 @@
 @props(['diff' => [], 'canRestart' => false])
 
 <div class="relative" x-data="{ open: false }" @click.outside="open = false" @keydown.escape.window="open = false">
-    <button type="button" aria-label="Configuration changes not applied" aria-haspopup="dialog"
+    <button type="button" aria-label="{{ __('common.configuration_changes_not_applied') }}" aria-haspopup="dialog"
         :aria-expanded="open" @click="open = !open"
         class="flex h-8 items-center justify-center gap-1.5 rounded-lg px-2 text-amber-700 transition-colors hover:bg-amber-100 dark:text-warning dark:hover:bg-warning/10">
         <x-reicon name="alert-triangle" class="size-4" />
-        <span class="hidden text-xs font-medium lg:inline">Changes pending</span>
+        <span class="hidden text-xs font-medium lg:inline">{{ __('common.changes_pending') }}</span>
     </button>
 
     <div x-show="open" x-cloak x-transition.opacity role="dialog"
@@ -17,7 +17,7 @@
             </span>
             <div class="min-w-0 flex-1">
                 <p class="text-[13px] font-semibold leading-4 text-neutral-950 dark:text-fg">
-                    The latest configuration has not been applied
+                    {{ __('common.the_latest_configuration_has_not_been') }}
                 </p>
                 <p class="mt-0.5 text-[11px] leading-4 text-neutral-600 dark:text-fg-dim">
                     @if (data_get($diff, 'count'))
@@ -25,13 +25,13 @@
                         {{ data_get($diff, 'count') === 1 ? 'change' : 'changes' }} unapplied.
                         {{ data_get($diff, 'requires_build') ? 'A rebuild is necessary.' : 'A restart applies them. No build is necessary.' }}
                     @else
-                        Redeploy to apply.
+                        {{ __('common.redeploy_to_apply') }}
                     @endif
                 </p>
                 @if (data_get($diff, 'requires_build') && filled(data_get($diff, 'build_reasons')))
                     @php($buildReasons = collect(data_get($diff, 'build_reasons')))
                     <div class="mt-1.5 text-[11px] leading-4 text-neutral-600 dark:text-fg-dim">
-                        <span class="font-medium text-neutral-800 dark:text-fg">Why:</span>
+                        <span class="font-medium text-neutral-800 dark:text-fg">{{ __('common.why') }}</span>
                         {{ $buildReasons->take(3)->implode(', ') }}{{ $buildReasons->count() > 3 ? ' and ' . ($buildReasons->count() - 3) . ' more' : '' }}.
                         A restart cannot apply these changes, because they change the image.
                     </div>
@@ -43,13 +43,13 @@
                                 class="inline-flex items-center gap-1 font-semibold text-coollabs transition-colors hover:text-coollabs-100 dark:text-brand-light dark:hover:text-brand-light/80"
                                 @click="open = false; document.getElementById('application-mobile-restart-trigger')?.click()">
                                 <x-reicon name="restart" class="size-3" />
-                                Restart
+                                {{ __('common.restart') }}
                             </button>
                         @endif
                         <button type="button"
                             class="inline-flex items-center gap-0.5 font-semibold text-coollabs transition-colors hover:text-coollabs-100 dark:text-brand-light dark:hover:text-brand-light/80"
                             @click="open = false; $dispatch('open-configuration-diff')">
-                            View changes
+                            {{ __('common.view_changes') }}
                             <x-reicon name="arrow-right" class="size-2.5" />
                         </button>
                     </div>

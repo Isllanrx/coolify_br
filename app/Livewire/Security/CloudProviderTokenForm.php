@@ -66,7 +66,7 @@ class CloudProviderTokenForm extends Component
                 'description' => $this->description,
             ], $teamId);
             if ($savedToken === null) {
-                return $this->dispatch('error', 'Invalid API token. Please check your token and try again.');
+                return $this->dispatch('error', __('security.invalid_api_token_please_check_your'));
             }
 
             $this->reset(['token', 'name', 'description']);
@@ -94,7 +94,7 @@ class CloudProviderTokenForm extends Component
                 $this->dispatch('close-modal');
             }
 
-            $this->dispatch('success', 'Cloud provider token added successfully.');
+            $this->dispatch('success', __('security.cloud_provider_token_added_successfully'));
         } catch (\Throwable $e) {
             return handleError($e, $this);
         }

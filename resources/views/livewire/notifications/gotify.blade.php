@@ -1,14 +1,14 @@
 <div>
     <x-slot:title>
-        Gotify Notifications | Coolify
+        {{ __('notification_settings.gotify_notifications_coolify') }}
     </x-slot>
 
     <x-notification.settings-layout>
     <div class="application-settings-form flex flex-col gap-6">
         <form wire:submit="submit">
             <x-unsaved-bar action="submit" />
-            <x-application.settings-section title="Gotify"
-                description="Deliver team alerts through your self-hosted Gotify server.">
+            <x-application.settings-section :title="__('notification_settings.gotify')"
+                :description="__('notification_settings.deliver_team_alerts_through_your_self')">
                 <x-slot:actions>
                     <x-notification.channel-actions :enabled="$gotifyEnabled" enabledProperty="gotifyEnabled"
                         toggleMethod="instantSaveGotifyEnabled" :canUpdate="auth()->user()->can('update', $settings)"
@@ -17,13 +17,13 @@
 
                 <div class="grid gap-4 lg:grid-cols-2">
                     @can('update', $settings)
-                        <x-forms.input type="text" :required="$gotifyEnabled" id="gotifyUrl" label="Server URL"
-                            helper="e.g. https://gotify.example.com" />
-                        <x-forms.input type="password" :required="$gotifyEnabled" id="gotifyToken" label="Application token"
-                            helper="Create an application in your Gotify server to generate this token." />
+                        <x-forms.input type="text" :required="$gotifyEnabled" id="gotifyUrl" :label="__('notification_settings.server_url')"
+                            :helper="__('notification_settings.e_g_https_gotify_example_com')" />
+                        <x-forms.input type="password" :required="$gotifyEnabled" id="gotifyToken" :label="__('notification_settings.application_token')"
+                            :helper="__('notification_settings.create_an_application_in_your_gotify')" />
                     @else
-                        <x-forms.input disabled label="Server URL" value="Hidden (only admins can view)" />
-                        <x-forms.input disabled label="Application token" value="Hidden (only admins can view)" />
+                        <x-forms.input disabled :label="__('notification_settings.server_url')" value="Hidden (only admins can view)" />
+                        <x-forms.input disabled :label="__('notification_settings.application_token')" value="Hidden (only admins can view)" />
                     @endcan
                 </div>
             </x-application.settings-section>

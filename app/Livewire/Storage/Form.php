@@ -159,7 +159,7 @@ class Form extends Component
         } catch (\Throwable $e) {
             $this->dispatch('storage-status-changed', isUsable: $this->isUsable);
 
-            return $this->dispatch('error', 'Failed to test connection.', $e->getMessage());
+            return $this->dispatch('error', __('storage.failed_to_test_connection'), $e->getMessage());
         }
 
         $this->isUsable = $result['isUsable'];
@@ -168,10 +168,10 @@ class Form extends Component
         }
         $this->dispatch('storage-status-changed', isUsable: $this->isUsable);
         if (! $result['ok']) {
-            return $this->dispatch('error', 'Failed to test connection.', $result['description']);
+            return $this->dispatch('error', __('storage.failed_to_test_connection'), $result['description']);
         }
 
-        return $this->dispatch('success', 'Connection is working.', $result['description']);
+        return $this->dispatch('success', __('storage.connection_is_working'), $result['description']);
     }
 
     #[On('submitStorage')]
@@ -190,7 +190,7 @@ class Form extends Component
             $this->usePathStyleEndpoint = $this->storage->usesPathStyleEndpoint();
             $this->dispatch('name-changed', uuid: $this->storage->uuid, name: $this->storage->name);
 
-            $this->dispatch('success', 'Storage settings updated and connection verified.');
+            $this->dispatch('success', __('storage.storage_settings_updated_and_connection_verified'));
         } catch (\Throwable $e) {
             // Refresh the model to revert UI to database values after rollback
             $this->storage->refresh();
@@ -211,7 +211,7 @@ class Form extends Component
         ResetS3StorageHostKey::run($this->storage);
         $this->isUsable = false;
         $this->dispatch('storage-status-changed', isUsable: false);
-        $this->dispatch('success', 'Host key removed.', 'Validate the connection to save the current host key of the server.');
+        $this->dispatch('success', __('common.host_key_removed'), __('storage.validate_the_connection_to_save_the'));
     }
 
     public function updatedEndpointParts(): void

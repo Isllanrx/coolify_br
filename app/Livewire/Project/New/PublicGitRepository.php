@@ -123,7 +123,7 @@ class PublicGitRepository extends Component
             $this->port = 3000;
             $this->publish_directory = null;
         }
-        $this->dispatch('success', 'Application settings updated!');
+        $this->dispatch('success', __('common.application_settings_updated'));
     }
 
     public function loadBranch()
@@ -178,7 +178,7 @@ class PublicGitRepository extends Component
                 ]);
 
                 if ($validator->fails()) {
-                    throw new \RuntimeException('Invalid repository URL: '.$validator->errors()->first('git_repository'));
+                    throw new \RuntimeException(__('new_resource.invalid_repository_url_error', ['error' => $validator->errors()->first('git_repository')]));
                 }
             }
 
@@ -187,7 +187,7 @@ class PublicGitRepository extends Component
             ]);
 
             if ($branchValidator->fails()) {
-                throw new \RuntimeException('Invalid branch: '.$branchValidator->errors()->first('git_branch'));
+                throw new \RuntimeException(__('new_resource.invalid_branch_error', ['error' => $branchValidator->errors()->first('git_branch')]));
             }
 
             $destination_uuid = $this->query['destination'] ?? null;
@@ -196,7 +196,7 @@ class PublicGitRepository extends Component
 
             $destination = find_resource_destination_for_current_team($destination_uuid);
             if (! $destination) {
-                throw new \Exception('Destination not found.');
+                throw new \Exception(__('common.destination_not_found'));
             }
             $destination_class = $destination->getMorphClass();
 

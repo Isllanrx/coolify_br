@@ -275,7 +275,7 @@ class ImportForm extends Component
                 $this->fileSource = 'server';
                 $this->discardS3Upload();
                 $this->selectSqliteDatabaseFor($this->customLocation);
-                $this->dispatch('success', 'The file exists.');
+                $this->dispatch('success', __('database.the_file_exists'));
             } catch (DatabaseImportException $e) {
                 $this->dispatch('error', $e->getMessage());
             } catch (\Throwable $e) {
@@ -348,7 +348,7 @@ class ImportForm extends Component
 
         $upload = $this->currentS3Upload();
         if (! $upload) {
-            $this->dispatch('error', 'The upload was not found. Please upload the file again.');
+            $this->dispatch('error', __('database.the_upload_was_not_found_please'));
 
             return false;
         }
@@ -413,7 +413,7 @@ class ImportForm extends Component
     public function runImport(string $password = ''): bool|string
     {
         if (! verifyPasswordConfirmation($password, $this)) {
-            return 'The provided password is incorrect.';
+            return __('common.the_provided_password_is_incorrect');
         }
 
         $this->authorize('update', $this->resource);
@@ -503,7 +503,7 @@ class ImportForm extends Component
             $this->s3FileSize = CheckDatabaseImportS3File::run($this->resource, $this->s3StorageId, $this->s3Path);
             $this->selectSqliteDatabaseFor(ltrim($this->s3Path, '/'));
 
-            $this->dispatch('success', 'File found in the storage. Size: '.formatBytes($this->s3FileSize));
+            $this->dispatch('success', __('database.file_found_in_the_storage_size', ['s3_file_size' => formatBytes($this->s3FileSize)]));
         } catch (DatabaseImportException $e) {
             $this->dispatch('error', $e->getMessage());
         } catch (\Throwable $e) {
@@ -516,7 +516,7 @@ class ImportForm extends Component
     public function restoreFromS3(string $password = ''): bool|string
     {
         if (! verifyPasswordConfirmation($password, $this)) {
-            return 'The provided password is incorrect.';
+            return __('common.the_provided_password_is_incorrect');
         }
 
         $this->authorize('update', $this->resource);
@@ -543,7 +543,7 @@ class ImportForm extends Component
             $this->activityId = $activity->id;
             $this->dispatch('activityMonitor', $activity->id);
             $this->dispatch('databaserestore');
-            $this->dispatch('info', 'Restoring database from the storage. Progress will be shown in the activity monitor...');
+            $this->dispatch('info', __('database.restoring_database_from_the_storage_progress'));
         } catch (DatabaseImportException $e) {
             $this->importRunning = false;
             $this->dispatch('error', $e->getMessage());

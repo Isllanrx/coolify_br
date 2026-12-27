@@ -47,7 +47,7 @@ class DockerCleanupFailed extends CustomEmailNotification implements ThrottledNo
     public function toMail(): MailMessage
     {
         $mail = new MailMessage;
-        $mail->subject("Coolify: [ACTION REQUIRED] Docker cleanup job failed on {$this->server->name}");
+        $mail->subject(__('notifications.coolify_action_required_docker_cleanup_job_failed', ['name' => $this->server->name]));
         $mail->view('emails.docker-cleanup-failed', [
             'name' => $this->server->name,
             'text' => $this->message,
@@ -60,7 +60,7 @@ class DockerCleanupFailed extends CustomEmailNotification implements ThrottledNo
     public function toDiscord(): DiscordMessage
     {
         return new DiscordMessage(
-            title: ':cross_mark: Coolify: [ACTION REQUIRED] Docker cleanup job failed on '.$this->server->name,
+            title: ':cross_mark: '.__('notifications.coolify_action_required_docker_cleanup_job_failed', ['name' => $this->server->name]),
             description: $this->message,
             color: DiscordMessage::errorColor(),
         );
@@ -69,42 +69,42 @@ class DockerCleanupFailed extends CustomEmailNotification implements ThrottledNo
     public function toTelegram(): array
     {
         return [
-            'message' => "Coolify: [ACTION REQUIRED] Docker cleanup job failed on {$this->server->name}!\n\n{$this->message}",
+            'message' => __('notifications.coolify_action_required_docker_cleanup_job_failed_on', ['name' => $this->server->name])."\n\n".$this->message,
         ];
     }
 
     public function toPushover(): PushoverMessage
     {
         return new PushoverMessage(
-            title: 'Docker cleanup job failed',
+            title: __('notifications.docker_cleanup_job_failed'),
             level: 'error',
-            message: "[ACTION REQUIRED] Docker cleanup job failed on {$this->server->name}!\n\n{$this->message}",
+            message: __('notifications.docker_cleanup_job_failed_on_name', ['name' => $this->server->name])."\n\n".$this->message,
         );
     }
 
     public function toNtfy(): NtfyMessage
     {
         return new NtfyMessage(
-            title: 'Docker cleanup job failed',
+            title: __('notifications.docker_cleanup_job_failed'),
             level: 'error',
-            message: "[ACTION REQUIRED] Docker cleanup job failed on {$this->server->name}!\n\n{$this->message}",
+            message: __('notifications.docker_cleanup_job_failed_on_name_message', ['name' => $this->server->name, 'message' => $this->message]),
         );
     }
 
     public function toGotify(): GotifyMessage
     {
         return new GotifyMessage(
-            title: 'Docker cleanup job failed',
+            title: __('notifications.docker_cleanup_job_failed'),
             level: 'error',
-            message: "[ACTION REQUIRED] Docker cleanup job failed on {$this->server->name}!\n\n{$this->message}",
+            message: __('notifications.docker_cleanup_job_failed_on_name_message', ['name' => $this->server->name, 'message' => $this->message]),
         );
     }
 
     public function toSlack(): SlackMessage
     {
         return new SlackMessage(
-            title: 'Coolify: [ACTION REQUIRED] Docker cleanup job failed',
-            description: "Docker cleanup job failed on '{$this->server->name}'!\n\n{$this->message}",
+            title: __('notifications.coolify_action_required_docker_cleanup_job'),
+            description: __('notifications.docker_cleanup_job_failed_on_name_2', ['name' => $this->server->name])."\n\n".$this->message,
             color: SlackMessage::errorColor()
         );
     }

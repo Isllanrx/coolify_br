@@ -32,7 +32,7 @@ class ForceEnabled extends CustomEmailNotification
     public function toMail(): MailMessage
     {
         $mail = new MailMessage;
-        $mail->subject("Coolify: Server ({$this->server->name}) enabled again!");
+        $mail->subject(__('notifications.coolify_server_name_enabled_again', ['name' => $this->server->name]));
         $mail->view('emails.server-force-enabled', [
             'name' => $this->server->name,
         ]);
@@ -43,8 +43,8 @@ class ForceEnabled extends CustomEmailNotification
     public function toDiscord(): DiscordMessage
     {
         return new DiscordMessage(
-            title: ':white_check_mark: Server enabled',
-            description: "Server '{$this->server->name}' enabled again!",
+            title: ':white_check_mark: '.__('notifications.server_enabled'),
+            description: __('notifications.server_name_enabled_again', ['name' => $this->server->name]),
             color: DiscordMessage::successColor(),
         );
     }
@@ -52,42 +52,42 @@ class ForceEnabled extends CustomEmailNotification
     public function toTelegram(): array
     {
         return [
-            'message' => "Coolify: Server ({$this->server->name}) enabled again!",
+            'message' => __('notifications.coolify_server_name_enabled_again', ['name' => $this->server->name]),
         ];
     }
 
     public function toPushover(): PushoverMessage
     {
         return new PushoverMessage(
-            title: 'Server enabled',
+            title: __('notifications.server_enabled'),
             level: 'success',
-            message: "Server ({$this->server->name}) enabled again!",
+            message: __('notifications.server_name_enabled_again_2', ['name' => $this->server->name]),
         );
     }
 
     public function toNtfy(): NtfyMessage
     {
         return new NtfyMessage(
-            title: 'Server enabled',
+            title: __('notifications.server_enabled'),
             level: 'success',
-            message: "Server ({$this->server->name}) enabled again!",
+            message: __('notifications.server_name_enabled_again_2', ['name' => $this->server->name]),
         );
     }
 
     public function toGotify(): GotifyMessage
     {
         return new GotifyMessage(
-            title: 'Server enabled',
+            title: __('notifications.server_enabled'),
             level: 'success',
-            message: "Server ({$this->server->name}) enabled again!",
+            message: __('notifications.server_name_enabled_again_2', ['name' => $this->server->name]),
         );
     }
 
     public function toSlack(): SlackMessage
     {
         return new SlackMessage(
-            title: 'Server enabled',
-            description: "Server '{$this->server->name}' enabled again!",
+            title: __('notifications.server_enabled'),
+            description: __('notifications.server_name_enabled_again', ['name' => $this->server->name]),
             color: SlackMessage::successColor()
         );
     }

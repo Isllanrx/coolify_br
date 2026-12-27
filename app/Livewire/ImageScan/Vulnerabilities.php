@@ -228,7 +228,7 @@ class Vulnerabilities extends Component
 
             throw $e;
         }
-        $this->dispatch('success', 'Ignored');
+        $this->dispatch('success', __('image_scan.ignored'));
 
         return true;
     }

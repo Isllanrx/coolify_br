@@ -10,15 +10,15 @@
 
 <div class="flex w-full min-w-0 flex-col gap-6">
     <x-slot:title>
-        Backups | Coolify
+        {{ __('common.backups_coolify') }}
     </x-slot>
 
     <livewire:dashboard.tabs active="backups" />
 
     <div class="min-w-0">
-        <h1 class="min-w-0 text-[24px]! leading-7! font-semibold! tracking-tight!">Backups</h1>
+        <h1 class="min-w-0 text-[24px]! leading-7! font-semibold! tracking-tight!">{{ __('common.backups') }}</h1>
         <p class="mt-1 text-[13px] text-neutral-500 dark:text-fg-dim">
-            Which databases and storages of your team have backups, and whether they work.
+            {{ __('common.which_databases_and_storages_of_your') }}
         </p>
     </div>
 
@@ -26,12 +26,12 @@
     <div class="min-w-0 overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-sm dark:border-white/[0.08] dark:bg-white/[0.05]">
         <x-table.toolbar class="border-b border-neutral-200 p-3 dark:border-white/[0.08]">
             <x-slot:search>
-                <x-table.search placeholder="Search by name" loading-target="search"
+                <x-table.search :placeholder="__('common.search_by_name')" loading-target="search"
                     wire:model.live.debounce.300ms="search" />
             </x-slot:search>
 
             <x-table.filter :active-count="count($statuses) + count($servers) + count($projects)" reset-action="resetFilters">
-                <span class="{{ $groupLabel }}">Status</span>
+                <span class="{{ $groupLabel }}">{{ __('common.status') }}</span>
                 @foreach (\App\Enums\BackupCoverageStatus::cases() as $option)
                     @php
                         $selected = in_array($option->value, $statuses, true);
@@ -54,7 +54,7 @@
                     </button>
                 @endforeach
                 @if ($serverOptions !== [])
-                    <span class="{{ $groupLabel }}">Server</span>
+                    <span class="{{ $groupLabel }}">{{ __('common.server') }}</span>
                     @foreach ($serverOptions as $uuid => $name)
                         @php
                             $selected = in_array($uuid, $servers, true);
@@ -75,7 +75,7 @@
                     @endforeach
                 @endif
                 @if ($projectOptions !== [])
-                    <span class="{{ $groupLabel }}">Project</span>
+                    <span class="{{ $groupLabel }}">{{ __('common.project') }}</span>
                     @foreach ($projectOptions as $uuid => $name)
                         @php
                             $selected = in_array($uuid, $projects, true);
@@ -103,21 +103,21 @@
 
             @if ($items->isEmpty())
                 @if (! $hasResources)
-                    <x-empty size="sm" icon-name="database" title="Nothing to back up yet"
-                        description="Databases of your team and storages with a backup schedule show here." />
+                    <x-empty size="sm" icon-name="database" :title="__('common.nothing_to_back_up_yet')"
+                        :description="__('common.databases_of_your_team_and_storages')" />
                 @elseif ($hasFilters)
-                    <x-empty size="sm" title="No matching backups" description="Try other filters, or reset them." />
+                    <x-empty size="sm" :title="__('common.no_matching_backups')" :description="__('common.try_other_filters_or_reset_them')" />
                 @endif
             @else
                 <div class="data-table">
                     <div class="data-table-header backups-fleet-grid">
-                        <span>Resource</span>
-                        <span class="backups-fleet-secondary">Server</span>
-                        <span>Status</span>
-                        <span class="backups-fleet-tertiary">Last success</span>
-                        <span class="backups-fleet-secondary">Destination</span>
-                        <span class="backups-fleet-secondary">Schedules</span>
-                        <span class="backups-fleet-tertiary">Action</span>
+                        <span>{{ __('common.resource') }}</span>
+                        <span class="backups-fleet-secondary">{{ __('common.server') }}</span>
+                        <span>{{ __('common.status') }}</span>
+                        <span class="backups-fleet-tertiary">{{ __('common.last_success') }}</span>
+                        <span class="backups-fleet-secondary">{{ __('common.destination') }}</span>
+                        <span class="backups-fleet-secondary">{{ __('common.schedules') }}</span>
+                        <span class="backups-fleet-tertiary">{{ __('common.action') }}</span>
                     </div>
                     @foreach ($items as $row)
                         @php
@@ -149,7 +149,7 @@
                             <div class="flex min-w-0 flex-col items-start justify-center gap-0.5">
                                 <x-status-badge :type="$status->badgeType()" :label="$status->label()" />
                                 @if ($row['lastRunStatus'] === 'running')
-                                    <span class="{{ $muted }}">Running now</span>
+                                    <span class="{{ $muted }}">{{ __('common.running_now') }}</span>
                                 @endif
                             </div>
 
@@ -158,7 +158,7 @@
                                 @if ($row['lastSuccessAt'])
                                     {{ $row['lastSuccessAt']->diffForHumans() }}
                                 @elseif ($row['schedules'] > 0)
-                                    Never
+                                    {{ __('common.never') }}
                                 @else
                                     -
                                 @endif
@@ -191,7 +191,7 @@
         </x-table-pagination>
 
         <div class="border-t border-neutral-200 px-4 py-2.5 text-[12px] text-neutral-500 dark:border-white/[0.08] dark:text-fg-faint">
-            Volumes and directories show here only when they have a backup schedule.
+            {{ __('common.volumes_and_directories_show_here_only') }}
         </div>
     </div>
 </div>

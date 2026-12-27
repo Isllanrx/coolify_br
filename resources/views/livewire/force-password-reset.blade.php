@@ -1,26 +1,26 @@
-<x-auth.shell title="Set a new password"
-    description="Your password must be updated before you can continue to the dashboard.">
+<x-auth.shell :title="__('common.set_a_new_password')"
+    :description="__('common.your_password_must_be_updated_before')">
     <form class="flex flex-col gap-4" wire:submit="submit">
-        <x-forms.input id="email" type="email" readonly label="Email" />
-        <x-forms.input id="password" type="password" :copyable="false" autocomplete="new-password" autofocus label="New password"
+        <x-forms.input id="email" type="email" readonly :label="__('common.email')" />
+        <x-forms.input id="password" type="password" :copyable="false" autocomplete="new-password" autofocus :label="__('common.new_password')"
             required />
         <x-forms.input id="password_confirmation" type="password" :copyable="false" autocomplete="new-password"
-            label="Confirm new password" required />
+            :label="__('common.confirm_new_password')" required />
 
         <div class="auth-guidance">
             <x-reicon name="info-circle" class="mt-0.5 size-4 shrink-0" />
-            <p>Use at least 8 characters with uppercase, lowercase, number, and symbol.</p>
+            <p>{{ __('common.use_at_least_8_characters_with') }}</p>
         </div>
 
         <x-forms.button class="w-full justify-center" type="submit" isHighlighted>
-            Reset password
+            {{ __('common.reset_password') }}
         </x-forms.button>
     </form>
     <x-slot:footer>
-        <span>Not your account?</span>
+        <span>{{ __('common.not_your_account') }}</span>
         <form action="{{ route('logout') }}" method="POST">
             @csrf
-            <button type="submit" class="auth-text-link">Log out</button>
+            <button type="submit" class="auth-text-link">{{ __('common.log_out') }}</button>
         </form>
     </x-slot:footer>
 </x-auth.shell>

@@ -39,7 +39,7 @@ trait ManagesDatabaseBackup
             return null;
         }
         $database = $backup->database;
-        $this->dispatch('success', 'Backup queued. It will be available in a few minutes.');
+        $this->dispatch('success', __('common.backup_queued_it_will_be_available'));
 
         if ($database instanceof ServiceDatabase && $database->isOfApplication()) {
             return redirect()->route('project.application.backup.index', $this->applicationBackupsRouteParameters($database->application));

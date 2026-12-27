@@ -424,7 +424,7 @@ class Domains extends Component
             $this->authorize('update', $this->application);
 
             if ($this->labelsAreWritable) {
-                $this->dispatch('error', 'Domains cannot be edited while container labels are writable.');
+                $this->dispatch('error', __('application.domains_cannot_be_edited_while_container'));
             }
         } catch (\Throwable $e) {
             handleError($e, $this);

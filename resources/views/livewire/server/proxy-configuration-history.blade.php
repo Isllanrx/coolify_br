@@ -3,7 +3,7 @@
     $sourceLabels = ['ui' => 'Editor', 'api' => 'API', 'reset' => 'Reset', 'restore' => 'Restore', 'system' => 'Coolify'];
 @endphp
 
-<x-application.settings-section id="server-proxy-history-section" title="Configuration history"
+<x-application.settings-section id="server-proxy-history-section" :title="__('server.configuration_history')"
     helper="Coolify keeps the last {{ \App\Models\ProxyConfigurationVersion::MAX_VERSIONS }} versions of the proxy configuration. Compare a version with the current configuration, or restore it. Restart the proxy to apply a restored version."
     flush>
     <div x-data="{
@@ -58,12 +58,12 @@
         <div class="overflow-x-auto">
             <div class="data-table">
                 <div class="data-table-header proxy-configuration-versions-table-grid">
-                    <span>Saved</span>
+                    <span>{{ __('server.saved') }}</span>
                     <span>By</span>
-                    <span>Source</span>
-                    <span>Hash</span>
-                    <span>Status</span>
-                    <span class="text-right">Actions</span>
+                    <span>{{ __('common.source') }}</span>
+                    <span>{{ __('server.hash') }}</span>
+                    <span>{{ __('common.status') }}</span>
+                    <span class="text-right">{{ __('common.actions') }}</span>
                 </div>
                 @foreach ($versions as $version)
                     @php $isCurrent = $loop->first; @endphp
@@ -92,11 +92,11 @@
                         </div>
                         <div class="flex items-center justify-end gap-1">
                             @unless ($isCurrent)
-                                <x-table.row-actions label="Version actions">
+                                <x-table.row-actions :label="__('server.version_actions')">
                                     <x-table.row-action @click="openDiff('{{ $version->uuid }}')">
-                                        Compare with current
+                                        {{ __('server.compare_with_current') }}
                                     </x-table.row-action>
-                                    <x-modal-confirmation title="Restore Proxy Configuration?" buttonFullWidth
+                                    <x-modal-confirmation :title="__('server.restore_proxy_configuration')" buttonFullWidth
                                         submitAction="restoreConfigurationVersion('{{ $version->uuid }}')" :actions="[
                                             'Save the version from ' . $version->created_at->format('Y-m-d H:i') . ' as the current proxy configuration.',
                                             'The current configuration stays in the history.',
@@ -106,7 +106,7 @@
                                         step2ButtonText="Restore Configuration" :confirmWithText="false"
                                         :confirmWithPassword="false">
                                         <x-slot:trigger>
-                                            <x-table.row-action>Restore</x-table.row-action>
+                                            <x-table.row-action>{{ __('common.restore') }}</x-table.row-action>
                                         </x-slot:trigger>
                                     </x-modal-confirmation>
                                 </x-table.row-actions>
@@ -127,13 +127,13 @@
                             style="box-shadow: 0 0 0 1px var(--coollabs-hairline), var(--shadow-modal)">
                             <header class="shrink-0">
                                 <div class="min-w-0 flex-1 py-0.5">
-                                    <h3 class="truncate">Compare configuration</h3>
+                                    <h3 class="truncate">{{ __('server.compare_configuration') }}</h3>
                                     <p class="mt-0.5 text-xs text-neutral-500 dark:text-fg-dim">
                                         Left: version <span class="font-mono" x-text="diffLabel"></span>. Right: current
                                         configuration.
                                     </p>
                                 </div>
-                                <button type="button" @click="diffOpen = false" aria-label="Close"
+                                <button type="button" @click="diffOpen = false" aria-label="{{ __('common.close') }}"
                                     class="flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-md text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-black dark:text-fg-faint dark:hover:bg-white/[0.06] dark:hover:text-fg">
                                     <x-reicon name="x" class="size-4" />
                                 </button>

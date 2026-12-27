@@ -5,19 +5,19 @@
                 targets="trafficTopn,trafficSampleThreshold,trafficRetention1hDays,trafficRetention1dDays,isGeoipEnabled,geoipRefreshDays,geoipMaxmindLicenseKey,trafficIpMode" />
         @endif
 
-        <x-application.settings-section id="server-traffic-analytics-settings-section" title="Traffic analytics"
-            helper="Control proxy traffic collection, retention, and visitor geolocation for this server.">
+        <x-application.settings-section id="server-traffic-analytics-settings-section" :title="__('common.traffic_analytics')"
+            :helper="__('server.control_proxy_traffic_collection_retention_and')">
             <x-slot:actions>
                 @if ($isTrafficAnalyticsEnabled)
                     <div class="flex items-center gap-3">
-                        <x-modal-confirmation title="Disable traffic analytics?"
-                            buttonTitle="Disable traffic analytics" submitAction="toggleTrafficAnalytics"
+                        <x-modal-confirmation :title="__('server.disable_traffic_analytics_2')"
+                            :buttonTitle="__('server.disable_traffic_analytics')" submitAction="toggleTrafficAnalytics"
                             :actions="[
-                                'Disabling traffic analytics will restart Sentinel and the proxy. Your applications will experience a brief interruption.',
+                                __('server.disabling_traffic_analytics_will_restart_sentinel'),
                             ]"
-                            warningMessage="Application traffic may be interrupted while Sentinel and the proxy restart."
+                            :warningMessage="__('server.application_traffic_may_be_interrupted_while')"
                             :confirmWithText="false" :confirmWithPassword="false" :ignoreWire="false"
-                            step2ButtonText="Disable traffic analytics"
+                            :step2ButtonText="__('server.disable_traffic_analytics')"
                             :disabled="! auth()->user()->can('update', $server)"
                             :authDisabled="! auth()->user()->can('update', $server)" />
                     </div>
@@ -30,62 +30,62 @@
 
             @if ($isTrafficAnalyticsEnabled)
                 @if ($caddyRedeployNote)
-                    <x-callout type="info" title="Redeploy to start logging">{{ $caddyRedeployNote }}</x-callout>
+                    <x-callout type="info" :title="__('server.redeploy_to_start_logging')">{{ $caddyRedeployNote }}</x-callout>
                 @endif
                 <div class="grid gap-4 lg:grid-cols-2">
                     <x-forms.input canGate="update" :canResource="$server" type="number" min="1"
-                        id="trafficTopn" label="Top-N cap" required
-                        helper="Maximum distinct values kept per dimension (paths, countries, browsers). Overflow folds into Other." />
+                        id="trafficTopn" :label="__('server.top_n_cap')" required
+                        :helper="__('server.maximum_distinct_values_kept_per_dimension')" />
                     <x-forms.input canGate="update" :canResource="$server" type="number" min="0"
-                        id="trafficSampleThreshold" label="Sample threshold" required
-                        helper="Events per second above which Sentinel starts sampling. 0 disables sampling." />
+                        id="trafficSampleThreshold" :label="__('server.sample_threshold')" required
+                        :helper="__('server.events_per_second_above_which_sentinel')" />
                     <x-forms.input canGate="update" :canResource="$server" type="number" min="1"
-                        id="trafficRetention1hDays" label="Hourly retention" required
-                        helper="Days of hourly rollups to keep. This is the fine-grained history window." />
+                        id="trafficRetention1hDays" :label="__('server.hourly_retention')" required
+                        :helper="__('server.days_of_hourly_rollups_to_keep')" />
                     <x-forms.input canGate="update" :canResource="$server" type="number" min="1"
-                        id="trafficRetention1dDays" label="Daily retention" required
-                        helper="Days of daily rollups to keep before deletion." />
+                        id="trafficRetention1dDays" :label="__('server.daily_retention')" required
+                        :helper="__('server.days_of_daily_rollups_to_keep')" />
                     <x-forms.listbox canGate="update" :canResource="$server"
-                        id="isGeoipEnabled" label="Geolocation"
+                        id="isGeoipEnabled" :label="__('server.geolocation')"
                         :options="[
-                            ['value' => true, 'label' => 'Enabled'],
-                            ['value' => false, 'label' => 'Disabled'],
+                            ['value' => true, 'label' => __('common.enabled')],
+                            ['value' => false, 'label' => __('common.disabled')],
                         ]"
-                        helper="Country enrichment from visitor IPs. Disable to skip GeoIP lookups." />
+                        :helper="__('server.country_enrichment_from_visitor_ips_disable')" />
                     <x-forms.listbox canGate="update" :canResource="$server"
-                        id="trafficIpMode" label="Client IP addresses"
+                        id="trafficIpMode" :label="__('server.client_ip_addresses')"
                         :options="[
-                            ['value' => 'full', 'label' => 'Full'],
-                            ['value' => 'anonymized', 'label' => 'Anonymized (/24 IPv4, /48 IPv6)'],
-                            ['value' => 'off', 'label' => 'Disabled'],
+                            ['value' => 'full', 'label' => __('server.full')],
+                            ['value' => 'anonymized', 'label' => __('server.anonymized_24_ipv4_48_ipv6')],
+                            ['value' => 'off', 'label' => __('common.disabled')],
                         ]"
-                        helper="How Sentinel stores visitor IPs for the Top IPs list. Anonymized keeps only the network. Disabled does not store IPs or visitor cities. When you change this setting, Sentinel deletes the stored IPs that the new setting does not allow." />
+                        :helper="__('server.how_sentinel_stores_visitor_ips_for')" />
                     <x-forms.input canGate="update" :canResource="$server" type="number" min="1"
-                        id="geoipRefreshDays" label="GeoIP refresh interval" required
-                        helper="Days between GeoIP database update checks." />
+                        id="geoipRefreshDays" :label="__('server.geoip_refresh_interval')" required
+                        :helper="__('server.days_between_geoip_database_update_checks')" />
                     <x-forms.input canGate="update" :canResource="$server" type="password"
-                        id="geoipMaxmindLicenseKey" label="MaxMind GeoIP license key" placeholder="Optional"
-                        helper="Used to download the GeoLite2 database for visitor geolocation. Leave empty to use the default database source." />
+                        id="geoipMaxmindLicenseKey" :label="__('server.maxmind_geoip_license_key')" :placeholder="__('common.optional')"
+                        :helper="__('server.used_to_download_the_geolite2_database')" />
                 </div>
             @else
-                <x-empty size="sm" title="Traffic analytics is disabled"
-                    :description="$unsupportedReason ?? 'Enable traffic analytics to collect proxy access logs and geolocate visitor traffic.'"
+                <x-empty size="sm" :title="__('server.traffic_analytics_is_disabled')"
+                    :description="$unsupportedReason ?? __('server.enable_traffic_analytics_to_collect_proxy')"
                     icon-name="dashboard">
                     <x-slot:contents>
                         <div class="flex items-center gap-3">
                             @if ($unsupportedReason)
                                 <x-forms.button disabled :tooltip="$unsupportedReason">
-                                    Enable traffic analytics
+                                    {{ __('server.enable_traffic_analytics') }}
                                 </x-forms.button>
                             @else
-                            <x-modal-confirmation title="Enable traffic analytics?"
-                                buttonTitle="Enable traffic analytics" submitAction="toggleTrafficAnalytics"
+                            <x-modal-confirmation :title="__('server.enable_traffic_analytics_2')"
+                                :buttonTitle="__('server.enable_traffic_analytics')" submitAction="toggleTrafficAnalytics"
                                 :actions="[
-                                    'Enabling traffic analytics will restart Sentinel and the proxy. Your applications will experience a brief interruption.',
+                                    __('server.enabling_traffic_analytics_will_restart_sentinel'),
                                 ]"
-                                warningMessage="Application traffic may be interrupted while Sentinel and the proxy restart."
+                                :warningMessage="__('server.application_traffic_may_be_interrupted_while')"
                                 :confirmWithText="false" :confirmWithPassword="false" :ignoreWire="false"
-                                step2ButtonText="Enable traffic analytics" isHighlightedButton
+                                :step2ButtonText="__('server.enable_traffic_analytics')" isHighlightedButton
                                 :disabled="! auth()->user()->can('update', $server)"
                                 :authDisabled="! auth()->user()->can('update', $server)" />
                             @endif

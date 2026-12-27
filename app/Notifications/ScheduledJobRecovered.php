@@ -49,7 +49,7 @@ class ScheduledJobRecovered extends CustomEmailNotification
     public function toMail(): MailMessage
     {
         $mail = new MailMessage;
-        $mail->subject("Coolify: {$this->title}");
+        $mail->subject(__('notifications.coolify_title', ['title' => $this->title]));
         $mail->view('emails.scheduled-job-recovered', [
             'title' => $this->title,
             'url' => $this->url,
@@ -62,12 +62,12 @@ class ScheduledJobRecovered extends CustomEmailNotification
     {
         $message = new DiscordMessage(
             title: ':white_check_mark: '.$this->title,
-            description: 'The last run succeeded after failed runs.',
+            description: __('notifications.the_last_run_succeeded_after_failed'),
             color: DiscordMessage::successColor(),
         );
 
         if ($this->url) {
-            $message->addField('Link', '[Open in Coolify]('.$this->url.')');
+            $message->addField(__('common.link'), '[Open in Coolify]('.$this->url.')');
         }
 
         return $message;
@@ -85,7 +85,7 @@ class ScheduledJobRecovered extends CustomEmailNotification
         return new PushoverMessage(
             title: $this->title,
             level: 'success',
-            message: 'The last run succeeded after failed runs.',
+            message: __('notifications.the_last_run_succeeded_after_failed'),
             buttons: $this->url ? [['text' => 'Open in Coolify', 'url' => $this->url]] : [],
         );
     }
@@ -95,7 +95,7 @@ class ScheduledJobRecovered extends CustomEmailNotification
         return new NtfyMessage(
             title: $this->title,
             level: 'success',
-            message: 'The last run succeeded after failed runs.',
+            message: __('notifications.the_last_run_succeeded_after_failed'),
             buttons: $this->url ? [['text' => 'Open in Coolify', 'url' => $this->url]] : [],
         );
     }
@@ -105,7 +105,7 @@ class ScheduledJobRecovered extends CustomEmailNotification
         return new GotifyMessage(
             title: $this->title,
             level: 'success',
-            message: 'The last run succeeded after failed runs.',
+            message: __('notifications.the_last_run_succeeded_after_failed'),
             buttons: $this->url ? [['text' => 'Open in Coolify', 'url' => $this->url]] : [],
         );
     }

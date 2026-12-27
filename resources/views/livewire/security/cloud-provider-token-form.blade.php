@@ -14,7 +14,7 @@
             }
         }">
         @if (!$provider_locked)
-            <x-forms.listbox required id="provider" label="Provider" :wire="false" :value="$provider"
+            <x-forms.listbox required id="provider" :label="__('common.provider')" :wire="false" :value="$provider"
                 x-model="selectedProvider" :options="[
                 ['value' => 'hetzner', 'label' => 'Hetzner'],
                 ['value' => 'digitalocean', 'label' => 'DigitalOcean'],
@@ -27,21 +27,21 @@
 
         <div
             class="rounded-lg border border-neutral-200 bg-neutral-50 p-3 text-[11px] leading-5 text-neutral-500 dark:border-white/[0.08] dark:bg-white/[0.05] dark:text-fg-dim">
-            Create the token in the
+            {{ __('security.create_the_token_in_the') }}
             <a :href="providerConsoleUrl"
                 target="_blank" class="font-medium text-coollabs hover:underline dark:text-brand-light">
-                <span x-text="providerName + ' console'"></span>
+                <span x-text="@js(__('security.provider_console')).replace(':provider', providerName)"></span>
             </a>.
         </div>
 
         <div class="grid gap-4 lg:grid-cols-2">
-            <x-forms.input required id="name" label="Token name"
+            <x-forms.input required id="name" :label="__('security.token_name')"
                 x-bind:placeholder="`Production ${providerName} token`" />
-            <x-forms.input required type="password" id="token" label="API token"
-                placeholder="Paste the provider token" />
+            <x-forms.input required type="password" id="token" :label="__('common.api_token')"
+                :placeholder="__('security.paste_the_provider_token')" />
             <div class="lg:col-span-2">
-                <x-forms.textarea id="description" label="Description" rows="3"
-                    placeholder="Optional notes about where this token is used" />
+                <x-forms.textarea id="description" :label="__('common.description')" rows="3"
+                    :placeholder="__('security.optional_notes_about_where_this_token')" />
             </div>
         </div>
 
@@ -49,7 +49,7 @@
             <x-forms.button type="submit"
                 class="button-highlighted"
                 wire:target="addToken">
-                Validate and add
+                {{ __('security.validate_and_add') }}
             </x-forms.button>
         </div>
     </form>

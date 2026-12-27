@@ -64,7 +64,7 @@ class TraefikVersionOutdated extends CustomEmailNotification
             ];
         });
 
-        $mail->subject("Coolify: Traefik proxy outdated on {$count} server(s)");
+        $mail->subject(__('notifications.coolify_traefik_proxy_outdated_on_count', ['count' => $count]));
         $mail->view('emails.traefik-version-outdated', [
             'servers' => $serversWithUrls,
             'count' => $count,
@@ -80,8 +80,8 @@ class TraefikVersionOutdated extends CustomEmailNotification
             isset($s->outdatedInfo['newer_branch_target'])
         );
 
-        $description = "**{$count} server(s)** running outdated Traefik proxy. Update recommended for security and features.\n\n";
-        $description .= "**Affected servers:**\n";
+        $description = '**'.__('notifications.count_server_s', ['count' => $count]).'** '.__('notifications.running_outdated_traefik_proxy_update_recommended')."\n\n";
+        $description .= '**'.__('notifications.affected_servers')."**\n";
 
         foreach ($this->servers as $server) {
             $info = $server->outdatedInfo ?? [];
@@ -94,23 +94,23 @@ class TraefikVersionOutdated extends CustomEmailNotification
             if ($isPatch && $hasNewerBranch) {
                 $newerBranchTarget = $info['newer_branch_target'];
                 $newerBranchLatest = $this->formatVersion($info['newer_branch_latest']);
-                $description .= "• {$server->name}: {$current} → {$upgradeTarget} (patch update available)\n";
-                $description .= "  ↳ Also available: {$newerBranchTarget} (latest patch: {$newerBranchLatest}) - new minor version\n";
+                $description .= __('notifications.name_current_target_patch_update_available', ['name' => $server->name, 'current' => $current, 'target' => $upgradeTarget])."\n";
+                $description .= '  ↳ '.__('notifications.also_available_branch_latest_patch_branchlatest', ['branch' => $newerBranchTarget, 'branchLatest' => $newerBranchLatest])."\n";
             } elseif ($isPatch) {
-                $description .= "• {$server->name}: {$current} → {$upgradeTarget} (patch update available)\n";
+                $description .= __('notifications.name_current_target_patch_update_available', ['name' => $server->name, 'current' => $current, 'target' => $upgradeTarget])."\n";
             } else {
-                $description .= "• {$server->name}: {$current} (latest patch: {$latest}) → {$upgradeTarget} (new minor version available)\n";
+                $description .= __('notifications.name_current_latest_patch_latest_target', ['name' => $server->name, 'current' => $current, 'target' => $upgradeTarget, 'latest' => $latest])."\n";
             }
         }
 
-        $description .= "\n⚠️ It is recommended to test before switching the production version.";
+        $description .= "\n⚠️ ".__('notifications.it_is_recommended_to_test_before');
 
         if ($hasUpgrades) {
-            $description .= "\n\n📖 **For minor version upgrades**: Read the Traefik changelog before upgrading to understand breaking changes and new features.";
+            $description .= "\n\n📖 **".__('notifications.for_minor_version_upgrades').'**: '.__('notifications.read_the_traefik_changelog_before_upgrading');
         }
 
         return new DiscordMessage(
-            title: ':warning: Coolify: Traefik proxy outdated',
+            title: ':warning: '.__('notifications.coolify_traefik_proxy_outdated'),
             description: $description,
             color: DiscordMessage::warningColor(),
         );
@@ -123,9 +123,9 @@ class TraefikVersionOutdated extends CustomEmailNotification
             isset($s->outdatedInfo['newer_branch_target'])
         );
 
-        $message = "⚠️ Coolify: Traefik proxy outdated on {$count} server(s)!\n\n";
-        $message .= "Update recommended for security and features.\n";
-        $message .= "📊 Affected servers:\n";
+        $message = '⚠️ '.__('notifications.coolify_traefik_proxy_outdated_on_count_server', ['count' => $count])."\n\n";
+        $message .= __('notifications.update_recommended_for_security_and_features')."\n";
+        $message .= '📊 '.__('notifications.affected_servers')."\n";
 
         foreach ($this->servers as $server) {
             $info = $server->outdatedInfo ?? [];
@@ -138,19 +138,19 @@ class TraefikVersionOutdated extends CustomEmailNotification
             if ($isPatch && $hasNewerBranch) {
                 $newerBranchTarget = $info['newer_branch_target'];
                 $newerBranchLatest = $this->formatVersion($info['newer_branch_latest']);
-                $message .= "• {$server->name}: {$current} → {$upgradeTarget} (patch update available)\n";
-                $message .= "  ↳ Also available: {$newerBranchTarget} (latest patch: {$newerBranchLatest}) - new minor version\n";
+                $message .= __('notifications.name_current_target_patch_update_available', ['name' => $server->name, 'current' => $current, 'target' => $upgradeTarget])."\n";
+                $message .= '  ↳ '.__('notifications.also_available_branch_latest_patch_branchlatest', ['branch' => $newerBranchTarget, 'branchLatest' => $newerBranchLatest])."\n";
             } elseif ($isPatch) {
-                $message .= "• {$server->name}: {$current} → {$upgradeTarget} (patch update available)\n";
+                $message .= __('notifications.name_current_target_patch_update_available', ['name' => $server->name, 'current' => $current, 'target' => $upgradeTarget])."\n";
             } else {
-                $message .= "• {$server->name}: {$current} (latest patch: {$latest}) → {$upgradeTarget} (new minor version available)\n";
+                $message .= __('notifications.name_current_latest_patch_latest_target', ['name' => $server->name, 'current' => $current, 'target' => $upgradeTarget, 'latest' => $latest])."\n";
             }
         }
 
-        $message .= "\n⚠️ It is recommended to test before switching the production version.";
+        $message .= "\n⚠️ ".__('notifications.it_is_recommended_to_test_before');
 
         if ($hasUpgrades) {
-            $message .= "\n\n📖 For minor version upgrades: Read the Traefik changelog before upgrading to understand breaking changes and new features.";
+            $message .= "\n\n📖 ".__('notifications.for_minor_version_upgrades_read_the');
         }
 
         return [
@@ -166,8 +166,8 @@ class TraefikVersionOutdated extends CustomEmailNotification
             isset($s->outdatedInfo['newer_branch_target'])
         );
 
-        $message = "Traefik proxy outdated on {$count} server(s)!\n";
-        $message .= "Affected servers:\n";
+        $message = __('notifications.traefik_proxy_outdated_on_count_server', ['count' => $count])."\n";
+        $message .= __('notifications.affected_servers')."\n";
 
         foreach ($this->servers as $server) {
             $info = $server->outdatedInfo ?? [];
@@ -180,23 +180,23 @@ class TraefikVersionOutdated extends CustomEmailNotification
             if ($isPatch && $hasNewerBranch) {
                 $newerBranchTarget = $info['newer_branch_target'];
                 $newerBranchLatest = $this->formatVersion($info['newer_branch_latest']);
-                $message .= "• {$server->name}: {$current} → {$upgradeTarget} (patch update available)\n";
-                $message .= "  Also: {$newerBranchTarget} (latest: {$newerBranchLatest}) - new minor version\n";
+                $message .= __('notifications.name_current_target_patch_update_available', ['name' => $server->name, 'current' => $current, 'target' => $upgradeTarget])."\n";
+                $message .= '  '.__('notifications.also_branch_latest_branchlatest_new_minor', ['branch' => $newerBranchTarget, 'branchLatest' => $newerBranchLatest])."\n";
             } elseif ($isPatch) {
-                $message .= "• {$server->name}: {$current} → {$upgradeTarget} (patch update available)\n";
+                $message .= __('notifications.name_current_target_patch_update_available', ['name' => $server->name, 'current' => $current, 'target' => $upgradeTarget])."\n";
             } else {
-                $message .= "• {$server->name}: {$current} (latest patch: {$latest}) → {$upgradeTarget} (new minor version available)\n";
+                $message .= __('notifications.name_current_latest_patch_latest_target', ['name' => $server->name, 'current' => $current, 'target' => $upgradeTarget, 'latest' => $latest])."\n";
             }
         }
 
-        $message .= "\nIt is recommended to test before switching the production version.";
+        $message .= "\n".__('notifications.it_is_recommended_to_test_before');
 
         if ($hasUpgrades) {
-            $message .= "\n\nFor minor version upgrades: Read the Traefik changelog before upgrading.";
+            $message .= "\n\n".__('notifications.for_minor_version_upgrades_read_the_traefik');
         }
 
         return new PushoverMessage(
-            title: 'Traefik proxy outdated',
+            title: __('common.traefik_proxy_outdated'),
             level: 'warning',
             message: $message,
         );
@@ -239,7 +239,7 @@ class TraefikVersionOutdated extends CustomEmailNotification
         }
 
         return new NtfyMessage(
-            title: 'Traefik proxy outdated',
+            title: __('common.traefik_proxy_outdated'),
             message: $message,
             level: 'warning',
         );
@@ -282,7 +282,7 @@ class TraefikVersionOutdated extends CustomEmailNotification
         }
 
         return new GotifyMessage(
-            title: 'Traefik proxy outdated',
+            title: __('common.traefik_proxy_outdated'),
             message: $message,
             level: 'warning',
         );
@@ -295,8 +295,8 @@ class TraefikVersionOutdated extends CustomEmailNotification
             isset($s->outdatedInfo['newer_branch_target'])
         );
 
-        $description = "Traefik proxy outdated on {$count} server(s)!\n";
-        $description .= "*Affected servers:*\n";
+        $description = __('notifications.traefik_proxy_outdated_on_count_server', ['count' => $count])."\n";
+        $description .= '*'.__('notifications.affected_servers')."*\n";
 
         foreach ($this->servers as $server) {
             $info = $server->outdatedInfo ?? [];
@@ -309,23 +309,23 @@ class TraefikVersionOutdated extends CustomEmailNotification
             if ($isPatch && $hasNewerBranch) {
                 $newerBranchTarget = $info['newer_branch_target'];
                 $newerBranchLatest = $this->formatVersion($info['newer_branch_latest']);
-                $description .= "• `{$server->name}`: {$current} → {$upgradeTarget} (patch update available)\n";
-                $description .= "  ↳ Also available: {$newerBranchTarget} (latest patch: {$newerBranchLatest}) - new minor version\n";
+                $description .= __('notifications.name_current_target_patch_update_available_2', ['name' => $server->name, 'current' => $current, 'target' => $upgradeTarget])."\n";
+                $description .= '  ↳ '.__('notifications.also_available_branch_latest_patch_branchlatest', ['branch' => $newerBranchTarget, 'branchLatest' => $newerBranchLatest])."\n";
             } elseif ($isPatch) {
-                $description .= "• `{$server->name}`: {$current} → {$upgradeTarget} (patch update available)\n";
+                $description .= __('notifications.name_current_target_patch_update_available_2', ['name' => $server->name, 'current' => $current, 'target' => $upgradeTarget])."\n";
             } else {
-                $description .= "• `{$server->name}`: {$current} (latest patch: {$latest}) → {$upgradeTarget} (new minor version available)\n";
+                $description .= __('notifications.name_current_latest_patch_latest_target_new', ['name' => $server->name, 'current' => $current, 'target' => $upgradeTarget, 'latest' => $latest])."\n";
             }
         }
 
-        $description .= "\n:warning: It is recommended to test before switching the production version.";
+        $description .= "\n:warning: ".__('notifications.it_is_recommended_to_test_before');
 
         if ($hasUpgrades) {
-            $description .= "\n\n:book: For minor version upgrades: Read the Traefik changelog before upgrading to understand breaking changes and new features.";
+            $description .= "\n\n:book: ".__('notifications.for_minor_version_upgrades_read_the');
         }
 
         return new SlackMessage(
-            title: 'Coolify: Traefik proxy outdated',
+            title: __('notifications.coolify_traefik_proxy_outdated'),
             description: $description,
             color: SlackMessage::warningColor()
         );

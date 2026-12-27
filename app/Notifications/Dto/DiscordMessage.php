@@ -75,7 +75,7 @@ class DiscordMessage
     private function addTimestampToFields(array $fields): array
     {
         $fields[] = [
-            'name' => 'Time',
+            'name' => __('common.time'),
             'value' => '<t:'.now()->timestamp.':R>',
             'inline' => true,
         ];

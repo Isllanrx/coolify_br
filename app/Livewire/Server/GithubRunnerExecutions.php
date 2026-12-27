@@ -65,7 +65,7 @@ class GithubRunnerExecutions extends Component
             if (! CancelGithubRunnerExecution::run($this->server, $executionId)) {
                 return;
             }
-            $this->dispatch('success', 'Runner cancelled.');
+            $this->dispatch('success', __('server.runner_cancelled'));
         } catch (\Throwable $e) {
             return handleError($e, $this);
         }

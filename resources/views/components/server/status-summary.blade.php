@@ -12,21 +12,21 @@
     $proxyNeedsAttention = $server->proxySet()
         && (! in_array($proxyStatus, ['running'], true) || $proxyUpdateAvailable);
     $proxyStatusLabel = match (true) {
-        $proxyConfigurationPending => 'Restart required',
-        $traefikUpdateAvailable => 'Update available',
+        $proxyConfigurationPending => __('server.restart_required'),
+        $traefikUpdateAvailable => __('common.update_available'),
         default => str($proxyStatus ?: 'unknown')->headline(),
     };
     $sentinelStatus = $server->sentinelStatus();
     $sentinelNeedsAttention = $showSentinelStatus && $sentinelStatus === 'out_of_sync';
     $sentinelStatusLabel = match ($sentinelStatus) {
-        'waiting' => 'Waiting for first report',
-        'in_sync' => 'In sync',
-        default => 'Out of sync',
+        'waiting' => __('server.waiting_for_first_report'),
+        'in_sync' => __('server.in_sync'),
+        default => __('server.out_of_sync'),
     };
 
     [$summaryLabel, $summaryType] = match (true) {
-        ! $serverReady => ['Unavailable', 'error'],
-        $proxyNeedsAttention || $sentinelNeedsAttention => ['Attention required', 'warning'],
+        ! $serverReady => [__('common.unavailable'), 'error'],
+        $proxyNeedsAttention || $sentinelNeedsAttention => [__('server.attention_required'), 'warning'],
         default => ['Operational', 'success'],
     };
 @endphp
@@ -50,10 +50,10 @@
     <div x-cloak x-show="open" x-transition.origin.top.left
         class="listbox-panel top-8! right-auto! left-0! z-[90]! w-64! min-w-64!" role="menu">
         <div class="flex items-center gap-1 px-3 py-2 text-[11px] font-medium text-neutral-400 dark:text-fg-faint">
-            <span>System status</span>
+            <span>{{ __('server.system_status') }}</span>
             @if ($server->proxySet() && auth()->user()?->can('manageProxy', $server))
                 <button type="button" wire:click="checkProxyStatus" wire:loading.attr="disabled"
-                    wire:target="checkProxyStatus" aria-label="Refresh status" title="Refresh status"
+                    wire:target="checkProxyStatus" aria-label="{{ __('server.refresh_status') }}" title="{{ __('server.refresh_status') }}"
                     class="inline-flex size-5 items-center justify-center rounded text-neutral-400 hover:bg-neutral-200 hover:text-neutral-700 disabled:cursor-wait dark:text-fg-faint dark:hover:bg-white/10 dark:hover:text-fg">
                     <x-reicon name="refresh" class="size-3" wire:loading.class="animate-spin" wire:target="checkProxyStatus" />
                 </button>
@@ -66,7 +66,7 @@
                 'bg-success' => $serverReady,
                 'bg-error' => ! $serverReady,
             ])></span>
-            <span class="flex-1">Server</span>
+            <span class="flex-1">{{ __('common.server') }}</span>
             <span>{{ $serverReady ? 'Operational' : 'Unavailable' }}</span>
         </a>
         @if ($server->proxySet())
@@ -78,7 +78,7 @@
                     'bg-warning' => $proxyNeedsAttention && ($proxyUpdateAvailable || in_array($proxyStatus, ['starting', 'restarting', 'stopping'], true)),
                     'bg-error' => $proxyNeedsAttention && ! $proxyUpdateAvailable && ! in_array($proxyStatus, ['starting', 'restarting', 'stopping'], true),
                 ])></span>
-                <span class="flex-1">Proxy</span>
+                <span class="flex-1">{{ __('common.proxy') }}</span>
                 <span>{{ $proxyStatusLabel }}</span>
             </a>
         @endif
@@ -91,7 +91,7 @@
                     'bg-neutral-400 dark:bg-fg-faint' => $sentinelStatus === 'waiting',
                     'bg-warning' => $sentinelStatus === 'out_of_sync',
                 ])></span>
-                <span class="flex-1">Sentinel</span>
+                <span class="flex-1">{{ __('server.sentinel') }}</span>
                 <span>{{ $sentinelStatusLabel }}</span>
             </a>
         @endif

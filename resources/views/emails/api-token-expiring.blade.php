@@ -1,7 +1,7 @@
 <x-emails.layout>
-Your Coolify API token ({{ $tokenName }}) expires on {{ $expiresAt }}.
+{{ __('emails.your_coolify_api_token_name_expires', ['name' => $tokenName, 'date' => $expiresAt]) }}
 
-Rotate this token before it expires. API calls using this token will start failing once the expiration time is reached.
+{{ __('emails.rotate_this_token_before_it_expires') }}
 
-Manage your API tokens [here]({{ $manageUrl }}).
+{{ __('emails.manage_your_api_tokens_here_url', ['url' => $manageUrl]) }}
 </x-emails.layout>

@@ -529,7 +529,7 @@ final class ResourceFindings
             return FindingsExport::ids($rows);
         }
 
-        $count = trans_choice('{1} 1 finding|[2,*] :count findings', count($rows), ['count' => number_format(count($rows))]);
+        $count = trans_choice('image_scan.count_findings', count($rows), ['count' => number_format(count($rows))]);
         $scope = $showIgnored ? 'ignored' : self::FIX_STATES[$fixState];
         $title = 'Vulnerabilities of '.$this->resource->getAttribute('name')." ({$count}, {$scope})";
 

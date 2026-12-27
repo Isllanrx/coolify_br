@@ -191,7 +191,7 @@ class Advanced extends Component
             $this->saveFileDownloadStorageSetting();
             $bucketProblems = $this->saveUploadStorageSetting();
             $this->saveAndAudit();
-            $this->dispatch('success', 'Settings updated!');
+            $this->dispatch('success', __('settings.settings_updated'));
             foreach ($bucketProblems as $problem) {
                 $this->dispatch('warning', $problem);
             }
@@ -248,7 +248,7 @@ class Advanced extends Component
             $this->settings->domain_connect_private_key = null;
             $this->saveAndAudit();
             $this->domain_connect_private_key = null;
-            $this->dispatch('success', 'Domain Connect private key removed.');
+            $this->dispatch('success', __('settings.domain_connect_private_key_removed'));
         } catch (\Exception $e) {
             handleError($e, $this);
         }

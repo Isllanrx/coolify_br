@@ -21,18 +21,18 @@
 
 <div class="flex w-full min-w-0 flex-col gap-6">
     <x-slot:title>
-        Usage | Coolify
+        {{ __('common.usage_coolify') }}
     </x-slot>
 
     <livewire:dashboard.tabs active="usage" />
 
     <div class="min-w-0">
         <div class="flex items-center gap-2">
-            <h1 class="min-w-0 text-[24px]! leading-7! font-semibold! tracking-tight!">Usage</h1>
-            <x-helper label="About usage data" helper="CPU and memory over the last hour, from the last Sentinel report. Coolify reads them now from servers with an older Sentinel. Live values are on the Metrics page." />
+            <h1 class="min-w-0 text-[24px]! leading-7! font-semibold! tracking-tight!">{{ __('common.usage') }}</h1>
+            <x-helper :label="__('common.about_usage_data')" :helper="__('common.cpu_and_memory_over_the_last')" />
         </div>
         <p class="mt-1 text-[13px] text-neutral-500 dark:text-fg-dim">
-            CPU, memory, disk, and load of each server of your team.
+            {{ __('common.cpu_memory_disk_and_load_of') }}
         </p>
     </div>
 
@@ -41,12 +41,12 @@
         @if ($hasServers)
             <x-table.toolbar class="border-b border-neutral-200 p-3 dark:border-white/[0.08]">
                 <x-slot:search>
-                    <x-table.search placeholder="Search by name or IP" loading-target="search"
+                    <x-table.search :placeholder="__('common.search_by_name_or_ip')" loading-target="search"
                         wire:model.live.debounce.300ms="search" />
                 </x-slot:search>
 
                 <x-table.filter :active-count="count($statuses)" reset-action="resetFilters">
-                    <span class="{{ $groupLabel }}">Status</span>
+                    <span class="{{ $groupLabel }}">{{ __('common.status') }}</span>
                     @foreach (\App\Livewire\Fleet\Usage::STATUSES as $option => $label)
                         @php
                             $selected = in_array($option, $statuses, true);
@@ -73,19 +73,19 @@
         @endif
 
         @if (! $hasServers)
-            <x-empty size="sm" icon-name="servers" title="No servers yet"
-                description="Servers of your team show here with their CPU, memory, and disk usage." />
+            <x-empty size="sm" icon-name="servers" :title="__('common.no_servers_yet')"
+                :description="__('common.servers_of_your_team_show_here')" />
         @elseif ($rows->isEmpty())
-            <x-empty size="sm" title="No matching servers" description="Try other filters, or reset them." />
+            <x-empty size="sm" :title="__('common.no_matching_servers')" :description="__('common.try_other_filters_or_reset_them')" />
         @else
             <div class="data-table">
                 <div class="data-table-header usage-fleet-grid">
-                    <span>Server</span>
-                    <span>CPU <span class="font-normal">(1 h avg)</span></span>
-                    <span>Memory</span>
-                    <span>Disk</span>
-                    <span class="usage-fleet-secondary">Load</span>
-                    <span class="usage-fleet-tertiary">Action</span>
+                    <span>{{ __('common.server') }}</span>
+                    <span>CPU <span class="font-normal">{{ __('common.1_h_avg') }}</span></span>
+                    <span>{{ __('common.memory') }}</span>
+                    <span>{{ __('common.disk') }}</span>
+                    <span class="usage-fleet-secondary">{{ __('common.load') }}</span>
+                    <span class="usage-fleet-tertiary">{{ __('common.action') }}</span>
                 </div>
                 @foreach ($rows as $row)
                     @php
@@ -135,7 +135,7 @@
                                     @if ($row['pending'])
                                         {!! $skeleton !!}
                                     @else
-                                        <span class="{{ $muted }}">No data</span>
+                                        <span class="{{ $muted }}">{{ __('common.no_data') }}</span>
                                     @endif
                                 @else
                                     <div class="flex items-center gap-2" data-tooltip="{{ $metric['tooltip'] }}">
@@ -157,7 +157,7 @@
                         @endforeach
 
                         <div class="flex min-w-0 flex-col justify-center gap-1">
-                            <span class="text-[12px] font-medium md:hidden">Disk</span>
+                            <span class="text-[12px] font-medium md:hidden">{{ __('common.disk') }}</span>
                             @if ($row['diskPercent'] === null)
                                 @if ($row['pending'])
                                     {!! $skeleton !!}
@@ -174,7 +174,7 @@
                                     <span class="shrink-0 text-[12px] tabular-nums text-neutral-800 dark:text-fg">{{ round($row['diskPercent']) }}%</span>
                                 </div>
                                 <span class="truncate {{ $muted }}">
-                                    Alert at {{ $row['threshold'] }}%@if ($row['diskAt']) · {{ $row['diskAt']->diffForHumans() }}@endif
+                                    {{ __('common.alert_at_row', ['row' => $row['threshold']]) }}@if ($row['diskAt']) · {{ $row['diskAt']->diffForHumans() }}@endif
                                 </span>
                             @endif
                         </div>
@@ -192,9 +192,9 @@
 
                         <span class="usage-fleet-tertiary min-w-0">
                             @if ($row['metrics'])
-                                <a href="{{ route('metrics', ['server' => $server->uuid]) }}" {{ wireNavigate() }} class="{{ $link }}">Metrics</a>
+                                <a href="{{ route('metrics', ['server' => $server->uuid]) }}" {{ wireNavigate() }} class="{{ $link }}">{{ __('common.metrics') }}</a>
                             @elseif ($row['canEnableMetrics'])
-                                <a href="{{ route('server.sentinel', ['server_uuid' => $server->uuid]) }}" {{ wireNavigate() }} class="{{ $link }}">Turn on metrics</a>
+                                <a href="{{ route('server.sentinel', ['server_uuid' => $server->uuid]) }}" {{ wireNavigate() }} class="{{ $link }}">{{ __('common.turn_on_metrics') }}</a>
                             @endif
                         </span>
                     </div>

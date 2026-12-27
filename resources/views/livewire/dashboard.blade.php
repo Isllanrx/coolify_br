@@ -1,6 +1,6 @@
 <div class="application-settings-form w-full">
     <x-slot:title>
-        Dashboard | Coolify
+        {{ __('common.dashboard') }} | Coolify
     </x-slot>
 
     <x-session-toasts />
@@ -22,13 +22,13 @@
         @if ($pendingInvitations->isNotEmpty())
             <div class="flex min-w-0 flex-col gap-2">
                 @foreach ($pendingInvitations as $invitation)
-                    <x-callout type="info" title="Pending team invitation"
+                    <x-callout type="info" :title="__('common.pending_team_invitation')"
                         wire:key="dashboard-invitation-{{ $invitation->uuid }}">
                         <div class="flex min-w-0 flex-wrap items-center justify-between gap-2">
-                            <span class="min-w-0">Team <span class="font-semibold">{{ $invitation->team->name }}</span>
-                                invited you as {{ ucfirst($invitation->role) }}.</span>
+                            <span class="min-w-0">{{ __('common.team') }} <span class="font-semibold">{{ $invitation->team->name }}</span>
+                                {{ __('common.invited_you_as') }} {{ ucfirst($invitation->role) }}.</span>
                             <a href="{{ route('team.invitation.show', $invitation->uuid) }}" class="button shrink-0">
-                                Review invitation
+                                {{ __('common.review_invitation') }}
                             </a>
                         </div>
                     </x-callout>
@@ -41,7 +41,7 @@
         {{-- First on every screen size, so starred resources are one tap away on phones too. --}}
         @if ($starredResources->isNotEmpty())
             <section class="@container mb-0! min-w-0">
-                <x-section-heading title="Starred" />
+                <x-section-heading :title="__('common.starred')" />
                 {{-- Pointer events, so the same code works for mouse, touch, and pen. The handle has touch-none, so a drag on a phone does not scroll the page. --}}
                 <div class="grid min-w-0 grid-cols-1 gap-3 @lg:grid-cols-2 @5xl:grid-cols-3 @7xl:grid-cols-4"
                     x-data="{
@@ -88,7 +88,7 @@
                             class="group relative flex min-h-16 min-w-0 select-none items-center gap-3 rounded-xl [-webkit-touch-callout:none] border border-neutral-200 bg-white p-3 shadow-sm transition-all hover:-translate-y-px hover:border-neutral-300 hover:shadow-md dark:border-white/[0.08] dark:bg-white/[0.05] dark:hover:border-white/[0.14]">
                             <a href="{{ $starred['href'] }}" {{ wireNavigate() }} class="absolute inset-0 rounded-xl"
                                 aria-label="Open {{ $starred['name'] }}"></a>
-                            <button type="button" title="Drag to change the order" aria-label="Move {{ $starred['name'] }}"
+                            <button type="button" title="{{ __('common.drag_to_change_the_order') }}" aria-label="Move {{ $starred['name'] }}"
                                 x-on:pointerdown.prevent="start($event)"
                                 class="relative z-10 -mx-1.5 flex h-8 w-5 shrink-0 cursor-grab touch-none items-center justify-center rounded-md text-neutral-400 transition-colors hover:bg-neutral-100 hover:text-black active:cursor-grabbing dark:text-fg-faint dark:hover:bg-white/[0.06] dark:hover:text-fg">
                                 <x-reicon name="grip-vertical" class="size-4" />
@@ -110,7 +110,7 @@
                                 </p>
                             </div>
                             <button type="button" wire:click="unstar({{ $starred['star_id'] }})"
-                                title="Remove from the dashboard" aria-label="Unstar {{ $starred['name'] }}"
+                                title="{{ __('common.remove_from_the_dashboard') }}" aria-label="Unstar {{ $starred['name'] }}"
                                 class="relative z-10 flex size-6.5 shrink-0 items-center justify-center rounded-md text-warning transition-colors hover:bg-neutral-100 dark:hover:bg-white/[0.06]">
                                 <x-reicon name="star-filled" class="size-4" />
                             </button>
@@ -141,12 +141,12 @@
                 $wire.saveListView('dashboard_servers', mode);
             }
         }">
-            <x-section-heading title="Servers"
+            <x-section-heading :title="__('common.servers')"
                 :href="$servers->count() > $dashboardItemLimit ? route('server.index') : null">
                 @can('createAnyResource')
                     <x-slot:titleAction>
                         <a href="{{ route('server.create') }}" {{ wireNavigate() }} class="{{ $titleIconButton }}"
-                            title="New server" aria-label="New server">
+                            title="{{ __('common.new_server') }}" aria-label="{{ __('common.new_server') }}">
                             <x-reicon name="plus" class="size-3" />
                         </a>
                     </x-slot:titleAction>
@@ -160,29 +160,29 @@
 
             @if ($dashboardServers->isEmpty())
                 @if ($privateKeys->isEmpty())
-                    <x-empty title="A private key is required"
-                        description="Add an SSH private key before connecting your first server."
+                    <x-empty :title="__('common.a_private_key_is_required')"
+                        :description="__('common.add_an_ssh_private_key_before')"
                         icon-name="keys" size="sm">
                         @can('create', App\Models\PrivateKey::class)
                             <x-slot:contents>
                                 <a href="{{ route('security.private-key.index') }}" {{ wireNavigate() }}
                                     class="button button-highlighted">
                                     <x-reicon name="plus" class="size-3.5" />
-                                    Add private key
+                                    {{ __('common.add_private_key') }}
                                 </a>
                             </x-slot:contents>
                         @endcan
                     </x-empty>
                 @else
-                    <x-empty title="No servers yet"
-                        description="Connect infrastructure for your deployments."
+                    <x-empty :title="__('common.no_servers_yet')"
+                        :description="__('common.connect_infrastructure_for_your_deployments')"
                         icon-name="servers" size="sm">
                         @can('createAnyResource')
                             <x-slot:contents>
                                 <a href="{{ route('server.create') }}" {{ wireNavigate() }}
                                     class="button button-highlighted">
                                     <x-reicon name="plus" class="size-3.5" />
-                                    New server
+                                    {{ __('common.new_server') }}
                                 </a>
                             </x-slot:contents>
                         @endcan
@@ -197,7 +197,7 @@
                         @endphp
 
                         <a href="{{ route('server.show', ['server_uuid' => $server->uuid]) }}"
-                            {{ wireNavigate() }} aria-label="Open {{ $server->name }}"
+                            {{ wireNavigate() }} aria-label="{{ __('common.open_name', ['name' => $server->name]) }}"
                             class="group relative flex min-h-28 min-w-0 flex-col rounded-xl border border-neutral-200 bg-white p-3 shadow-sm transition-all hover:-translate-y-px hover:border-neutral-300 hover:shadow-md dark:border-white/[0.08] dark:bg-white/[0.05] dark:hover:border-white/[0.14]">
                             @if ($server->isMetricsEnabled())
                                 <livewire:dashboard.server-metrics-chart :server="$server"
@@ -222,7 +222,7 @@
                                 </div>
                                 @if ($serverStatusType !== 'success')
                                     <span data-tooltip="{{ $serverStatus }}"
-                                        aria-label="Server status: {{ $serverStatus }}"
+                                        aria-label="{{ __('common.server_status_status', ['status' => $serverStatus]) }}"
                                         @class([
                                             'flex size-6 shrink-0 items-center justify-center rounded-md',
                                             'text-orange-500 dark:text-warning' => $serverStatusType === 'warning',
@@ -245,16 +245,16 @@
                 <div x-show="viewMode === 'table'" class="{{ $tableShell }} transition-opacity" wire:loading.class="opacity-50 pointer-events-none"
                     wire:target="setServerSort">
                     <div class="grid {{ $serverTableColumns }} gap-4 @2xl:min-w-[480px] {{ $tableHead }}">
-                        <x-table.sort-header label="Server" asc="name-asc" desc="name-desc"
+                        <x-table.sort-header :label="__('common.server')" asc="name-asc" desc="name-desc"
                             action="setServerSort" :current="$serverSort" />
                         <div class="hidden @2xl:block">
-                            <x-table.sort-header label="Description" asc="description-asc" desc="description-desc"
+                            <x-table.sort-header :label="__('common.description')" asc="description-asc" desc="description-desc"
                                 action="setServerSort" :current="$serverSort" />
                         </div>
                         @if ($showServerUsage)
-                            <div class="hidden @xl:block">Usage</div>
+                            <div class="hidden @xl:block">{{ __('common.usage') }}</div>
                         @endif
-                        <x-table.sort-header label="Status" asc="status-asc" desc="status-desc"
+                        <x-table.sort-header :label="__('common.status')" asc="status-asc" desc="status-desc"
                             action="setServerSort" :current="$serverSort" />
                     </div>
                     @foreach ($dashboardServers as $server)
@@ -333,10 +333,10 @@
         </section>
         @elseif ($starredResources->isEmpty())
             {{-- Members limited to some projects have no servers section; their resources live under Projects. --}}
-            <x-empty title="Nothing starred yet" description="Open a project and star the resources you use most."
+            <x-empty :title="__('common.nothing_starred_yet')" :description="__('common.open_a_project_and_star_the')"
                 icon-name="projects" size="sm">
                 <x-slot:contents>
-                    <a href="{{ route('project.index') }}" {{ wireNavigate() }} class="button">Open projects</a>
+                    <a href="{{ route('project.index') }}" {{ wireNavigate() }} class="button">{{ __('common.open_projects') }}</a>
                 </x-slot:contents>
             </x-empty>
         @endif

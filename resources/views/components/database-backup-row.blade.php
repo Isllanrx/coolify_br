@@ -34,14 +34,14 @@
         <span class="font-medium text-neutral-950 dark:text-fg">{{ $backup->database->human_name ?: $backup->database->name }}</span>
         @if ($backup->database->is_removed_from_compose)
             <span class="block truncate text-xs text-warning"
-                title="This database is no longer in the Compose file, so its backups are disabled.">Removed from Compose file</span>
+                title="{{ __('common.this_database_is_no_longer_in') }}">{{ __('common.removed_from_compose_file') }}</span>
         @endif
     </span>
     <span class="min-w-0">
         <button type="button" class="table-filter-value"
-            title="Filter by Database"
+            title="{{ __('common.filter_by_database') }}"
             x-on:click.stop="typeFilter = typeFilter === 'database' ? 'all' : 'database'"
-            x-on:keydown.enter.stop>Database</button>
+            x-on:keydown.enter.stop>{{ __('common.database') }}</button>
     </span>
     <span>{{ $backup->frequency }}</span>
     <span><x-status-badge :status="$statusLabel" :type="$statusType" /></span>

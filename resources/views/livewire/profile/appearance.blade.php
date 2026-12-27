@@ -1,5 +1,5 @@
 <div>
-    <x-slot:title>Appearance | Coolify</x-slot>
+    <x-slot:title>{{ __('common.appearance') }} | Coolify</x-slot>
     <x-theme-controls>
         {{-- The interface lives in a cookie (App\Support\UiStack::COOKIE), so the server opens the next full page load in it.
              Same section as resources/js/inertia/pages/Profile/Appearance.svelte. --}}
@@ -33,8 +33,8 @@
         }">
             <div class="application-settings-section-header">
                 <div>
-                    <h2>Interface</h2>
-                    <p>Choose the interface of Coolify in this browser.</p>
+                    <h2>{{ __('profile.interface') }}</h2>
+                    <p>{{ __('profile.choose_the_interface_of_coolify_in') }}</p>
                 </div>
             </div>
             <div class="application-settings-section-body flex flex-col gap-3">
@@ -65,11 +65,23 @@
                         </button>
                     @endforeach
                 </div>
-                <x-callout type="warning" title="The new interface is in alpha">
-                    It has the same pages and functions as the classic interface, rewritten in Svelte for faster page loads and a smoother feel. Because it is new, some pages can still have bugs or small differences. Please
-                    <a class="underline" href="https://github.com/coollabsio/coolify/issues" target="_blank" rel="noopener">report problems on GitHub</a>.
+                <x-callout type="warning" :title="__('profile.the_new_interface_is_in_alpha')">
+                    {{ __('profile.it_has_the_same_pages_and') }}
+                    <a class="underline" href="https://github.com/coollabsio/coolify/issues" target="_blank" rel="noopener">{{ __('profile.report_problems_on_github') }}</a>.
                     You can switch back here at any time.
                 </x-callout>
+            </div>
+        </section>
+
+        <section class="application-settings-section mt-6">
+            <div class="application-settings-section-header">
+                <div>
+                    <h2>{{ __('profile.language') }}</h2>
+                    <p>{{ __('profile.language_description') }}</p>
+                </div>
+            </div>
+            <div class="application-settings-section-body max-w-sm">
+                <x-forms.listbox id="locale" live searchable :options="$localeOptions" />
             </div>
         </section>
     </x-theme-controls>

@@ -141,7 +141,7 @@ class VolumeBackups extends Component
         }
 
         $this->backup = $this->persistBackup($this->enabled);
-        $this->dispatch('success', 'Storage backup schedule saved.');
+        $this->dispatch('success', __('project.storage_backup_schedule_saved'));
     }
 
     public function instantSave(): void
@@ -159,7 +159,7 @@ class VolumeBackups extends Component
 
         $this->resetErrorBag('s3StorageIds');
         $this->backup = $this->persistBackup($this->enabled);
-        $this->dispatch('success', 'S3 storages updated.');
+        $this->dispatch('success', __('project.s3_storages_updated'));
     }
 
     public function toggleS3(): void
@@ -167,7 +167,7 @@ class VolumeBackups extends Component
         $this->authorize('manageBackups', $this->resource);
 
         if (! $this->saveToS3 && $this->selectedS3StorageIds()->isEmpty()) {
-            $this->dispatch('error', 'Select a usable S3 storage before enabling S3 backups.');
+            $this->dispatch('error', __('common.select_a_usable_s3_storage_before'));
 
             return;
         }
@@ -179,7 +179,7 @@ class VolumeBackups extends Component
         }
 
         $this->backup = $this->persistBackup($this->enabled);
-        $this->dispatch('success', $this->saveToS3 ? 'S3 backups enabled.' : 'S3 backups disabled.');
+        $this->dispatch('success', $this->saveToS3 ? __('project.s3_backups_enabled') : __('project.s3_backups_disabled'));
     }
 
     public function toggleEnabled(): void
@@ -198,7 +198,7 @@ class VolumeBackups extends Component
             SaveVolumeBackupSchedule::setEnabled($this->backup, $this->storage, $this->resource, $this->enabled);
         }
 
-        $this->dispatch('success', $this->enabled ? 'Storage backups enabled.' : 'Storage backups disabled.');
+        $this->dispatch('success', $this->enabled ? __('project.storage_backups_enabled') : __('project.storage_backups_disabled'));
     }
 
     public function backupNow(): Redirector|RedirectResponse|null
@@ -215,7 +215,7 @@ class VolumeBackups extends Component
         }
 
         QueueVolumeBackup::run($this->backup, $this->resource);
-        $this->dispatch('success', 'Storage backup queued.');
+        $this->dispatch('success', __('project.storage_backup_queued'));
 
         return redirect()->route($this->routeName('executions'), $this->routeParameters());
     }
@@ -225,7 +225,7 @@ class VolumeBackups extends Component
         $this->authorize('delete', $this->resource);
 
         if (! verifyPasswordConfirmation($password, $this)) {
-            return 'The provided password is incorrect.';
+            return __('common.the_provided_password_is_incorrect');
         }
 
         if (! $this->backup) {
@@ -245,12 +245,12 @@ class VolumeBackups extends Component
                 'delete_s3_archives' => in_array('delete_associated_backups_s3', $selectedActions, true),
             ]);
             $this->backup = null;
-            $this->dispatch('success', 'Storage backup schedule deleted.');
+            $this->dispatch('success', __('project.storage_backup_schedule_deleted'));
             $this->redirectRoute($this->routeName('index'), $this->routeParameters(includeBackup: false), navigate: true);
 
             return true;
         } catch (Throwable $exception) {
-            $this->dispatch('error', 'Could not delete the backup schedule: '.$exception->getMessage());
+            $this->dispatch('error', __('project.could_not_delete_the_backup_schedule', ['error' => $exception->getMessage()]));
 
             return false;
         }
@@ -286,12 +286,12 @@ class VolumeBackups extends Component
 
         $execution = $this->backup?->executions()->whereKey($executionId)->first();
         if (! $this->backup || ! RetryVolumeBackupRecovery::run($this->backup, $execution, $this->resource)) {
-            $this->dispatch('error', 'No pending recovery found for this backup execution.');
+            $this->dispatch('error', __('project.no_pending_recovery_found_for_this'));
 
             return;
         }
 
-        $this->dispatch('success', 'Backup recovery queued.');
+        $this->dispatch('success', __('project.backup_recovery_queued'));
     }
 
     protected function authorizeBackupDownload(): void
@@ -305,7 +305,7 @@ class VolumeBackups extends Component
 
         $execution = $this->backup?->executions()->whereKey($executionId)->first();
         if (! $execution) {
-            $this->dispatch('error', 'Backup execution not found.');
+            $this->dispatch('error', __('common.backup_execution_not_found'));
 
             return;
         }
@@ -326,12 +326,12 @@ class VolumeBackups extends Component
         $this->authorize('delete', $this->resource);
 
         if (! verifyPasswordConfirmation($password, $this)) {
-            return 'The provided password is incorrect.';
+            return __('common.the_provided_password_is_incorrect');
         }
 
         $execution = $this->backup?->executions()->whereKey($executionId)->first();
         if (! $execution) {
-            $this->dispatch('error', 'Backup execution not found.');
+            $this->dispatch('error', __('common.backup_execution_not_found'));
 
             return false;
         }
@@ -344,11 +344,11 @@ class VolumeBackups extends Component
             }
 
             $this->delete_backup_s3 = false;
-            $this->dispatch('success', 'Backup deleted.');
+            $this->dispatch('success', __('common.backup_deleted'));
 
             return true;
         } catch (Throwable $exception) {
-            $this->dispatch('error', 'Failed to delete backup: '.$exception->getMessage());
+            $this->dispatch('error', __('common.failed_to_delete_backup_error', ['error' => $exception->getMessage()]));
 
             return false;
         }

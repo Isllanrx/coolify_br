@@ -7,6 +7,6 @@
         <x-reicon name="file-content" class="size-3.5 shrink-0" />
         Read-only: these settings come from coolify.json{{ $configLink->isGit() ? ' on '.$configLink->branch : '' }}.
         <a href="{{ route('project.environment.configuration', ['project_uuid' => $configLink->environment->project->uuid, 'environment_uuid' => $configLink->environment->uuid]) }}"
-            @if (wireNavigate()) wire:navigate @endif class="font-medium text-neutral-700 underline-offset-2 hover:underline dark:text-fg">Open Config as code</a>
+            @if (wireNavigate()) wire:navigate @endif class="font-medium text-neutral-700 underline-offset-2 hover:underline dark:text-fg">{{ __('project.open_config_as_code') }}</a>
     </p>
 @endif

@@ -471,7 +471,7 @@ class Show extends Component
                 $storedKey = $this->env->fresh()?->key;
                 if ($storedKey === null || $this->key !== $storedKey) {
                     $this->key = $storedKey ?? $this->key;
-                    $this->dispatch('error', 'Compose-linked environment variable names cannot be changed.');
+                    $this->dispatch('error', __('project.compose_linked_environment_variable_names_cannot'));
 
                     return;
                 }
@@ -479,7 +479,7 @@ class Show extends Component
 
             if ($this->keyBelongsToAnotherVariable()) {
                 $this->key = $this->env->key;
-                $this->dispatch('error', 'Environment variable already exists.');
+                $this->dispatch('error', __('project.environment_variable_already_exists'));
 
                 return;
             }
@@ -491,7 +491,7 @@ class Show extends Component
                 if (! $this->env->is_shown_once) {
                     $this->value = $this->env->getOriginal('value');
                 }
-                $this->dispatch('error', 'Required environment variables cannot be empty.');
+                $this->dispatch('error', __('project.required_environment_variables_cannot_be_empty'));
 
                 return;
             }
@@ -499,7 +499,7 @@ class Show extends Component
             $this->serialize();
             $this->syncData(true);
             $this->syncData(false);
-            $this->dispatch('success', 'Environment variable updated.');
+            $this->dispatch('success', __('project.environment_variable_updated'));
             $this->dispatch('environment-variable-updated', envId: $this->env->id);
             $this->dispatch('envsUpdated');
             $this->dispatch('configurationChanged');

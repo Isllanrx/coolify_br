@@ -1,13 +1,13 @@
 <div class="flex flex-col gap-6">
     @if ($this->databases->isEmpty())
-        <x-empty title="No compatible databases"
-            description="This service does not contain a database that supports backup imports."
+        <x-empty :title="__('service.no_compatible_databases')"
+            :description="__('service.this_service_does_not_contain_a')"
             icon-name="database" size="sm" />
     @else
         @if ($this->databases->count() > 1)
             <div class="max-w-sm">
-                <x-forms.listbox id="selectedDatabaseUuid" label="Database" live required canGate="update"
-                    :canResource="$service" placeholder="Select a database"
+                <x-forms.listbox id="selectedDatabaseUuid" :label="__('common.database')" live required canGate="update"
+                    :canResource="$service" :placeholder="__('service.select_a_database')"
                     :options="$this->databases->map(fn ($database) => [
                         'value' => $database->uuid,
                         'label' => $database->human_name ?: $database->name,

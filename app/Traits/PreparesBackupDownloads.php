@@ -48,14 +48,14 @@ trait PreparesBackupDownloads
 
         $downloadId = (string) Str::uuid();
         if (! FileDownloadStorageService::reserveDownload(auth()->id(), $downloadId)) {
-            $this->dispatch('error', 'Too many downloads are in progress. Wait for them to finish, then try again.');
+            $this->dispatch('error', __('common.too_many_downloads_are_in_progress'));
 
             return;
         }
 
         $this->pendingDownloads[] = $downloadId;
         PrepareFileDownloadJob::dispatch($downloadId, auth()->id(), $server->id, null, $filename, false, basename($filename), $storage->id);
-        $this->dispatch('info', 'Preparing '.basename($filename).'. The download starts when it is ready.');
+        $this->dispatch('info', __('common.preparing_filename_the_download_starts_when', ['filename' => basename($filename)]));
     }
 
     /**

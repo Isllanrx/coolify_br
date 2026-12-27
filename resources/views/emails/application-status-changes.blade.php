@@ -1,7 +1,3 @@
 <x-emails.layout>
-{{ $name }} has stopped.
-
-If it was your intention to stop this resource, you can ignore this email.
-
-If not, [check what is going on]({{ $resource_url }}).
+{{ __('emails.name_has_stopped_if_it_was', ['name' => $name, 'resource_url' => $resource_url]) }}
 </x-emails.layout>

@@ -109,7 +109,7 @@ class DockerImages extends Component
         try {
             $this->authorize('update', $this->server);
             DeleteDockerImage::run($this->server, $this->images, $reference);
-            $this->dispatch('success', "Deleted {$reference}.");
+            $this->dispatch('success', __('server.deleted_name', ['name' => $reference]));
             $this->load();
         } catch (\Throwable $e) {
             handleError($e, $this);

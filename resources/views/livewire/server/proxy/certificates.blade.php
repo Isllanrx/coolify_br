@@ -2,26 +2,26 @@
 
 <div class="application-settings-form flex w-full flex-col gap-6">
     @if ($server->hasPendingProxyConfiguration())
-        <x-callout type="warning" title="Restart required">
-            Restart the proxy to apply TLS certificate changes.
+        <x-callout type="warning" :title="__('server.restart_required')">
+            {{ __('server.restart_the_proxy_to_apply_tls') }}
         </x-callout>
     @endif
     @if ($server->proxyType() === ProxyTypes::TRAEFIK->value && $server->proxyRequestsP384Certificates() === false)
-        <x-callout type="warning" title="Request P-384 certificates">
-            To renew certificates as P-384, first change the configuration on the
-            <a class="font-medium underline" href="{{ route('server.proxy', ['server_uuid' => $server->uuid]) }}" {{ wireNavigate() }}>Proxy</a>
+        <x-callout type="warning" :title="__('server.request_p_384_certificates')">
+            {{ __('server.to_renew_certificates_as_p_384') }}
+            <a class="font-medium underline" href="{{ route('server.proxy', ['server_uuid' => $server->uuid]) }}" {{ wireNavigate() }}>{{ __('common.proxy') }}</a>
             page.
         </x-callout>
     @endif
     @if ($server->proxyType() === ProxyTypes::TRAEFIK->value)
-        <x-application.settings-section id="server-proxy-certificates-section" title="TLS certificates"
+        <x-application.settings-section id="server-proxy-certificates-section" :title="__('server.tls_certificates_2')"
             x-init="$wire.loadTraefikCertificates()"
-            helper="Review certificates stored in Traefik's acme.json file. Traefik renews every certificate in this file, also when no route uses its domain any more. Deleting an entry removes it from local ACME storage. It does not revoke the certificate at the certificate authority. If a route still uses the domain, Traefik requests a new certificate after the restart.">
+            :helper="__('server.review_certificates_stored_in_traefiks_acme')">
             <x-slot:actions>
                 @php $unusedCertificates = collect($traefikCertificates)->where('in_use', false); @endphp
                 @if ($unusedCertificates->isNotEmpty())
                     @can('update', $server)
-                        <x-modal-confirmation title="Delete Unused TLS Certificates?" isErrorButton
+                        <x-modal-confirmation :title="__('server.delete_unused_tls_certificates')" isErrorButton
                             buttonTitle="Delete unused ({{ $unusedCertificates->count() }})"
                             submitAction="deleteUnusedTraefikCertificates"
                             :actions="[
@@ -36,7 +36,7 @@
                 @endif
                 <x-forms.button type="button" wire:click="loadTraefikCertificates"
                     wire:loading.attr="disabled" wire:target="loadTraefikCertificates">
-                    Refresh
+                    {{ __('common.refresh') }}
                 </x-forms.button>
             </x-slot:actions>
 
@@ -47,8 +47,8 @@
 
             <div wire:loading.remove wire:target="loadTraefikCertificates">
                 @if ($traefikCertificatesLoaded && count($traefikCertificates) === 0)
-                    <x-empty size="sm" title="No TLS certificates found"
-                        description="Traefik's ACME storage does not contain certificate entries."
+                    <x-empty size="sm" :title="__('server.no_tls_certificates_found')"
+                        :description="__('server.traefiks_acme_storage_does_not_contain')"
                         icon-name="shield-star" />
                 @elseif (count($traefikCertificates) > 0)
                     <div class="overflow-hidden rounded-lg ring-1 ring-neutral-200 dark:ring-white/[0.08]">
@@ -56,12 +56,12 @@
                             <table class="w-full min-w-3xl">
                                 <thead>
                                     <tr>
-                                        <th>Domain</th>
-                                        <th>Resolver</th>
-                                        <th>Alternative names</th>
-                                        <th>Key</th>
-                                        <th>Expires</th>
-                                        <th class="text-right">Actions</th>
+                                        <th>{{ __('common.domain') }}</th>
+                                        <th>{{ __('server.resolver') }}</th>
+                                        <th>{{ __('server.alternative_names') }}</th>
+                                        <th>{{ __('server.key') }}</th>
+                                        <th>{{ __('common.expires') }}</th>
+                                        <th class="text-right">{{ __('common.actions') }}</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -71,8 +71,8 @@
                                                 <div class="flex flex-col items-start gap-1">
                                                     {{ $certificate['main_domain'] }}
                                                     @if (($certificate['in_use'] ?? null) === false)
-                                                        <x-status-badge label="Not used" type="warning" size="sm"
-                                                            title="No route and no resource on this server uses this domain. Traefik renews the certificate until you delete it." />
+                                                        <x-status-badge :label="__('common.not_used')" type="warning" size="sm"
+                                                            :title="__('server.no_route_and_no_resource_on')" />
                                                     @endif
                                                 </div>
                                             </td>
@@ -95,7 +95,7 @@
                                                         @endforeach
                                                     </div>
                                                 @else
-                                                    <span class="text-neutral-500 dark:text-fg-dim">None</span>
+                                                    <span class="text-neutral-500 dark:text-fg-dim">{{ __('common.none') }}</span>
                                                 @endif
                                             </td>
                                             <td>
@@ -103,7 +103,7 @@
                                                     <span class="font-mono text-xs">{{ $certificate['key_type'] ?? 'Unknown' }}</span>
                                                     @if ($this->canRenewAsP384($certificate))
                                                         @can('manageProxy', $server)
-                                                            <x-modal-confirmation title="Renew as P-384?"
+                                                            <x-modal-confirmation :title="__('server.renew_as_p_384_2')"
                                                                 submitAction="renewAsP384('{{ $certificate['id'] }}')"
                                                                 :actions="[
                                                                     'Delete the certificate for '.$certificate['main_domain'].' and restart the proxy, so that Traefik requests a P-384 certificate.',
@@ -115,7 +115,7 @@
                                                                 :confirmWithText="false">
                                                                 <x-slot:trigger>
                                                                     <button type="button" class="text-xs text-neutral-500 underline hover:text-neutral-950 dark:text-fg-dim dark:hover:text-fg">
-                                                                        Renew as P-384
+                                                                        {{ __('server.renew_as_p_384') }}
                                                                     </button>
                                                                 </x-slot:trigger>
                                                             </x-modal-confirmation>
@@ -124,28 +124,28 @@
                                                 </div>
                                             </td>
                                             <td>
-                                                {{ $certificate['expires_at'] ?? 'Unknown' }}
+                                                {{ $certificate['expires_at'] ?? __('common.unknown') }}
                                             </td>
                                             <td>
                                                 @can('update', $server)
                                                     <div class="flex justify-end">
-                                                        <x-modal-confirmation title="Delete TLS Certificate?"
+                                                        <x-modal-confirmation :title="__('server.delete_tls_certificate')"
                                                             submitAction="deleteTraefikCertificate({{ $certificate['id'] }})"
                                                             :actions="[
-                                                                'Save the current acme.json as a backup that you can restore below.',
-                                                                'Delete the certificate for '.$certificate['main_domain'].' from acme.json.',
+                                                                __('server.save_the_current_acme_json_as'),
+                                                                __('server.delete_the_certificate_for_domain_from', ['domain' => $certificate['main_domain']]),
                                                             ]"
-                                                            warningMessage="The proxy keeps using the certificate until you restart it. If a route still uses the domain, Traefik requests a new certificate after the restart. You can restore the backup below to undo this."
+                                                            :warningMessage="__('server.the_proxy_keeps_using_the_certificate')"
                                                             confirmationText="{{ $certificate['main_domain'] }}"
-                                                            confirmationLabel="Confirm by entering the domain"
-                                                            shortConfirmationLabel="Domain"
-                                                            step2ButtonText="Delete Certificate"
+                                                            :confirmationLabel="__('server.confirm_by_entering_the_domain')"
+                                                            :shortConfirmationLabel="__('common.domain')"
+                                                            :step2ButtonText="__('server.delete_certificate')"
                                                             :confirmWithPassword="false"
                                                             :confirmWithText="true">
                                                             <x-slot:trigger>
                                                                 <button type="button"
                                                                     class="icon-button shrink-0 text-red-500 hover:text-red-600 dark:text-red-400 dark:hover:text-red-300"
-                                                                    title="Delete certificate" aria-label="Delete certificate for {{ $certificate['main_domain'] }}">
+                                                                    title="{{ __('server.delete_certificate_2') }}" aria-label="Delete certificate for {{ $certificate['main_domain'] }}">
                                                                     <x-reicon name="trash" class="size-3.5" />
                                                                 </button>
                                                             </x-slot:trigger>
@@ -165,10 +165,9 @@
                     @if (count($traefikAcmeBackups) > 0)
                         <div class="mt-6 flex flex-col gap-2">
                             <div>
-                                <h4 class="text-sm font-medium text-neutral-950 dark:text-fg">acme.json backups</h4>
+                                <h4 class="text-sm font-medium text-neutral-950 dark:text-fg">{{ __('server.acme_json_backups') }}</h4>
                                 <p class="mt-1 text-xs text-neutral-500 dark:text-fg-dim">
-                                    Coolify saves a copy of acme.json before it changes the file and keeps the
-                                    last {{ \App\Actions\Proxy\ListTraefikAcmeBackups::KEEP }} copies.
+                                    {{ __('server.coolify_saves_a_copy_of_acme') }} {{ \App\Actions\Proxy\ListTraefikAcmeBackups::KEEP }} copies.
                                 </p>
                             </div>
                             <div class="overflow-hidden rounded-lg ring-1 ring-neutral-200 dark:ring-white/[0.08]">
@@ -176,10 +175,10 @@
                                     <table class="w-full min-w-2xl">
                                         <thead>
                                             <tr>
-                                                <th>Backup</th>
-                                                <th>Created</th>
-                                                <th>Size</th>
-                                                <th class="text-right">Actions</th>
+                                                <th>{{ __('common.backup') }}</th>
+                                                <th>{{ __('common.created') }}</th>
+                                                <th>{{ __('common.size') }}</th>
+                                                <th class="text-right">{{ __('common.actions') }}</th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -192,35 +191,35 @@
                                                     <td>{{ formatBytes($backup['size']) }}</td>
                                                     <td>
                                                         <div class="flex justify-end">
-                                                            <x-table.row-actions label="Backup actions">
-                                                                <x-modal-confirmation title="Restore acme.json Backup?"
+                                                            <x-table.row-actions :label="__('common.backup_actions')">
+                                                                <x-modal-confirmation :title="__('server.restore_acme_json_backup')"
                                                                     buttonFullWidth
                                                                     submitAction="restoreTraefikAcmeBackup('{{ $backup['name'] }}')"
                                                                     :checkboxes="[
-                                                                        ['id' => 'restartProxyAfterAcmeRestore', 'label' => 'Restart the proxy now. Sites on this server are unavailable for a few seconds.'],
+                                                                        ['id' => 'restartProxyAfterAcmeRestore', 'label' => __('server.restart_the_proxy_now_sites_on')],
                                                                     ]"
                                                                     :actions="[
-                                                                        'Save the current acme.json as a new backup.',
-                                                                        'Replace acme.json with the backup from '.$backup['created_at'].'.',
+                                                                        __('server.save_the_current_acme_json_as_a'),
+                                                                        __('server.replace_acme_json_with_the_backup', ['date' => $backup['created_at']]),
                                                                     ]"
-                                                                    warningMessage="Until the proxy restarts, it keeps its loaded certificates and can write them back to acme.json. Certificates issued after this backup are removed from acme.json."
-                                                                    step2ButtonText="Restore Backup"
+                                                                    :warningMessage="__('server.until_the_proxy_restarts_it_keeps')"
+                                                                    :step2ButtonText="__('server.restore_backup')"
                                                                     :confirmWithPassword="false"
                                                                     :confirmWithText="false">
                                                                     <x-slot:trigger>
-                                                                        <x-table.row-action>Restore</x-table.row-action>
+                                                                        <x-table.row-action>{{ __('common.restore') }}</x-table.row-action>
                                                                     </x-slot:trigger>
                                                                 </x-modal-confirmation>
                                                                 <x-slot:danger>
-                                                                    <x-modal-confirmation title="Delete acme.json Backup?"
+                                                                    <x-modal-confirmation :title="__('server.delete_acme_json_backup')"
                                                                         buttonFullWidth
                                                                         submitAction="deleteTraefikAcmeBackup('{{ $backup['name'] }}')"
-                                                                        :actions="['Delete the backup '.$backup['name'].'.']"
-                                                                        step2ButtonText="Delete Backup"
+                                                                        :actions="[__('server.delete_the_backup_name', ['name' => $backup['name']])]"
+                                                                        :step2ButtonText="__('server.delete_backup')"
                                                                         :confirmWithPassword="false"
                                                                         :confirmWithText="false">
                                                                         <x-slot:trigger>
-                                                                            <x-table.row-action>Delete</x-table.row-action>
+                                                                            <x-table.row-action>{{ __('common.delete') }}</x-table.row-action>
                                                                         </x-slot:trigger>
                                                                     </x-modal-confirmation>
                                                                 </x-slot:danger>

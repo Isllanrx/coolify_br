@@ -4,7 +4,7 @@
 @endphp
 
 <div>
-    <x-application.settings-section id="post-quantum-section" title="Post quantum readiness"
+    <x-application.settings-section id="post-quantum-section" :title="__('common.post_quantum_readiness')"
         helper="Post quantum cryptography stays safe against future quantum computers.<br><br>The key exchange matters now, because recorded traffic could be decrypted later. The certificate matters only once such a computer exists.">
         <div class="overflow-x-auto">
             <div class="grid min-w-[44rem] grid-cols-[10rem_13rem_12rem_minmax(0,1fr)] items-start gap-x-6 gap-y-3"
@@ -26,20 +26,20 @@
                 }">
                 <span></span>
                 <span class="{{ $muted }} flex items-center gap-1">
-                    Key exchange
-                    <x-helper helper="Agrees on the keys that encrypt the traffic. Post quantum keeps recorded traffic private, also from a future quantum computer." />
+                    {{ __('common.key_exchange') }}
+                    <x-helper :helper="__('application.agrees_on_the_keys_that_encrypt')" />
                 </span>
                 <span class="{{ $muted }} flex items-center gap-1">
-                    Certificate
-                    <x-helper helper="Proves that the domain is yours, signed by a certificate authority (CA). Interim means P-384 or RSA 3072+, the best choice until post quantum certificates arrive." />
+                    {{ __('application.certificate') }}
+                    <x-helper :helper="__('application.proves_that_the_domain_is_yours')" />
                 </span>
                 <span class="{{ $muted }} flex items-center gap-1">
-                    TLS
-                    <x-helper helper="Modern means TLS 1.2 or newer, with forward secrecy. Without forward secrecy, a key that leaks later decrypts recorded traffic." />
+                    {{ __('application.tls') }}
+                    <x-helper :helper="__('application.modern_means_tls_1_2_or')" />
                 </span>
 
                 <div class="min-w-0">
-                    <p class="{{ $label }}">Your browser</p>
+                    <p class="{{ $label }}">{{ __('application.your_browser') }}</p>
                     <p class="{{ $muted }}" x-text="browser.name"></p>
                 </div>
                 <div class="min-w-0">
@@ -52,13 +52,13 @@
 
                 @if ($proxy)
                     <div class="min-w-0">
-                        <p class="{{ $label }}">Proxy</p>
+                        <p class="{{ $label }}">{{ __('common.proxy') }}</p>
                         <p class="{{ $muted }} truncate">{{ $proxy }}</p>
                     </div>
                     <div class="flex min-w-0 items-center gap-2">
                         <x-post-quantum-algorithm :name="match ($server->proxySupportsPostQuantumTls()) { true => 'X25519MLKEM768', false => 'X25519', null => null }" />
                         @if ($server->proxySupportsPostQuantumTls() === false)
-                            <a class="{{ $muted }} underline" href="{{ route('server.proxy', ['server_uuid' => $server->uuid]) }}" {{ wireNavigate() }}>Update</a>
+                            <a class="{{ $muted }} underline" href="{{ route('server.proxy', ['server_uuid' => $server->uuid]) }}" {{ wireNavigate() }}>{{ __('common.update') }}</a>
                         @endif
                     </div>
                     <span class="{{ $muted }}">—</span>
@@ -66,17 +66,17 @@
                 @endif
 
                 <div class="{{ $muted }} col-span-4 mt-3 flex items-center gap-1 border-t border-neutral-200 pt-5 font-medium dark:border-white/[0.08]">
-                    Domains
-                    <x-helper helper="Checked from Coolify. With the Cloudflare proxy, visitors connect to Cloudflare, and Cloudflare connects to your proxy, so each connection gets a row." />
+                    {{ __('common.domains') }}
+                    <x-helper :helper="__('application.checked_from_coolify_with_the_cloudflare')" />
                 </div>
 
                 @if ($domains === null)
-                    <p class="{{ $muted }} col-span-4">Checking the domains...</p>
+                    <p class="{{ $muted }} col-span-4">{{ __('application.checking_the_domains') }}</p>
                 @else
                     @forelse ($domains as $domain => $hops)
                         <p class="{{ $label }} {{ $hops === null ? '' : 'col-span-4' }} truncate" wire:key="post-quantum-domain-{{ $domain }}">{{ $domain }}</p>
                         @if ($hops === null)
-                            <span class="{{ $muted }} col-span-3 leading-5">No HTTPS</span>
+                            <span class="{{ $muted }} col-span-3 leading-5">{{ __('application.no_https') }}</span>
                         @else
                             @foreach ($hops as $hop)
                                 <span class="{{ $muted }} pl-3 leading-5">{{ $hop['from'] }} → {{ $hop['to'] }}</span>
@@ -101,16 +101,15 @@
                             @endforeach
                         @endif
                     @empty
-                        <p class="{{ $muted }} col-span-4">No domains.</p>
+                        <p class="{{ $muted }} col-span-4">{{ __('application.no_domains') }}</p>
                     @endforelse
                 @endif
             </div>
         </div>
 
         <p class="mt-5 text-[13px] leading-5 text-neutral-600 dark:text-fg-dim">
-            Let's Encrypt plans post quantum certificates for 2027. Until then, Coolify requests P-384 certificates, the
-            recommended interim.
-            <a class="font-medium underline" href="https://coolify.io/docs/core/security/post-quantum" target="_blank">Learn how to fix each check.</a>
+            {{ __('application.lets_encrypt_plans_post_quantum_certificates') }}
+            <a class="font-medium underline" href="https://coolify.io/docs/core/security/post-quantum" target="_blank">{{ __('application.learn_how_to_fix_each_check') }}</a>
         </p>
     </x-application.settings-section>
 </div>

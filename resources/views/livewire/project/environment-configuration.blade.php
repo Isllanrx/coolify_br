@@ -7,8 +7,8 @@
         <header class="mb-5 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
             <div class="min-w-0">
                 <div class="flex items-center gap-3">
-                    <h1 class="truncate text-[24px]! leading-7! font-semibold! tracking-tight!">Config as code</h1>
-                    <x-experimental-icon label="Beta" class="shrink-0 [&>svg]:size-4" />
+                    <h1 class="truncate text-[24px]! leading-7! font-semibold! tracking-tight!">{{ __('project.config_as_code') }}</h1>
+                    <x-experimental-icon :label="__('common.beta')" class="shrink-0 [&>svg]:size-4" />
                 </div>
                 @if ($link)
                     <div class="mt-1 flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-neutral-500 dark:text-fg-dim">
@@ -19,44 +19,44 @@
                                 · {{ $link->branch }} · {{ $link->file_path }}
                             </span>
                         @else
-                            <span>Applied through the API</span>
+                            <span>{{ __('project.applied_through_the_api') }}</span>
                         @endif
                     </div>
                 @else
                     <p class="mt-1 text-[13px] text-neutral-500 dark:text-fg-dim">
-                        Manage {{ $environment->name }} with a coolify.json file in a git repository.
+                        {{ __('project.manage_name_with_a_coolify_json', ['name' => $environment->name]) }}
                     </p>
                 @endif
             </div>
             <div class="flex w-fit shrink-0 items-center gap-2">
                 @if ($isTeamAdmin)
-                    <x-forms.button wire:click="downloadExport" title="Download coolify.json with the current settings">
+                    <x-forms.button wire:click="downloadExport" :title="__('project.download_coolify_json_with_the_current')">
                         <x-reicon name="download" class="size-3.5" />
-                        Export
+                        {{ __('common.export') }}
                     </x-forms.button>
                 @endif
                 @if ($link && $isTeamAdmin)
                     @if ($link->isSuspended())
-                        <x-modal-input title="Resume the sync" wireOpen="resumeModalOpen" :wireIgnore="false" :contentClicks="false" isLarge>
+                        <x-modal-input :title="__('project.resume_the_sync')" wireOpen="resumeModalOpen" :wireIgnore="false" :contentClicks="false" isLarge>
                             <x-slot:content>
-                                <x-forms.button wire:click="previewResume" wire:target="previewResume">Resume sync</x-forms.button>
+                                <x-forms.button wire:click="previewResume" wire:target="previewResume">{{ __('project.resume_sync') }}</x-forms.button>
                             </x-slot:content>
                             <div class="flex flex-col gap-4">
                                 <x-project-config.plan-groups :changes="$resumePlan['changes'] ?? []" :values="$isTeamAdmin" />
                                 <div class="flex justify-end gap-2">
-                                    <x-forms.button @click="modalOpen = false">Cancel</x-forms.button>
-                                    <x-forms.button isHighlighted wire:click="confirmResume" wire:target="confirmResume">Resume and apply</x-forms.button>
+                                    <x-forms.button @click="modalOpen = false">{{ __('common.cancel') }}</x-forms.button>
+                                    <x-forms.button isHighlighted wire:click="confirmResume" wire:target="confirmResume">{{ __('project.resume_and_apply') }}</x-forms.button>
                                 </div>
                             </div>
                         </x-modal-input>
                     @else
-                        <x-forms.button wire:click="suspend" title="Edits in Coolify work again while the sync is paused.">
-                            Pause sync
+                        <x-forms.button wire:click="suspend" :title="__('project.edits_in_coolify_work_again_while')">
+                            {{ __('project.pause_sync') }}
                         </x-forms.button>
                     @endif
                 @endif
                 @if (! $link && $isTeamAdmin)
-                    <x-modal-input title="Connect repository" buttonTitle="Connect repository" isHighlightedButton
+                    <x-modal-input :title="__('project.connect_repository')" :buttonTitle="__('project.connect_repository')" isHighlightedButton
                         :wireIgnore="false" isLarge>
                         @include('livewire.project.partials.config-connect-form')
                     </x-modal-input>
@@ -66,8 +66,8 @@
 
         <div class="flex flex-col gap-6">
             @if (! $link)
-                <x-application.settings-section title="How it works"
-                    helper="The file describes every resource of this environment. A push changes them, and Coolify shows every change first.">
+                <x-application.settings-section :title="__('project.how_it_works')"
+                    :helper="__('project.the_file_describes_every_resource_of')">
                     <ol class="grid gap-4 text-[13px] sm:grid-cols-3">
                         @foreach ([
                             ['download', 'Download the file', 'Coolify writes the current settings of this environment. Secret values stay out of it.'],
@@ -86,29 +86,29 @@
                         @endforeach
                     </ol>
                     @unless ($isTeamAdmin)
-                        <p class="mt-4 text-[12px] text-neutral-500 dark:text-fg-faint">Only a team admin can connect a repository.</p>
+                        <p class="mt-4 text-[12px] text-neutral-500 dark:text-fg-faint">{{ __('project.only_a_team_admin_can_connect') }}</p>
                     @endunless
                 </x-application.settings-section>
             @else
                 @if ($link->isSuspended())
-                    <x-callout type="warning" title="Sync paused">
-                        Pushes are planned but not applied, and the settings can be edited in Coolify. Resume the sync to let the file manage them again.
+                    <x-callout type="warning" :title="__('project.sync_paused')">
+                        {{ __('project.pushes_are_planned_but_not_applied') }}
                     </x-callout>
                 @endif
 
                 @if ($status['state'] === 'failed' && $latest)
-                    <x-callout type="danger" title="The last sync failed">
+                    <x-callout type="danger" :title="__('project.the_last_sync_failed')">
                         {{ $latest->error }}
                         @if ($latest->file_contents !== null)
                             <button type="button" wire:click="retry('{{ $latest->uuid }}')"
-                                class="ml-1 font-semibold underline-offset-2 hover:underline">Try again</button>
+                                class="ml-1 font-semibold underline-offset-2 hover:underline">{{ __('project.try_again') }}</button>
                         @endif
                     </x-callout>
                 @endif
 
                 @if ($waiting)
                     @php($changeCount = count($waiting->plan['changes'] ?? []))
-                    <x-application.settings-section title="Changes waiting for approval" flush
+                    <x-application.settings-section :title="__('project.changes_waiting_for_approval')" flush
                         helper="{{ $waiting->commit_sha ? 'Commit '.substr($waiting->commit_sha, 0, 7).'. ' : '' }}Removed resources stop and leave Coolify. Their data stays unless you select it.">
                         <x-project-config.plan-groups :changes="$waiting->plan['changes'] ?? []" deleteDataModel="deleteData" :canDelete="$canApprove" :values="$isTeamAdmin" />
                         <div class="flex items-center justify-between gap-3 border-t border-neutral-200 px-4 py-3 dark:border-white/[0.06]">
@@ -116,58 +116,58 @@
                                 {{ $changeCount }} {{ $changeCount === 1 ? 'change' : 'changes' }}. Deploys from this push wait for the approval.
                             </p>
                             @if ($canApprove)
-                                <x-modal-confirmation wire:key="approve-{{ $waiting->uuid }}" title="Approve and apply?"
-                                    buttonTitle="Approve and apply" isErrorButton submitAction="approve('{{ $waiting->uuid }}')"
+                                <x-modal-confirmation wire:key="approve-{{ $waiting->uuid }}" :title="__('project.approve_and_apply_2')"
+                                    :buttonTitle="__('project.approve_and_apply')" isErrorButton submitAction="approve('{{ $waiting->uuid }}')"
                                     :actions="['Apply every change of this plan to the environment.']" :confirmWithText="false" />
                             @else
-                                <x-forms.button disabled tooltip="Approving needs delete access to this environment.">Approve and apply</x-forms.button>
+                                <x-forms.button disabled tooltip="Approving needs delete access to this environment.">{{ __('project.approve_and_apply') }}</x-forms.button>
                             @endif
                         </div>
                     </x-application.settings-section>
                 @endif
 
                 @if ($latest && ! empty($latest->plan['missing_required']))
-                    <x-callout type="warning" title="Values needed">
-                        Set these variables in Coolify, then deploy:
+                    <x-callout type="warning" :title="__('project.values_needed')">
+                        {{ __('project.set_these_variables_in_coolify_then') }}
                         @foreach ($latest->plan['missing_required'] as $key => $names)
                             <span class="block"><code>{{ $key }}</code>: {{ implode(', ', $names) }}</span>
                         @endforeach
                     </x-callout>
                 @endif
 
-                <x-application.settings-section title="Source" helper="Where Coolify reads the file.">
+                <x-application.settings-section :title="__('common.source')" :helper="__('project.where_coolify_reads_the_file')">
                     <dl class="grid gap-x-6 gap-y-3 text-[13px] sm:grid-cols-2 lg:grid-cols-3">
                         @if ($link->isGit())
-                            <div class="min-w-0"><dt class="text-[11px] text-neutral-500 dark:text-fg-faint">Repository</dt><dd class="truncate" title="{{ $link->repository }}">{{ $link->repository }}</dd></div>
-                            <div><dt class="text-[11px] text-neutral-500 dark:text-fg-faint">Branch</dt><dd>{{ $link->branch }}</dd></div>
-                            <div><dt class="text-[11px] text-neutral-500 dark:text-fg-faint">File</dt><dd>{{ $link->file_path }}</dd></div>
+                            <div class="min-w-0"><dt class="text-[11px] text-neutral-500 dark:text-fg-faint">{{ __('common.repository') }}</dt><dd class="truncate" title="{{ $link->repository }}">{{ $link->repository }}</dd></div>
+                            <div><dt class="text-[11px] text-neutral-500 dark:text-fg-faint">{{ __('common.branch') }}</dt><dd>{{ $link->branch }}</dd></div>
+                            <div><dt class="text-[11px] text-neutral-500 dark:text-fg-faint">{{ __('common.file') }}</dt><dd>{{ $link->file_path }}</dd></div>
                         @else
-                            <div><dt class="text-[11px] text-neutral-500 dark:text-fg-faint">Mode</dt><dd>Applied through the API</dd></div>
+                            <div><dt class="text-[11px] text-neutral-500 dark:text-fg-faint">{{ __('project.mode') }}</dt><dd>{{ __('project.applied_through_the_api') }}</dd></div>
                         @endif
                         <div>
-                            <dt class="text-[11px] text-neutral-500 dark:text-fg-faint">Server</dt>
+                            <dt class="text-[11px] text-neutral-500 dark:text-fg-faint">{{ __('common.server') }}</dt>
                             <dd>{{ $link->readServer?->name ?? 'No server' }} @if ($link->destination && $link->readServer && $link->readServer->destinations()->count() > 1) <span class="text-neutral-500 dark:text-fg-dim">({{ $link->destination->network }})</span>@endif</dd>
                         </div>
                         <div>
-                            <dt class="text-[11px] text-neutral-500 dark:text-fg-faint">Last applied</dt>
+                            <dt class="text-[11px] text-neutral-500 dark:text-fg-faint">{{ __('project.last_applied') }}</dt>
                             <dd>
                                 @if ($link->lastAppliedRevision)
                                     <code>{{ substr((string) $link->lastAppliedRevision->commit_sha, 0, 7) ?: 'from the API' }}</code>
                                     <span class="text-neutral-500 dark:text-fg-dim">{{ $link->lastAppliedRevision->applied_at?->diffForHumans() }}</span>
                                 @else
-                                    Never
+                                    {{ __('common.never') }}
                                 @endif
                             </dd>
                         </div>
                     </dl>
                     @if ($isTeamAdmin)
                         <div class="mt-4">
-                            <x-modal-input title="Change server" buttonTitle="Change server" :wireIgnore="false" isLarge>
+                            <x-modal-input :title="__('project.change_server')" :buttonTitle="__('project.change_server')" :wireIgnore="false" isLarge>
                                 <div class="flex flex-col gap-4">
                                     <p class="text-[13px] text-neutral-500 dark:text-fg-dim">
-                                        Resources that name no server in the file run on this server. When they move, the plan waits for approval. Volumes and their data stay on the old server.
+                                        {{ __('project.resources_that_name_no_server_in') }}
                                     </p>
-                                    <x-forms.listbox id="serverDestinationUuid" label="Server" helper="{{ $link->isGit() ? 'Coolify also reads the file on this server.' : '' }}"
+                                    <x-forms.listbox id="serverDestinationUuid" :label="__('common.server')" helper="{{ $link->isGit() ? 'Coolify also reads the file on this server.' : '' }}"
                                         :options="collect($connectServers)->map(fn ($server) => ['value' => $server['uuid'], 'label' => $server['name']])->all()" />
                                     @if ($serverError)
                                         <p class="text-[13px] text-red-600 dark:text-red-400">{{ $serverError }}</p>
@@ -181,16 +181,16 @@
                                                 <p class="px-3 pt-2 text-[12px] text-amber-700 dark:text-amber-300">{{ $warning }}</p>
                                             @endforeach
                                             @if (empty($serverPlan['changes']))
-                                                <p class="px-3 py-2 text-[12px] text-neutral-500 dark:text-fg-dim">No resource moves.</p>
+                                                <p class="px-3 py-2 text-[12px] text-neutral-500 dark:text-fg-dim">{{ __('project.no_resource_moves') }}</p>
                                             @else
                                                 <x-project-config.plan-groups :changes="$serverPlan['changes']" compact values />
                                             @endif
                                         </div>
                                     @endif
                                     <div class="flex justify-end gap-2">
-                                        <x-forms.button wire:click="previewServerChange" wire:target="previewServerChange">Show plan</x-forms.button>
+                                        <x-forms.button wire:click="previewServerChange" wire:target="previewServerChange">{{ __('common.show_plan') }}</x-forms.button>
                                         @if ($serverPlan && empty($serverPlan['errors']))
-                                            <x-forms.button isHighlighted wire:click="changeServer" wire:target="changeServer">Change server</x-forms.button>
+                                            <x-forms.button isHighlighted wire:click="changeServer" wire:target="changeServer">{{ __('project.change_server') }}</x-forms.button>
                                         @endif
                                     </div>
                                 </div>
@@ -199,20 +199,20 @@
                     @endif
                     <div class="mt-4 border-t border-neutral-200 pt-4 dark:border-white/[0.06]">
                         <x-forms.checkbox id="autoApply" instantSave="saveAutoApply" :disabled="! $isTeamAdmin"
-                            label="Apply safe changes automatically"
-                            helper="When this is off, every push waits for an approval. Removals always wait." />
+                            :label="__('project.apply_safe_changes_automatically')"
+                            :helper="__('project.when_this_is_off_every_push')" />
                     </div>
                     @if ($webhook)
                         <div class="mt-4 border-t border-neutral-200 pt-4 dark:border-white/[0.06]" x-data="{ open: false }">
                             <button type="button" @click="open = !open" class="flex items-center gap-1.5 text-[13px] font-medium text-black dark:text-fg" :aria-expanded="open">
                                 <x-reicon name="chevron-down" class="size-3.5 transition-transform duration-150 ease-out" ::class="open ? '' : '-rotate-90'" />
-                                Set up a webhook
+                                {{ __('project.set_up_a_webhook') }}
                             </button>
                             <p class="mt-1 text-[12px] text-neutral-500 dark:text-fg-dim">
-                                Needed when the repository does not use a GitHub App. Add one push webhook with this secret.
+                                {{ __('project.needed_when_the_repository_does_not') }}
                             </p>
                             <div x-show="open" x-cloak class="mt-3 grid gap-3 sm:grid-cols-2">
-                                <x-forms.input type="password" label="Secret" :value="$webhook['webhook_secret']" readonly copyable />
+                                <x-forms.input type="password" :label="__('project.secret')" :value="$webhook['webhook_secret']" readonly copyable />
                                 @foreach ($webhook['webhook_urls'] as $provider => $url)
                                     <x-forms.copy-input :label="(['github' => 'GitHub', 'gitlab' => 'GitLab'][$provider] ?? ucfirst($provider)).' URL'" :text="$url" />
                                 @endforeach
@@ -222,8 +222,8 @@
                 </x-application.settings-section>
 
                 @if ($latest && ! empty($latest->plan['warnings']))
-                    <x-application.settings-section title="Not in the file" collapsible
-                        helper="These resources are in the environment but not in coolify.json, so Coolify leaves them alone.">
+                    <x-application.settings-section :title="__('project.not_in_the_file')" collapsible
+                        :helper="__('project.these_resources_are_in_the_environment')">
                         <ul class="space-y-1 text-[13px] text-neutral-600 dark:text-fg-dim">
                             @foreach ($latest->plan['warnings'] as $warning)
                                 <li>{{ str_replace(' is not managed by coolify.json.', '', $warning) }}</li>
@@ -232,18 +232,18 @@
                     </x-application.settings-section>
                 @endif
 
-                <x-application.settings-section title="History" flush helper="One row for each push or API call.">
+                <x-application.settings-section :title="__('common.history')" flush :helper="__('project.one_row_for_each_push_or')">
                     @if ($revisions->isEmpty())
-                        <x-empty title="No syncs yet" description="Push to {{ $link->branch ?? 'the branch' }} to plan the file." />
+                        <x-empty :title="__('project.no_syncs_yet')" description="Push to {{ $link->branch ?? 'the branch' }} to plan the file." />
                     @else
                         <table class="w-full text-left text-[13px]">
                             <thead class="text-[11px] text-neutral-500 dark:text-fg-faint">
                                 <tr>
-                                    <th class="px-4 py-2 font-medium">Status</th>
-                                    <th class="px-2 py-2 font-medium">Commit</th>
-                                    <th class="px-2 py-2 font-medium">Changes</th>
-                                    <th class="hidden px-2 py-2 font-medium sm:table-cell">From</th>
-                                    <th class="px-2 py-2 font-medium">When</th>
+                                    <th class="px-4 py-2 font-medium">{{ __('common.status') }}</th>
+                                    <th class="px-2 py-2 font-medium">{{ __('common.commit') }}</th>
+                                    <th class="px-2 py-2 font-medium">{{ __('project.changes') }}</th>
+                                    <th class="hidden px-2 py-2 font-medium sm:table-cell">{{ __('project.from') }}</th>
+                                    <th class="px-2 py-2 font-medium">{{ __('project.when') }}</th>
                                     <th class="px-4 py-2"></th>
                                 </tr>
                             </thead>
@@ -268,10 +268,10 @@
                                         <td class="px-2 py-2 text-neutral-600 dark:text-fg-dim" title="{{ $revision->created_at }}">{{ $revision->created_at?->diffForHumans() }}</td>
                                         <td class="px-4 py-2 text-right" @click.stop>
                                             @if ($revision->status === \App\Enums\ConfigRevisionStatus::Applying && $isTeamAdmin)
-                                                <button type="button" wire:click="release('{{ $revision->uuid }}')" class="text-[12px] font-medium text-neutral-600 hover:text-black dark:text-fg-dim dark:hover:text-fg">Release</button>
+                                                <button type="button" wire:click="release('{{ $revision->uuid }}')" class="text-[12px] font-medium text-neutral-600 hover:text-black dark:text-fg-dim dark:hover:text-fg">{{ __('project.release') }}</button>
                                             @elseif ($revision->status === \App\Enums\ConfigRevisionStatus::Failed && $revision->file_contents !== null)
                                                 @can('update', $environment)
-                                                    <button type="button" wire:click="retry('{{ $revision->uuid }}')" class="text-[12px] font-medium text-neutral-600 hover:text-black dark:text-fg-dim dark:hover:text-fg">Retry</button>
+                                                    <button type="button" wire:click="retry('{{ $revision->uuid }}')" class="text-[12px] font-medium text-neutral-600 hover:text-black dark:text-fg-dim dark:hover:text-fg">{{ __('project.retry') }}</button>
                                                 @endcan
                                             @endif
                                         </td>
@@ -293,10 +293,10 @@
                 </x-application.settings-section>
 
                 @if ($isTeamAdmin)
-                    <x-danger-zone title="Disconnect coolify.json">
-                        <p>The resources stay and can be edited in Coolify again. The history of this link is deleted.</p>
+                    <x-danger-zone :title="__('project.disconnect_coolify_json')">
+                        <p>{{ __('project.the_resources_stay_and_can_be') }}</p>
                         <x-slot:action>
-                            <x-modal-confirmation title="Disconnect coolify.json?" buttonTitle="Disconnect" isErrorButton
+                            <x-modal-confirmation :title="__('project.disconnect_coolify_json_2')" :buttonTitle="__('project.disconnect')" isErrorButton
                                 submitAction="disconnect" :actions="['Stop managing this environment with coolify.json.']"
                                 :confirmWithText="false" />
                         </x-slot:action>

@@ -40,7 +40,7 @@ class Rotate extends Component
             }
 
             $this->wasRunning = true;
-            $this->dispatch('success', 'Key rotation started.');
+            $this->dispatch('success', __('security.key_rotation_started'));
         } catch (\Throwable $e) {
             handleError($e, $this);
         }

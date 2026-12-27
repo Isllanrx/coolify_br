@@ -9,8 +9,8 @@
             <div class="relative min-w-0 flex-1 sm:max-w-sm">
                 <x-reicon name="search"
                     class="pointer-events-none absolute top-1/2 left-2.5 z-10 size-3.5 -translate-y-1/2 text-neutral-400 dark:text-fg-faint" />
-                <input wire:model.live.debounce.300ms="search" type="search" placeholder="Search repository or workflow"
-                    aria-label="Search runners"
+                <input wire:model.live.debounce.300ms="search" type="search" placeholder="{{ __('server.search_repository_or_workflow') }}"
+                    aria-label="{{ __('server.search_runners') }}"
                     class="h-8! w-full rounded-lg! border-neutral-200! bg-white! py-0! pr-8! pl-8! text-[12px]! shadow-none! placeholder:text-neutral-400 focus:border-accent! focus:ring-0! dark:border-white/[0.08]! dark:bg-white/[0.035]! dark:text-fg! dark:placeholder:text-fg-faint">
             </div>
             <div class="sm:w-40">
@@ -40,7 +40,7 @@
                 </div>
                 <div class="min-w-0 flex-1">
                     <p class="truncate text-sm font-medium text-neutral-950 dark:text-fg">
-                        {{ $execution->repository_full_name ?? 'Unknown repository' }}
+                        {{ $execution->repository_full_name ?? __('server.unknown_repository') }}
                         @if ($execution->workflow_name || $execution->job_name)
                             <span class="font-normal text-neutral-500 dark:text-fg-dim">
                                 · {{ collect([$execution->workflow_name, $execution->job_name])->filter()->implode(' / ') }}
@@ -51,7 +51,7 @@
                         <time datetime="{{ $execution->created_at->toIso8601String() }}"
                             title="{{ $execution->created_at->toDayDateTimeString() }}">{{ $execution->created_at->diffForHumans() }}</time>
                         @if ($execution->duration())
-                            · ran {{ $execution->duration() }}
+                            {{ __('server.ran') }} {{ $execution->duration() }}
                         @endif
                         @if ($execution->conclusion)
                             · {{ $execution->conclusion }}
@@ -65,34 +65,34 @@
                     @if ($execution->workflowJobUrl())
                         <a href="{{ $execution->workflowJobUrl() }}" target="_blank" rel="noopener noreferrer"
                             class="button">
-                            Open
+                            {{ __('server.open') }}
                             <x-external-link />
                         </a>
                     @endif
                     @if ($execution->isActive())
                         @can('update', $server)
-                            <x-modal-confirmation title="Cancel this runner?" buttonTitle="Cancel"
+                            <x-modal-confirmation :title="__('server.cancel_this_runner')" :buttonTitle="__('common.cancel')"
                                 submitAction="cancel({{ $execution->id }})" :actions="[
-                                    'The runner will be stopped and removed.',
-                                    'A running workflow job fails.',
+                                    __('server.the_runner_will_be_stopped_and'),
+                                    __('server.a_running_workflow_job_fails'),
                                 ]"
                                 :confirmWithText="false" :confirmWithPassword="false"
-                                step2ButtonText="Cancel Runner" isErrorButton />
+                                :step2ButtonText="__('server.cancel_runner')" isErrorButton />
                         @endcan
                     @endif
                 </div>
             </div>
         @empty
             @if ($hasAnyRunner)
-                <x-empty size="sm" title="No matching runners"
-                    description="No runner matches the search or the status filter." icon-name="search">
+                <x-empty size="sm" :title="__('server.no_matching_runners')"
+                    :description="__('server.no_runner_matches_the_search_or')" icon-name="search">
                     <x-slot:actions>
-                        <x-forms.button wire:click="resetFilters">Reset filters</x-forms.button>
+                        <x-forms.button wire:click="resetFilters">{{ __('common.reset_filters') }}</x-forms.button>
                     </x-slot:actions>
                 </x-empty>
             @else
-                <x-empty size="sm" title="No runners yet"
-                    description="Workflow jobs that ask for this server's labels appear here." icon-name="servers" />
+                <x-empty size="sm" :title="__('server.no_runners_yet')"
+                    :description="__('server.workflow_jobs_that_ask_for_this')" icon-name="servers" />
             @endif
         @endforelse
     </div>

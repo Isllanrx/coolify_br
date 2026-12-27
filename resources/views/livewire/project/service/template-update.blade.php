@@ -1,10 +1,10 @@
 <div>
     <div class="application-settings-workspace flex flex-col gap-6">
         @if ($this->template === null)
-            <x-application.settings-section title="Template"
-                helper="Review and adopt changes from the latest version of this one-click template.">
-                <x-empty size="sm" title="No template linked"
-                    description="This service is not linked to a known one-click template, so there is nothing to compare.">
+            <x-application.settings-section :title="__('common.template')"
+                :helper="__('service.review_and_adopt_changes_from_the')">
+                <x-empty size="sm" :title="__('service.no_template_linked')"
+                    :description="__('service.this_service_is_not_linked_to')">
                     <x-slot:icon>
                         <x-reicon name="layers" class="size-8" />
                     </x-slot:icon>
@@ -12,12 +12,12 @@
             </x-application.settings-section>
         @else
             {{-- Status and dismiss --}}
-            <x-application.settings-section title="Template"
-                helper="Review and adopt changes from the latest version of this one-click template.">
+            <x-application.settings-section :title="__('common.template')"
+                :helper="__('service.review_and_adopt_changes_from_the')">
                 @if ($this->updateAvailable)
                     <x-slot:actions>
                         <x-forms.button wire:click="dismiss" canGate="update" :canResource="$service">
-                            Dismiss update
+                            {{ __('service.dismiss_update') }}
                         </x-forms.button>
                     </x-slot:actions>
                 @endif
@@ -25,39 +25,38 @@
                 <div class="flex flex-col gap-3">
                     <div class="flex flex-wrap items-center gap-2">
                         @if ($this->updateAvailable)
-                            <x-status-badge label="Update available" type="warning" />
+                            <x-status-badge :label="__('common.update_available')" type="warning" />
                         @else
-                            <x-status-badge label="Up to date" type="success" />
+                            <x-status-badge :label="__('common.up_to_date')" type="success" />
                         @endif
                         @if ($this->latestUpdatedAt)
                             <span class="text-[13px] text-neutral-500 dark:text-fg-dim">
-                                Latest template version: {{ $this->latestUpdatedAt }}
+                                {{ __('service.latest_template_version_latest_updated_at', ['latest_updated_at' => $this->latestUpdatedAt]) }}
                             </span>
                         @endif
                     </div>
 
                     @if ($this->updateAvailable)
-                        <x-callout type="info" title="A newer template version is available">
-                            Cherry-pick the changes in review mode, or switch to edit mode to adjust the compose by
-                            hand. Redeploy the service afterwards for the changes to take effect.
+                        <x-callout type="info" :title="__('service.a_newer_template_version_is_available')">
+                            {{ __('service.cherry_pick_the_changes_in_review') }}
                         </x-callout>
                     @endif
                 </div>
             </x-application.settings-section>
 
             {{-- Compose: review (diff) or edit (inline editor) --}}
-            <x-application.settings-section title="Compose"
-                helper="Review the template's changes hunk by hunk, or edit the compose directly. Environment variables live in the compose, so their changes appear here too.">
+            <x-application.settings-section :title="__('service.compose')"
+                :helper="__('service.review_the_templates_changes_hunk_by')">
                 <x-slot:actions>
                     <div class="flex h-9 items-center rounded-lg border border-neutral-200 bg-white p-0.5 dark:border-white/[0.08] dark:bg-white/[0.06]"
-                        role="tablist" aria-label="Compose mode">
+                        role="tablist" aria-label="{{ __('service.compose_mode') }}">
                         <button type="button" wire:click="setMode('review')" role="tab"
                             aria-selected="{{ $mode === 'review' ? 'true' : 'false' }}" @class([
                                 'rounded-md px-2.5 py-1 text-[12px] font-medium transition-colors',
                                 'control-selected' => $mode === 'review',
                                 'text-neutral-400 hover:bg-neutral-100 hover:text-black dark:text-fg-faint dark:hover:bg-white/[0.06] dark:hover:text-fg' => $mode !== 'review',
                             ])>
-                            Review changes
+                            {{ __('service.review_changes') }}
                         </button>
                         <button type="button" wire:click="setMode('edit')" role="tab"
                             aria-selected="{{ $mode === 'edit' ? 'true' : 'false' }}" @class([
@@ -65,7 +64,7 @@
                                 'control-selected' => $mode === 'edit',
                                 'text-neutral-400 hover:bg-neutral-100 hover:text-black dark:text-fg-faint dark:hover:bg-white/[0.06] dark:hover:text-fg' => $mode !== 'edit',
                             ])>
-                            Edit compose
+                            {{ __('service.edit_compose') }}
                         </button>
                     </div>
                 </x-slot:actions>
@@ -94,7 +93,7 @@
                         </div>
                     @empty
                         <p class="text-[13px] text-neutral-500 dark:text-fg-dim">
-                            Your compose already matches the latest template.
+                            {{ __('service.your_compose_already_matches_the_latest') }}
                         </p>
                     @endforelse
 
@@ -104,11 +103,11 @@
                             x-bind:disabled="{{ $canUpdate ? '!hasSelection' : 'true' }}"
                             :tooltip="$canUpdate ? 'Select at least one change to apply.' : null"
                             isHighlighted>
-                            Apply selected changes
+                            {{ __('service.apply_selected_changes') }}
                         </x-forms.button>
                         {{-- The modal is wire:ignore, so the key re-renders it when its disabled state changes. --}}
                         <x-modal-confirmation :wire:key="'replace-latest-' . ($this->hasHunks ? 'on' : 'off')"
-                            title="Replace with the latest template?" buttonTitle="Replace with latest"
+                            :title="__('service.replace_with_the_latest_template')" :buttonTitle="__('service.replace_with_latest')"
                             submitAction="replaceAll" :actions="[
                                 'Your entire compose is replaced with the latest template.',
                                 'Your compose customizations are removed.',
@@ -130,23 +129,23 @@
                             <div class="flex items-center gap-3 text-[12px] text-neutral-500 dark:text-fg-dim">
                                 <span class="inline-flex items-center gap-1.5">
                                     <span class="size-2 rounded-full bg-neutral-300 dark:bg-white/25"></span>
-                                    Left: your current compose (read-only)
+                                    {{ __('service.left_your_current_compose_read_only') }}
                                 </span>
                                 <span class="inline-flex items-center gap-1.5">
                                     <span class="size-2 rounded-full bg-emerald-500"></span>
-                                    Right: editable, saved on apply
+                                    {{ __('service.right_editable_saved_on_apply') }}
                                 </span>
                             </div>
                             <div class="flex flex-wrap items-center gap-2">
                                 <x-forms.button wire:click="seedFromLatest" canGate="update" :canResource="$service"
                                     x-bind:disabled="{{ $canUpdate ? 'isLatest' : 'true' }}"
                                     :tooltip="$canUpdate ? 'The editor already matches the latest template.' : null">
-                                    Reset to latest template
+                                    {{ __('service.reset_to_latest_template') }}
                                 </x-forms.button>
                                 <x-forms.button wire:click="seedFromCurrent" canGate="update" :canResource="$service"
                                     x-bind:disabled="{{ $canUpdate ? 'isCurrent' : 'true' }}"
                                     :tooltip="$canUpdate ? 'The editor already matches your current compose.' : null">
-                                    Discard template changes
+                                    {{ __('service.discard_template_changes') }}
                                 </x-forms.button>
                             </div>
                         </div>
@@ -162,10 +161,10 @@
                             <x-forms.button wire:click="applyEditor" canGate="update" :canResource="$service"
                                 x-bind:disabled="{{ $canUpdate ? 'isBlank || isCurrent' : 'true' }}"
                                 :tooltip="$canUpdate ? 'Edit the compose to apply a change.' : null" isHighlighted>
-                                Apply compose
+                                {{ __('service.apply_compose') }}
                             </x-forms.button>
                             <span class="text-[12px] text-neutral-500 dark:text-fg-dim">
-                                Saved as your compose after a YAML check. Redeploy for it to take effect.
+                                {{ __('service.saved_as_your_compose_after_a') }}
                             </span>
                         </div>
                     </div>
@@ -173,7 +172,7 @@
             </x-application.settings-section>
 
             {{-- Revision history --}}
-            <x-application.settings-section title="History"
+            <x-application.settings-section :title="__('common.history')"
                 helper="Your compose before each of the last {{ \App\Models\ServiceTemplateRevision::KEEP }} template changes or restores. Restoring keeps the current compose in the history, so you can undo it.">
                 @forelse ($this->revisions as $revision)
                     <details wire:key="template-revision-{{ $revision->id }}" @class([
@@ -184,10 +183,10 @@
                             <span class="inline-flex min-w-0 items-center gap-2">
                                 <x-reicon name="chevron-down" class="size-3.5 shrink-0 -rotate-90 transition-transform group-open:rotate-0" />
                                 <span class="truncate" title="{{ $revision->created_at }}">
-                                    Before the change {{ $revision->created_at->diffForHumans() }}
+                                    {{ __('service.before_the_change_diff_for_humans', ['diff_for_humans' => $revision->created_at->diffForHumans()]) }}
                                 </span>
                             </span>
-                            <x-modal-confirmation title="Restore this compose?" buttonTitle="Restore"
+                            <x-modal-confirmation :title="__('service.restore_this_compose')" :buttonTitle="__('common.restore')"
                                 submitAction="restoreRevision({{ $revision->id }})" :actions="[
                                     'Your current compose is replaced with this version.',
                                 ]" warningMessage="You can undo this: the History section keeps your current compose." :confirmWithText="false" :confirmWithPassword="false" step2ButtonText="Restore"
@@ -197,7 +196,7 @@
                     </details>
                 @empty
                     <p class="text-[13px] text-neutral-500 dark:text-fg-dim">
-                        No template changes applied yet.
+                        {{ __('service.no_template_changes_applied_yet') }}
                     </p>
                 @endforelse
             </x-application.settings-section>

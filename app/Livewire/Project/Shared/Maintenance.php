@@ -45,7 +45,7 @@ class Maintenance extends Component
         try {
             $this->authorize('update', $this->resource);
             $this->isMaintenanceEnabled = ToggleResourceMaintenance::run($this->resource);
-            $this->dispatch('success', $this->isMaintenanceEnabled ? 'Maintenance mode enabled.' : 'Maintenance mode disabled.');
+            $this->dispatch('success', $this->isMaintenanceEnabled ? __('project.maintenance_mode_enabled') : __('project.maintenance_mode_disabled'));
         } catch (\Throwable $e) {
             $this->isMaintenanceEnabled = (bool) $this->resource->fresh()?->is_maintenance_enabled;
             handleError($e, $this);
@@ -58,7 +58,7 @@ class Maintenance extends Component
             $this->authorize('update', $this->resource);
             $this->validate(SaveResourceMaintenancePage::validationRules());
             SaveResourceMaintenancePage::run($this->resource, $this->maintenancePage);
-            $this->dispatch('success', 'Maintenance page saved.');
+            $this->dispatch('success', __('project.maintenance_page_saved'));
         } catch (\Throwable $e) {
             handleError($e, $this);
         }
@@ -70,7 +70,7 @@ class Maintenance extends Component
             $this->authorize('update', $this->resource);
             SaveResourceMaintenancePage::run($this->resource, null);
             $this->maintenancePage = null;
-            $this->dispatch('success', 'Default maintenance page restored.');
+            $this->dispatch('success', __('project.default_maintenance_page_restored'));
         } catch (\Throwable $e) {
             handleError($e, $this);
         }

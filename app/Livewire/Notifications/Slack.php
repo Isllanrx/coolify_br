@@ -153,7 +153,7 @@ class Slack extends Component
             $this->validate([
                 'slackWebhookUrl' => 'required',
             ], [
-                'slackWebhookUrl.required' => 'Slack Webhook URL is required.',
+                'slackWebhookUrl.required' => __('notification_settings.slack_webhook_url_is_required'),
             ]);
             $this->saveModel();
         } catch (\Throwable $e) {
@@ -176,7 +176,7 @@ class Slack extends Component
                 $this->validate([
                     'slackWebhookUrl' => 'required',
                 ], [
-                    'slackWebhookUrl.required' => 'Slack Webhook URL is required.',
+                    'slackWebhookUrl.required' => __('notification_settings.slack_webhook_url_is_required'),
                 ]);
                 $this->slackEnabled = true;
             }
@@ -221,7 +221,7 @@ class Slack extends Component
 
         $this->syncData(true);
         refreshSession();
-        $this->dispatch('success', 'Settings saved.');
+        $this->dispatch('success', __('common.settings_saved'));
     }
 
     public function sendTestNotification()

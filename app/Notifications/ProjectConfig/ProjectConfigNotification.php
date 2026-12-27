@@ -55,7 +55,7 @@ abstract class ProjectConfigNotification extends CustomEmailNotification
     public function toMail(): MailMessage
     {
         return (new MailMessage)
-            ->subject("Coolify: {$this->title()} - {$this->project} / {$this->environment}")
+            ->subject(__('notifications.coolify_title_project_environment', ['title' => $this->title(), 'project' => $this->project, 'environment' => $this->environment]))
             ->line($this->summary())
             ->action('Open the Configuration tab', $this->url);
     }
@@ -64,7 +64,7 @@ abstract class ProjectConfigNotification extends CustomEmailNotification
     {
         return new DiscordMessage(
             title: $this->title(),
-            description: $this->summary()."\n\n[Open in Coolify]({$this->url})",
+            description: __('notifications.summary_open_in_coolify_url', ['summary' => $this->summary(), 'url' => $this->url]),
             color: $this->isError() ? DiscordMessage::errorColor() : DiscordMessage::warningColor(),
             isCritical: $this->isError(),
         );
@@ -112,7 +112,7 @@ abstract class ProjectConfigNotification extends CustomEmailNotification
     {
         return new SlackMessage(
             title: $this->title(),
-            description: $this->summary()."\n\n*URL:* {$this->url}",
+            description: __('notifications.summary_url_url', ['summary' => $this->summary(), 'url' => $this->url]),
             color: $this->isError() ? SlackMessage::errorColor() : SlackMessage::warningColor(),
         );
     }

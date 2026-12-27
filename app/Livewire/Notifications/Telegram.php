@@ -271,8 +271,8 @@ class Telegram extends Component
                 'telegramToken' => 'required',
                 'telegramChatId' => 'required',
             ], [
-                'telegramToken.required' => 'Telegram Token is required.',
-                'telegramChatId.required' => 'Telegram Chat ID is required.',
+                'telegramToken.required' => __('notification_settings.telegram_token_is_required'),
+                'telegramChatId.required' => __('notification_settings.telegram_chat_id_is_required'),
             ]);
             $this->saveModel();
         } catch (\Throwable $e) {
@@ -296,8 +296,8 @@ class Telegram extends Component
                     'telegramToken' => 'required',
                     'telegramChatId' => 'required',
                 ], [
-                    'telegramToken.required' => 'Telegram Token is required.',
-                    'telegramChatId.required' => 'Telegram Chat ID is required.',
+                    'telegramToken.required' => __('notification_settings.telegram_token_is_required'),
+                    'telegramChatId.required' => __('notification_settings.telegram_chat_id_is_required'),
                 ]);
                 $this->telegramEnabled = true;
             }
@@ -318,7 +318,7 @@ class Telegram extends Component
 
         $this->syncData(true);
         refreshSession();
-        $this->dispatch('success', 'Settings saved.');
+        $this->dispatch('success', __('common.settings_saved'));
     }
 
     public function sendTestNotification()

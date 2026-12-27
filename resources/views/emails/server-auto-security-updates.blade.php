@@ -1,15 +1,13 @@
 <x-emails.layout>
 @if ($failed)
-The automatic security updates on your server {{ $name }} failed.
+{{ __('emails.the_automatic_security_updates_on_your', ['name' => $name]) }}
 @else
-The automatic security updates on your server {{ $name }} installed {{ count($packages) }} package updates.
+{{ __('emails.the_automatic_security_updates_on_your_server', ['name' => $name, 'packages' => count($packages)]) }}
 @endif
 
-## Summary
-
-- Run started: {{ $started_at }} (server time)
+{{ __('emails.summary_run_started_started_at_server', ['started_at' => $started_at]) }}
 @if ($reboot_required)
-- A reboot is required to apply the installed updates.
+{{ __('emails.a_reboot_is_required_to_apply') }}
 @endif
 
 @if ($packages !== [])
@@ -21,12 +19,12 @@ The automatic security updates on your server {{ $name }} installed {{ count($pa
 @endif
 
 @if ($error_lines !== [])
-## Errors
+{{ __('emails.errors') }}
 
 @foreach ($error_lines as $error)
 - {{ $error }}
 @endforeach
 @endif
 
-[Manage Server Patches]({{ $server_url }})
+{{ __('emails.server_url', ['server_url' => $server_url]) }}
 </x-emails.layout>

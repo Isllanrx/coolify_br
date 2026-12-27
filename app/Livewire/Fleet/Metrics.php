@@ -112,10 +112,10 @@ class Metrics extends Component
 
             $this->loadData();
             if ($result['enabled'] > 0) {
-                $this->dispatch('success', 'Metrics enabled on '.$result['enabled'].' '.str('server')->plural($result['enabled']).'. Sentinel is starting, data shows in about one minute.');
+                $this->dispatch('success', __('common.metrics_enabled_on_value_plural_sentinel', ['value' => $result['enabled'], 'plural' => str('server')->plural($result['enabled'])]));
             }
             if ($result['failed'] !== []) {
-                $this->dispatch('error', 'Could not enable metrics on '.implode(', ', $result['failed']).'. Check the server settings and try again.');
+                $this->dispatch('error', __('common.could_not_enable_metrics_on_value', ['value' => implode(', ', $result['failed'])]));
             }
         } catch (\Throwable $e) {
             handleError($e, $this);

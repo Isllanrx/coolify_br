@@ -61,7 +61,7 @@ class ValidateAndInstall extends Component
             ]);
             $this->dispatch(
                 'error',
-                'Cannot revalidate',
+                __('server.cannot_revalidate'),
                 $this->error
             );
 

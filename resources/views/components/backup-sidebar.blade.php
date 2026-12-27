@@ -27,15 +27,15 @@
     };
 
     $items = [
-        ['key' => 'general', 'label' => 'General', 'icon' => 'settings'],
-        ['key' => 'executions', 'label' => 'Executions', 'icon' => 'browser-terminal'],
-        ['key' => 'danger', 'label' => 'Danger Zone', 'icon' => 'danger'],
+        ['key' => 'general', 'label' => __('common.general'), 'icon' => 'settings'],
+        ['key' => 'executions', 'label' => __('common.executions'), 'icon' => 'browser-terminal'],
+        ['key' => 'danger', 'label' => __('common.danger_zone'), 'icon' => 'danger'],
     ];
     $backLabel = 'Back to backups';
     // The resource menu that the page renders one Back away in the main sidebar.
     $parentMenu = match ($context) {
-        'application' => 'Application',
-        default => 'Service',
+        'application' => __('common.application'),
+        default => __('common.service'),
     };
     $backParameters = match ($context) {
         'service' => collect($parameters)->except(['stack_service_uuid', 'backup_uuid'])->all(),
@@ -45,7 +45,7 @@
 
 <x-main-nav-menu :depth="1" :back-label="$parentMenu" :back-title="'Back to the '.strtolower($parentMenu).' menu'" name="Backup"
     data-settings-search-items="{{ json_encode(settingsSearchItems(['Backup' => collect($items)->map(fn (array $item): array => [...$item, 'route' => $routes[$item['key']]])], $parameters)) }}">
-    <nav aria-label="Backup settings"
+    <nav aria-label="{{ __('common.backup_settings') }}"
         class="grid grid-cols-1 gap-0.5">
         <a class="menu-item" data-page-only {{ wireNavigate() }} href="{{ route($routes['back'], $backParameters) }}">
             <x-reicon name="logout" class="menu-item-icon rotate-180" />

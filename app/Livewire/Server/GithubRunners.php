@@ -128,7 +128,7 @@ class GithubRunners extends Component
         $githubApp = $this->selectedApp;
         $this->authorize('update', $githubApp);
         if ($this->dockerMode === GithubRunnerDockerMode::Sysbox->value && ! InstallSysbox::isInstalled($this->server)) {
-            throw ValidationException::withMessages(['dockerMode' => 'Sysbox is not installed on this server. Install it, then save again.']);
+            throw ValidationException::withMessages(['dockerMode' => __('server.sysbox_is_not_installed_on_this')]);
         }
 
         try {
@@ -146,7 +146,7 @@ class GithubRunners extends Component
             ], $labels, fn (string $warning) => $this->dispatch('warning', $warning));
             unset($this->config);
             $this->syncData();
-            $this->dispatch('success', 'GitHub runner settings saved.');
+            $this->dispatch('success', __('server.github_runner_settings_saved'));
         } catch (\Throwable $e) {
             return handleError($e, $this);
         }

@@ -31,7 +31,7 @@ trait InteractsWithDnsProviders
         $this->authorize('update', $target->dnsResource());
         $this->dnsProviderProposals = LoadDnsProviderProposals::run($target);
         if ($this->dnsProviderProposals === []) {
-            $this->dispatch('error', 'No connected DNS provider can manage the configured domains.');
+            $this->dispatch('error', __('common.no_connected_dns_provider_can_manage'));
 
             return;
         }

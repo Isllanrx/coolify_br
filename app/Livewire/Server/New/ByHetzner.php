@@ -193,8 +193,8 @@ class ByHetzner extends Component
     protected function messages(): array
     {
         return [
-            'selected_token_id.required' => 'Please select a Hetzner token.',
-            'selected_token_id.exists' => 'Selected token not found.',
+            'selected_token_id.required' => __('server.please_select_a_hetzner_token'),
+            'selected_token_id.exists' => __('server.selected_token_not_found'),
         ];
     }
 
@@ -287,7 +287,7 @@ class ByHetzner extends Component
 
         if (! $token) {
             $this->loading_data = false;
-            $this->dispatch('error', 'Please select a valid Hetzner token.');
+            $this->dispatch('error', __('server.please_select_a_valid_hetzner_token'));
 
             return;
         }
@@ -459,26 +459,26 @@ class ByHetzner extends Component
         $summary = [];
 
         if (count($this->selectedHetznerSshKeyIds) > 0) {
-            $summary[] = count($this->selectedHetznerSshKeyIds).' extra SSH '.str('key')->plural(count($this->selectedHetznerSshKeyIds));
+            $summary[] = trans_choice('server.count_extra_ssh_key_count_extra', count($this->selectedHetznerSshKeyIds));
         }
 
         if (count($this->selectedHetznerFirewallIds) > 0) {
-            $summary[] = count($this->selectedHetznerFirewallIds).' '.str('firewall')->plural(count($this->selectedHetznerFirewallIds));
+            $summary[] = trans_choice('server.count_firewall_count_firewalls', count($this->selectedHetznerFirewallIds));
         }
 
         if (count($this->selectedHetznerNetworkIds) > 0) {
-            $summary[] = count($this->selectedHetznerNetworkIds).' private '.str('network')->plural(count($this->selectedHetznerNetworkIds));
+            $summary[] = trans_choice('server.count_private_network_count_private_networks', count($this->selectedHetznerNetworkIds));
         }
 
         if ($this->enable_backups) {
-            $summary[] = 'Backups on';
+            $summary[] = __('server.backups_on');
         }
 
         if (! $this->enable_ipv4 || ! $this->enable_ipv6) {
             $summary[] = collect([
                 $this->enable_ipv4 ? 'IPv4' : null,
                 $this->enable_ipv6 ? 'IPv6' : null,
-            ])->filter()->join(' + ') ?: 'No public IP';
+            ])->filter()->join(' + ') ?: __('common.no_public_ip');
         }
 
         if ($this->show_cloud_init_script || filled($this->cloud_init_script) || filled($this->selected_cloud_init_script_id)) {
@@ -550,14 +550,14 @@ class ByHetzner extends Component
 
         $selectedServerType = collect($this->serverTypes)->firstWhere('name', $this->selected_server_type);
         if ($selectedServerType && $this->isServerTypeOutOfStock($selectedServerType)) {
-            $this->addError('selected_server_type', 'This server type is out of stock in the selected location. Select a different server type or location.');
+            $this->addError('selected_server_type', __('server.this_server_type_is_out_of'));
 
             return null;
         }
 
         if (! $this->enable_ipv4 && ! $this->enable_ipv6) {
-            $this->addError('enable_ipv4', 'Enable at least one public IP protocol.');
-            $this->addError('enable_ipv6', 'Enable at least one public IP protocol.');
+            $this->addError('enable_ipv4', __('server.enable_at_least_one_public_ip'));
+            $this->addError('enable_ipv6', __('server.enable_at_least_one_public_ip'));
 
             return null;
         }
@@ -566,7 +566,7 @@ class ByHetzner extends Component
             $this->authorize('create', Server::class);
 
             if (Team::serverLimitReached()) {
-                return $this->dispatch('error', 'You have reached the server limit for your subscription.');
+                return $this->dispatch('error', __('common.you_have_reached_the_server_limit'));
             }
 
             $input = [
@@ -603,7 +603,7 @@ class ByHetzner extends Component
                 throw $e;
             }
 
-            return $this->dispatch('error', 'You have reached the server limit for your subscription.');
+            return $this->dispatch('error', __('common.you_have_reached_the_server_limit'));
         } catch (\Throwable $e) {
             return handleError($e, $this);
         }

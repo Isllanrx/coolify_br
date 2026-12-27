@@ -14,13 +14,13 @@
             :description="$serverUrl === null ? 'Ask a team admin to turn it on.' : null" icon-name="shield-alert">
             @if ($serverUrl !== null)
                 <x-slot:actions>
-                    <a class="button normal-case!" href="{{ $serverUrl }}" {{ wireNavigate() }}>Turn on</a>
+                    <a class="button normal-case!" href="{{ $serverUrl }}" {{ wireNavigate() }}>{{ __('common.turn_on') }}</a>
                 </x-slot:actions>
             @endif
         </x-empty>
     @elseif ($offState === 'application')
-        <x-empty title="Image scanning is off for this app."
-            description="Turn on Scan this app in the settings below." icon-name="shield-alert" />
+        <x-empty :title="__('image_scan.image_scanning_is_off_for_this')"
+            :description="__('image_scan.turn_on_scan_this_app_in')" icon-name="shield-alert" />
     @else
         @php
             $isScanning = $progress !== null;
@@ -30,7 +30,7 @@
         {{-- Main card (spec 15.7, 15.11): the status sentence and the one action first, then the why-list, the
              provenance, and the running image. One image renders open without a list frame; several images are a list,
              worst first, with the worst one open. --}}
-        <x-application.settings-section id="security-section" title="Image scan">
+        <x-application.settings-section id="security-section" :title="__('image_scan.image_scan')">
             @if (filled($card['badge'] ?? null))
                 <x-slot:badges>
                     <x-status-badge :type="$card['badgeType']" :label="$card['badge']" />
@@ -39,20 +39,20 @@
             <x-slot:actions>
                 @if ($checkedAt !== null)
                     <span class="{{ $muted }}" data-tooltip="{{ $checkedAt->toDayDateTimeString() }}">
-                        Checked {{ $checkedAt->diffForHumans() }}
+                        {{ __('image_scan.checked_diff_for_humans', ['diff_for_humans' => $checkedAt->diffForHumans()]) }}
                     </span>
                 @endif
                 @if ($canUpdate)
                     <x-forms.button :isHighlighted="$checkNeeded || ($card === null && ! $isApplication)" class="normal-case!" wire:click="scanNow" :disabled="$isScanning">
                         <x-reicon name="refresh" class="size-3.5" />
-                        Scan now
+                        {{ __('common.scan_now') }}
                     </x-forms.button>
                 @endif
             </x-slot:actions>
 
             <div class="flex flex-col gap-4">
                 @foreach ($errorMessages as $error)
-                    <x-callout type="danger" title="The last scan could not run">
+                    <x-callout type="danger" :title="__('image_scan.the_last_scan_could_not_run')">
                         {{ $error['message'] }}
                         <x-image-scan.error-log :detail="$error['detail']" />
                     </x-callout>
@@ -82,7 +82,7 @@
                     @endif
 
                     <ul class="flex flex-col divide-y divide-neutral-200 rounded-lg border border-neutral-200 dark:divide-white/[0.06] dark:border-white/[0.08]"
-                        aria-label="Images">
+                        aria-label="{{ __('common.images') }}">
                         @foreach ($card['rows'] as $row)
                             @php
                                 $bodyId = 'security-image-'.$row['key'].'-body';
@@ -114,7 +114,7 @@
                                             <span class="{{ $muted }}">{{ $row['status'] === 'ok' ? 'No action needed' : 'Not checked' }}</span>
                                         @endif
                                         @if ($row['mergedWith'] !== null)
-                                            <span class="{{ $muted }}">Updated with {{ $row['mergedWith'] }}</span>
+                                            <span class="{{ $muted }}">{{ __('image_scan.updated_with_row', ['row' => $row['mergedWith']]) }}</span>
                                         @elseif ($row['primary'] !== null)
                                             @include('livewire.image-scan.partials.security-action', ['action' => $row['primary'], 'primary' => $loop->first, 'withSentence' => false, 'keyPrefix' => $row['key']])
                                         @endif
@@ -125,7 +125,7 @@
                                     <p class="-mt-1 truncate px-3 pb-2 text-[11px] text-neutral-500 sm:pl-8.5 dark:text-fg-faint" title="{{ $versionNote['text'] }}">
                                         {{ $versionNote['text'] }}
                                         @if ($versionNote['link'] !== null)
-                                            <a href="{{ $versionNote['link'] }}" class="underline underline-offset-4 hover:text-neutral-950 dark:hover:text-fg" {{ wireNavigate() }}>Registry logins</a>
+                                            <a href="{{ $versionNote['link'] }}" class="underline underline-offset-4 hover:text-neutral-950 dark:hover:text-fg" {{ wireNavigate() }}>{{ __('common.registry_logins') }}</a>
                                         @endif
                                     </p>
                                 @endforeach
@@ -160,19 +160,19 @@
 
                 @if ($truncated)
                     <div class="border-b border-neutral-200 p-3 dark:border-white/[0.08]">
-                        <x-callout type="info" title="Too many results">Only part of the results is shown, with the problems that attackers are using first.</x-callout>
+                        <x-callout type="info" :title="__('image_scan.too_many_results')">{{ __('image_scan.only_part_of_the_results_is') }}</x-callout>
                     </div>
                 @endif
 
                 <x-table.toolbar class="border-b border-neutral-200 p-3 dark:border-white/[0.08]">
                     <x-slot:search>
-                        <x-table.search placeholder="Search by ID or package" loading-target="search"
+                        <x-table.search :placeholder="__('common.search_by_id_or_package')" loading-target="search"
                             wire:model.live.debounce.300ms="search" />
                     </x-slot:search>
 
                     @unless ($showIgnored)
                         <div class="inline-flex max-w-full flex-wrap items-center gap-0.5 rounded-lg bg-neutral-100 p-1 dark:bg-white/[0.04]"
-                            role="group" aria-label="Fix state">
+                            role="group" aria-label="{{ __('image_scan.fix_state') }}">
                             @foreach ($fixStates as $value => $label)
                                 <button type="button" wire:click="setFixState('{{ $value }}')"
                                     aria-pressed="{{ $fixState === $value ? 'true' : 'false' }}"
@@ -186,7 +186,7 @@
                     <x-image-scan.image-select :options="$imageOptions" :selected="$images" action="selectImage" />
 
                     <x-table.filter :active-count="count($severities)" reset-action="resetFilters">
-                        <span class="px-2 pb-1 pt-2 text-[10px] font-medium uppercase tracking-wider text-neutral-400 dark:text-fg-faint">Severity</span>
+                        <span class="px-2 pb-1 pt-2 text-[10px] font-medium uppercase tracking-wider text-neutral-400 dark:text-fg-faint">{{ __('common.severity') }}</span>
                         @foreach ($severityOptions as $option)
                             @php $selected = in_array($option, $severities, true); @endphp
                             <button type="button" class="listbox-option" role="option"
@@ -207,7 +207,7 @@
 
                     @unless ($showIgnored)
                         <div class="inline-flex items-center gap-0.5 rounded-lg bg-neutral-100 p-1 dark:bg-white/[0.04]"
-                            role="group" aria-label="Group results">
+                            role="group" aria-label="{{ __('image_scan.group_results') }}">
                             @foreach (['package' => 'By package', 'cve' => 'By CVE'] as $value => $label)
                                 <button type="button" wire:click="$set('view', '{{ $value }}')"
                                     aria-pressed="{{ $view === $value ? 'true' : 'false' }}"
@@ -219,9 +219,9 @@
 
                 @if ($showIgnored)
                     <div class="flex items-center justify-between gap-2 border-b border-neutral-200 px-4 py-2 dark:border-white/[0.08]">
-                        <span class="text-[12px] font-medium text-neutral-700 dark:text-fg">Ignored</span>
+                        <span class="text-[12px] font-medium text-neutral-700 dark:text-fg">{{ __('image_scan.ignored') }}</span>
                         <button type="button" class="text-[12px] font-medium text-coollabs hover:underline dark:text-brand-light"
-                            wire:click="$set('showIgnored', false)">Back to the results</button>
+                            wire:click="$set('showIgnored', false)">{{ __('image_scan.back_to_the_results') }}</button>
                     </div>
                 @endif
 
@@ -230,32 +230,32 @@
 
                     @if ($items->isEmpty())
                         @if (! $showIgnored && ! $hasFilters && $fixState === 'fixed')
-                            <x-empty size="sm" title="No finding has a fixed version.">
+                            <x-empty size="sm" :title="__('image_scan.no_finding_has_a_fixed_version')">
                                 @if ($stateCounts['no_fix'] > 0)
                                     <x-slot:actions>
                                         <button type="button" class="button normal-case!" wire:click="setFixState('no_fix')">
-                                            No fix yet ({{ number_format($stateCounts['no_fix']) }})
+                                            {{ __('image_scan.no_fix_yet_state_counts', ['state_counts' => number_format($stateCounts['no_fix'])]) }}
                                         </button>
                                     </x-slot:actions>
                                 @endif
                             </x-empty>
                         @elseif ($hasFilters)
-                            <x-empty size="sm" title="No matching findings"
-                                description="Try another search, or reset the filters." />
+                            <x-empty size="sm" :title="__('common.no_matching_findings')"
+                                :description="__('image_scan.try_another_search_or_reset_the')" />
                         @else
                             <x-empty size="sm" :title="$showIgnored ? 'No ignored findings.' : 'No findings in this group.'" />
                         @endif
                     @elseif (! $showIgnored && $view === 'package')
                         <div class="data-table">
                             <div @class(['data-table-header image-scan-packages-grid', 'has-image' => $showsImage])>
-                                <span>Package</span>
+                                <span>{{ __('common.package') }}</span>
                                 @if ($showsImage)
-                                    <span class="image-scan-secondary">Image</span>
+                                    <span class="image-scan-secondary">{{ __('common.image') }}</span>
                                 @endif
-                                <span class="image-scan-secondary">Version</span>
-                                <span class="image-scan-severity-cell">Severity</span>
-                                <span class="image-scan-secondary">Findings</span>
-                                <span class="sr-only">Actions</span>
+                                <span class="image-scan-secondary">{{ __('image_scan.version') }}</span>
+                                <span class="image-scan-severity-cell">{{ __('common.severity') }}</span>
+                                <span class="image-scan-secondary">{{ __('image_scan.findings') }}</span>
+                                <span class="sr-only">{{ __('common.actions') }}</span>
                             </div>
                             @foreach ($items as $group)
                                 <div wire:key="package-{{ $group['key'] }}" x-data="{ open: false }"
@@ -282,7 +282,7 @@
                                             <x-image-scan.severity-badge :severity="$group['severity']" />
                                             @if ($group['kev'])
                                                 <span data-tooltip="Attackers are using this, according to CISA.">
-                                                    <x-status-badge type="error" label="Known exploited" />
+                                                    <x-status-badge type="error" :label="__('image_scan.known_exploited')" />
                                                 </span>
                                             @endif
                                         </span>
@@ -314,14 +314,14 @@
                     @else
                         <div class="data-table">
                             <div @class(['data-table-header image-scan-findings-grid', 'has-image' => $showsImage])>
-                                <span>Finding</span>
-                                <span class="image-scan-secondary">Package</span>
+                                <span>{{ __('common.finding') }}</span>
+                                <span class="image-scan-secondary">{{ __('common.package') }}</span>
                                 @if ($showsImage)
-                                    <span class="image-scan-secondary">Image</span>
+                                    <span class="image-scan-secondary">{{ __('common.image') }}</span>
                                 @endif
-                                <span class="image-scan-secondary">Version</span>
-                                <span class="image-scan-severity-cell">Severity</span>
-                                <span class="sr-only">Actions</span>
+                                <span class="image-scan-secondary">{{ __('image_scan.version') }}</span>
+                                <span class="image-scan-severity-cell">{{ __('common.severity') }}</span>
+                                <span class="sr-only">{{ __('common.actions') }}</span>
                             </div>
                             @foreach ($items as $row)
                                 @include('livewire.image-scan.partials.finding-row', ['row' => $row, 'nested' => false])
@@ -332,8 +332,8 @@
 
                 @if ($groupedFindingCount !== null && $items->total() > 0)
                     <p class="border-t border-neutral-200 px-4 py-2.5 {{ $muted }} tabular-nums dark:border-white/[0.08]">
-                        {{ trans_choice('{1} 1 finding|[2,*] :count findings', $groupedFindingCount, ['count' => number_format($groupedFindingCount)]) }}
-                        in {{ trans_choice('{1} 1 package|[2,*] :count packages', $items->total(), ['count' => number_format($items->total())]) }}
+                        {{ trans_choice('image_scan.count_findings', $groupedFindingCount, ['count' => number_format($groupedFindingCount)]) }}
+                        in {{ trans_choice('image_scan.count_packages', $items->total(), ['count' => number_format($items->total())]) }}
                     </p>
                 @endif
 
@@ -348,7 +348,7 @@
                 @if ($ignoredCount > 0 && ! $showIgnored)
                     <div class="border-t border-neutral-200 px-4 py-2.5 dark:border-white/[0.08]">
                         <button type="button" class="text-[12px] font-medium text-coollabs hover:underline dark:text-brand-light"
-                            wire:click="$set('showIgnored', true)">{{ number_format($ignoredCount) }} ignored</button>
+                            wire:click="$set('showIgnored', true)">{{ __('image_scan.ignored_count_ignored', ['ignored_count' => number_format($ignoredCount)]) }}</button>
                     </div>
                 @endif
             </x-application.settings-section>

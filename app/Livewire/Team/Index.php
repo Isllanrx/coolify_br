@@ -95,7 +95,7 @@ class Index extends Component
             $this->reset('avatar');
             refreshSession();
             $this->dispatch('team-avatar-updated');
-            $this->dispatch('success', 'Team avatar updated.');
+            $this->dispatch('success', __('team.team_avatar_updated'));
 
             return true;
         } catch (\Throwable $e) {
@@ -112,7 +112,7 @@ class Index extends Component
             $avatarStorage->deleteTeam($this->team);
             refreshSession();
             $this->dispatch('team-avatar-updated');
-            $this->dispatch('success', 'Team avatar removed.');
+            $this->dispatch('success', __('team.team_avatar_removed'));
         } catch (\Throwable $e) {
             handleError($e, $this);
         }
@@ -144,7 +144,7 @@ class Index extends Component
             }
             $this->syncData();
             $this->dispatch('team-updated');
-            $this->dispatch('success', 'Team updated.');
+            $this->dispatch('success', __('team.team_updated'));
         } catch (\Throwable $e) {
             return handleError($e, $this);
         }

@@ -88,7 +88,7 @@ class StatusChanged extends CustomEmailNotification implements ThrottledNotifica
     public function toMail(): MailMessage
     {
         $mail = new MailMessage;
-        $mail->subject("Coolify: {$this->resource_name} has stopped");
+        $mail->subject(__('notifications.coolify_resource_name_has_stopped', ['resource_name' => $this->resource_name]));
         $mail->view('emails.application-status-changes', [
             'name' => $this->resource_name,
             'fqdn' => $this->fqdn,
@@ -101,8 +101,8 @@ class StatusChanged extends CustomEmailNotification implements ThrottledNotifica
     public function toDiscord(): DiscordMessage
     {
         return new DiscordMessage(
-            title: ':cross_mark: Resource stopped',
-            description: "{$this->resource_name} has stopped.\n\n[Open Resource in Coolify]({$this->resource_url})",
+            title: __('notifications.cross_mark_resource_stopped'),
+            description: __('notifications.resource_name_has_stopped_open_resource', ['resource_name' => $this->resource_name, 'resource_url' => $this->resource_url]),
             color: DiscordMessage::errorColor(),
             isCritical: true,
         );
@@ -124,9 +124,9 @@ class StatusChanged extends CustomEmailNotification implements ThrottledNotifica
     public function toPushover(): PushoverMessage
     {
         return new PushoverMessage(
-            title: 'Resource stopped',
+            title: __('notifications.resource_stopped'),
             level: 'error',
-            message: "{$this->resource_name} has stopped.",
+            message: __('notifications.resource_name_has_stopped', ['resource_name' => $this->resource_name]),
             buttons: [
                 [
                     'text' => 'Open Resource in Coolify',
@@ -141,7 +141,7 @@ class StatusChanged extends CustomEmailNotification implements ThrottledNotifica
         $message = $this->resource_name.' has been stopped.';
 
         return new NtfyMessage(
-            title: 'Application stopped',
+            title: __('notifications.application_stopped'),
             message: $message,
             buttons: [
                 [
@@ -158,7 +158,7 @@ class StatusChanged extends CustomEmailNotification implements ThrottledNotifica
         $message = $this->resource_name.' has been stopped.';
 
         return new GotifyMessage(
-            title: 'Application stopped',
+            title: __('notifications.application_stopped'),
             message: $message,
             buttons: [
                 [
@@ -174,11 +174,11 @@ class StatusChanged extends CustomEmailNotification implements ThrottledNotifica
     {
         $description = "{$this->resource_name} has stopped";
         $description .= "\n\n*Project:* {$this->project_name}";
-        $description .= "\n*Environment:* {$this->environment_name}";
+        $description .= "\n*".__('notifications.environment').'* '.$this->environment_name;
         $description .= "\n*Resource URL:* {$this->resource_url}";
 
         return new SlackMessage(
-            title: 'Resource stopped',
+            title: __('notifications.resource_stopped'),
             description: $description,
             color: SlackMessage::errorColor()
         );

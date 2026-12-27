@@ -109,7 +109,7 @@ trait HasDatabaseStatusInfo
             $this->database->enable_ssl = $this->enableSsl;
             $this->applyExtraSslAttributes();
             $this->database->save();
-            $this->dispatch('success', 'SSL configuration updated.');
+            $this->dispatch('success', __('common.ssl_configuration_updated'));
         } catch (Exception $e) {
             handleError($e, $this);
         }
@@ -133,7 +133,7 @@ trait HasDatabaseStatusInfo
             }
 
             $this->refresh();
-            $this->dispatch('success', 'SSL certificates regenerated. Restart database to apply changes.');
+            $this->dispatch('success', __('common.ssl_certificates_regenerated_restart_database_to'));
         } catch (Exception $e) {
             handleError($e, $this);
         }

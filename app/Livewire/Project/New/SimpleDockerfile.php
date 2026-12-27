@@ -38,7 +38,7 @@ CMD ["nginx", "-g", "daemon off;"]
         $destination_uuid = $this->query['destination'] ?? null;
         $destination = find_resource_destination_for_current_team($destination_uuid);
         if (! $destination) {
-            throw new \Exception('Destination not found.');
+            throw new \Exception(__('common.destination_not_found'));
         }
 
         $project = Project::ownedByCurrentTeam()->where('uuid', $this->parameters['project_uuid'])->firstOrFail();

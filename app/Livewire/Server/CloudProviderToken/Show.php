@@ -59,7 +59,7 @@ class Show extends Component
     {
         $ownedToken = CloudProviderToken::where('team_id', $this->server->team_id)->find(filter_var($tokenId, FILTER_VALIDATE_INT, FILTER_NULL_ON_FAILURE));
         if (is_null($ownedToken)) {
-            $this->dispatch('error', 'You are not allowed to use this token.');
+            $this->dispatch('error', __('server.you_are_not_allowed_to_use_this'));
 
             return;
         }
@@ -73,7 +73,7 @@ class Show extends Component
                 return;
             }
 
-            $this->dispatch('success', "{$this->providerName} token updated successfully.");
+            $this->dispatch('success', __('server.provider_token_updated_successfully', ['provider' => $this->providerName]));
             $this->dispatch('refreshServerShow');
         } catch (\Exception $e) {
             $this->server->refresh();

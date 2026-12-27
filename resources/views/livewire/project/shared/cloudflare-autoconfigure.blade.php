@@ -6,9 +6,9 @@
 
 <div x-data="{ dnsEntriesOpen: false }" class="relative" @click.outside="dnsEntriesOpen = false">
     <button type="button" class="button" @click="dnsEntriesOpen = !dnsEntriesOpen" aria-haspopup="menu"
-        x-bind:aria-expanded="dnsEntriesOpen" title="DNS checks and records for this server">
+        x-bind:aria-expanded="dnsEntriesOpen" title="{{ __('project.dns_checks_and_records_for_this') }}">
         <x-reicon name="globe" class="size-3.5" />
-        DNS
+        {{ __('common.dns') }}
         <span class="inline-flex transition-transform" :class="dnsEntriesOpen && 'rotate-180'">
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                 stroke="currentColor" class="size-3.5 shrink-0 opacity-60">
@@ -24,20 +24,20 @@
                 wire:click="checkAllDns" wire:loading.attr="disabled" wire:target="checkAllDns,checkDomainDns"
                 @click="dnsEntriesOpen = false">
                 <x-reicon name="refresh" class="size-3.5 shrink-0 opacity-70" />
-                Check all DNS
+                {{ __('common.check_all_dns') }}
             </button>
         @endif
         @if ($domainConnectAvailable)
             <button type="button" class="listbox-option justify-start! gap-2.5!" role="menuitem"
                 wire:click="openCloudflareAutoconfigureModal" @click="dnsEntriesOpen = false">
                 <x-reicon name="globe" class="size-3.5 shrink-0 opacity-70" />
-                Cloudflare
+                {{ __('project.cloudflare') }}
             </button>
         @endif
         <button type="button" class="listbox-option justify-start! gap-2.5!" role="menuitem"
             wire:click="openManualDnsRecords" @click="dnsEntriesOpen = false">
             <x-reicon name="documentation" class="size-3.5 shrink-0 opacity-70" />
-            Manual records
+            {{ __('project.manual_records') }}
         </button>
     </div>
 </div>
@@ -65,9 +65,9 @@
                         class="application-settings-form application-settings-section relative flex w-full max-w-lg flex-col overflow-hidden"
                         style="box-shadow: 0 0 0 1px var(--coollabs-hairline), var(--shadow-modal)">
                         <header class="flex-nowrap!">
-                            <h3 id="{{ $this->getId() }}-configure-dns-on-cloudflare-title" class="min-w-0 flex-1 truncate">Configure DNS on Cloudflare</h3>
+                            <h3 id="{{ $this->getId() }}-configure-dns-on-cloudflare-title" class="min-w-0 flex-1 truncate">{{ __('project.configure_dns_on_cloudflare') }}</h3>
                             <button type="button" wire:click="closeCloudflareAutoconfigureModal"
-                                class="icon-button shrink-0" aria-label="Close">
+                                class="icon-button shrink-0" aria-label="{{ __('common.close') }}">
                                 <x-reicon name="x" class="size-4" />
                             </button>
                         </header>
@@ -76,12 +76,11 @@
                                 $cloudflareHosts = $this->allDomainHostnames();
                             @endphp
                             <p class="text-sm leading-6 text-neutral-600 dark:text-fg-dim">
-                                Opens Cloudflare Domain Connect for every domain on this resource, with A records
-                                prefilled to this server’s IP. Authorize each change in Cloudflare.
+                                {{ __('project.opens_cloudflare_domain_connect_for_every') }}
                             </p>
 
                             <div>
-                                <p class="mb-1.5 text-sm font-medium text-black dark:text-white">Domains</p>
+                                <p class="mb-1.5 text-sm font-medium text-black dark:text-white">{{ __('common.domains') }}</p>
                                 <ul
                                     class="max-h-40 space-y-1 overflow-y-auto rounded-md border border-neutral-200 bg-neutral-50 px-3 py-2 font-mono text-[13px] text-black dark:border-coolgray-300 dark:bg-coolgray-100 dark:text-fg">
                                     @foreach ($cloudflareHosts as $host)
@@ -90,17 +89,17 @@
                                 </ul>
                             </div>
 
-                            <x-forms.input label="Server IP (A record target)"
-                                value="{{ $this->publicServerIpForDomainConnect() ?: 'Unavailable' }}" readonly
-                                helper="This IP is taken from the destination server." />
+                            <x-forms.input :label="__('project.server_ip_a_record_target')"
+                                value="{{ $this->publicServerIpForDomainConnect() ?: __('common.unavailable') }}" readonly
+                                :helper="__('project.this_ip_is_taken_from_the')" />
 
                             <div class="flex flex-wrap items-center justify-end gap-2 pt-2">
                                 <x-forms.button type="button" wire:click="closeCloudflareAutoconfigureModal">
-                                    Cancel
+                                    {{ __('common.cancel') }}
                                 </x-forms.button>
                                 <x-forms.button type="button" wire:click="applyCloudflareAutoconfigure"
                                     isHighlighted>
-                                    Open Cloudflare
+                                    {{ __('project.open_cloudflare') }}
                                     <x-external-link class="size-3 opacity-70" />
                                 </x-forms.button>
                             </div>
@@ -158,30 +157,28 @@
                     class="application-settings-form application-settings-section relative flex w-full max-w-2xl flex-col overflow-hidden"
                     style="box-shadow: 0 0 0 1px var(--coollabs-hairline), var(--shadow-modal)">
                     <header class="flex-nowrap!">
-                        <h3 id="{{ $this->getId() }}-dns-entries-title" class="min-w-0 flex-1 truncate">DNS entries</h3>
+                        <h3 id="{{ $this->getId() }}-dns-entries-title" class="min-w-0 flex-1 truncate">{{ __('project.dns_entries') }}</h3>
                         <button type="button" @click="closeDnsRecords()"
-                            class="icon-button shrink-0" aria-label="Close">
+                            class="icon-button shrink-0" aria-label="{{ __('common.close') }}">
                             <x-reicon name="x" class="size-4" />
                         </button>
                     </header>
                     <div class="application-settings-section-body flex flex-col gap-4">
                         <p class="text-sm leading-6 text-neutral-600 dark:text-fg-dim">
-                            Hosts that still need DNS at your provider (working domains are omitted). Create matching
-                            Type / Name / Value records so traffic reaches this server.
+                            {{ __('project.hosts_that_still_need_dns_at') }}
                         </p>
 
                         @if (blank($serverIp) && count($dnsHints) === 0)
-                            <x-callout type="warning" title="No server IP">
-                                Could not determine a public IP for this destination. Set the server IP (or instance public IPv4 for localhost) first.
+                            <x-callout type="warning" :title="__('project.no_server_ip')">
+                                {{ __('project.could_not_determine_a_public_ip') }}
                             </x-callout>
                         @elseif (count($dnsHints) === 0)
-                            <x-callout type="info" title="Nothing to configure">
-                                No pending DNS entries. All listed domains already resolve correctly, or no domains are configured yet.
-                                Use Recheck after changing DNS.
+                            <x-callout type="info" :title="__('project.nothing_to_configure')">
+                                {{ __('project.no_pending_dns_entries_all_listed') }}
                             </x-callout>
                         @else
                             @if (collect($dnsProviderProposals)->isNotEmpty() && collect($dnsHints)->contains(fn (array $record): bool => ! \App\Support\DnsRecordHints::isPublicAddress($record['value'])))
-                                <x-callout type="warning" title="No public IP">
+                                <x-callout type="warning" :title="__('common.no_public_ip')">
                                     {{ \App\Support\DnsRecordHints::NO_PUBLIC_ADDRESS_MESSAGE }}
                                 </x-callout>
                             @endif
@@ -190,10 +187,10 @@
                                     <thead
                                         class="bg-neutral-50 text-[12px] uppercase tracking-wide text-neutral-500 dark:bg-coolgray-100 dark:text-fg-dim">
                                         <tr>
-                                            <th class="px-3 py-2 font-medium">Type</th>
-                                            <th class="px-3 py-2 font-medium">Name</th>
-                                            <th class="px-3 py-2 font-medium">Value</th>
-                                            <th class="px-3 py-2 font-medium"><span class="sr-only">Action</span></th>
+                                            <th class="px-3 py-2 font-medium">{{ __('common.type') }}</th>
+                                            <th class="px-3 py-2 font-medium">{{ __('common.name') }}</th>
+                                            <th class="px-3 py-2 font-medium">{{ __('project.value') }}</th>
+                                            <th class="px-3 py-2 font-medium"><span class="sr-only">{{ __('common.action') }}</span></th>
                                         </tr>
                                     </thead>
                                     <tbody class="divide-y divide-neutral-200 dark:divide-coolgray-300">
@@ -203,14 +200,14 @@
                                                 <td class="px-3 py-2.5">
                                                     @include('livewire.project.shared.partials.dns-copy-cell', [
                                                         'text' => $record['name'],
-                                                        'label' => 'Copy name',
+                                                        'label' => __('project.copy_name'),
                                                         'break' => true,
                                                     ])
                                                 </td>
                                                 <td class="px-3 py-2.5">
                                                     @include('livewire.project.shared.partials.dns-copy-cell', [
                                                         'text' => $record['value'],
-                                                        'label' => 'Copy value',
+                                                        'label' => __('project.copy_value'),
                                                         'break' => true,
                                                     ])
                                                 </td>
@@ -221,7 +218,7 @@
                                                             wire:click="createManagedDnsRecord({{ \Illuminate\Support\Js::from($record['name']) }}, {{ $provider['zone_id'] }}, {{ \Illuminate\Support\Js::from($record['value']) }})"
                                                             wire:target="createManagedDnsRecord"
                                                             canGate="update" :canResource="$dnsAuthResource">
-                                                            Add with {{ $provider['credential'] }}
+                                                            {{ __('project.add_with') }} {{ $provider['credential'] }}
                                                         </x-forms.button>
                                                     @endforeach
                                                 </td>
@@ -234,14 +231,12 @@
                             @if (filled($dnsCopyText))
                                 <div class="flex flex-wrap items-center justify-between gap-2">
                                     <p class="text-[12px] text-neutral-500 dark:text-fg-dim">
-                                        {{ count($dnsHints) }}
-                                        {{ count($dnsHints) === 1 ? 'entry' : 'entries' }}
-                                        · BIND zone format
+                                        {{ count($dnsHints) === 1 ? __('project.count_entry_bind_zone_format', ['count' => count($dnsHints)]) : __('project.count_entries_bind_zone_format', ['count' => count($dnsHints)]) }}
                                     </p>
                                     <button type="button" class="button shrink-0"
-                                        title="Copy as BIND-compatible zone file" x-data="copyButton"
+                                        title="{{ __('project.copy_as_bind_compatible_zone_file') }}" x-data="copyButton"
                                         @click.prevent="copy(@js($dnsCopyText))">
-                                        <span x-text="copied ? 'Copied' : 'Copy all'"></span>
+                                        <span x-text="copied ? @js(__('common.copied')) : @js(__('project.copy_all'))"></span>
                                     </button>
                                 </div>
                             @endif
@@ -250,12 +245,12 @@
                         <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
                             <x-forms.button type="button" @click="recheckDns()"
                                 wire:target="recheckDnsRecordsInModal,checkAllDns,checkDomainDns"
-                                title="Recheck DNS">
+                                :title="__('project.recheck_dns')">
                                 <x-reicon name="refresh" class="size-3.5" />
-                                Recheck
+                                {{ __('project.recheck') }}
                             </x-forms.button>
                             <x-forms.button type="button" @click="closeDnsRecords()" isHighlighted>
-                                Done
+                                {{ __('common.done') }}
                             </x-forms.button>
                         </div>
                     </div>

@@ -4,7 +4,7 @@
     x-data="{ get starred() { return $store.starredMenu.isStarred(@js($menu), @js($page)); } }"
     @click.prevent.stop="$store.starredMenu.toggle(@js($menu), @js($page))"
     :aria-pressed="starred ? 'true' : 'false'" :title="starred ? 'Remove from Starred' : 'Add to Starred'"
-    aria-pressed="false" title="Add to Starred" aria-label="Star {{ $label }}">
+    aria-pressed="false" title="{{ __('common.add_to_starred') }}" aria-label="Star {{ $label }}">
     <x-reicon name="star" x-show="!starred" />
     <x-reicon name="star-filled" x-cloak x-show="starred" />
 </button>

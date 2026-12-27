@@ -33,7 +33,7 @@ class Destinations extends Component
     {
         $this->authorize('update', $this->server);
         if (Validator::make(['network' => $name], ['network' => CreateDockerDestination::NETWORK_RULES])->fails()) {
-            $this->dispatch('error', 'Invalid network name.');
+            $this->dispatch('error', __('server.invalid_network_name'));
 
             return;
         }
@@ -53,17 +53,17 @@ class Destinations extends Component
         }
         // A scan logs in over SSH outside the validation limit, so only on a validated server.
         if (! $this->server->isFunctional()) {
-            $this->dispatch('error', 'The server is not validated or not reachable. Validate it first.');
+            $this->dispatch('error', __('common.the_server_is_not_validated_or'));
 
             return;
         }
         $this->networks = ScanServerNetworks::run($this->server);
         if ($this->networks->count() === 0) {
-            $this->dispatch('success', 'No new destinations found on this server.');
+            $this->dispatch('success', __('server.no_new_destinations_found_on_this'));
 
             return;
         }
-        $this->dispatch('success', 'Scan done.');
+        $this->dispatch('success', __('server.scan_done'));
     }
 
     public function render()

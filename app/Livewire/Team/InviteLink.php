@@ -66,18 +66,18 @@ class InviteLink extends Component
                 return handleError(livewire: $this, customErrorMessage: $error);
             }
             if ($sendEmail) {
-                $this->dispatch('success', 'Invitation sent via email.');
+                $this->dispatch('success', __('team.invitation_sent_via_email'));
                 $this->dispatch('refreshInvitations');
 
                 return;
             } else {
-                $this->dispatch('success', 'Invitation link generated.');
+                $this->dispatch('success', __('team.invitation_link_generated'));
                 $this->dispatch('refreshInvitations');
             }
         } catch (\Throwable $e) {
             $error_message = $e->getMessage();
             if ($e->getCode() === '23505') {
-                $error_message = 'Invitation already sent.';
+                $error_message = __('team.invitation_already_sent');
             }
 
             return handleError(error: $e, livewire: $this, customErrorMessage: $error_message);

@@ -1,10 +1,10 @@
 <div class="flex flex-col gap-6" x-init="$wire.loadImages">
-    <x-application.settings-section title="Rollback images"
-        helper="Keep previously built Docker images available for fast rollbacks. Rollback uses an existing image without rebuilding the application. Images in the Docker registry are pulled to the server first." flush>
+    <x-application.settings-section :title="__('application.rollback_images')"
+        :helper="__('application.keep_previously_built_docker_images_available')" flush>
         <x-slot:actions>
             @can('view', $application)
                 <x-forms.button wire:click="loadImages(true)">
-                    Reload images
+                    {{ __('application.reload_images') }}
                 </x-forms.button>
             @endcan
         </x-slot:actions>
@@ -13,16 +13,15 @@
             class="flex flex-col gap-4 border-b border-neutral-200 px-4 py-3.5 dark:border-white/[0.07]">
             <x-unsaved-bar action="saveSettings" />
             @if ($serverRetentionDisabled)
-                <x-callout type="warning" title="Disabled by the server">
-                    Image retention is disabled at the server level. This setting has no effect until a server
-                    administrator enables it.
+                <x-callout type="warning" :title="__('application.disabled_by_the_server')">
+                    {{ __('application.image_retention_is_disabled_at_the') }}
                 </x-callout>
             @endif
 
             <div class="max-w-sm">
                 <x-forms.input id="dockerImagesToKeep" type="number" min="0" max="100"
-                    label="Images to keep"
-                    helper="Set to 0 to keep only the running image. Pull request images are always removed during cleanup."
+                    :label="__('application.images_to_keep')"
+                    :helper="__('application.set_to_0_to_keep_only')"
                     canGate="update" :canResource="$application" :disabled="$serverRetentionDisabled" />
             </div>
         </form>
@@ -60,37 +59,37 @@
                             @endif
                         </div>
                         <p class="mt-1 text-xs text-neutral-500 dark:text-fg-dim">
-                            {{ $isRegistryImage ? 'Deployed' : 'Built' }} {{ $createdAt->diffForHumans() }}
+                            {{ $isRegistryImage ? __('application.deployed') : __('application.built') }} {{ $createdAt->diffForHumans() }}
                             <span class="mx-1 text-neutral-300 dark:text-fg-faint">·</span>
                             {{ $date }}
                         </p>
                     </div>
                     @can('deploy', $application)
                         @if ($isCurrent)
-                            <x-forms.button disabled tooltip="This image is currently running.">
-                                Rollback
+                            <x-forms.button disabled :tooltip="__('application.this_image_is_currently_running')">
+                                {{ __('common.rollback') }}
                             </x-forms.button>
                         @elseif (!$isRollbackable)
                             <x-forms.button disabled
-                                tooltip="Only commit and pull-request image tags support rollback.">
-                                Rollback
+                                :tooltip="__('application.only_commit_and_pull_request_image')">
+                                {{ __('common.rollback') }}
                             </x-forms.button>
                         @else
                             <x-forms.button wire:click="rollbackImage('{{ $tag }}')">
-                                Roll back to this image
+                                {{ __('application.roll_back_to_this_image') }}
                             </x-forms.button>
                         @endif
                     @endcan
                 </div>
             @empty
-                <x-empty title="No rollback images"
-                    description="No previous application images are stored on this server or in the Docker registry."
+                <x-empty :title="__('application.no_rollback_images')"
+                    :description="__('application.no_previous_application_images_are_stored')"
                     icon-name="layers" />
             @endforelse
         </div>
 
         <div class="w-full" wire:target="loadImages" wire:loading>
-            <x-skeleton.list :rows="3" label="Loading available images" />
+            <x-skeleton.list :rows="3" :label="__('application.loading_available_images')" />
         </div>
     </x-application.settings-section>
 </div>

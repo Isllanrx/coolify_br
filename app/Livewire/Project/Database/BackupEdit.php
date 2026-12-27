@@ -219,7 +219,7 @@ class BackupEdit extends Component
         $this->authorize('delete', $database);
 
         if (! verifyPasswordConfirmation($password, $this)) {
-            return 'The provided password is incorrect.';
+            return __('common.the_provided_password_is_incorrect');
         }
 
         try {
@@ -262,7 +262,7 @@ class BackupEdit extends Component
                 ]);
             }
         } catch (Exception $e) {
-            $this->dispatch('error', 'Failed to delete backup: '.$e->getMessage());
+            $this->dispatch('error', __('common.failed_to_delete_backup_error', ['error' => $e->getMessage()]));
 
             return handleError($e, $this);
         }
@@ -274,7 +274,7 @@ class BackupEdit extends Component
             $this->authorize('manageBackups', $this->backup->database);
 
             $this->auditBackupScheduleUpdated($this->syncData(true));
-            $this->dispatch('success', 'Backup updated successfully.');
+            $this->dispatch('success', __('database.backup_updated_successfully'));
         } catch (\Throwable $e) {
             $this->dispatch('error', $e->getMessage());
         }
@@ -297,7 +297,7 @@ class BackupEdit extends Component
     public function toggleS3(): void
     {
         if (! $this->saveS3 && $this->selectedAvailableS3StorageIds()->isEmpty()) {
-            $this->dispatch('error', 'Select a usable S3 storage before enabling S3 backups.');
+            $this->dispatch('error', __('common.select_a_usable_s3_storage_before'));
 
             return;
         }
@@ -364,7 +364,7 @@ class BackupEdit extends Component
             $this->authorize('manageBackups', $this->backup->database);
 
             $this->auditBackupScheduleUpdated($this->syncData(true));
-            $this->dispatch('success', 'Backup updated successfully.');
+            $this->dispatch('success', __('database.backup_updated_successfully'));
         } catch (\Throwable $e) {
             $this->dispatch('error', $e->getMessage());
         }
@@ -375,7 +375,7 @@ class BackupEdit extends Component
         return view('livewire.project.database.backup-edit', [
             'checkboxes' => [
                 ['id' => 'delete_associated_backups_locally', 'label' => __('database.delete_backups_locally')],
-                ['id' => 'delete_associated_backups_s3', 'label' => 'All backups will be permanently deleted (associated with this backup job) from every S3 storage of this schedule.'],
+                ['id' => 'delete_associated_backups_s3', 'label' => __('database.all_backups_will_be_permanently_deleted')],
                 // ['id' => 'delete_associated_backups_sftp', 'label' => 'All backups associated with this backup job from this database will be permanently deleted from the selected SFTP Storage.']
             ],
         ]);

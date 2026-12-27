@@ -169,7 +169,7 @@ class FileBrowser extends Component
         try {
             $this->service()->makeDirectory($this->childPath($name));
             $this->loadEntries();
-            $this->dispatch('success', 'Folder created.');
+            $this->dispatch('success', __('project.folder_created'));
         } catch (\Throwable $e) {
             handleError($e, $this);
         }
@@ -181,7 +181,7 @@ class FileBrowser extends Component
         try {
             $this->service()->createFile($this->childPath($name));
             $this->loadEntries();
-            $this->dispatch('success', 'File created.');
+            $this->dispatch('success', __('project.file_created'));
         } catch (\Throwable $e) {
             handleError($e, $this);
         }
@@ -193,7 +193,7 @@ class FileBrowser extends Component
         try {
             $this->service()->chmod($this->childPath($name), $mode);
             $this->loadEntries();
-            $this->dispatch('success', 'Permissions updated.');
+            $this->dispatch('success', __('project.permissions_updated'));
         } catch (\Throwable $e) {
             handleError($e, $this);
         }
@@ -205,7 +205,7 @@ class FileBrowser extends Component
         try {
             $this->service()->rename($this->childPath($from), $this->childPath($newName));
             $this->loadEntries();
-            $this->dispatch('success', 'Renamed.');
+            $this->dispatch('success', __('project.renamed'));
         } catch (\Throwable $e) {
             handleError($e, $this);
         }
@@ -217,7 +217,7 @@ class FileBrowser extends Component
         try {
             $this->service()->delete($this->childPath($name));
             $this->loadEntries();
-            $this->dispatch('success', 'Deleted.');
+            $this->dispatch('success', __('project.deleted'));
         } catch (\Throwable $e) {
             handleError($e, $this);
         }
@@ -240,7 +240,7 @@ class FileBrowser extends Component
             // behind wire:ignore, so a dispatched event is how it receives them.
             $this->dispatch('load-file-editor', content: $this->editorContent, language: $this->editorLanguage);
         } catch (\RuntimeException $e) {
-            $this->dispatch('error', "Can't edit this file - it's binary or larger than 5 MB. Download it instead.");
+            $this->dispatch('error', __('project.cant_edit_this_file_its_binary'));
         } catch (\Throwable $e) {
             handleError($e, $this);
         }
@@ -258,7 +258,7 @@ class FileBrowser extends Component
             $this->editorOpen = false;
             $this->editorContent = '';
             $this->loadEntries();
-            $this->dispatch('success', 'Saved.');
+            $this->dispatch('success', __('common.saved'));
         } catch (\Throwable $e) {
             handleError($e, $this);
         }
@@ -290,7 +290,7 @@ class FileBrowser extends Component
             $this->service()->upload($localTmp, $this->childPath($filename));
             $this->upload = null;
             $this->loadEntries();
-            $this->dispatch('success', 'Uploaded.');
+            $this->dispatch('success', __('project.uploaded'));
         } catch (\Throwable $e) {
             handleError($e, $this);
         }
@@ -380,7 +380,7 @@ class FileBrowser extends Component
         $this->containerRunning = (bool) $this->resource->isRunning();
         $this->availableContainers = $this->containerRunning ? $this->resolveContainers() : [];
         if (! $this->containerRunning || is_null($this->container) || ! in_array($this->container, $this->availableContainers, true)) {
-            throw new \RuntimeException('Container is not running.');
+            throw new \RuntimeException(__('project.container_is_not_running_2'));
         }
     }
 
@@ -425,7 +425,7 @@ class FileBrowser extends Component
         if (! $this->useHelper || ! collect($this->entries)->contains(fn (array $entry) => $entry['name'] === $name && $entry['type'] === 'symlink')) {
             return false;
         }
-        $this->dispatch('error', 'Symlinks cannot be opened in a container without a shell. Open the target path instead.');
+        $this->dispatch('error', __('project.symlinks_cannot_be_opened_in_a'));
 
         return true;
     }

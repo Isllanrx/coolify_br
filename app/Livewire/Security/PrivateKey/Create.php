@@ -61,7 +61,7 @@ class Create extends Component
                 $this->reset('name', 'value', 'description', 'publicKey');
                 $this->dispatch('close-modal');
                 $this->dispatch('privateKeyCreated', keyId: $privateKey->id);
-                $this->dispatch('success', 'Private key created successfully.');
+                $this->dispatch('success', __('common.private_key_created_successfully'));
 
                 return;
             }

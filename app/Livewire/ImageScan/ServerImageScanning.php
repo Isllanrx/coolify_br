@@ -112,7 +112,7 @@ class ServerImageScanning extends Component
         try {
             SetServerImageScanning::run($this->server, true);
             $this->auditImageScanning('image_scanning_enabled');
-            $this->dispatch('success', 'Image scanning turned on. Coolify is getting the scanner.');
+            $this->dispatch('success', __('image_scan.image_scanning_turned_on_coolify_is'));
         } catch (ImageScanningRefused $e) {
             $this->dispatch('error', message: $e->getMessage());
         } catch (\Throwable $e) {
@@ -127,13 +127,13 @@ class ServerImageScanning extends Component
         try {
             SetServerImageScanning::ensureManagedHere($this->server);
             if (! $this->server->settings->refresh()->is_image_scan_enabled) {
-                $this->dispatch('error', message: 'Turn on image scanning first.');
+                $this->dispatch('error', message: __('image_scan.turn_on_image_scanning_first'));
 
                 return;
             }
 
             SetServerImageScanning::prepareScanner($this->server);
-            $this->dispatch('success', 'Coolify is getting the scanner.');
+            $this->dispatch('success', __('image_scan.coolify_is_getting_the_scanner'));
         } catch (\Throwable $e) {
             return handleError($e, $this);
         }
@@ -146,7 +146,7 @@ class ServerImageScanning extends Component
         try {
             SetServerImageScanning::run($this->server, false);
             $this->auditImageScanning('image_scanning_disabled');
-            $this->dispatch('success', 'Image scanning turned off.');
+            $this->dispatch('success', __('image_scan.image_scanning_turned_off'));
         } catch (\Throwable $e) {
             return handleError($e, $this);
         }
@@ -163,7 +163,7 @@ class ServerImageScanning extends Component
 
                 return;
             }
-            $this->dispatch('success', 'Scanner data deleted.');
+            $this->dispatch('success', __('image_scan.scanner_data_deleted'));
         } catch (\Throwable $e) {
             return handleError($e, $this, 'Could not delete the scanner data.');
         }

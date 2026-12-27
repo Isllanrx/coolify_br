@@ -242,7 +242,7 @@ class Change extends Component
             $this->validate();
 
             $this->syncData(true);
-            $this->dispatch('success', 'GitLab App updated.');
+            $this->dispatch('success', __('source.gitlab_app_updated'));
             $this->dispatch('name-changed', uuid: $this->gitlab_app->uuid, name: $this->gitlab_app->name);
         } catch (\Throwable $e) {
             return handleError($e, $this);
@@ -259,7 +259,7 @@ class Change extends Component
 
             $this->gitlab_app->is_system_wide = $this->isSystemWide;
             $this->gitlab_app->save();
-            $this->dispatch('success', 'GitLab App updated.');
+            $this->dispatch('success', __('source.gitlab_app_updated'));
         } catch (\Throwable $e) {
             return handleError($e, $this);
         }

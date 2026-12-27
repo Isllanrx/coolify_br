@@ -49,12 +49,12 @@ class Index extends Component
             $this->authorize('create', PrivateKey::class);
 
             if (GeneratePrivateKey::run($type, currentTeam()->id) === null) {
-                $this->dispatch('error', 'Invalid private key type.');
+                $this->dispatch('error', __('common.invalid_private_key_type'));
 
                 return;
             }
 
-            $this->dispatch('success', 'Private key generated successfully.');
+            $this->dispatch('success', __('security.private_key_generated_successfully'));
         } catch (\Throwable $e) {
             return handleError($e, $this);
         }
@@ -74,7 +74,7 @@ class Index extends Component
         try {
             $this->authorize('create', PrivateKey::class);
             PrivateKey::cleanupUnusedKeys();
-            $this->dispatch('success', 'Unused keys have been cleaned up.');
+            $this->dispatch('success', __('security.unused_keys_have_been_cleaned_up'));
         } catch (\Throwable $e) {
             return handleError($e, $this);
         }

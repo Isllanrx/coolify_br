@@ -85,7 +85,7 @@ class Login extends Component
             return collect([$this->server]);
         }
 
-        $this->validate(['selectedServers' => ['required', 'array', 'min:1']], ['selectedServers.required' => 'Choose at least one server.']);
+        $this->validate(['selectedServers' => ['required', 'array', 'min:1']], ['selectedServers.required' => __('server.choose_at_least_one_server')]);
         $servers = Server::ownedByCurrentTeam()->whereIn('uuid', $this->selectedServers)->get();
         abort_if($servers->count() !== count(array_unique($this->selectedServers)), 403);
         $servers->each(fn (Server $server) => $this->authorize('update', $server));
@@ -149,7 +149,7 @@ class Login extends Component
             'serverOptions' => $this->server === null ? $this->availableServers() : collect(),
             'preset' => $this->preset(),
             'providerOptions' => collect(self::PROVIDERS)
-                ->map(fn (array $preset, string $value) => ['value' => $value, 'label' => $preset['label']])
+                ->map(fn (array $preset, string $value) => ['value' => $value, 'label' => __($preset['label'])])
                 ->values()
                 ->all(),
         ]);

@@ -89,7 +89,7 @@ class All extends Component
         }
 
         if ($storageIds !== []) {
-            $this->dispatch('success', 'Storage updated successfully');
+            $this->dispatch('success', __('project.storage_updated_successfully'));
         }
     }
 
@@ -125,7 +125,7 @@ class All extends Component
             $renameConfirmed ? $this->pendingRename : null,
         );
         if ($result['status'] === UpdatePersistentVolume::READ_ONLY) {
-            $this->dispatch('error', 'This volume is read-only.');
+            $this->dispatch('error', __('project.this_volume_is_read_only'));
 
             return false;
         }
@@ -163,7 +163,7 @@ class All extends Component
         $storage = $this->findStorageOrFail($storageId);
         UpdatePersistentVolume::savePreviewSuffix($this->resource, $storage, (bool) $this->forms[$storageId]['isPreviewSuffixEnabled']);
 
-        $this->dispatch('success', 'Storage updated successfully');
+        $this->dispatch('success', __('project.storage_updated_successfully'));
     }
 
     /**
@@ -186,7 +186,7 @@ class All extends Component
         $this->authorize('delete', $this->resource);
 
         if (! verifyPasswordConfirmation($password, $this)) {
-            return 'The provided password is incorrect.';
+            return __('common.the_provided_password_is_incorrect');
         }
 
         $storage = $this->findStorageOrFail($storageId);

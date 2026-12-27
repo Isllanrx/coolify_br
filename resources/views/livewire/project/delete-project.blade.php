@@ -1,7 +1,7 @@
-<x-modal-confirmation title="Confirm Project Deletion?" buttonTitle="Delete Project" isErrorButton submitAction="delete"
+<x-modal-confirmation :title="__('project.confirm_project_deletion')" :buttonTitle="__('project.delete_project')" isErrorButton submitAction="delete"
     :actions="[
-        'This will delete the selected project',
-        'All Environments inside the project will be deleted as well.',
+        __('project.this_will_delete_the_selected_project'),
+        __('project.all_environments_inside_the_project_will'),
     ]" confirmationLabel="Please confirm the execution of the actions by entering the Project Name below"
-    shortConfirmationLabel="Project Name" confirmationText="{{ $projectName }}" :confirmWithPassword="false"
+    :shortConfirmationLabel="__('project.project_name')" confirmationText="{{ $projectName }}" :confirmWithPassword="false"
     step2ButtonText="Permanently Delete" />

@@ -1,6 +1,6 @@
 <div>
         <x-process-dialog @startupdate.window="processDialogOpen = true" closeWithX size="xl">
-            <x-slot:title>Package Update Logs</x-slot:title>
+            <x-slot:title>{{ __('server.package_update_logs') }}</x-slot:title>
             <x-slot:content>
                 <div class="flex h-full min-h-0 flex-col">
                     <livewire:activity-monitor fullHeight />
@@ -12,8 +12,8 @@
             $rebootRequired = data_get($result, 'reboot_required') === true;
             $hostScanError = $hostScan?->error_code?->message([...($hostScan->error_context ?? []), 'server' => $server->name]);
         @endphp
-        <x-application.settings-section id="server-host-vulnerabilities-section" title="Vulnerabilities"
-            helper="Known vulnerabilities in the operating system packages of this server. Coolify scans them with the image scanner at each image rescan and after a package update. Problems that the distribution does not fix are not shown."
+        <x-application.settings-section id="server-host-vulnerabilities-section" :title="__('common.vulnerabilities')"
+            :helper="__('server.known_vulnerabilities_in_the_operating_system')"
             flush>
             <x-slot:badges>
                 @if ($hostScanError && ! $hostScanRunning)
@@ -41,7 +41,7 @@
                 <x-slot:actions>
                     @if ($hostFindings !== [])
                         <div class="w-56">
-                            <x-table.search placeholder="Search by ID or package" loading-target="search"
+                            <x-table.search :placeholder="__('common.search_by_id_or_package')" loading-target="search"
                                 wire:model.live.debounce.300ms="search" />
                         </div>
                         <x-image-scan.export-menu :count="$shownCount" />
@@ -51,10 +51,10 @@
                             <x-forms.button type="button" wire:click="scanHostPackages" :disabled="$hostScanRunning">
                                 @if ($hostScanRunning)
                                     <x-loading compact />
-                                    Scanning…
+                                    {{ __('server.scanning') }}
                                 @else
                                     <x-reicon name="refresh" class="size-3.5" />
-                                    Scan now
+                                    {{ __('common.scan_now') }}
                                 @endif
                             </x-forms.button>
                         @endcan
@@ -65,9 +65,9 @@
             @if (! $hostScanAvailable && ! $hostScan)
                 <div class="p-4">
                     <x-empty size="sm" icon-name="shield-alert" :title="'Image scanning is off for '.$server->name.'.'"
-                        description="Enable image scanning below to also scan the operating system packages of this server.">
+                        :description="__('server.enable_image_scanning_below_to_also')">
                         <x-slot:actions>
-                            <a class="text-[13px] font-medium underline" href="#server-image-scanning-section">Image scanning settings</a>
+                            <a class="text-[13px] font-medium underline" href="#server-image-scanning-section">{{ __('server.image_scanning_settings') }}</a>
                         </x-slot:actions>
                     </x-empty>
                 </div>
@@ -75,7 +75,7 @@
                 <div class="flex flex-col gap-3 p-4" @if ($hostScanRunning) wire:poll.10s="loadResult" @endif>
                     <div class="flex flex-wrap items-center gap-2 text-sm text-neutral-600 dark:text-fg-dim">
                         <span>
-                            Last scan:
+                            {{ __('server.last_scan') }}
                             @if ($hostScan?->scanned_at)
                                 <span title="{{ $hostScan->scanned_at->toDateTimeString() }}">{{ $hostScan->scanned_at->diffForHumans() }}</span>
                             @else
@@ -94,16 +94,16 @@
                     @if ($hostFindings !== [] && ($hostScan->findings_truncated || ! $result))
                         <p class="text-[12px] text-neutral-500 dark:text-fg-faint">
                             @if ($hostScan->findings_truncated)
-                                Only the most important vulnerabilities of a larger result are shown.
+                                {{ __('server.only_the_most_important_vulnerabilities_of') }}
                             @endif
                             @if (! $result)
-                                Run "Check for updates" to see which packages have an update.
+                                {{ __('server.run_check_for_updates_to_see') }}
                             @endif
                         </p>
                     @endif
 
                     @if ($rebootRequired)
-                        <x-callout type="warning" title="Reboot required">
+                        <x-callout type="warning" :title="__('server.reboot_required')">
                             <div class="flex flex-wrap items-center justify-between gap-3">
                                 <span>
                                     @if (($kernelStatusCounts['fixed_after_reboot'] ?? 0) > 0)
@@ -114,11 +114,11 @@
                                         Kernel <span class="font-mono">{{ $bootKernel }}</span> is installed and starts after a reboot. The server now runs
                                         <span class="font-mono">{{ $runningKernel }}</span>. No listed vulnerability needs this reboot.
                                     @else
-                                        Some installed updates apply only after a reboot.
+                                        {{ __('server.some_installed_updates_apply_only_after') }}
                                     @endif
                                 </span>
                                 @can('update', $server)
-                                    <x-modal-confirmation title="Reboot server?" buttonTitle="Reboot server" isErrorButton
+                                    <x-modal-confirmation :title="__('server.reboot_server_2')" :buttonTitle="__('server.reboot_server')" isErrorButton
                                         submitAction="rebootServer"
                                     warningMessage="The containers on this server stop until the server is back." :actions="[
                                             'The server reboots in a few seconds.',
@@ -127,7 +127,7 @@
                                         ]"
                                         confirmationText="{{ $server->name }}"
                                         confirmationLabel="Enter the server name to confirm"
-                                        shortConfirmationLabel="Server name" :confirmWithPassword="false"
+                                        :shortConfirmationLabel="__('common.server_name_2')" :confirmWithPassword="false"
                                         step2ButtonText="Reboot server" />
                                 @endcan
                             </div>
@@ -141,13 +141,13 @@
                             </button>
                             @if ($hasOldKernels)
                                 @can('update', $server)
-                                    <x-server.remove-unused-packages-button :packageManager="data_get($result, 'package_manager')" buttonTitle="Remove old kernels" />
+                                    <x-server.remove-unused-packages-button :packageManager="data_get($result, 'package_manager')" :buttonTitle="__('server.remove_old_kernels')" />
                                 @endcan
                             @endif
                         </div>
                     @endif
                     @if ($hostScanError)
-                        <x-callout type="danger" title="The last scan failed">
+                        <x-callout type="danger" :title="__('server.the_last_scan_failed')">
                             {{ $hostScanError }}
                             @can('update', $server)
                                 <x-image-scan.error-log :detail="data_get($hostScan->error_context, 'detail')" />
@@ -155,33 +155,32 @@
                         </x-callout>
                     @endif
                     @if ($hostScan?->eol)
-                        <x-callout type="warning" title="Operating system is end of life">
-                            {{ data_get($hostScan->eol, 'name') }} {{ data_get($hostScan->eol, 'version') }} gets no
-                            security updates anymore. Upgrade the operating system of this server.
+                        <x-callout type="warning" :title="__('server.operating_system_is_end_of_life')">
+                            {{ __('server.eol_eol_2_gets_no_security', ['eol' => data_get($hostScan->eol, 'name'), 'eol_2' => data_get($hostScan->eol, 'version')]) }}
                         </x-callout>
                     @endif
                     @if ($hostScan?->scanned_at && $hostFindings === [])
-                        <x-empty size="sm" title="No relevant vulnerabilities"
-                            description="The installed packages have no critical, high, or exploited vulnerabilities."
+                        <x-empty size="sm" :title="__('server.no_relevant_vulnerabilities')"
+                            :description="__('server.the_installed_packages_have_no_critical')"
                             icon-name="check-circle" />
                     @endif
                 </div>
 
                 @if ($hostFindings !== [] && $shownHostFindings->isEmpty())
                     <div class="border-t border-neutral-200 p-6 dark:border-white/[0.08]">
-                        <x-empty size="sm" title="No matching vulnerabilities"
-                            description="Try another ID or package, or clear the search." icon-name="search" />
+                        <x-empty size="sm" :title="__('server.no_matching_vulnerabilities')"
+                            :description="__('server.try_another_id_or_package_or')" icon-name="search" />
                     </div>
                 @elseif ($hostFindings !== [])
                     <div class="data-table">
                         <div class="data-table-header host-vulnerabilities-table-grid">
-                            <x-table.sort-header label="Vulnerability" asc="vulnerability_asc" desc="vulnerability_desc" action="sortFindings" :current="$sortBy" />
-                            <x-table.sort-header label="Package" asc="package_asc" desc="package_desc" action="sortFindings" :current="$sortBy" />
-                            <x-table.sort-header label="Fixed in" asc="fixed_asc" desc="fixed_desc" action="sortFindings" :current="$sortBy" />
+                            <x-table.sort-header :label="__('server.vulnerability')" asc="vulnerability_asc" desc="vulnerability_desc" action="sortFindings" :current="$sortBy" />
+                            <x-table.sort-header :label="__('common.package')" asc="package_asc" desc="package_desc" action="sortFindings" :current="$sortBy" />
+                            <x-table.sort-header :label="__('server.fixed_in')" asc="fixed_asc" desc="fixed_desc" action="sortFindings" :current="$sortBy" />
                             <div class="flex justify-end">
-                                <x-table.sort-header label="Severity" asc="severity_asc" desc="severity_desc" first="desc" action="sortFindings" :current="$sortBy" />
+                                <x-table.sort-header :label="__('common.severity')" asc="severity_asc" desc="severity_desc" first="desc" action="sortFindings" :current="$sortBy" />
                             </div>
-                            <span class="text-right">Action</span>
+                            <span class="text-right">{{ __('common.action') }}</span>
                         </div>
                         @foreach ($shownHostFindings as $finding)
                             @php
@@ -227,7 +226,7 @@
                                     </div>
                                     <div class="min-w-0">
                                         <p class="truncate font-mono text-[12px] text-neutral-700 dark:text-fg-dim">{{ $finding->package }}</p>
-                                        <p class="mt-0.5 truncate text-[10px] text-neutral-500 dark:text-fg-faint">Installed: {{ $finding->version }}</p>
+                                        <p class="mt-0.5 truncate text-[10px] text-neutral-500 dark:text-fg-faint">{{ __('server.installed_version', ['version' => $finding->version]) }}</p>
                                     </div>
                                     <div class="flex min-w-0 flex-col items-start gap-1">
                                         <span class="truncate font-mono text-[12px] text-neutral-700 dark:text-fg-dim">{{ $finding->fixedIn ?? 'No fix yet' }}</span>
@@ -255,7 +254,7 @@
                                         @if ($fixingUpdates !== [])
                                             @can('update', $server)
                                                 @if ($updateRiskLabels !== [])
-                                                    <x-modal-confirmation title="Update {{ $isOwnUpdate ? $finding->package : 'the kernel' }}?" buttonTitle="Update"
+                                                    <x-modal-confirmation title="Update {{ $isOwnUpdate ? $finding->package : 'the kernel' }}?" :buttonTitle="__('common.update')"
                                                         submitAction="updateVulnerablePackage({{ Js::from($finding->package) }})" :actions="[
                                                             'Coolify updates ' . collect($fixingUpdates)->pluck('package')->implode(', ') . '.',
                                                             ...$updateRiskLabels,
@@ -266,7 +265,7 @@
                                                 @else
                                                     <x-forms.button type="button"
                                                         wire:click="updateVulnerablePackage({{ Js::from($finding->package) }})">
-                                                        Update
+                                                        {{ __('common.update') }}
                                                     </x-forms.button>
                                                 @endif
                                             @endcan
@@ -278,14 +277,14 @@
                                     @if (filled($finding->summary ?: $finding->title))
                                         <dd class="col-span-2 mb-1 max-w-3xl leading-5">{{ $finding->summary ?: $finding->title }}</dd>
                                     @endif
-                                    <dt class="text-neutral-500 dark:text-fg-faint">Package</dt>
+                                    <dt class="text-neutral-500 dark:text-fg-faint">{{ __('common.package') }}</dt>
                                     <dd class="min-w-0 break-all font-mono">{{ $finding->package }}</dd>
-                                    <dt class="text-neutral-500 dark:text-fg-faint">Installed</dt>
+                                    <dt class="text-neutral-500 dark:text-fg-faint">{{ __('server.installed') }}</dt>
                                     <dd class="min-w-0 break-all font-mono">{{ $finding->version }}</dd>
-                                    <dt class="text-neutral-500 dark:text-fg-faint">Fixed in</dt>
+                                    <dt class="text-neutral-500 dark:text-fg-faint">{{ __('server.fixed_in') }}</dt>
                                     <dd class="min-w-0 break-all font-mono">{{ $finding->fixedIn ?? 'No fix yet' }}</dd>
                                     @if ($fixingUpdates !== [])
-                                        <dt class="text-neutral-500 dark:text-fg-faint">Update</dt>
+                                        <dt class="text-neutral-500 dark:text-fg-faint">{{ __('common.update') }}</dt>
                                         <dd class="min-w-0 break-words">
                                             @foreach ($fixingUpdates as $fixingUpdate)
                                                 <span class="block break-all font-mono">{{ data_get($fixingUpdate, 'package') }} {{ data_get($fixingUpdate, 'new_version') }}</span>
@@ -296,35 +295,35 @@
                                         </dd>
                                     @endif
                                     @if ($kernelStatus !== null || $isOtherKernel)
-                                        <dt class="text-neutral-500 dark:text-fg-faint">Kernel</dt>
+                                        <dt class="text-neutral-500 dark:text-fg-faint">{{ __('server.kernel') }}</dt>
                                         <dd class="min-w-0 break-words">
                                             @if ($kernelStatus === 'fixed_after_reboot')
                                                 The server runs kernel <span class="font-mono">{{ $runningKernel }}</span>. The kernel that starts after a reboot has the fix. Reboot the server to use it.
                                             @elseif ($isOldKernel)
                                                 No risk now: the server does not run this kernel (it runs <span class="font-mono">{{ $runningKernel }}</span>).
                                             @else
-                                                This kernel is installed, but the server runs it only after a reboot.
+                                                {{ __('server.this_kernel_is_installed_but_the') }}
                                             @endif
                                         </dd>
                                     @endif
                                     @if ($finding->cvssScore !== null)
-                                        <dt class="text-neutral-500 dark:text-fg-faint">CVSS score</dt>
+                                        <dt class="text-neutral-500 dark:text-fg-faint">{{ __('server.cvss_score') }}</dt>
                                         <dd>{{ number_format($finding->cvssScore, 1) }}</dd>
                                     @endif
                                     @if ($finding->kev)
-                                        <dt class="text-neutral-500 dark:text-fg-faint">Exploited</dt>
-                                        <dd>Attackers are using this, according to CISA.</dd>
+                                        <dt class="text-neutral-500 dark:text-fg-faint">{{ __('server.exploited') }}</dt>
+                                        <dd>{{ __('server.attackers_are_using_this_according_to') }}</dd>
                                     @elseif ($likelihood !== null)
-                                        <dt class="text-neutral-500 dark:text-fg-faint">Exploit likelihood</dt>
+                                        <dt class="text-neutral-500 dark:text-fg-faint">{{ __('server.exploit_likelihood') }}</dt>
                                         <dd>{{ $likelihood }}</dd>
                                     @endif
                                     @if ($aliases !== [])
-                                        <dt class="text-neutral-500 dark:text-fg-faint">Also known as</dt>
+                                        <dt class="text-neutral-500 dark:text-fg-faint">{{ __('common.also_known_as') }}</dt>
                                         <dd class="min-w-0 break-all font-mono">{{ implode(', ', $aliases) }}</dd>
                                     @endif
                                     @if ($advisoryUrl !== null)
-                                        <dt class="text-neutral-500 dark:text-fg-faint">Advisory</dt>
-                                        <dd><a href="{{ $advisoryUrl }}" target="_blank" rel="noopener noreferrer" class="font-medium underline underline-offset-4">Open {{ $finding->displayId }}</a></dd>
+                                        <dt class="text-neutral-500 dark:text-fg-faint">{{ __('server.advisory') }}</dt>
+                                        <dd><a href="{{ $advisoryUrl }}" target="_blank" rel="noopener noreferrer" class="font-medium underline underline-offset-4">{{ __('server.open_display_id', ['display_id' => $finding->displayId]) }}</a></dd>
                                     @endif
                                 </dl>
                             </div>

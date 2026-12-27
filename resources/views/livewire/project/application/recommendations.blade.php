@@ -1,13 +1,13 @@
 <div>
     @if ($openRecommendations->isNotEmpty() || $dismissedRecommendations->isNotEmpty())
         <div class="mb-6" x-data="{ showDismissed: false }">
-            <x-application.settings-section id="recommendations-section" title="Recommendations"
-                helper="Settings that Coolify recommends for this application. A change takes effect with the next deployment.">
+            <x-application.settings-section id="recommendations-section" :title="__('application.recommendations')"
+                :helper="__('application.settings_that_coolify_recommends_for_this')">
                 @if ($dismissedRecommendations->isNotEmpty())
                     <x-slot:actions>
                         <x-forms.button x-on:click="showDismissed = ! showDismissed"
                             x-text="showDismissed ? 'Hide dismissed' : 'Show dismissed ({{ $dismissedRecommendations->count() }})'">
-                            Show dismissed ({{ $dismissedRecommendations->count() }})
+                            {{ __('application.show_dismissed_dismissed_recommendations', ['dismissed_recommendations' => $dismissedRecommendations->count()]) }}
                         </x-forms.button>
                     </x-slot:actions>
                 @endif
@@ -31,7 +31,7 @@
                                         {{ $recommendation->fixLabel() }}
                                     </x-forms.button>
                                 @endif
-                                <x-forms.button wire:click="dismiss('{{ $recommendation->value }}')">Dismiss</x-forms.button>
+                                <x-forms.button wire:click="dismiss('{{ $recommendation->value }}')">{{ __('common.dismiss') }}</x-forms.button>
                             </div>
                         @endcan
                     </x-callout>
@@ -39,7 +39,7 @@
 
                 @if ($openRecommendations->isEmpty())
                     <p class="text-sm text-neutral-600 dark:text-fg-dim" x-show="! showDismissed">
-                        You dismissed every recommendation for this application.
+                        {{ __('application.you_dismissed_every_recommendation_for_this') }}
                     </p>
                 @endif
 
@@ -50,7 +50,7 @@
                                 class="flex min-h-12 items-center gap-3 border-b border-neutral-200 py-2.5 last:border-b-0 dark:border-white/[0.07]">
                                 <span class="min-w-0 flex-1 truncate text-sm">{{ $recommendation->title() }}</span>
                                 @can('update', $application)
-                                    <x-forms.button wire:click="restore('{{ $recommendation->value }}')">Restore</x-forms.button>
+                                    <x-forms.button wire:click="restore('{{ $recommendation->value }}')">{{ __('common.restore') }}</x-forms.button>
                                 @endcan
                             </div>
                         @endforeach

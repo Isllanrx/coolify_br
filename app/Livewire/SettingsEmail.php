@@ -159,7 +159,7 @@ class SettingsEmail extends Component
             $this->resetErrorBag();
             $this->enableSelectedEmailProvider();
             $this->syncData(true);
-            $this->dispatch('success', 'Transactional email settings updated.');
+            $this->dispatch('success', __('common.transactional_email_settings_updated'));
         } catch (\Throwable $e) {
             $this->restoreSavedEmailProvider();
 
@@ -227,7 +227,7 @@ class SettingsEmail extends Component
             if ($this->smtpEnabled) {
                 $this->smtpEnabled = false;
                 $this->syncData(true);
-                $this->dispatch('success', 'SMTP settings updated.');
+                $this->dispatch('success', __('common.smtp_settings_updated'));
             } else {
                 $this->validateSmtpSettings();
                 $this->smtpEnabled = true;
@@ -249,7 +249,7 @@ class SettingsEmail extends Component
             if ($this->resendEnabled) {
                 $this->resendEnabled = false;
                 $this->syncData(true);
-                $this->dispatch('success', 'Resend settings updated.');
+                $this->dispatch('success', __('common.resend_settings_updated'));
             } else {
                 $this->validateResendSettings();
                 $this->resendEnabled = true;
@@ -277,7 +277,7 @@ class SettingsEmail extends Component
 
             $this->saveEmailSettings();
 
-            $this->dispatch('success', 'SMTP settings updated.');
+            $this->dispatch('success', __('common.smtp_settings_updated'));
         } catch (\Throwable $e) {
             $this->smtpEnabled = false;
 
@@ -302,7 +302,7 @@ class SettingsEmail extends Component
 
             $this->saveEmailSettings();
 
-            $this->dispatch('success', 'Resend settings updated.');
+            $this->dispatch('success', __('common.resend_settings_updated'));
         } catch (\Throwable $e) {
             $this->resendEnabled = false;
 
@@ -375,13 +375,13 @@ class SettingsEmail extends Component
                         $this->testEmailAddress,
                         usesNotificationSender: $this->testUsesNotificationSender,
                     ));
-                    $this->dispatch('success', 'Test Email sent.');
+                    $this->dispatch('success', __('common.test_email_sent'));
                 },
                 $decaySeconds = 10,
             );
 
             if (! $executed) {
-                throw new \Exception('Too many messages sent!');
+                throw new \Exception(__('common.too_many_messages_sent'));
             }
         } catch (\Throwable $e) {
             return handleError($e, $this);

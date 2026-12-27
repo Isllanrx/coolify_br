@@ -14,7 +14,7 @@
     @php
         $databasePageItems = [
             [
-                'label' => 'Settings',
+                'label' => __('common.settings'),
                 'route' => 'project.database.configuration',
                 'active' => request()->routeIs('project.database.configuration')
                     || request()->routeIs('project.database.environment-variables')
@@ -29,19 +29,19 @@
                     || request()->routeIs('project.database.danger'),
             ],
             [
-                'label' => 'Backups',
+                'label' => __('common.backups'),
                 'route' => 'project.database.backup.index',
                 'active' => request()->routeIs('project.database.backup.*'),
                 'visible' => $database->isBackupSolutionAvailable(),
             ],
             [
-                'label' => 'Runtime Logs',
+                'label' => __('common.runtime_logs'),
                 'route' => 'project.database.logs',
                 'active' => request()->routeIs('project.database.logs'),
                 'navigate' => false,
             ],
             [
-                'label' => 'Terminal',
+                'label' => __('common.terminal'),
                 'route' => 'project.database.command',
                 'active' => request()->routeIs('project.database.command'),
                 'navigate' => false,
@@ -60,7 +60,7 @@
     <livewire:project.shared.configuration-checker :resource="$database" />
 
     <x-process-dialog @startdatabase.window="processDialogOpen = true" closeWithX>
-        <x-slot:title>Database Startup Logs</x-slot:title>
+        <x-slot:title>{{ __('database.database_startup_logs') }}</x-slot:title>
         <x-slot:content>
             <div wire:ignore class="flex h-full min-h-0 min-w-0 max-w-full flex-col">
                 <livewire:activity-monitor fullHeight />
@@ -78,10 +78,10 @@
                         {{ $database->name }}
                     </h1>
                     <div class="relative flex w-full min-w-0 items-center gap-2">
-                        <x-status-summary :stop-progress="$stopProgress" :status="$database->status" title="Database status"
+                        <x-status-summary :stop-progress="$stopProgress" :status="$database->status" :title="__('database.database_status')"
                             :healthcheck-url="route('project.database.healthcheck', $parameters)" />
                         @if ($isDeploymentProgress)
-                            <x-deploying-indicator label="Working" />
+                            <x-deploying-indicator :label="__('database.working')" />
                         @endif
                     </div>
                     <div class="flex w-full flex-wrap gap-1">
@@ -99,18 +99,18 @@
                                     @click="document.getElementById('database-restart-trigger')?.click()">
                                     <x-loading-on-button x-show="busy" x-cloak />
                                     <x-reicon name="restart" class="size-3.5" x-show="!busy" />
-                                    <span x-text="busy ? 'Restarting…' : 'Restart'">Restart</span>
+                                    <span x-text="busy ? @js(__('common.restarting')) : @js(__('common.restart'))">{{ __('common.restart') }}</span>
                                 </x-slot:main>
                                 <button type="button" class="listbox-option justify-start! gap-2.5!"
                                     @click="open = false; document.getElementById('database-stop-trigger')?.click()" role="menuitem">
                                     <x-reicon name="stop-circle" class="size-3.5 text-error" />
-                                    Stop
+                                    {{ __('common.stop') }}
                                 </button>
                             @else
                                 <x-slot:main x-bind:disabled="busy" @click="busy = true; $wire.dispatch('startEvent')">
                                     <x-loading-on-button x-show="busy" x-cloak />
                                     <x-reicon name="play-circle" class="size-3.5" x-show="!busy" />
-                                    <span x-text="busy ? 'Starting…' : 'Start'">Start</span>
+                                    <span x-text="busy ? @js(__('database.starting')) : @js(__('database.start'))">{{ __('database.start') }}</span>
                                 </x-slot:main>
                             @endif
                         </x-split-action>
@@ -126,7 +126,7 @@
                 class="resource-heading-navbar application-heading-actions flex w-auto min-w-0 items-center justify-end gap-1 overflow-visible">
                 <div class="resource-heading-actions flex shrink-0 items-center gap-1">
                     @if ($isDeploymentProgress)
-                        <x-deploying-indicator label="Working" class="mr-1" />
+                        <x-deploying-indicator :label="__('database.working')" class="mr-1" />
                     @endif
                     @if ($database->server_status)
                         @can('deploy', $database)
@@ -136,18 +136,18 @@
                                         @click="document.getElementById('database-restart-trigger')?.click()">
                                         <x-loading-on-button x-show="busy" x-cloak />
                                         <x-reicon name="restart" class="size-3.5" x-show="!busy" />
-                                        <span x-text="busy ? 'Restarting…' : 'Restart'">Restart</span>
+                                        <span x-text="busy ? @js(__('common.restarting')) : @js(__('common.restart'))">{{ __('common.restart') }}</span>
                                     </x-slot:main>
                                     <button type="button" class="listbox-option justify-start! gap-2.5!"
                                         @click="open = false; document.getElementById('database-stop-trigger')?.click()" role="menuitem">
                                         <x-reicon name="stop-circle" class="size-3.5 text-error" />
-                                        Stop
+                                        {{ __('common.stop') }}
                                     </button>
                                 @else
                                     <x-slot:main x-bind:disabled="busy" @click="busy = true; $wire.dispatch('startEvent')">
                                         <x-loading-on-button x-show="busy" x-cloak />
                                         <x-reicon name="play-circle" class="size-3.5" x-show="!busy" />
-                                        <span x-text="busy ? 'Starting…' : 'Start'">Start</span>
+                                        <span x-text="busy ? @js(__('database.starting')) : @js(__('database.start'))">{{ __('database.start') }}</span>
                                     </x-slot:main>
                                 @endif
                             </x-split-action>
@@ -164,25 +164,25 @@
 
     @if ($database->server_status)
         <div class="hidden" aria-hidden="true">
-            <x-modal-confirmation title="Confirm Database Restart?" buttonTitle="Restart"
+            <x-modal-confirmation :title="__('database.confirm_database_restart')" :buttonTitle="__('common.restart')"
                 submitAction="restartEvent" :actions="[
-                    'This database will be unavailable during the restart.',
-                    'If the database is currently in use, data could be lost.',
+                    __('database.this_database_will_be_unavailable_during'),
+                    __('database.if_the_database_is_currently_in'),
                 ]" :confirmWithText="false" :confirmWithPassword="false" step2ButtonText="Restart Database"
                 :dispatchAction="true">
                 <x-slot:trigger>
-                    <button id="database-restart-trigger" type="button">Restart</button>
+                    <button id="database-restart-trigger" type="button">{{ __('common.restart') }}</button>
                 </x-slot:trigger>
             </x-modal-confirmation>
-            <x-modal-confirmation title="Confirm Database Stopping?" buttonTitle="Stop" submitAction="stop"
+            <x-modal-confirmation :title="__('database.confirm_database_stopping')" :buttonTitle="__('common.stop')" submitAction="stop"
                 :checkboxes="$checkboxes" :actions="[
-                    'This database will be stopped.',
-                    'If the database is currently in use, data could be lost.',
-                    'Non-persistent containers, networks, and unused images will be removed.',
+                    __('database.this_database_will_be_stopped'),
+                    __('database.if_the_database_is_currently_in'),
+                    __('database.non_persistent_containers_networks_and_unused'),
                 ]" :confirmWithText="false" :confirmWithPassword="false"
                 step1ButtonText="Continue" step2ButtonText="Confirm">
                 <x-slot:trigger>
-                    <button id="database-stop-trigger" type="button">Stop</button>
+                    <button id="database-stop-trigger" type="button">{{ __('common.stop') }}</button>
                 </x-slot:trigger>
             </x-modal-confirmation>
         </div>

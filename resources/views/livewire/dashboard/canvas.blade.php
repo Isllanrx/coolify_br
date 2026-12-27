@@ -1,6 +1,6 @@
 <div class="flex h-full flex-col">
     <x-slot:title>
-        Dashboard > Canvas | Coolify
+        {{ __('common.dashboard') }} > Canvas | Coolify
     </x-slot>
     {{-- Same inset as the content of the other pages. --}}
     <div class="dashboard-canvas-tabs shrink-0 px-5 pt-4 pb-3 sm:px-8 lg:px-10">

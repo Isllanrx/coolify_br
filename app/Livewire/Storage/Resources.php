@@ -50,8 +50,8 @@ class Resources extends Component
         ReplaceBackupS3Storage::run($this->storage, $backup, null);
         unset($this->selectedStorages[$backupId]);
 
-        $this->dispatch('success', 'Storage removed.', $backup->save_s3
-            ? 'This storage was removed from the schedule destinations.'
+        $this->dispatch('success', __('storage.storage_removed'), $backup->save_s3
+            ? __('storage.this_storage_was_removed_from_the')
             : 'S3 backup has been disabled for this schedule.');
     }
 
@@ -65,7 +65,7 @@ class Resources extends Component
         $newStorageId = $this->selectedStorages[$backupId] ?? null;
 
         if (! $newStorageId || (int) $newStorageId === $this->storage->id) {
-            $this->dispatch('error', 'No change.', 'The backup is already using this storage.');
+            $this->dispatch('error', __('storage.no_change'), __('storage.the_backup_is_already_using_this'));
 
             return;
         }
@@ -75,7 +75,7 @@ class Resources extends Component
             ->first();
 
         if (! $newStorage) {
-            $this->dispatch('error', 'Storage not found.');
+            $this->dispatch('error', __('storage.storage_not_found'));
 
             return;
         }
@@ -85,7 +85,7 @@ class Resources extends Component
         ReplaceBackupS3Storage::run($this->storage, $backup, $newStorage);
         unset($this->selectedStorages[$backupId]);
 
-        $this->dispatch('success', 'Backup moved.', "Moved to {$newStorage->name}.");
+        $this->dispatch('success', __('storage.backup_moved'), __('storage.moved_to_name', ['name' => $newStorage->name]));
     }
 
     public function disableVolumeS3(int $backupId): void
@@ -99,8 +99,8 @@ class Resources extends Component
         ReplaceBackupS3Storage::run($this->storage, $backup, null);
         unset($this->selectedVolumeStorages[$backupId]);
 
-        $this->dispatch('success', 'Storage removed.', $backup->save_s3
-            ? 'This storage was removed from the schedule destinations.'
+        $this->dispatch('success', __('storage.storage_removed'), $backup->save_s3
+            ? __('storage.this_storage_was_removed_from_the')
             : 'S3 backup has been disabled for this schedule.');
     }
 
@@ -114,7 +114,7 @@ class Resources extends Component
         $newStorageId = $this->selectedVolumeStorages[$backupId] ?? null;
 
         if (! $newStorageId || (int) $newStorageId === $this->storage->id) {
-            $this->dispatch('error', 'No change.', 'The backup is already using this storage.');
+            $this->dispatch('error', __('storage.no_change'), __('storage.the_backup_is_already_using_this'));
 
             return;
         }
@@ -125,7 +125,7 @@ class Resources extends Component
             ->first();
 
         if (! $newStorage) {
-            $this->dispatch('error', 'Storage not found.');
+            $this->dispatch('error', __('storage.storage_not_found'));
 
             return;
         }
@@ -135,7 +135,7 @@ class Resources extends Component
         ReplaceBackupS3Storage::run($this->storage, $backup, $newStorage);
         unset($this->selectedVolumeStorages[$backupId]);
 
-        $this->dispatch('success', 'Backup moved.', "Moved to {$newStorage->name}.");
+        $this->dispatch('success', __('storage.backup_moved'), __('storage.moved_to_name', ['name' => $newStorage->name]));
     }
 
     /**

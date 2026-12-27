@@ -26,11 +26,11 @@ class Help extends Component
             }
 
             if (! SendFeedback::run(auth()->user(), $this->subject, $this->description)) {
-                $this->dispatch('error', 'Feedback could not be sent.', 'Please try again later or contact us on Discord.');
+                $this->dispatch('error', __('common.feedback_could_not_be_sent'), __('common.please_try_again_later_or_contact'));
 
                 return;
             }
-            $this->dispatch('success', 'Feedback sent.', 'We will get in touch with you as soon as possible.');
+            $this->dispatch('success', __('common.feedback_sent'), __('common.we_will_get_in_touch_with'));
             $this->reset('description', 'subject');
         } catch (\Throwable $e) {
             return handleError($e, $this);

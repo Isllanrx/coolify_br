@@ -2,15 +2,15 @@
     <x-project-config.readonly-notice :resource="$service" />
     <x-unsaved-bar action="submit" />
 
-    <x-application.settings-section title="Service details"
-        description="Manage the identity, Compose configuration, and network of this service.">
+    <x-application.settings-section :title="__('service.service_details')"
+        :description="__('service.manage_the_identity_compose_configuration_and')">
         <x-slot:actions>
             <div class="flex items-center gap-2">
                 @if (isDev())
-                    <x-status-badge label="Parser {{ $service->compose_parsing_version }}" type="neutral" />
+                    <x-status-badge :label="__('service.parser_compose_parsing_version', ['compose_parsing_version' => $service->compose_parsing_version])" type="neutral" />
                 @endif
                 @can('update', $service)
-                    <x-modal-input buttonTitle="Edit Compose file" title="Docker Compose" :closeOutside="false"
+                    <x-modal-input :buttonTitle="__('service.edit_compose_file')" :title="__('common.docker_compose')" :closeOutside="false"
                         :isLarge="true">
                         <x-slot:footer>
                             <div x-data="{ preview: false, validating: false, saving: false }"
@@ -20,48 +20,48 @@
                                 <x-forms.button
                                     @click="preview = !preview; $dispatch('compose-preview-toggle')">
                                     <x-reicon name="eye" class="size-3.5" />
-                                    <span x-text="preview ? 'Back to source Compose' : 'Preview generated Compose'"></span>
+                                    <span x-text="preview ? @js(__('service.back_to_source_compose')) : @js(__('service.preview_generated_compose'))"></span>
                                 </x-forms.button>
                                 @if (blank($service->service_type))
                                     <x-forms.button @click="validating = true; $dispatch('compose-validate')"
                                         x-bind:disabled="validating">
                                         <x-loading-on-button x-show="validating" x-cloak />
-                                        Validate
+                                        {{ __('common.validate') }}
                                     </x-forms.button>
                                 @endif
                                 <x-forms.button @click="saving = true; $dispatch('compose-save')"
                                     x-bind:disabled="saving" isHighlighted>
                                     <x-loading-on-button x-show="saving" x-cloak />
-                                    Save changes
+                                    {{ __('common.save_changes_2') }}
                                 </x-forms.button>
                             </div>
                         </x-slot:footer>
                         <livewire:project.service.edit-compose serviceId="{{ $service->id }}" />
                     </x-modal-input>
                 @endcan
-                <x-modal-input title="Resource details" buttonTitle="Details">
+                <x-modal-input :title="__('common.resource_details')" :buttonTitle="__('common.details')">
                     <livewire:project.shared.resource-details :resource="$service" />
                 </x-modal-input>
             </div>
         </x-slot:actions>
 
         <div class="grid gap-4 lg:grid-cols-2">
-            <x-forms.input canGate="update" :canResource="$service" id="name" required label="Service name"
-                placeholder="My WordPress site" />
-            <x-forms.input canGate="update" :canResource="$service" id="description" label="Description" />
+            <x-forms.input canGate="update" :canResource="$service" id="name" required :label="__('service.service_name')"
+                :placeholder="__('service.my_wordpress_site')" />
+            <x-forms.input canGate="update" :canResource="$service" id="description" :label="__('common.description')" />
         </div>
-        <x-application.settings-subsection id="service-network-section" title="Network" helper="Control whether this Compose stack joins Coolify's predefined network.">
-            <x-forms.listbox canGate="update" :canResource="$service" id="connectToDockerNetwork" label="Predefined network" live onChange="instantSave"
+        <x-application.settings-subsection id="service-network-section" :title="__('common.network')" :helper="__('service.control_whether_this_compose_stack_joins')">
+            <x-forms.listbox canGate="update" :canResource="$service" id="connectToDockerNetwork" :label="__('common.predefined_network')" live onChange="instantSave"
                 :disabled="! auth()->user()->can('update', $service)" :options="[
-                    ['value' => false, 'label' => 'Use the stack network only'],
-                    ['value' => true, 'label' => 'Connect to the predefined Coolify network'],
+                    ['value' => false, 'label' => __('common.use_the_stack_network_only')],
+                    ['value' => true, 'label' => __('common.connect_to_the_predefined_coolify_network')],
                 ]" />
         </x-application.settings-subsection>
     </x-application.settings-section>
 
     @if ($fields->count() > 0)
-        <x-application.settings-section title="Service configuration"
-            description="Template-specific values exposed by this service.">
+        <x-application.settings-section :title="__('service.service_configuration')"
+            :description="__('service.template_specific_values_exposed_by_this')">
             <div class="grid gap-4 lg:grid-cols-2">
                 @foreach ($fields as $serviceName => $field)
                     <div>
@@ -75,7 +75,7 @@
                             @if (data_get($field, 'customHelper'))
                                 <x-helper helper="{{ data_get($field, 'customHelper') }}" />
                             @else
-                                <x-helper helper="Variable name: {{ $serviceName }}" />
+                                <x-helper :helper="__('service.variable_name_servicename', ['serviceName' => $serviceName])" />
                             @endif
                         </div>
                         @if (data_get($field, 'isLocked'))

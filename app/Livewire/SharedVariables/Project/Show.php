@@ -84,7 +84,7 @@ class Show extends Component
 
         try {
             if (SaveSharedVariablesDevView::run($this->project, 'project', $variables)) {
-                $this->dispatch('success', 'Environment variables updated.');
+                $this->dispatch('success', __('common.environment_variables_updated'));
             }
             $this->getDevView();
         } catch (\Throwable $e) {

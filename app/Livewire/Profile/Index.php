@@ -53,7 +53,7 @@ class Index extends Component
             $avatarStorage->store(Auth::user(), $this->avatar);
             $this->reset('avatar');
             $this->dispatch('avatar-updated', url: profile_avatar_url(Auth::user()->fresh()));
-            $this->dispatch('success', 'Profile picture updated.');
+            $this->dispatch('success', __('profile.profile_picture_updated'));
 
             return true;
         } catch (\Throwable $e) {
@@ -68,7 +68,7 @@ class Index extends Component
         try {
             $avatarStorage->delete(Auth::user());
             $this->dispatch('avatar-updated', url: null);
-            $this->dispatch('success', 'Profile picture removed.');
+            $this->dispatch('success', __('profile.profile_picture_removed'));
         } catch (\Throwable $e) {
             handleError($e, $this);
         }
@@ -102,7 +102,7 @@ class Index extends Component
             ]);
             auditLog('ui.user.profile_updated', $this->auditContext(['changed_fields' => ['name']]));
 
-            $this->dispatch('success', 'Profile updated.');
+            $this->dispatch('success', __('profile.profile_updated'));
         } catch (\Throwable $e) {
             return handleError($e, $this);
         }
@@ -206,7 +206,7 @@ class Index extends Component
 
                 return;
             }
-            $this->dispatch('success', 'Password updated.');
+            $this->dispatch('success', __('profile.password_updated'));
             $this->current_password = '';
             $this->new_password = '';
             $this->new_password_confirmation = '';
@@ -220,7 +220,7 @@ class Index extends Component
     {
         try {
             if (! verifyPasswordConfirmation($password, $this)) {
-                return 'The provided password is incorrect.';
+                return __('common.the_provided_password_is_incorrect');
             }
 
             app(DeleteUserAccount::class)->handle(Auth::user());

@@ -137,7 +137,7 @@ class FileStorage extends Component
                 return null;
             }
             $this->fs_path = $variablePath;
-            $this->dispatch('success', 'The storage uses the new path from the next deployment.');
+            $this->dispatch('success', __('service.the_storage_uses_the_new_path'));
         } catch (\Throwable $e) {
             return handleError($e, $this);
         }
@@ -165,7 +165,7 @@ class FileStorage extends Component
 
             FileStorageMount::make()->loadFromServer($this->fileStorage);
             $this->syncData();
-            $this->dispatch('success', 'File storage loaded from server.');
+            $this->dispatch('success', __('service.file_storage_loaded_from_server'));
         } catch (\Throwable $e) {
             return handleError($e, $this);
         } finally {
@@ -191,11 +191,11 @@ class FileStorage extends Component
         $this->authorize('delete', $this->resource);
 
         if (! verifyPasswordConfirmation($password, $this)) {
-            return 'The provided password is incorrect.';
+            return __('common.the_provided_password_is_incorrect');
         }
 
         if ($this->fileStorage->scheduledBackups()->exists()) {
-            $this->dispatch('error', 'Delete this directory backup schedule and its archives before deleting the directory.');
+            $this->dispatch('error', __('service.delete_this_directory_backup_schedule_and'));
 
             return false;
         }
@@ -224,13 +224,13 @@ class FileStorage extends Component
         }
 
         if ($this->fileStorage->is_host_file) {
-            $this->dispatch('error', 'Host file mounts are bind-only and cannot be edited from the UI.');
+            $this->dispatch('error', __('service.host_file_mounts_are_bind_only'));
 
             return;
         }
 
         if ($this->fileStorage->is_too_large) {
-            $this->dispatch('error', 'File on server is too large to edit from the UI.');
+            $this->dispatch('error', __('service.file_on_server_is_too_large'));
 
             return;
         }
@@ -246,7 +246,7 @@ class FileStorage extends Component
             }
             FileStorageMount::make()->save($this->resource, $this->fileStorage, $this->content, $this->isBasedOnGit, $this->isPreviewSuffixEnabled);
             $this->loadedVersion = FileStorageMount::savedVersion($this->fileStorage);
-            $this->dispatch('success', 'File updated.');
+            $this->dispatch('success', __('service.file_updated'));
         } catch (\Throwable $e) {
             $this->syncData();
 
@@ -258,13 +258,13 @@ class FileStorage extends Component
     {
         $this->authorize('update', $this->resource);
         if ($this->fileStorage->is_host_file) {
-            $this->dispatch('error', 'Host file mounts are bind-only and cannot be edited from the UI.');
+            $this->dispatch('error', __('service.host_file_mounts_are_bind_only'));
 
             return;
         }
 
         if ($this->fileStorage->is_too_large) {
-            $this->dispatch('error', 'File on server is too large to edit from the UI.');
+            $this->dispatch('error', __('service.file_on_server_is_too_large'));
 
             return;
         }
@@ -275,7 +275,7 @@ class FileStorage extends Component
         $this->validate();
         FileStorageMount::make()->saveSettings($this->resource, $this->fileStorage, $this->content, $this->isBasedOnGit, $this->isPreviewSuffixEnabled);
         $this->loadedVersion = FileStorageMount::savedVersion($this->fileStorage);
-        $this->dispatch('success', 'File updated.');
+        $this->dispatch('success', __('service.file_updated'));
     }
 
     public function render()

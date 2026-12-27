@@ -80,7 +80,7 @@ class ConnectApplication extends Component
 
         try {
             if (! $application) {
-                throw new \Exception('The selected application is not available on this server.');
+                throw new \Exception(__('database.the_selected_application_is_not_available'));
             }
 
             $result = SqliteApplicationConnections::connect($this->database, $application, $this->volumeName, $this->mountPath);
@@ -135,7 +135,7 @@ class ConnectApplication extends Component
 
         SqliteApplicationConnections::unlink($this->database, $volume);
 
-        $this->dispatch('success', 'Application unlinked. Redeploy it to apply the change.');
+        $this->dispatch('success', __('database.application_unlinked_redeploy_it_to_apply'));
     }
 
     public function render()

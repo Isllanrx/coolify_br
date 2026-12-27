@@ -161,8 +161,8 @@ class Pushover extends Component
                 'pushoverUserKey' => 'required',
                 'pushoverApiToken' => 'required',
             ], [
-                'pushoverUserKey.required' => 'Pushover User Key is required.',
-                'pushoverApiToken.required' => 'Pushover API Token is required.',
+                'pushoverUserKey.required' => __('notification_settings.pushover_user_key_is_required'),
+                'pushoverApiToken.required' => __('notification_settings.pushover_api_token_is_required'),
             ]);
             $this->saveModel();
         } catch (\Throwable $e) {
@@ -186,8 +186,8 @@ class Pushover extends Component
                     'pushoverUserKey' => 'required',
                     'pushoverApiToken' => 'required',
                 ], [
-                    'pushoverUserKey.required' => 'Pushover User Key is required.',
-                    'pushoverApiToken.required' => 'Pushover API Token is required.',
+                    'pushoverUserKey.required' => __('notification_settings.pushover_user_key_is_required'),
+                    'pushoverApiToken.required' => __('notification_settings.pushover_api_token_is_required'),
                 ]);
                 $this->pushoverEnabled = true;
             }
@@ -232,7 +232,7 @@ class Pushover extends Component
 
         $this->syncData(true);
         refreshSession();
-        $this->dispatch('success', 'Settings saved.');
+        $this->dispatch('success', __('common.settings_saved'));
     }
 
     public function sendTestNotification()

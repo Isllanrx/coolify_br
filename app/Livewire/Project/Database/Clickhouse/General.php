@@ -65,7 +65,7 @@ class General extends Component
             $this->syncData();
             $this->server = data_get($this->database, 'destination.server');
             if (! $this->server) {
-                $this->dispatch('error', 'Database destination server is not configured.');
+                $this->dispatch('error', __('database.database_destination_server_is_not_configured'));
 
                 return;
             }
@@ -116,14 +116,14 @@ class General extends Component
 
             if (! $this->server->isLogDrainEnabled()) {
                 $this->isLogDrainEnabled = false;
-                $this->dispatch('error', 'Log drain is not enabled on the server. Please enable it first.');
+                $this->dispatch('error', __('common.log_drain_is_not_enabled_on'));
 
                 return;
             }
             $this->syncData(true);
 
-            $this->dispatch('success', 'Database updated.');
-            $this->dispatch('success', 'You need to restart the service for the changes to take effect.');
+            $this->dispatch('success', __('database.database_updated'));
+            $this->dispatch('success', __('common.you_need_to_restart_the_service'));
         } catch (Exception $e) {
             return handleError($e, $this);
         }
@@ -135,13 +135,13 @@ class General extends Component
             $this->authorize('update', $this->database);
 
             if ($this->isPublic && ! $this->publicPort) {
-                $this->dispatch('error', 'Public port is required.');
+                $this->dispatch('error', __('common.public_port_is_required'));
                 $this->isPublic = false;
 
                 return;
             }
             if ($this->isPublic && ! str($this->database->status)->startsWith('running')) {
-                $this->dispatch('error', 'Database must be started to be publicly accessible.');
+                $this->dispatch('error', __('common.database_must_be_started_to_be'));
                 $this->isPublic = false;
 
                 return;
@@ -151,14 +151,14 @@ class General extends Component
                 StartDatabaseProxy::run($this->database);
                 if (! $this->database->is_public) {
                     $this->isPublic = false;
-                    $this->dispatch('error', "Public port {$this->publicPort} is already in use on the server.");
+                    $this->dispatch('error', __('common.public_port_public_port_is_already', ['public_port' => $this->publicPort]));
 
                     return;
                 }
-                $this->dispatch('success', 'Database is now publicly accessible.');
+                $this->dispatch('success', __('common.database_is_now_publicly_accessible'));
             } else {
                 StopDatabaseProxy::run($this->database);
-                $this->dispatch('success', 'Database is no longer publicly accessible.');
+                $this->dispatch('success', __('common.database_is_no_longer_publicly_accessible'));
             }
             $this->dispatch('databaseUpdated');
         } catch (\Throwable $e) {
@@ -178,14 +178,14 @@ class General extends Component
             $volumeName = $this->database->anonymousDataVolume();
             if ($volumeName === null) {
                 $this->anonymousDataVolume = null;
-                $this->dispatch('info', 'This database already uses its data volume.');
+                $this->dispatch('info', __('database.this_database_already_uses_its_data'));
 
                 return;
             }
 
             $this->database->keepAnonymousDataVolume($volumeName);
             $this->anonymousDataVolume = null;
-            $this->dispatch('success', 'The current data volume is now the data volume of this database. You can restart it safely.');
+            $this->dispatch('success', __('database.the_current_data_volume_is_now'));
         } catch (\Throwable $e) {
             handleError($e, $this);
         }
@@ -212,7 +212,7 @@ class General extends Component
                 $this->publicPort = null;
             }
             $this->syncData(true);
-            $this->dispatch('success', 'Database updated.');
+            $this->dispatch('success', __('database.database_updated'));
             $this->dispatch('databaseUpdated');
         } catch (Exception $e) {
             return handleError($e, $this);

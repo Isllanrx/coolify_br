@@ -95,7 +95,7 @@ class TrafficAnalyticsSettings extends Component
         try {
             $this->authorize('update', $this->server);
             $this->syncData(true);
-            $this->dispatch('success', 'Traffic analytics settings updated. Restarting Sentinel.');
+            $this->dispatch('success', __('server.traffic_analytics_settings_updated_restarting_sentinel'));
         } catch (\Throwable $e) {
             handleError($e, $this);
         }

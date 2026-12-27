@@ -13,50 +13,50 @@
         : null;
     $serverMenuItems = [
         [
-            'label' => 'General',
+            'label' => __('common.general'),
             'route' => 'server.show',
             'active' => $activeMenu === 'general',
             'icon' => 'settings',
-            'group' => 'Settings',
+            'group' => __('common.settings'),
         ],
         [
-            'label' => 'Advanced',
+            'label' => __('common.advanced'),
             'route' => 'server.advanced',
             'active' => $activeMenu === 'advanced',
             'icon' => 'grid',
-            'group' => 'Settings',
+            'group' => __('common.settings'),
             'disabled' => ! $server->isFunctional(),
         ],
         [
-            'label' => 'Private Key',
+            'label' => __('common.private_key'),
             'route' => 'server.private-key',
             'active' => $activeMenu === 'private-key',
             'icon' => 'keys',
-            'group' => 'Settings',
+            'group' => __('common.settings'),
             'warning' => (bool) $server->privateKey?->isWeak(),
         ],
         [
-            'label' => 'Cloud Token',
+            'label' => __('server.cloud_token'),
             'route' => 'server.cloud-provider-token',
             'active' => $activeMenu === 'cloud-provider-token',
             'icon' => 'subscription',
-            'group' => 'Settings',
+            'group' => __('common.settings'),
             'visible' => (bool) ($server->hetzner_server_id || $server->vultr_instance_id || $server->digitalocean_droplet_id || $server->hostinger_virtual_machine_id),
         ],
         [
-            'label' => 'CA Certificate',
+            'label' => __('server.ca_certificate'),
             'route' => 'server.ca-certificate',
             'active' => $activeMenu === 'ca-certificate',
             'icon' => 'file',
-            'group' => 'Settings',
+            'group' => __('common.settings'),
             'disabled' => ! $server->isFunctional(),
         ],
         [
-            'label' => 'Security',
+            'label' => __('common.security'),
             'route' => 'server.security',
             'active' => $activeMenu === 'security',
             'icon' => 'shield-alert',
-            'group' => 'Security',
+            'group' => __('common.security'),
             'visible' => auth()->user()?->can('update', $server),
             'warning' => filled($server->settings->ssh_host_key_pending),
             'warning_label' => 'SSH host key change pending',
@@ -67,155 +67,155 @@
             ],
         ],
         [
-            'label' => 'Cloudflare Tunnel',
+            'label' => __('common.cloudflare_tunnel'),
             'route' => 'server.cloudflare-tunnel',
             'active' => $activeMenu === 'cloudflare-tunnel',
             'icon' => 'cloudflare',
-            'group' => 'Networking',
+            'group' => __('common.networking'),
             'visible' => ! $server->isLocalhost(),
         ],
         [
-            'label' => 'Proxy',
+            'label' => __('common.proxy'),
             'route' => 'server.proxy',
             'active' => $activeMenu === 'proxy',
             'icon' => 'network',
-            'group' => 'Platform',
+            'group' => __('server.platform'),
             'visible' => ! $server->isSwarmWorker() && $server->canHostResources(),
             'warning' => $server->hasCurrentTraefikOutdatedInfo(),
             'disabled' => ! $server->isFunctional(),
             'tracks_proxy_configuration' => true,
             'children' => [
-                ['label' => 'Configuration', 'route' => 'server.proxy', 'active' => $activeSubMenu === 'configuration', 'icon' => 'settings'],
-                ['label' => 'Dynamic Configurations', 'route' => 'server.proxy.dynamic-confs', 'active' => $activeSubMenu === 'dynamic-confs', 'icon' => 'sliders', 'visible' => $server->proxySet()],
-                ['label' => 'TLS Certificates', 'route' => 'server.proxy.certificates', 'active' => $activeSubMenu === 'certificates', 'icon' => 'shield-star', 'visible' => $server->proxyType() === \App\Enums\ProxyTypes::TRAEFIK->value],
-                ['label' => 'Logs', 'route' => 'server.proxy.logs', 'active' => $activeSubMenu === 'logs', 'icon' => 'file-content', 'visible' => $server->proxySet(), 'navigate' => false],
+                ['label' => __('common.configuration'), 'route' => 'server.proxy', 'active' => $activeSubMenu === 'configuration', 'icon' => 'settings'],
+                ['label' => __('server.dynamic_configurations'), 'route' => 'server.proxy.dynamic-confs', 'active' => $activeSubMenu === 'dynamic-confs', 'icon' => 'sliders', 'visible' => $server->proxySet()],
+                ['label' => __('server.tls_certificates'), 'route' => 'server.proxy.certificates', 'active' => $activeSubMenu === 'certificates', 'icon' => 'shield-star', 'visible' => $server->proxyType() === \App\Enums\ProxyTypes::TRAEFIK->value],
+                ['label' => __('common.logs'), 'route' => 'server.proxy.logs', 'active' => $activeSubMenu === 'logs', 'icon' => 'file-content', 'visible' => $server->proxySet(), 'navigate' => false],
             ],
         ],
         [
-            'label' => 'Sentinel',
+            'label' => __('server.sentinel'),
             'route' => 'server.sentinel',
             'active' => $activeMenu === 'sentinel',
             'icon' => 'shield-star',
-            'group' => 'Platform',
+            'group' => __('server.platform'),
             'visible' => ! $server->isSwarm() && ($server->canHostResources() || $server->isBuildServer()) && auth()->user()?->can('viewSentinel', $server),
             'disabled' => ! $server->isFunctional(),
             'warning' => $server->isSentinelEnabled() && $sentinelStatus === 'out_of_sync',
             'tracks_sentinel_status' => true,
             'children' => [
-                ['label' => 'Configuration', 'route' => 'server.sentinel', 'active' => $activeSubMenu === 'configuration', 'icon' => 'settings'],
-                ['label' => 'Logs', 'route' => 'server.sentinel.logs', 'active' => $activeSubMenu === 'logs', 'icon' => 'file-content'],
+                ['label' => __('common.configuration'), 'route' => 'server.sentinel', 'active' => $activeSubMenu === 'configuration', 'icon' => 'settings'],
+                ['label' => __('common.logs'), 'route' => 'server.sentinel.logs', 'active' => $activeSubMenu === 'logs', 'icon' => 'file-content'],
             ],
         ],
         [
-            'label' => 'Resources',
+            'label' => __('common.resources'),
             'route' => 'server.resources',
             'active' => $activeMenu === 'resources',
             'icon' => 'projects',
-            'group' => 'Platform',
+            'group' => __('server.platform'),
             'disabled' => ! $server->isFunctional(),
         ],
         [
-            'label' => 'Terminal',
+            'label' => __('common.terminal'),
             'route' => 'server.command',
             'active' => $activeMenu === 'terminal',
             'icon' => 'browser-terminal',
-            'group' => 'Operations',
+            'group' => __('common.operations'),
             'navigate' => false,
             'visible' => auth()->user()?->can('canAccessTerminal'),
             'disabled' => ! $server->isFunctional(),
         ],
         [
-            'label' => 'Destinations',
+            'label' => __('common.destinations'),
             'route' => 'server.destinations',
             'active' => $activeMenu === 'destinations',
             'icon' => 'destinations',
-            'group' => 'Networking',
+            'group' => __('common.networking'),
             'disabled' => ! $server->isFunctional(),
         ],
         [
-            'label' => 'Swarm',
+            'label' => __('common.swarm'),
             'route' => 'server.swarm',
             'active' => $activeMenu === 'swarm',
             'icon' => 'layers',
-            'group' => 'Networking',
+            'group' => __('common.networking'),
             'visible' => $server->isSwarm() || ($server->team->usesSwarm() && ! $server->isBuildServer() && ! $server->settings->is_cloudflare_tunnel),
         ],
         [
-            'label' => 'Images',
+            'label' => __('common.images'),
             'route' => 'server.docker-images',
             'active' => $activeMenu === 'docker-images',
             'icon' => 'layers',
-            'group' => 'Operations',
+            'group' => __('common.operations'),
             'disabled' => ! $server->isFunctional(),
         ],
         [
-            'label' => 'Docker Cleanup',
+            'label' => __('server.docker_cleanup'),
             'route' => 'server.docker-cleanup',
             'active' => $activeMenu === 'docker-cleanup',
             'icon' => 'broom',
-            'group' => 'Operations',
+            'group' => __('common.operations'),
             'disabled' => ! $server->isFunctional(),
         ],
         [
-            'label' => 'GitHub Runners',
+            'label' => __('server.github_runners'),
             'route' => 'server.github-runners',
             'active' => $activeMenu === 'github-runners',
             'icon' => 'play-circle',
-            'group' => 'Operations',
+            'group' => __('common.operations'),
             'visible' => ! $server->isLocalhost(),
             'experimental' => true,
             'disabled' => ! $server->isFunctional(),
         ],
         [
-            'label' => 'Registries',
+            'label' => __('server.registries'),
             'route' => 'server.registries',
             'active' => $activeMenu === 'registries',
             'icon' => 'layers',
-            'group' => 'Operations',
+            'group' => __('common.operations'),
             'visible' => auth()->user()?->can('update', $server),
             'disabled' => ! $server->isFunctional(),
         ],
         [
-            'label' => 'Log Drains',
+            'label' => __('server.log_drains'),
             'route' => 'server.log-drains',
             'active' => $activeMenu === 'log-drains',
             'icon' => 'notifications',
-            'group' => 'Operations',
+            'group' => __('common.operations'),
             'disabled' => ! $server->isFunctional(),
         ],
         [
-            'label' => 'Metrics',
+            'label' => __('common.metrics'),
             'route' => 'server.metrics',
             'active' => $activeMenu === 'metrics',
             'icon' => 'graph',
-            'group' => 'Operations',
+            'group' => __('common.operations'),
             'disabled' => ! $server->isFunctional(),
         ],
         [
-            'label' => 'Analytics',
+            'label' => __('common.analytics'),
             'route' => 'server.analytics',
             'active' => $activeMenu === 'analytics',
             'icon' => 'analytics',
-            'group' => 'Operations',
+            'group' => __('common.operations'),
             'visible' => ! $server->isSwarm() && ! $server->isBuildServer(),
             'disabled' => ! $server->isFunctional(),
         ],
         [
-            'label' => 'Transfer',
+            'label' => __('server.transfer'),
             'route' => 'server.transfer',
             'active' => $activeMenu === 'transfer',
             'icon' => 'arrow-right',
             'experimental' => true,
-            'group' => 'Operations',
+            'group' => __('common.operations'),
             'visible' => ! $server->isLocalhost() && auth()->user()?->can('update', $server),
             'disabled' => ! $server->isFunctional(),
         ],
         [
-            'label' => 'Danger Zone',
+            'label' => __('common.danger_zone'),
             'route' => 'server.delete',
             'active' => $activeMenu === 'danger',
             'icon' => 'danger',
-            'group' => 'Danger Zone',
+            'group' => __('common.danger_zone'),
             // Coolify host (id 0) cannot be deleted. Other servers may still use
             // host.docker.internal (e.g. Lima VMs) and must keep the Danger menu.
             'visible' => ! $server->is_coolify_host,
@@ -304,7 +304,7 @@
         scheduleSentinelExpiry($event.detail.expiresInMilliseconds);
     ">
 @endif
-    <nav aria-label="Server configuration sections"
+    <nav aria-label="{{ __('server.server_configuration_sections') }}"
         class="grid grid-cols-1 gap-0.5">
         <x-starred-menu.group menu="server" :items="$starrableMenuItems" />
         @foreach ($groupedServerMenuItems as $groupLabel => $groupItems)
@@ -316,7 +316,7 @@
                 @if ($menuItem['disabled'] ?? false)
                     <span wire:key="{{ $placement }}-server-settings-link-{{ str($menuItem['label'])->slug() }}"
                         class="menu-item cursor-not-allowed opacity-40" aria-disabled="true"
-                        title="Validate the server connection first.">
+                        title="{{ __('common.validate_the_server_connection_first') }}">
                         <x-reicon :name="$menuItem['icon']" class="menu-item-icon" />
                         <span class="menu-item-label">{{ $menuItem['label'] }}</span>
                     </span>
@@ -332,10 +332,10 @@
                         <x-reicon :name="$menuItem['icon']" class="menu-item-icon" />
                         <span class="menu-item-label">{{ $menuItem['label'] }}</span>
                         @if ($menuItem['tracks_proxy_configuration'] ?? false)
-                            <x-attention-mark label="Proxy needs attention" x-cloak
+                            <x-attention-mark :label="__('server.proxy_needs_attention')" x-cloak
                                 x-show="proxyConfigurationPending || traefikOutdated || proxyNotRunning || proxyCertificatesNeedReset" />
                         @elseif ($menuItem['tracks_sentinel_status'] ?? false)
-                            <x-attention-mark label="Sentinel is out of sync" x-cloak x-show="sentinelOutOfSync" />
+                            <x-attention-mark :label="__('server.sentinel_is_out_of_sync')" x-cloak x-show="sentinelOutOfSync" />
                         @elseif ($menuItem['warning'] ?? false)
                             <x-attention-mark :label="$menuItem['warning_label'] ?? 'Needs attention'" />
                         @elseif ($menuItem['experimental'] ?? false)

@@ -1,9 +1,9 @@
 <x-emails.layout>
-Coolify cannot connect to your server ({{ $name }}). Please check your server and make sure it is running.
+{{ __('emails.coolify_cannot_connect_to_your_server', ['name' => $name]) }}
 
-All automations & integrations are turned off!
+{{ __('common.all_automations_integrations_are_turned_off') }}
 
-IMPORTANT: We automatically try to revive your server and turn on all automations & integrations.
+{{ __('emails.important_we_automatically_try_to_revive') }}
 
-If you have any questions, please contact us.
+{{ __('emails.if_you_have_any_questions_please_contact') }}
 </x-emails.layout>

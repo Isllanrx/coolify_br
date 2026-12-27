@@ -272,8 +272,8 @@ class GlobalSearch extends Component
             'db' => ['database', 'type' => 'standalone-postgresql'],
             'database' => ['database', 'type' => 'standalone-postgresql'],
             'databases' => ['database', 'type' => 'standalone-postgresql'],
-            'service' => ['service', 'category' => 'Services'],
-            'services' => ['service', 'category' => 'Services'],
+            'service' => ['service', 'category' => __('common.services')],
+            'services' => ['service', 'category' => __('common.services')],
             'project' => ['project', 'type' => 'project'],
             'projects' => ['project', 'type' => 'project'],
         ];
@@ -699,19 +699,19 @@ class GlobalSearch extends Component
     {
         // Map keywords to category names
         $categoryMap = [
-            'server' => 'Quick Actions',
-            'servers' => 'Quick Actions',
-            'app' => 'Applications',
-            'apps' => 'Applications',
-            'application' => 'Applications',
-            'applications' => 'Applications',
-            'db' => 'Databases',
-            'database' => 'Databases',
-            'databases' => 'Databases',
-            'service' => 'Services',
-            'services' => 'Services',
-            'project' => 'Applications',
-            'projects' => 'Applications',
+            'server' => __('common.quick_actions'),
+            'servers' => __('common.quick_actions'),
+            'app' => __('common.applications'),
+            'apps' => __('common.applications'),
+            'application' => __('common.applications'),
+            'applications' => __('common.applications'),
+            'db' => __('common.databases'),
+            'database' => __('common.databases'),
+            'databases' => __('common.databases'),
+            'service' => __('common.services'),
+            'services' => __('common.services'),
+            'project' => __('common.applications'),
+            'projects' => __('common.applications'),
         ];
 
         $category = $categoryMap[$categoryKeyword] ?? null;

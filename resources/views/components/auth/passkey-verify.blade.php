@@ -1,7 +1,7 @@
 @props([
     'optionsRoute' => 'passkey.login-options',
     'submitRoute' => 'passkey.login',
-    'label' => 'Sign in with a passkey',
+    'label' => __('common.sign_in_with_a_passkey'),
     'autofill' => false,
 ])
 

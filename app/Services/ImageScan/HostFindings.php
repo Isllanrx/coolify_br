@@ -168,7 +168,7 @@ final class HostFindings
             return FindingsExport::ids($rows);
         }
 
-        $count = trans_choice('{1} 1 finding|[2,*] :count findings', count($rows), ['count' => number_format(count($rows))]);
+        $count = trans_choice('image_scan.count_findings', count($rows), ['count' => number_format(count($rows))]);
 
         return FindingsExport::markdown("Vulnerabilities of the server {$this->server->name} ({$count})", $rows, false, false);
     }

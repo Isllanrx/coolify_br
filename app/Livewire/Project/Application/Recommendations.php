@@ -21,7 +21,7 @@ class Recommendations extends Component
             $this->authorize('update', $this->application);
             ApplyApplicationRecommendation::run($this->application, ApplicationRecommendation::from($recommendation));
 
-            $this->dispatch('success', 'Settings saved. Redeploy the application to apply them.');
+            $this->dispatch('success', __('application.settings_saved_redeploy_the_application_to'));
             $this->reloadGeneralPage();
         } catch (\Throwable $e) {
             handleError($e, $this);

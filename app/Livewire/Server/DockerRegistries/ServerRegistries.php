@@ -62,9 +62,9 @@ class ServerRegistries extends Component
         $registry = DockerRegistryLogins::normalizeRegistry($registry);
         $this->loginChecks[$registry] = $check;
         if ($check['ok']) {
-            $this->dispatch('success', "The login for {$registry} works.");
+            $this->dispatch('success', __('server.the_login_for_registry_works', ['registry' => $registry]));
         } else {
-            $this->dispatch('error', "The login for {$registry} does not work.", e($check['message']));
+            $this->dispatch('error', __('server.the_login_for_registry_does_not', ['registry' => $registry]), e($check['message']));
         }
     }
 
@@ -73,13 +73,13 @@ class ServerRegistries extends Component
         $this->authorize('update', $this->server);
         $error = ManageDockerRegistryLogin::logout($this->server, $registry);
         if ($error !== null) {
-            $this->dispatch('error', 'Logout failed.', $error);
+            $this->dispatch('error', __('server.logout_failed'), $error);
 
             return;
         }
 
         $registry = DockerRegistryLogins::normalizeRegistry($registry);
-        $this->dispatch('success', "Deleted the login for {$registry}.");
+        $this->dispatch('success', __('server.deleted_the_login_for_registry', ['registry' => $registry]));
         $this->loadRegistries();
     }
 

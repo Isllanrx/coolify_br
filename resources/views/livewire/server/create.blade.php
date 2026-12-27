@@ -1,14 +1,14 @@
 <div class="w-full">
     <x-slot:title>
-        New Server | Coolify
+        {{ __('server.new_server') }} | Coolify
     </x-slot>
 
     <div class="mb-5 flex min-h-9 flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <h1 class="min-w-0 text-[24px]! leading-7! font-semibold! tracking-tight!">New server</h1>
+        <h1 class="min-w-0 text-[24px]! leading-7! font-semibold! tracking-tight!">{{ __('common.new_server') }}</h1>
         <div class="flex flex-wrap items-center gap-2">
             @if ($selectedType)
                 <a href="{{ route('server.create') }}" class="button" {{ wireNavigate() }}>
-                    Change method
+                    {{ __('server.change_method') }}
                 </a>
             @endif
         </div>
@@ -18,8 +18,8 @@
         <div class="application-settings-form flex flex-col gap-6">
             <section class="application-settings-section">
                 <div class="application-settings-section-header">
-                    <h2 class="application-settings-section-title">Add a server</h2>
-                    <p class="application-settings-section-description">Connect a server you already manage.</p>
+                    <h2 class="application-settings-section-title">{{ __('common.add_a_server') }}</h2>
+                    <p class="application-settings-section-description">{{ __('server.connect_a_server_you_already_manage') }}</p>
                 </div>
                 <div class="application-settings-section-body is-flush">
                     <div class="grid grid-cols-1 gap-3 p-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -33,9 +33,9 @@
                                 </span>
                             </div>
                             <div class="mt-auto pt-5">
-                                <h3 class="text-[13px]! font-semibold! text-black dark:text-fg">IP address or domain</h3>
+                                <h3 class="text-[13px]! font-semibold! text-black dark:text-fg">{{ __('common.ip_address_or_domain') }}</h3>
                                 <p class="mt-1 text-[11px] leading-4 text-neutral-500 dark:text-fg-faint">
-                                    Connect an existing server over SSH.
+                                    {{ __('server.connect_an_existing_server_over_ssh') }}
                                 </p>
                             </div>
                         </a>
@@ -46,8 +46,8 @@
             @can('viewAny', App\Models\CloudProviderToken::class)
                 <section class="application-settings-section">
                     <div class="application-settings-section-header">
-                        <h2 class="application-settings-section-title">Provision a server</h2>
-                        <p class="application-settings-section-description">Create a server with a cloud provider.</p>
+                        <h2 class="application-settings-section-title">{{ __('common.provision_a_server') }}</h2>
+                        <p class="application-settings-section-description">{{ __('common.create_a_server_with_a_cloud') }}</p>
                     </div>
                     <div class="application-settings-section-body is-flush">
                         <div class="grid grid-cols-1 gap-3 p-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -58,9 +58,9 @@
                                     <img src="{{ asset('svgs/hetzner.svg') }}" alt="Hetzner" class="size-8">
                                 </div>
                                 <div class="mt-auto pt-5">
-                                    <h3 class="text-[13px]! font-semibold! text-black dark:text-fg">Hetzner</h3>
+                                    <h3 class="text-[13px]! font-semibold! text-black dark:text-fg">{{ __('server.hetzner') }}</h3>
                                     <p class="mt-1 text-[11px] leading-4 text-neutral-500 dark:text-fg-faint">
-                                        Provision from Hetzner Cloud.
+                                        {{ __('server.provision_from_hetzner_cloud') }}
                                     </p>
                                 </div>
                             </a>
@@ -69,13 +69,13 @@
                                 class="group flex min-h-32 flex-col rounded-xl border border-neutral-200 bg-white p-3 shadow-sm transition-all hover:-translate-y-px hover:border-neutral-300 hover:no-underline hover:shadow-md dark:border-white/[0.08] dark:bg-white/[0.05] dark:hover:border-white/[0.14]"
                                 {{ wireNavigate() }}>
                                 <div class="flex items-start">
-                                    <img src="https://www.vultr.com/media/logo_ondark.svg" alt="Vultr"
+                                    <img src="https://www.vultr.com/media/logo_ondark.svg" alt="{{ __('server.vultr') }}"
                                         class="h-8 w-20 object-contain object-left">
                                 </div>
                                 <div class="mt-auto pt-5">
-                                    <h3 class="text-[13px]! font-semibold! text-black dark:text-fg">Vultr</h3>
+                                    <h3 class="text-[13px]! font-semibold! text-black dark:text-fg">{{ __('server.vultr') }}</h3>
                                     <p class="mt-1 text-[11px] leading-4 text-neutral-500 dark:text-fg-faint">
-                                        Provision from Vultr Cloud.
+                                        {{ __('server.provision_from_vultr_cloud') }}
                                     </p>
                                 </div>
                             </a>
@@ -87,9 +87,9 @@
                                     <x-digital-ocean-icon class="size-8" />
                                 </div>
                                 <div class="mt-auto pt-5">
-                                    <h3 class="text-[13px]! font-semibold! text-black dark:text-fg">DigitalOcean</h3>
+                                    <h3 class="text-[13px]! font-semibold! text-black dark:text-fg">{{ __('common.digitalocean') }}</h3>
                                     <p class="mt-1 text-[11px] leading-4 text-neutral-500 dark:text-fg-faint">
-                                        Provision a new Droplet.
+                                        {{ __('server.provision_a_new_droplet') }}
                                     </p>
                                 </div>
                             </a>
@@ -101,9 +101,9 @@
                                     <x-hostinger-icon class="size-8 text-[#673de6]" />
                                 </div>
                                 <div class="mt-auto pt-5">
-                                    <h3 class="text-[13px]! font-semibold! text-black dark:text-fg">Hostinger</h3>
+                                    <h3 class="text-[13px]! font-semibold! text-black dark:text-fg">{{ __('common.hostinger') }}</h3>
                                     <p class="mt-1 text-[11px] leading-4 text-neutral-500 dark:text-fg-faint">
-                                        Purchase and provision a new VPS.
+                                        {{ __('server.purchase_and_provision_a_new_vps') }}
                                     </p>
                                 </div>
                             </a>

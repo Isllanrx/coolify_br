@@ -7,7 +7,7 @@
 @endphp
 
 @if ($status === null)
-    <span class="text-xs text-neutral-400 dark:text-fg-faint">Unknown</span>
+    <span class="text-xs text-neutral-400 dark:text-fg-faint">{{ __('common.unknown') }}</span>
 @else
     <span class="inline-flex min-w-0 items-center gap-2">
         <x-status-badge :label="$status" :type="$color" />

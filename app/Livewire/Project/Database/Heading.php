@@ -75,7 +75,7 @@ class Heading extends Component
         if ($server?->isFunctional()) {
             GetContainersStatus::dispatch($server);
         } else {
-            $this->dispatch('error', 'Server is not functional.');
+            $this->dispatch('error', __('common.server_is_not_functional'));
         }
     }
 
@@ -107,7 +107,7 @@ class Heading extends Component
             $this->dispatch('activityMonitor', $this->runningActivityId, ServiceStatusChanged::class);
             $this->js("window.dispatchEvent(new CustomEvent('startdatabase'))");
         } else {
-            $this->dispatch('info', 'No operation is currently running.');
+            $this->dispatch('info', __('database.no_operation_is_currently_running'));
         }
     }
 
@@ -140,7 +140,7 @@ class Heading extends Component
         try {
             $this->authorize('deploy', $this->database);
 
-            $this->dispatch('info', 'Gracefully stopping database.');
+            $this->dispatch('info', __('database.gracefully_stopping_database'));
             StopProgress::start($this->database, StopDatabase::STOP_TIMEOUT_SECONDS);
             StopDatabase::dispatch($this->database, false, $this->docker_cleanup);
             $this->dispatch('resourceStopStarted');
@@ -162,7 +162,7 @@ class Heading extends Component
                 return;
             }
             $this->auditDatabaseAction('ui.database.restarted');
-            $this->dispatch('info', 'Restarting database.');
+            $this->dispatch('info', __('database.restarting_database'));
             $this->markDeploymentRunning($activity);
             $this->js("window.dispatchEvent(new CustomEvent('startdatabase'))");
             $this->dispatch('activityMonitor', $activity->id, ServiceStatusChanged::class);

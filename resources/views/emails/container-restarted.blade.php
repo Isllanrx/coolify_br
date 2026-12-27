@@ -1,9 +1,9 @@
 <x-emails.layout>
-A resource ({{ $containerName }}) has been restarted automatically on {{ $serverName }}, because it was stopped unexpectedly.
+{{ __('emails.a_resource_container_has_been_restarted', ['container' => $containerName, 'server' => $serverName]) }}
 
 @if ($containerName === 'coolify-proxy')
-Coolify Proxy should run on your server as you have FQDNs set up in one of your resources.
+{{ __('emails.coolify_proxy_should_run_on_your') }}
 
-If you don't want to use Coolify Proxy, please remove FQDN from your resources or set Proxy type to Custom(None).
+{{ __('emails.if_you_dont_want_to_use') }}
 @endif
 </x-emails.layout>

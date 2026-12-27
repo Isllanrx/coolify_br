@@ -15,11 +15,11 @@
     <div class="starred-menu-title">
         <span class="flex items-center gap-1.5">
             <x-reicon name="star-filled" class="size-3 text-warning" />
-            Starred
+            {{ __('common.starred') }}
         </span>
         <span x-text="starred.length"></span>
     </div>
-    <div class="flex flex-col gap-0.5" role="list" aria-label="Starred pages">
+    <div class="flex flex-col gap-0.5" role="list" aria-label="{{ __('common.starred_pages') }}">
         @foreach ($items as $item)
             <div role="listitem" class="starred-menu-row starred-menu-item" draggable="true"
                 x-show="starred.includes(@js($item['key']))" :style="{ order: position(@js($item['key'])) }"

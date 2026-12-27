@@ -73,7 +73,7 @@ class ResourceOperations extends Component
             if ($environment_id !== null) {
                 $new_environment = ResourceOperationTargets::environment($this->resource, $environment_id);
                 if (! $new_environment) {
-                    return $this->addError('environment_id', 'Environment not found.');
+                    return $this->addError('environment_id', __('project.environment_not_found'));
                 }
             }
             $this->authorize('createAnyResource', [$new_environment]);
@@ -83,10 +83,10 @@ class ResourceOperations extends Component
 
             $new_destination = ResourceOperationTargets::destination($this->resource, $destination_uuid);
             if (! $new_destination) {
-                return $this->addError('destination_id', 'Destination not found.');
+                return $this->addError('destination_id', __('common.destination_not_found'));
             }
             if (! $new_destination->server->canHostResources()) {
-                return $this->addError('destination_id', 'The selected server cannot host resources.');
+                return $this->addError('destination_id', __('project.the_selected_server_cannot_host_resources'));
             }
 
             $new_resource = CloneResource::run($this->resource, $new_destination, $new_environment, $this->cloneVolumeData);
@@ -105,7 +105,7 @@ class ResourceOperations extends Component
             $this->authorize('update', $this->resource);
             $new_environment = ResourceOperationTargets::environment($this->resource, $environment_id);
             if (! $new_environment) {
-                return $this->addError('environment_id', 'Environment not found.');
+                return $this->addError('environment_id', __('project.environment_not_found'));
             }
             $this->authorize('createAnyResource', [$new_environment]);
             MoveResourceToEnvironment::run($this->resource, $new_environment);
@@ -125,7 +125,7 @@ class ResourceOperations extends Component
 
             $new_destination = ResourceOperationTargets::destination($this->resource, $destination_uuid);
             if (! $new_destination) {
-                return $this->dispatch('error', 'Destination not found.');
+                return $this->dispatch('error', __('common.destination_not_found'));
             }
 
             $result = MigrateResourceToDestination::run(

@@ -61,7 +61,7 @@ class CloudInitScriptForm extends Component
 
                 SaveCloudInitScript::run($cloudInitScript, $this->name, $this->script, currentTeam()->id);
 
-                $message = 'Cloud-init script updated successfully.';
+                $message = __('security.cloud_init_script_updated_successfully');
             } else {
                 // Create new script
                 $this->authorize('create', CloudInitScript::class);
@@ -69,7 +69,7 @@ class CloudInitScriptForm extends Component
 
                 SaveCloudInitScript::run(null, $this->name, $this->script, $teamId);
 
-                $message = 'Cloud-init script created successfully.';
+                $message = __('security.cloud_init_script_created_successfully');
             }
 
             // Only reset fields if creating (not editing)

@@ -58,7 +58,7 @@ class Charts extends Component
                 'sentinelPushIntervalSeconds' => $this->sentinelPushIntervalSeconds,
             ]);
 
-            $this->dispatch('success', 'Metrics settings updated. Restarting Sentinel.');
+            $this->dispatch('success', __('server.metrics_settings_updated_restarting_sentinel'));
         } catch (\Throwable $e) {
             handleError($e, $this);
         }

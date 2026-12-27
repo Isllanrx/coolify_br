@@ -24,6 +24,6 @@
             'bg-neutral-400 dark:bg-neutral-500' => $uiStack !== 'svelte',
         ])></span>
         {{ $uiStack === 'svelte' ? 'Svelte' : 'Livewire' }}
-        <span class="text-neutral-400 dark:text-fg-faint">· switch</span>
+        <span class="text-neutral-400 dark:text-fg-faint">{{ __('common.switch') }}</span>
     </a>
 @endif

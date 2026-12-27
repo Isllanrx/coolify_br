@@ -75,7 +75,7 @@ class Updates extends Component
             if ($channelChanged) {
                 $this->dispatch('updateAvailable');
             }
-            $this->dispatch('success', 'Settings updated!');
+            $this->dispatch('success', __('settings.settings_updated'));
         } catch (ValidationException $e) {
             throw $e;
         } catch (\Exception $e) {
@@ -104,7 +104,7 @@ class Updates extends Component
             $this->validate();
 
             if ($this->is_auto_update_enabled && ! validate_cron_expression($this->auto_update_frequency)) {
-                $this->dispatch('error', 'Invalid Cron / Human expression for Auto Update Frequency.');
+                $this->dispatch('error', __('settings.invalid_cron_human_expression_for_auto'));
                 if (empty($this->auto_update_frequency)) {
                     $this->auto_update_frequency = InstanceSettings::randomAutoUpdateFrequency();
                 }
@@ -113,7 +113,7 @@ class Updates extends Component
             }
 
             if (! validate_cron_expression($this->update_check_frequency)) {
-                $this->dispatch('error', 'Invalid Cron / Human expression for Update Check Frequency.');
+                $this->dispatch('error', __('settings.invalid_cron_human_expression_for_update'));
                 if (empty($this->update_check_frequency)) {
                     $this->update_check_frequency = '0 * * * *';
                 }
@@ -138,14 +138,14 @@ class Updates extends Component
         $checked = (new CheckForUpdatesJob(cdnTries: 1))->handle();
         $this->dispatch('updateAvailable');
         if (! $checked) {
-            $this->dispatch('error', 'Could not check for updates. Try again later.');
+            $this->dispatch('error', __('settings.could_not_check_for_updates_try'));
 
             return;
         }
         if (instanceSettings()->new_version_available) {
-            $this->dispatch('success', 'New version available!');
+            $this->dispatch('success', __('settings.new_version_available'));
         } else {
-            $this->dispatch('success', 'No new version available.');
+            $this->dispatch('success', __('settings.no_new_version_available'));
         }
     }
 

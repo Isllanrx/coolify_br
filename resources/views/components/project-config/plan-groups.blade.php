@@ -13,7 +13,7 @@
     };
 @endphp
 @if ($groups === [])
-    <p class="px-4 py-3 text-[13px] text-neutral-500 dark:text-fg-dim">No changes.</p>
+    <p class="px-4 py-3 text-[13px] text-neutral-500 dark:text-fg-dim">{{ __('project.no_changes') }}</p>
 @else
     <ul class="divide-y divide-neutral-200 dark:divide-white/[0.06]">
         @foreach ($groups as $group)
@@ -45,7 +45,7 @@
                             <input type="checkbox" wire:model="{{ $deleteDataModel }}" value="{{ $group['key'] }}"
                                 class="rounded border-red-300 text-red-600 focus:ring-red-500 dark:border-red-500/40 dark:bg-transparent"
                                 @disabled(! $canDelete)>
-                            Also delete its data
+                            {{ __('project.also_delete_its_data') }}
                         </label>
                     @endif
                 </div>

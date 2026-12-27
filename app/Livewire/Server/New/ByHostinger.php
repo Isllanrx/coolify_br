@@ -121,8 +121,8 @@ class ByHostinger extends Component
     protected function messages(): array
     {
         return [
-            'selected_token_id.required' => 'Please select a Hostinger token.',
-            'selected_token_id.exists' => 'Selected token not found.',
+            'selected_token_id.required' => __('server.please_select_a_hostinger_token'),
+            'selected_token_id.exists' => __('server.selected_token_not_found'),
         ];
     }
 
@@ -187,7 +187,7 @@ class ByHostinger extends Component
 
         if (! $token) {
             $this->loading_data = false;
-            $this->dispatch('error', 'Please select a valid Hostinger token.');
+            $this->dispatch('error', __('server.please_select_a_valid_hostinger_token'));
 
             return;
         }
@@ -268,7 +268,7 @@ class ByHostinger extends Component
             $this->authorize('create', Server::class);
 
             if (Team::serverLimitReached()) {
-                return $this->dispatch('error', 'You have reached the server limit for your subscription.');
+                return $this->dispatch('error', __('common.you_have_reached_the_server_limit'));
             }
 
             try {

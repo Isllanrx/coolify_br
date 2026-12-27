@@ -158,7 +158,7 @@ class ApiTokens extends Component
             $this->resetPublisherForm();
             $this->getTokens();
             $this->dispatch('trusted-publisher-created');
-            $this->dispatch('success', 'Trusted publisher created.');
+            $this->dispatch('success', __('security.trusted_publisher_created'));
         } catch (\Exception $e) {
             return handleError($e, $this);
         }
@@ -192,7 +192,7 @@ class ApiTokens extends Component
             $this->editForm->reset();
             $this->getTokens();
             $this->dispatch('api-token-updated');
-            $this->dispatch('success', 'API token updated.');
+            $this->dispatch('success', __('security.api_token_updated'));
         } catch (\Exception $e) {
             return handleError($e, $this);
         }

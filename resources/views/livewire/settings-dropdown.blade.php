@@ -3,7 +3,7 @@
         <dialog x-init="$el.showModal()" @cancel.prevent="$wire.dismissAnnouncement()"
             aria-labelledby="release-title" @if (!empty($announcement['body'])) aria-describedby="release-summary" @endif
             class="m-auto max-h-[90dvh] w-[calc(100%-2rem)] max-w-md overflow-y-auto rounded-xl border border-neutral-200 bg-white p-5 text-inherit shadow-modal backdrop:bg-black/55 dark:border-white/10 dark:bg-surface">
-            <p class="text-xs font-medium text-neutral-500 dark:text-fg-dim">What's new in Coolify {{ $currentVersion }}</p>
+            <p class="text-xs font-medium text-neutral-500 dark:text-fg-dim">{{ __('settings.whats_new_in_coolify_current_version', ['current_version' => $currentVersion]) }}</p>
             <h2 id="release-title" class="mt-2 text-lg font-semibold">{{ $announcement['title'] }}</h2>
             @if (!empty($announcement['body']))
                 <p id="release-summary" class="mt-2 text-sm leading-6 text-neutral-600 dark:text-fg-dim">
@@ -12,7 +12,7 @@
             @endif
             @if (!empty($announcement['items']))
                 @if (!empty($announcement['body']))
-                    <h3 class="mt-4 text-sm font-medium">Also in this release</h3>
+                    <h3 class="mt-4 text-sm font-medium">{{ __('settings.also_in_this_release') }}</h3>
                 @endif
                 <ul class="mt-2 list-disc space-y-2 pl-5 text-sm leading-5 text-neutral-600 dark:text-fg-dim">
                     @foreach ($announcement['items'] as $item)
@@ -22,22 +22,22 @@
             @endif
             <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
                 <button type="button" wire:click="openWhatsNewModal" wire:loading.attr="disabled"
-                    class="text-sm underline underline-offset-4">View full changelog</button>
-                <x-forms.button autofocus isHighlighted wire:click="dismissAnnouncement">Got it</x-forms.button>
+                    class="text-sm underline underline-offset-4">{{ __('settings.view_full_changelog') }}</button>
+                <x-forms.button autofocus isHighlighted wire:click="dismissAnnouncement">{{ __('settings.got_it') }}</x-forms.button>
             </div>
         </dialog>
     @elseif ($trigger === 'changelog-sidebar')
-        <button wire:click="openWhatsNewModal" type="button" title="What's New" aria-label="What's New"
+        <button wire:click="openWhatsNewModal" type="button" title="{{ __('settings.whats_new') }}" aria-label="{{ __('settings.whats_new') }}"
             class="relative text-left menu-item">
             <svg class="menu-item-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
                     d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.091-3.091L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.091-3.091L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.091 3.091L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.091 3.091ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.456-2.456L14.25 6l1.035-.259a3.375 3.375 0 0 0 2.456-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456ZM16.894 20.567 16.5 21.75l-.394-1.183a2.25 2.25 0 0 0-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 0 0 1.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 0 0 1.423 1.423l1.183.394-1.183.394a2.25 2.25 0 0 0-1.423 1.423Z" />
             </svg>
-            <span class="text-left menu-item-label" :class="collapsed && 'lg:hidden'">What's New</span>
+            <span class="text-left menu-item-label" :class="collapsed && 'lg:hidden'">{{ __('settings.whats_new') }}</span>
             @if ($unreadCount > 0)
                 <span
                     class="absolute right-2 top-1/2 -translate-y-1/2 bg-error text-white text-[10px] rounded-full min-w-4 h-4 px-1 flex items-center justify-center"
-                    aria-label="{{ $unreadCount }} unread changelog {{ Str::plural('entry', $unreadCount) }}">
+                    aria-label="{{ $unreadCount === 1 ? __('settings.count_unread_changelog_entry', ['count' => $unreadCount]) : __('settings.count_unread_changelog_entries', ['count' => $unreadCount]) }}">
                     {{ $unreadCount > 9 ? '9+' : $unreadCount }}
                 </span>
             @endif
@@ -51,12 +51,12 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
                         d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.091-3.091L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.091-3.091L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.091 3.091L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.091 3.091ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.456-2.456L14.25 6l1.035-.259a3.375 3.375 0 0 0 2.456-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456Z" />
                 </svg>
-                What's New
+                {{ __('settings.whats_new') }}
             </span>
             @if ($unreadCount > 0)
                 <span
                     class="ml-auto flex h-4 min-w-4 items-center justify-center rounded-full bg-error px-1 text-[10px] text-white"
-                    aria-label="{{ $unreadCount }} unread changelog {{ Str::plural('entry', $unreadCount) }}">
+                    aria-label="{{ $unreadCount === 1 ? __('settings.count_unread_changelog_entry', ['count' => $unreadCount]) : __('settings.count_unread_changelog_entries', ['count' => $unreadCount]) }}">
                     {{ $unreadCount > 9 ? '9+' : $unreadCount }}
                 </span>
             @endif
@@ -147,14 +147,14 @@
                         </div>
                         <div class="min-w-0">
                             <div class="flex flex-wrap items-center gap-2">
-                                <h3>What's new</h3>
+                                <h3>{{ __('settings.whats_new_2') }}</h3>
                                 <span
                                     class="rounded-md bg-neutral-100 px-1.5 py-0.5 text-[11px] font-medium text-neutral-500 dark:bg-white/[0.05] dark:text-fg-faint">
                                     {{ $currentVersion }}
                                 </span>
                             </div>
                             <p class="mt-0.5 text-xs font-normal text-neutral-500 dark:text-fg-faint">
-                                Product updates, fixes, and improvements.
+                                {{ __('settings.product_updates_fixes_and_improvements') }}
                             </p>
                         </div>
                         </div>
@@ -166,18 +166,18 @@
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
                                         d="M20 11a8.1 8.1 0 0 0-15.5-2M4 4v5h5m-5 4a8.1 8.1 0 0 0 15.5 2m.5 5v-5h-5" />
                                 </svg>
-                                Fetch Latest
+                                {{ __('settings.fetch_latest') }}
                             </x-forms.button>
                         @endif
                         @if ($unreadCount > 0)
                             <x-forms.button @click="markAllEntriesAsRead">
-                                Mark all read
+                                {{ __('settings.mark_all_read') }}
                             </x-forms.button>
                         @endif
                         </div>
                         <button wire:click="closeWhatsNewModal"
                             class="absolute right-2 top-2 flex size-7 cursor-pointer items-center justify-center rounded-md text-neutral-500 outline-0 hover:bg-neutral-100 hover:text-black focus-visible:ring-1 focus-visible:ring-accent dark:text-fg-faint dark:hover:bg-white/[0.06] dark:hover:text-fg"
-                            aria-label="Close What's new">
+                            aria-label="{{ __('settings.close_whats_new') }}">
                             <x-reicon name="x" class="size-4" />
                         </button>
                     </header>
@@ -188,11 +188,11 @@
                         <div class="relative w-full max-w-sm">
                             <x-reicon name="search"
                                 class="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-neutral-400" />
-                            <input x-model="search" @input="page = 1" type="search" placeholder="Search updates"
+                            <input x-model="search" @input="page = 1" type="search" placeholder="{{ __('settings.search_updates') }}"
                                 class="input !pl-9" />
                         </div>
                         <span class="ml-auto hidden text-xs text-neutral-500 sm:block dark:text-fg-faint"
-                            x-text="`${filteredEntries.length} ${filteredEntries.length === 1 ? 'update' : 'updates'}`"></span>
+                            x-text="(filteredEntries.length === 1 ? @js(__('settings.count_update')) : @js(__('settings.count_updates'))).replace(':count', filteredEntries.length)"></span>
                     </div>
 
                     <div class="min-h-0 flex-1 overflow-y-auto p-4 scrollbar sm:p-5">
@@ -211,7 +211,7 @@
                                                 </a>
                                                 <span x-show="entry.tag_name === '{{ $currentVersion }}'"
                                                     class="rounded-md bg-success/10 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-success">
-                                                    Current
+                                                    {{ __('common.current') }}
                                                 </span>
                                                 <span class="text-xs text-neutral-500 dark:text-fg-faint"
                                                     x-text="new Date(entry.published_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })">
@@ -220,8 +220,8 @@
                                         </div>
                                         <button x-show="!entry.is_read" @click="markEntryAsRead(entry.tag_name)"
                                             class="shrink-0 cursor-pointer rounded-md px-2 py-1 text-xs font-medium text-neutral-500 hover:bg-neutral-100 hover:text-black dark:text-fg-faint dark:hover:bg-white/[0.06] dark:hover:text-fg"
-                                            title="Mark as read">
-                                            Mark read
+                                            title="{{ __('settings.mark_as_read') }}">
+                                            {{ __('settings.mark_read') }}
                                         </button>
                                     </div>
                                     <div
@@ -237,27 +237,23 @@
                                 class="mb-3 flex size-10 items-center justify-center rounded-lg bg-neutral-100 text-neutral-400 dark:bg-white/[0.05] dark:text-fg-faint">
                                 <x-reicon name="documentation" class="size-5" />
                             </div>
-                            <h3 class="text-sm font-medium text-black dark:text-fg">No updates found</h3>
+                            <h3 class="text-sm font-medium text-black dark:text-fg">{{ __('settings.no_updates_found') }}</h3>
                             <p class="mt-1 max-w-sm text-sm text-neutral-500 dark:text-fg-faint">
-                                <span x-show="search.trim() !== ''">No releases match your search.</span>
-                                <span x-show="search.trim() === ''">There are no product updates available yet.</span>
+                                <span x-show="search.trim() !== ''">{{ __('settings.no_releases_match_your_search') }}</span>
+                                <span x-show="search.trim() === ''">{{ __('settings.there_are_no_product_updates_available') }}</span>
                             </p>
                         </div>
                     </div>
                     <div x-cloak x-show="filteredEntries.length > 0"
                         class="flex min-h-14 shrink-0 items-center justify-between gap-3 border-t border-neutral-200 px-4 py-3 dark:border-white/[0.08]">
                         <p class="text-[13px] text-neutral-500 dark:text-fg-dim">
-                            Showing
-                            <span class="tabular-nums text-black dark:text-fg"
-                                x-text="`${firstVisibleEntry}–${lastVisibleEntry}`"></span>
-                            of
-                            <span class="tabular-nums text-black dark:text-fg" x-text="filteredEntries.length"></span>
+                            {!! __('settings.showing_range_of_total', ['range' => '<span class="tabular-nums text-black dark:text-fg" x-text="`${firstVisibleEntry}–${lastVisibleEntry}`"></span>', 'total' => '<span class="tabular-nums text-black dark:text-fg" x-text="filteredEntries.length"></span>']) !!}
                         </p>
                         <div
                             class="inline-flex h-8 overflow-hidden rounded-lg border border-neutral-200 dark:border-white/[0.10]">
                             <button type="button"
                                 class="flex w-10 items-center justify-center border-r border-neutral-200 text-neutral-500 transition-colors hover:bg-neutral-100 disabled:cursor-not-allowed disabled:opacity-35 dark:border-white/[0.10] dark:text-fg-dim dark:hover:bg-white/[0.06]"
-                                aria-label="First page" title="First page" @click="goToPage(1)"
+                                aria-label="{{ __('settings.first_page') }}" title="{{ __('settings.first_page') }}" @click="goToPage(1)"
                                 :disabled="page === 1">
                                 <svg class="size-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                                     <path d="M18 6L12 12L18 18M11 6L5 12L11 18" stroke="currentColor"
@@ -266,7 +262,7 @@
                             </button>
                             <button type="button"
                                 class="flex w-10 items-center justify-center border-r border-neutral-200 text-neutral-500 transition-colors hover:bg-neutral-100 disabled:cursor-not-allowed disabled:opacity-35 dark:border-white/[0.10] dark:text-fg-dim dark:hover:bg-white/[0.06]"
-                                aria-label="Previous page" title="Previous page" @click="goToPage(page - 1)"
+                                aria-label="{{ __('common.previous_page_2') }}" title="{{ __('common.previous_page_2') }}" @click="goToPage(page - 1)"
                                 :disabled="page === 1">
                                 <svg class="size-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                                     <path d="M15 6L9 12L15 18" stroke="currentColor" stroke-width="1.8"
@@ -278,7 +274,7 @@
                                 x-text="page"></span>
                             <button type="button"
                                 class="flex w-10 items-center justify-center border-r border-neutral-200 text-neutral-500 transition-colors hover:bg-neutral-100 disabled:cursor-not-allowed disabled:opacity-35 dark:border-white/[0.10] dark:text-fg-dim dark:hover:bg-white/[0.06]"
-                                aria-label="Next page" title="Next page" @click="goToPage(page + 1)"
+                                aria-label="{{ __('common.next_page_2') }}" title="{{ __('common.next_page_2') }}" @click="goToPage(page + 1)"
                                 :disabled="page === lastPage">
                                 <svg class="size-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                                     <path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="1.8"
@@ -287,7 +283,7 @@
                             </button>
                             <button type="button"
                                 class="flex w-10 items-center justify-center text-neutral-500 transition-colors hover:bg-neutral-100 disabled:cursor-not-allowed disabled:opacity-35 dark:text-fg-dim dark:hover:bg-white/[0.06]"
-                                aria-label="Last page" title="Last page" @click="goToPage(lastPage)"
+                                aria-label="{{ __('settings.last_page') }}" title="{{ __('settings.last_page') }}" @click="goToPage(lastPage)"
                                 :disabled="page === lastPage">
                                 <svg class="size-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                                     <path d="M6 6L12 12L6 18M13 6L19 12L13 18" stroke="currentColor"

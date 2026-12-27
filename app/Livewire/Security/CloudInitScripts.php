@@ -50,7 +50,7 @@ class CloudInitScripts extends Component
             DeleteCloudInitScript::run($script, currentTeam()->id);
             $this->loadScripts();
 
-            $this->dispatch('success', 'Cloud-init script deleted successfully.');
+            $this->dispatch('success', __('security.cloud_init_script_deleted_successfully'));
         } catch (\Throwable $e) {
             return handleError($e, $this);
         }

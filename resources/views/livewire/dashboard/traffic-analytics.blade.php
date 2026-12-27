@@ -3,7 +3,7 @@ $tabButtonBase = 'relative inline-flex h-7 whitespace-nowrap items-center justif
 $tabButtonActive = 'bg-white text-black shadow-sm ring-1 ring-neutral-200 dark:bg-white/[0.09] dark:text-fg dark:ring-white/[0.08]';
 $tabButtonInactive = 'text-neutral-500 hover:text-black dark:text-fg-faint dark:hover:text-fg';
 
-$approxBadge = fn (string $tooltip) => '<span title="'.e($tooltip).'" class="ml-1.5 inline-flex items-center rounded-full bg-amber-100 px-1.5 py-0.5 text-[9px] font-medium tracking-wide text-amber-700 uppercase dark:bg-amber-500/10 dark:text-amber-400">~ approximate</span>';
+$approxBadge = fn (string $tooltip) => '<span title="'.e($tooltip).'" class="ml-1.5 inline-flex items-center rounded-full bg-amber-100 px-1.5 py-0.5 text-[9px] font-medium tracking-wide text-amber-700 uppercase dark:bg-amber-500/10 dark:text-amber-400">'.e(__('common.approximate')).'</span>';
 
 $spark = 'refreshChartData-'.$chartId.'-status';
 ?>
@@ -13,9 +13,9 @@ $spark = 'refreshChartData-'.$chartId.'-status';
     <div class="mb-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <div class="flex items-center gap-1">
             <h2 class="text-[14px]! leading-5! font-semibold! text-black dark:text-fg">
-                Traffic analytics
+                {{ __('common.traffic_analytics') }}
             </h2>
-            <a href="{{ route('analytics') }}" {{ wireNavigate() }} title="Open analytics" aria-label="Open analytics"
+            <a href="{{ route('analytics') }}" {{ wireNavigate() }} title="{{ __('common.open_analytics') }}" aria-label="{{ __('common.open_analytics') }}"
                 class="group inline-flex size-6 items-center justify-center rounded-md text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-black dark:text-fg-faint dark:hover:bg-white/[0.08] dark:hover:text-fg">
                 <x-reicon name="arrow-right" class="size-3.5 transition-transform duration-150 ease-out group-hover:translate-x-0.5" />
             </a>
@@ -25,20 +25,20 @@ $spark = 'refreshChartData-'.$chartId.'-status';
             <button type="button" wire:click="setRange('24h')"
                 wire:loading.attr="disabled" wire:target="setRange"
                 @class([$tabButtonBase, $range === '24h' ? $tabButtonActive : $tabButtonInactive])>
-                <span wire:loading.class="invisible" wire:target="setRange('24h')">24 hours</span>
-                <x-loading compact class="absolute" wire:loading wire:target="setRange('24h')" aria-label="Loading analytics" />
+                <span wire:loading.class="invisible" wire:target="setRange('24h')">{{ __('common.24_hours') }}</span>
+                <x-loading compact class="absolute" wire:loading wire:target="setRange('24h')" :aria-label="__('common.loading_analytics')" />
             </button>
             <button type="button" wire:click="setRange('7d')"
                 wire:loading.attr="disabled" wire:target="setRange"
                 @class([$tabButtonBase, $range === '7d' ? $tabButtonActive : $tabButtonInactive])>
-                <span wire:loading.class="invisible" wire:target="setRange('7d')">7 days</span>
-                <x-loading compact class="absolute" wire:loading wire:target="setRange('7d')" aria-label="Loading analytics" />
+                <span wire:loading.class="invisible" wire:target="setRange('7d')">{{ __('common.7_days') }}</span>
+                <x-loading compact class="absolute" wire:loading wire:target="setRange('7d')" :aria-label="__('common.loading_analytics')" />
             </button>
             <button type="button" wire:click="setRange('30d')"
                 wire:loading.attr="disabled" wire:target="setRange"
                 @class([$tabButtonBase, $range === '30d' ? $tabButtonActive : $tabButtonInactive])>
-                <span wire:loading.class="invisible" wire:target="setRange('30d')">30 days</span>
-                <x-loading compact class="absolute" wire:loading wire:target="setRange('30d')" aria-label="Loading analytics" />
+                <span wire:loading.class="invisible" wire:target="setRange('30d')">{{ __('common.30_days') }}</span>
+                <x-loading compact class="absolute" wire:loading wire:target="setRange('30d')" :aria-label="__('common.loading_analytics')" />
             </button>
         </div>
     </div>
@@ -47,7 +47,7 @@ $spark = 'refreshChartData-'.$chartId.'-status';
         <div class="grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-neutral-200 bg-neutral-200 @xs:grid-cols-2 @3xl:grid-cols-4 dark:border-white/[0.08] dark:bg-white/[0.07]">
             <a href="{{ route('analytics') }}" {{ wireNavigate() }}
                 class="group flex flex-col bg-white px-4 py-3 transition-colors hover:bg-neutral-50 dark:bg-[var(--color-card)] dark:hover:bg-[color-mix(in_srgb,var(--color-card)_96%,white)]">
-                <span class="text-[11px] font-medium tracking-wide text-neutral-500 uppercase dark:text-fg-dim">Requests</span>
+                <span class="text-[11px] font-medium tracking-wide text-neutral-500 uppercase dark:text-fg-dim">{{ __('common.requests') }}</span>
                 <span class="mt-1 text-xl font-semibold text-black tabular-nums dark:text-fg" title="{{ number_format($overview['requests'] ?? 0) }} requests">{{ compactNumber($overview['requests'] ?? 0) }}</span>
                 <div class="mt-auto pt-3">
                     @include('livewire.traffic._sparkline', [
@@ -62,7 +62,7 @@ $spark = 'refreshChartData-'.$chartId.'-status';
             <a href="{{ route('analytics') }}" {{ wireNavigate() }}
                 class="group flex flex-col bg-white px-4 py-3 transition-colors hover:bg-neutral-50 dark:bg-[var(--color-card)] dark:hover:bg-[color-mix(in_srgb,var(--color-card)_96%,white)]">
                 <span class="flex items-center text-[11px] font-medium tracking-wide text-neutral-500 uppercase dark:text-fg-dim">
-                    Unique visitors
+                    {{ __('common.unique_visitors') }}
                     @if ($uniquesApproximate)
                         {!! $approxBadge('Summed across '.$servers->count().' servers; visitors seen on multiple servers may be double-counted.') !!}
                     @endif
@@ -80,7 +80,7 @@ $spark = 'refreshChartData-'.$chartId.'-status';
             </a>
             <a href="{{ route('analytics') }}" {{ wireNavigate() }}
                 class="group flex flex-col bg-white px-4 py-3 transition-colors hover:bg-neutral-50 dark:bg-[var(--color-card)] dark:hover:bg-[color-mix(in_srgb,var(--color-card)_96%,white)]">
-                <span class="text-[11px] font-medium tracking-wide text-neutral-500 uppercase dark:text-fg-dim">Bandwidth</span>
+                <span class="text-[11px] font-medium tracking-wide text-neutral-500 uppercase dark:text-fg-dim">{{ __('common.bandwidth') }}</span>
                 <span class="mt-1 text-xl font-semibold text-black tabular-nums dark:text-fg">{{ formatBytes($this->bandwidthBytes()) }}</span>
                 <div class="mt-auto pt-3">
                     @include('livewire.traffic._sparkline', [
@@ -94,7 +94,7 @@ $spark = 'refreshChartData-'.$chartId.'-status';
             </a>
             <a href="{{ route('analytics') }}" {{ wireNavigate() }}
                 class="group flex flex-col bg-white px-4 py-3 transition-colors hover:bg-neutral-50 dark:bg-[var(--color-card)] dark:hover:bg-[color-mix(in_srgb,var(--color-card)_96%,white)]">
-                <span class="text-[11px] font-medium tracking-wide text-neutral-500 uppercase dark:text-fg-dim">Error rate</span>
+                <span class="text-[11px] font-medium tracking-wide text-neutral-500 uppercase dark:text-fg-dim">{{ __('common.error_rate') }}</span>
                 <span class="mt-1 text-xl font-semibold text-black tabular-nums dark:text-fg">{{ $this->errorRate() }}%</span>
                 <div class="mt-auto pt-3">
                     @include('livewire.traffic._sparkline', [

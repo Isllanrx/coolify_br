@@ -78,7 +78,7 @@ class Heading extends Component
         if ($server?->isFunctional()) {
             GetContainersStatus::dispatch($server);
         } else {
-            $this->dispatch('error', 'Server is not functional.');
+            $this->dispatch('error', __('common.server_is_not_functional'));
         }
     }
 
@@ -160,7 +160,7 @@ class Heading extends Component
             $this->dispatch('activityMonitor', $this->runningActivityId);
             $this->js("window.dispatchEvent(new CustomEvent('startservice'))");
         } else {
-            $this->dispatch('info', 'No deployment is currently running.');
+            $this->dispatch('info', __('service.no_deployment_is_currently_running'));
         }
     }
 
@@ -225,7 +225,7 @@ class Heading extends Component
             $this->authorizeService('deploy');
             $this->checkDeployments();
             if ($this->isDeploymentProgress) {
-                $this->dispatch('error', 'There is a deployment in progress.');
+                $this->dispatch('error', __('service.there_is_a_deployment_in_progress'));
 
                 return;
             }
@@ -248,7 +248,7 @@ class Heading extends Component
 
         $this->authorize('update', $resource);
         StopServiceApplication::run($resource, true, true);
-        $this->dispatch('success', 'Container removed.');
+        $this->dispatch('success', __('service.container_removed'));
     }
 
     private function selectedResource(): ServiceApplication|ServiceDatabase|null
@@ -268,7 +268,7 @@ class Heading extends Component
             $this->authorizeService('deploy');
             $this->checkDeployments();
             if ($this->isDeploymentProgress) {
-                $this->dispatch('error', 'There is a deployment in progress.');
+                $this->dispatch('error', __('service.there_is_a_deployment_in_progress'));
 
                 return;
             }

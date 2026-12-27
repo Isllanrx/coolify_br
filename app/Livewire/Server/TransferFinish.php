@@ -122,7 +122,7 @@ class TransferFinish extends Component
             'skipped_steps' => $skipped,
         ]);
 
-        $this->dispatch('success', 'The transfer is finished.');
+        $this->dispatch('success', __('server.the_transfer_is_finished'));
     }
 
     public function render()

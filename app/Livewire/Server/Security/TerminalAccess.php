@@ -39,13 +39,13 @@ class TerminalAccess extends Component
 
             // Verify password
             if (! verifyPasswordConfirmation($password, $this)) {
-                return 'The provided password is incorrect.';
+                return __('common.the_provided_password_is_incorrect');
             }
 
             $this->isTerminalEnabled = ToggleServerTerminalAccess::run($this->server);
 
             $status = $this->isTerminalEnabled ? 'enabled' : 'disabled';
-            $this->dispatch('success', "Terminal access has been {$status}.");
+            $this->dispatch('success', __('server.terminal_access_has_been_status', ['status' => $status]));
 
             return true;
         } catch (\Throwable $e) {

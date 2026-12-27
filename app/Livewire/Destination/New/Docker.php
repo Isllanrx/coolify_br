@@ -44,7 +44,7 @@ class Docker extends Component
         } else {
             $foundServer = $this->servers->first();
             if (! $foundServer) {
-                throw new \Exception('Server not found.');
+                throw new \Exception(__('destination.server_not_found'));
             }
             $this->selectedServer = $foundServer;
             $this->serverId = (string) $this->selectedServer->id;
@@ -56,7 +56,7 @@ class Docker extends Component
     {
         $this->selectedServer = $this->servers->find($this->serverId);
         if (! $this->selectedServer) {
-            throw new \Exception('Server not found.');
+            throw new \Exception(__('destination.server_not_found'));
         }
         $this->generateName();
     }

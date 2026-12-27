@@ -13,5 +13,5 @@
         :title="isAddressRevealed({{ $uuid }}) ? 'Hide ' + (revealedAddresses[{{ $uuid }}] ?? 'address') : 'Show address'"
         :aria-label="isAddressRevealed({{ $uuid }}) ? 'Hide address' : 'Show address'"
         x-text="isAddressRevealed({{ $uuid }}) ? (revealedAddresses[{{ $uuid }}] ?? '-') : '{{ str_repeat('•', 10) }}'"></button>
-    <x-copy-button :resolve="'serverAddress('.$uuid.')'" label="Copy address" class="size-6" />
+    <x-copy-button :resolve="'serverAddress('.$uuid.')'" :label="__('server.copy_address')" class="size-6" />
 </div>

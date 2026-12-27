@@ -108,7 +108,7 @@ class Transfer extends Component
 
             $this->server->refresh();
             $this->lastWarnings = [];
-            $this->dispatch('success', 'All checks passed. The transfer started.');
+            $this->dispatch('success', __('server.all_checks_passed_the_transfer_started'));
         } catch (Throwable $e) {
             // A failed check is saved in the transfer log, so show it.
             $this->server->refresh();
@@ -126,7 +126,7 @@ class Transfer extends Component
             $transfer->back($this->server, auth()->user(), $this->managerUrl, $this->managerToken, $this->thisInstanceUrl);
 
             $this->server->refresh();
-            $this->dispatch('success', 'The other instance started the transfer back.');
+            $this->dispatch('success', __('server.the_other_instance_started_the_transfer'));
         } catch (Throwable $e) {
             handleError($e, $this);
         } finally {

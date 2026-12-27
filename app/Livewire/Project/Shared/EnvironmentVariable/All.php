@@ -184,7 +184,7 @@ class All extends Component
                 return;
             }
 
-            $this->dispatch('success', 'Log redaction setting updated.');
+            $this->dispatch('success', __('project.log_redaction_setting_updated'));
         } catch (\Throwable $e) {
             if ($this->hasLogRedactionSetting()) {
                 $this->resource->refresh();
@@ -213,7 +213,7 @@ class All extends Component
             if ($this->readyToLoad && $this->view === 'dev') {
                 $this->getDevView();
             }
-            $this->dispatch('success', 'Environment variable settings updated.');
+            $this->dispatch('success', __('project.environment_variable_settings_updated'));
             $this->dispatch('configurationChanged');
         } catch (\Throwable $e) {
             return handleError($e, $this);
@@ -233,7 +233,7 @@ class All extends Component
                 $this->resource->include_coolify_default_variables = $this->include_coolify_default_variables;
                 $this->resource->save();
             }
-            $this->dispatch('success', 'Environment variable settings updated.');
+            $this->dispatch('success', __('project.environment_variable_settings_updated'));
             $this->dispatch('configurationChanged');
         } catch (\Throwable $e) {
             return handleError($e, $this);

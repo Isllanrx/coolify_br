@@ -94,7 +94,7 @@ class Create extends Component
 
             return redirectRoute($this, 'storage.show', [$this->storage->uuid]);
         } catch (\Throwable $e) {
-            $this->dispatch('error', 'Failed to create storage.', CreateS3Storage::errorDescription($e));
+            $this->dispatch('error', __('storage.failed_to_create_storage'), CreateS3Storage::errorDescription($e));
         }
     }
 

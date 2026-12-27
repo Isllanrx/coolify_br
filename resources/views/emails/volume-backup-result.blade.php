@@ -1,10 +1,10 @@
 <x-emails.layout>
 {{ $summary }}
 
-Frequency: {{ $frequency }}
+{{ __('emails.frequency_value', ['value' => $frequency]) }}
 
 @isset($output)
-### Reason
+### {{ __('common.reason') }}
 
 {{ $output }}
 @endisset
@@ -14,6 +14,6 @@ Frequency: {{ $frequency }}
 @endisset
 
 @if ($url)
-Click [here]({{ $url }}) to open the resource.
+{{ __('emails.click_here_url_to_open_the', ['url' => $url]) }}
 @endif
 </x-emails.layout>

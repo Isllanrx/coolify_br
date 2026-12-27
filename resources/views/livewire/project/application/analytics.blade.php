@@ -1,41 +1,41 @@
 <?php
 $rangeListboxOptions = [
-    ['value' => '24h', 'label' => 'Last 24 hours'],
-    ['value' => '7d', 'label' => 'Last 7 days'],
-    ['value' => '30d', 'label' => 'Last 30 days'],
+    ['value' => '24h', 'label' => __('common.last_24_hours')],
+    ['value' => '7d', 'label' => __('common.last_7_days')],
+    ['value' => '30d', 'label' => __('common.last_30_days')],
 ];
 
 $dimensionLabels = [
-    'referer' => 'Referrers',
-    'browser' => 'Browsers',
-    'os' => 'Operating systems',
+    'referer' => __('common.referrers'),
+    'browser' => __('common.browsers'),
+    'os' => __('common.operating_systems'),
 ];
 // Shared by the application and service analytics tabs. A resource with several Sentinel
 // keys (compose services, previews) is merged, so latency and uniques become approximate.
-$approxBadge = fn (string $tooltip) => '<span title="'.e($tooltip).'" class="ml-1.5 inline-flex items-center rounded-full bg-amber-100 px-1.5 py-0.5 text-[9px] font-medium tracking-wide text-amber-700 uppercase dark:bg-amber-500/10 dark:text-amber-400">~ approximate</span>';
+$approxBadge = fn (string $tooltip) => '<span title="'.e($tooltip).'" class="ml-1.5 inline-flex items-center rounded-full bg-amber-100 px-1.5 py-0.5 text-[9px] font-medium tracking-wide text-amber-700 uppercase dark:bg-amber-500/10 dark:text-amber-400">'.e(__('common.approximate')).'</span>';
 ?>
 <div class="flex flex-col gap-6">
     @if (! $enabled)
-        <x-application.settings-section id="analytics-section" title="Analytics"
-            helper="Inspect traffic statistics reported by Sentinel.">
+        <x-application.settings-section id="analytics-section" :title="__('common.analytics')"
+            :helper="__('application.inspect_traffic_statistics_reported_by_sentinel')">
             @if ($analyticsServerUuid)
                 <x-slot:actions>
                     <a class="button" href="{{ route('server.analytics', ['server_uuid' => $analyticsServerUuid]) }}"
                         {{ wireNavigate() }}>
-                        Server analytics
+                        {{ __('application.server_analytics') }}
                         <x-external-link />
                     </a>
                 </x-slot:actions>
             @endif
-            <x-empty size="sm" title="Traffic analytics is not enabled"
-                description="Enable Sentinel traffic analytics for this server to start collecting request analytics."
+            <x-empty size="sm" :title="__('common.traffic_analytics_is_not_enabled')"
+                :description="__('application.enable_sentinel_traffic_analytics_for_this')"
                 icon-name="network" />
         </x-application.settings-section>
     @elseif (! $overview)
-        <x-application.settings-section id="analytics-section" title="Analytics"
-            helper="Inspect traffic statistics reported by Sentinel.">
-            <x-empty size="sm" title="No analytics data yet"
-                description="We could not load traffic analytics for the selected range. Try a different range or check back shortly."
+        <x-application.settings-section id="analytics-section" :title="__('common.analytics')"
+            :helper="__('application.inspect_traffic_statistics_reported_by_sentinel')">
+            <x-empty size="sm" :title="__('common.no_analytics_data_yet')"
+                :description="__('application.we_could_not_load_traffic_analytics')"
                 icon-name="network" />
         </x-application.settings-section>
     @else
@@ -47,8 +47,8 @@ $approxBadge = fn (string $tooltip) => '<span title="'.e($tooltip).'" class="ml-
                 <div wire:poll.60s="loadData" class="hidden"></div>
             @endif
 
-            <x-application.settings-section id="analytics-range-section" title="Analytics"
-                helper="Inspect traffic statistics reported by Sentinel.">
+            <x-application.settings-section id="analytics-range-section" :title="__('common.analytics')"
+                :helper="__('application.inspect_traffic_statistics_reported_by_sentinel')">
                 <x-slot:actions>
                     <div class="flex items-center gap-2">
                         <div class="relative w-full transition-opacity sm:w-44"
@@ -56,17 +56,17 @@ $approxBadge = fn (string $tooltip) => '<span title="'.e($tooltip).'" class="ml-
                             <x-forms.listbox id="range" onChange="setRange" :onChangeArgs="[]" :options="$rangeListboxOptions" />
                             <div class="absolute inset-0 hidden items-center justify-center rounded-lg bg-white/70 dark:bg-base/70"
                                 wire:loading.flex wire:target="setRange">
-                                <x-loading compact aria-label="Loading analytics" />
+                                <x-loading compact :aria-label="__('common.loading_analytics')" />
                             </div>
                         </div>
-                        <x-live-toggle :active="$live" storageKey="traffic-live" title="Turn live refresh on or off (updates every 60 seconds)" />
+                        <x-live-toggle :active="$live" storageKey="traffic-live" :title="__('common.turn_live_refresh_on_or_off')" />
                     </div>
                 </x-slot:actions>
 
                 <div class="grid grid-cols-2 gap-px overflow-hidden rounded-lg bg-neutral-200 sm:grid-cols-3 lg:grid-cols-5 dark:bg-white/[0.07]">
                     <div class="flex flex-col bg-[var(--coollabs-base)] px-4 py-3">
-                        <span class="text-[11px] font-medium tracking-wide text-neutral-500 uppercase dark:text-fg-dim">Requests</span>
-                        <span class="mt-1 text-xl font-semibold text-black tabular-nums dark:text-fg" title="{{ number_format($overview['requests'] ?? 0) }} requests">{{ compactNumber($overview['requests'] ?? 0) }}</span>
+                        <span class="text-[11px] font-medium tracking-wide text-neutral-500 uppercase dark:text-fg-dim">{{ __('common.requests') }}</span>
+                        <span class="mt-1 text-xl font-semibold text-black tabular-nums dark:text-fg" title="{{ __('common.count_requests', ['count' => number_format($overview['requests'] ?? 0)]) }}">{{ compactNumber($overview['requests'] ?? 0) }}</span>
                         <div class="mt-auto pt-3">
                             @include('livewire.traffic._sparkline', [
                                 'id' => $chartId.'-spark-requests',
@@ -79,12 +79,12 @@ $approxBadge = fn (string $tooltip) => '<span title="'.e($tooltip).'" class="ml-
                     </div>
                     <div class="flex flex-col bg-[var(--coollabs-base)] px-4 py-3">
                         <span class="flex items-center text-[11px] font-medium tracking-wide text-neutral-500 uppercase dark:text-fg-dim">
-                            Unique visitors
+                            {{ __('common.unique_visitors') }}
                             @if ($uniquesApproximate)
-                                {!! $approxBadge('Summed across services; visitors of more than one service may be double-counted.') !!}
+                                {!! $approxBadge(__('application.summed_across_services_visitors_of_more')) !!}
                             @endif
                         </span>
-                        <span class="mt-1 text-xl font-semibold text-black tabular-nums dark:text-fg" title="{{ number_format($overview['uniqueVisitors'] ?? 0) }} unique visitors">{{ compactNumber($overview['uniqueVisitors'] ?? 0) }}</span>
+                        <span class="mt-1 text-xl font-semibold text-black tabular-nums dark:text-fg" title="{{ __('common.count_unique_visitors', ['count' => number_format($overview['uniqueVisitors'] ?? 0)]) }}">{{ compactNumber($overview['uniqueVisitors'] ?? 0) }}</span>
                         <div class="mt-auto pt-3">
                             @include('livewire.traffic._sparkline', [
                                 'id' => $chartId.'-spark-visitors',
@@ -96,7 +96,7 @@ $approxBadge = fn (string $tooltip) => '<span title="'.e($tooltip).'" class="ml-
                         </div>
                     </div>
                     <div class="flex flex-col bg-[var(--coollabs-base)] px-4 py-3">
-                        <span class="text-[11px] font-medium tracking-wide text-neutral-500 uppercase dark:text-fg-dim">Bandwidth</span>
+                        <span class="text-[11px] font-medium tracking-wide text-neutral-500 uppercase dark:text-fg-dim">{{ __('common.bandwidth') }}</span>
                         <span class="mt-1 text-xl font-semibold text-black tabular-nums dark:text-fg">{{ formatBytes($this->bandwidthBytes()) }}</span>
                         <div class="mt-auto pt-3">
                             @include('livewire.traffic._sparkline', [
@@ -109,7 +109,7 @@ $approxBadge = fn (string $tooltip) => '<span title="'.e($tooltip).'" class="ml-
                         </div>
                     </div>
                     <div class="flex flex-col bg-[var(--coollabs-base)] px-4 py-3">
-                        <span class="text-[11px] font-medium tracking-wide text-neutral-500 uppercase dark:text-fg-dim">Error rate</span>
+                        <span class="text-[11px] font-medium tracking-wide text-neutral-500 uppercase dark:text-fg-dim">{{ __('common.error_rate') }}</span>
                         <span class="mt-1 text-xl font-semibold text-black tabular-nums dark:text-fg">{{ $this->errorRate() }}%</span>
                         <div class="mt-auto pt-3">
                             @include('livewire.traffic._sparkline', [
@@ -123,9 +123,9 @@ $approxBadge = fn (string $tooltip) => '<span title="'.e($tooltip).'" class="ml-
                     </div>
                     <div class="col-span-2 flex flex-col bg-[var(--coollabs-base)] px-4 py-3 sm:col-span-1">
                         <span class="flex items-center text-[11px] font-medium tracking-wide text-neutral-500 uppercase dark:text-fg-dim">
-                            p95 latency
+                            {{ __('common.p95_latency') }}
                             @if ($latencyApproximate)
-                                {!! $approxBadge('Highest p95 latency across services; not a true merged percentile.') !!}
+                                {!! $approxBadge(__('application.highest_p95_latency_across_services_not')) !!}
                             @endif
                         </span>
                         <span class="mt-1 text-xl font-semibold text-black tabular-nums dark:text-fg">{{ formatLatency($overview['latencyP95'] ?? 0) }}</span>
@@ -142,18 +142,18 @@ $approxBadge = fn (string $tooltip) => '<span title="'.e($tooltip).'" class="ml-
                 </div>
             </x-application.settings-section>
 
-            <x-application.settings-section id="analytics-requests-section" title="Requests" flush
-                helper="Total request volume over time for the selected range.">
+            <x-application.settings-section id="analytics-requests-section" :title="__('common.requests')" flush
+                :helper="__('common.total_request_volume_over_time_for')">
                 @include('livewire.traffic._requests-chart')
             </x-application.settings-section>
 
-            <x-application.settings-section id="analytics-status-codes-section" title="Status codes"
-                helper="Share of responses by HTTP status class for the selected range.">
+            <x-application.settings-section id="analytics-status-codes-section" :title="__('common.status_codes')"
+                :helper="__('common.share_of_responses_by_http_status')">
                 @include('livewire.traffic._status-codes')
             </x-application.settings-section>
 
-            <x-application.settings-section id="analytics-paths-section" title="Top paths"
-                helper="Most requested paths for the selected range." flush>
+            <x-application.settings-section id="analytics-paths-section" :title="__('common.top_paths')"
+                :helper="__('common.most_requested_paths_for_the_selected')" flush>
                 @include('livewire.traffic._paths-list', ['paths' => $topPaths])
             </x-application.settings-section>
 
@@ -165,8 +165,8 @@ $approxBadge = fn (string $tooltip) => '<span title="'.e($tooltip).'" class="ml-
 
             {{-- Requests by device type (donut) + HTTP versions / cache / status. --}}
             <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
-                <x-application.settings-section id="analytics-device-section" title="Requests by device type"
-                    helper="Share of requests by client device class for the selected range.">
+                <x-application.settings-section id="analytics-device-section" :title="__('common.requests_by_device_type')"
+                    :helper="__('common.share_of_requests_by_client_device')">
                     @php $deviceChart = $this->deviceChartData(); @endphp
                     @include('livewire.traffic._device-chart', [
                         'labels' => $deviceChart['labels'],
@@ -185,15 +185,15 @@ $approxBadge = fn (string $tooltip) => '<span title="'.e($tooltip).'" class="ml-
             <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
                 @include('livewire.traffic._breakdown-section', [
                     'dimension' => 'cache',
-                    'label' => 'Top cache statuses',
+                    'label' => __('common.top_cache_statuses'),
                     'rows' => data_get($breakdowns, 'cache', []),
-                    'helper' => 'Reverse-proxy cache outcome (hit, miss, bypass, …) by request count.',
+                    'helper' => __('common.reverse_proxy_cache_outcome_hit_miss'),
                 ])
                 @include('livewire.traffic._breakdown-section', [
                     'dimension' => 'status',
-                    'label' => 'Top status codes',
+                    'label' => __('common.top_status_codes'),
                     'rows' => data_get($breakdowns, 'status', []),
-                    'helper' => 'Most frequent HTTP response status codes for the selected range.',
+                    'helper' => __('common.most_frequent_http_response_status_codes'),
                 ])
             </div>
 
@@ -208,9 +208,9 @@ $approxBadge = fn (string $tooltip) => '<span title="'.e($tooltip).'" class="ml-
                 @endforeach
                 @include('livewire.traffic._breakdown-section', [
                     'dimension' => 'agent',
-                    'label' => 'AI agents & bots',
+                    'label' => __('common.ai_agents_bots'),
                     'rows' => data_get($breakdowns, 'agent', []),
-                    'helper' => 'Bot and AI-crawler traffic (GPTBot, ClaudeBot, Googlebot, …) by request count.',
+                    'helper' => __('common.bot_and_ai_crawler_traffic_gptbot'),
                 ])
                 @php($ipModeEnum = \App\Enums\TrafficIpMode::tryFrom($ipMode) ?? \App\Enums\TrafficIpMode::Full)
                 @if ($ipModeEnum !== \App\Enums\TrafficIpMode::Off)
@@ -226,9 +226,9 @@ $approxBadge = fn (string $tooltip) => '<span title="'.e($tooltip).'" class="ml-
             {{-- User agents (full width — raw UA strings are long). --}}
             @include('livewire.traffic._breakdown-section', [
                 'dimension' => 'useragent',
-                'label' => 'Top user agents',
+                'label' => __('common.top_user_agents'),
                 'rows' => data_get($breakdowns, 'useragent', []),
-                'helper' => 'Most frequent raw User-Agent strings for the selected range.',
+                'helper' => __('common.most_frequent_raw_user_agent_strings'),
             ])
         </div>
     @endif

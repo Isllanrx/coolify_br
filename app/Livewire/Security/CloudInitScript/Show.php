@@ -44,7 +44,7 @@ class Show extends Component
             $this->name = $this->cloudInitScript->name;
             $this->script = $this->cloudInitScript->script;
         } catch (AuthorizationException) {
-            abort(403, 'You do not have permission to view this cloud-init script.');
+            abort(403, __('security.you_do_not_have_permission_to_view'));
         } catch (\Throwable) {
             abort(404);
         }
@@ -57,7 +57,7 @@ class Show extends Component
 
         SaveCloudInitScript::run($this->cloudInitScript, $this->name, $this->script, $this->cloudInitScript->team_id);
 
-        $this->dispatch('success', 'Cloud-init script updated successfully.');
+        $this->dispatch('success', __('security.cloud_init_script_updated_successfully'));
         $this->dispatch('securityResourceChanged');
     }
 

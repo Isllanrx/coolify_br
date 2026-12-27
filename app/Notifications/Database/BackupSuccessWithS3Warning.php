@@ -79,7 +79,7 @@ class BackupSuccessWithS3Warning extends CustomEmailNotification implements Thro
     private function mail(bool $withOutput): MailMessage
     {
         $mail = new MailMessage;
-        $mail->subject("Coolify: Backup succeeded locally but the storage upload failed for {$this->database->name}");
+        $mail->subject(__('notifications.coolify_backup_succeeded_locally_but_the', ['name' => $this->database->name]));
         $mail->view('emails.backup-success-with-s3-warning', [
             'name' => $this->name,
             'database_name' => $this->database_name,
@@ -95,17 +95,17 @@ class BackupSuccessWithS3Warning extends CustomEmailNotification implements Thro
     public function toDiscord(): DiscordMessage
     {
         $message = new DiscordMessage(
-            title: ':warning: Database backup succeeded locally, storage upload failed',
-            description: "Database backup for {$this->name} (db:{$this->database_name}) was created successfully on local storage, but failed to upload to the backup storage.",
+            title: __('notifications.warning_database_backup_succeeded_locally_storage'),
+            description: __('notifications.database_backup_for_name_db_database', ['name' => $this->name, 'database_name' => $this->database_name]),
             color: DiscordMessage::warningColor(),
         );
 
-        $message->addField('Frequency', $this->frequency, true);
-        $message->addField('Trigger', $this->trigger->label(), true);
-        $message->addField('Storage Error', $this->s3_error);
+        $message->addField(__('common.frequency'), $this->frequency, true);
+        $message->addField(__('notifications.trigger'), $this->trigger->label(), true);
+        $message->addField(__('notifications.storage_error'), $this->s3_error);
 
         if ($this->s3_storage_url) {
-            $message->addField('Storage', '[Check Configuration]('.$this->s3_storage_url.')');
+            $message->addField(__('common.storage'), '[Check Configuration]('.$this->s3_storage_url.')');
         }
 
         return $message;
@@ -133,7 +133,7 @@ class BackupSuccessWithS3Warning extends CustomEmailNotification implements Thro
         }
 
         return new PushoverMessage(
-            title: 'Database backup succeeded locally, storage upload failed',
+            title: __('notifications.database_backup_succeeded_locally_storage_upload'),
             level: 'warning',
             message: $message,
         );
@@ -148,7 +148,7 @@ class BackupSuccessWithS3Warning extends CustomEmailNotification implements Thro
         }
 
         return new NtfyMessage(
-            title: 'Database backup succeeded locally, S3 upload failed',
+            title: __('notifications.database_backup_succeeded_locally_s3_upload'),
             level: 'warning',
             message: $message,
         );
@@ -163,7 +163,7 @@ class BackupSuccessWithS3Warning extends CustomEmailNotification implements Thro
         }
 
         return new GotifyMessage(
-            title: 'Database backup succeeded locally, S3 upload failed',
+            title: __('notifications.database_backup_succeeded_locally_s3_upload'),
             level: 'warning',
             message: $message,
         );
@@ -174,7 +174,7 @@ class BackupSuccessWithS3Warning extends CustomEmailNotification implements Thro
         $title = 'Database backup succeeded locally, storage upload failed';
         $description = "Database backup for {$this->name} (db:{$this->database_name}) was created successfully on local storage, but failed to upload to the backup storage.";
 
-        $description .= "\n\n*Frequency:* {$this->frequency}";
+        $description .= "\n\n*".__('notifications.frequency').'* '.$this->frequency;
         $description .= "\n\n*Trigger:* {$this->trigger->label()}";
         $description .= "\n\n*Storage Error:* {$this->s3_error}";
 

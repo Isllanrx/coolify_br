@@ -41,7 +41,7 @@ class Reachable extends CustomEmailNotification
     public function toMail(): MailMessage
     {
         $mail = new MailMessage;
-        $mail->subject("Coolify: Server ({$this->server->name}) revived.");
+        $mail->subject(__('notifications.coolify_server_name_revived', ['name' => $this->server->name]));
         $mail->view('emails.server-revived', [
             'name' => $this->server->name,
         ]);
@@ -52,8 +52,8 @@ class Reachable extends CustomEmailNotification
     public function toDiscord(): DiscordMessage
     {
         return new DiscordMessage(
-            title: ":white_check_mark: Server '{$this->server->name}' revived",
-            description: 'All automations & integrations are turned on again!',
+            title: ':white_check_mark: '.__('notifications.server_name_revived', ['name' => $this->server->name]),
+            description: __('notifications.all_automations_integrations_are_turned_on'),
             color: DiscordMessage::successColor(),
         );
     }
@@ -61,8 +61,8 @@ class Reachable extends CustomEmailNotification
     public function toPushover(): PushoverMessage
     {
         return new PushoverMessage(
-            title: 'Server revived',
-            message: "Server '{$this->server->name}' revived. All automations & integrations are turned on again!",
+            title: __('notifications.server_revived'),
+            message: __('notifications.server_name_revived_all_automations_integrations', ['name' => $this->server->name]),
             level: 'success',
         );
     }
@@ -70,8 +70,8 @@ class Reachable extends CustomEmailNotification
     public function toNtfy(): NtfyMessage
     {
         return new NtfyMessage(
-            title: 'Server revived',
-            message: "Server '{$this->server->name}' revived. All automations & integrations are turned on again!",
+            title: __('notifications.server_revived'),
+            message: __('notifications.server_name_revived_all_automations_integrations', ['name' => $this->server->name]),
             level: 'success',
         );
     }
@@ -79,8 +79,8 @@ class Reachable extends CustomEmailNotification
     public function toGotify(): GotifyMessage
     {
         return new GotifyMessage(
-            title: 'Server revived',
-            message: "Server '{$this->server->name}' revived. All automations & integrations are turned on again!",
+            title: __('notifications.server_revived'),
+            message: __('notifications.server_name_revived_all_automations_integrations', ['name' => $this->server->name]),
             level: 'success',
         );
     }
@@ -88,15 +88,15 @@ class Reachable extends CustomEmailNotification
     public function toTelegram(): array
     {
         return [
-            'message' => "Coolify: Server '{$this->server->name}' revived. All automations & integrations are turned on again!",
+            'message' => __('notifications.coolify_server_name_revived_all_automations', ['name' => $this->server->name]),
         ];
     }
 
     public function toSlack(): SlackMessage
     {
         return new SlackMessage(
-            title: 'Server revived',
-            description: "Server '{$this->server->name}' revived.\nAll automations & integrations are turned on again!",
+            title: __('notifications.server_revived'),
+            description: __('notifications.server_name_revived_2', ['name' => $this->server->name])."\n".__('notifications.all_automations_integrations_are_turned_on'),
             color: SlackMessage::successColor()
         );
     }

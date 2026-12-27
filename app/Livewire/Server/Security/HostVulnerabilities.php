@@ -110,7 +110,7 @@ class HostVulnerabilities extends Component
                 throw new \RuntimeException('This server is managed by another Coolify instance.');
             }
             if (! ImageRescanJob::canRunOn($this->server)) {
-                $this->dispatch('error', message: 'Turn on image scanning for this server first.');
+                $this->dispatch('error', message: __('server.turn_on_image_scanning_for_this'));
 
                 return null;
             }
@@ -132,7 +132,7 @@ class HostVulnerabilities extends Component
             $this->authorize('update', $this->server);
             $packages = $this->hostFindings()->fixingPackages($package);
             if ($packages === []) {
-                $this->dispatch('error', message: 'This package has no update in the last check. Run "Check for updates" on the Patching page.');
+                $this->dispatch('error', message: __('server.this_package_has_no_update_in_the'));
 
                 return null;
             }

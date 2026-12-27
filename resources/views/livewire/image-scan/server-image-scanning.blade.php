@@ -36,7 +36,7 @@
 
         <div class="application-settings-form flex w-full min-w-0 flex-col gap-6">
 
-            <x-application.settings-section id="server-image-scanning-section" title="Image scanning"
+            <x-application.settings-section id="server-image-scanning-section" :title="__('server.image_scanning')"
                 :helper="$sectionHelper">
                 @can('update', $server)
                     <x-slot:actions>
@@ -47,7 +47,7 @@
                         @endif
                         {{-- Disabling forgets the cached state, but the files stay on the server. --}}
                         @if (! $enabled || $hasScannerData)
-                            <x-modal-confirmation title="Delete scanner data?" buttonTitle="Delete scanner data"
+                            <x-modal-confirmation :title="__('server.delete_scanner_data_2')" :buttonTitle="__('server.delete_scanner_data')"
                                 isErrorButton submitAction="deleteScannerData" temporaryDisableTwoStepConfirmation
                                 :confirmWithText="false" :confirmWithPassword="false" :actions="[
                                     'Coolify removes the stored SBOMs, the vulnerability database, and the scanner images from this server.',
@@ -75,14 +75,13 @@
                         description="{{ $costText }}">
                         @cannot('update', $server)
                             <x-slot:actions>
-                                <span class="text-[13px] text-neutral-500 dark:text-fg-faint">Ask a team admin to turn it
-                                    on.</span>
+                                <span class="text-[13px] text-neutral-500 dark:text-fg-faint">{{ __('server.ask_a_team_admin_to_turn') }}</span>
                             </x-slot:actions>
                         @endcannot
                     </x-empty>
                 @elseif ($prepareState !== 'ready')
                     <div class="divide-y divide-neutral-200 rounded-lg border border-neutral-200 dark:divide-white/[0.08] dark:border-white/[0.08]">
-                        <x-checkpoint-item title="Get scanner" icon="download" :status="$pullState"
+                        <x-checkpoint-item :title="__('server.get_scanner')" icon="download" :status="$pullState"
                             :description="match ($pullState) {
                                 'running' => 'Pulling the scanner images.',
                                 'success' => 'The scanner images are on this server.',
@@ -94,7 +93,7 @@
                                 },
                                 default => 'Not done yet.',
                             }" />
-                        <x-checkpoint-item title="Update database" icon="database" :status="$databaseState"
+                        <x-checkpoint-item :title="__('server.update_database')" icon="database" :status="$databaseState"
                             :description="match ($databaseState) {
                                 'running' => 'Downloading the vulnerability database.',
                                 'success' => $builtAt ? 'Database built ' . $builtAt->diffForHumans() . '.' : 'The vulnerability database is up to date.',
@@ -109,34 +108,34 @@
                     @php
                         $cannotUpdate = auth()->user()->cannot('update', $server);
                     @endphp
-                    <x-application.settings-subsection id="image-rescan-section" title="Rescans"
-                        helper="A rescan checks the images that run on this server again with the newest vulnerability database, between 02:00 and 05:00 server time. It finds vulnerabilities that became known after the deployment. Coolify does not run the scanner again for an image when the image and the database did not change. A failed rescan runs again the next day."
+                    <x-application.settings-subsection id="image-rescan-section" :title="__('server.rescans')"
+                        :helper="__('server.a_rescan_checks_the_images_that')"
                         first>
                         <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-                            <x-forms.listbox id="rescanDays" label="Rescan frequency" onChange="$commit"
+                            <x-forms.listbox id="rescanDays" :label="__('server.rescan_frequency')" onChange="$commit"
                                 :disabled="$cannotUpdate"
-                                helper="With Never, Coolify scans images only at deployments and when you start a scan. Results get old, and you get no alerts for new vulnerabilities in images that run. The operating system packages are scanned only after a package update."
+                                :helper="__('server.with_never_coolify_scans_images_only')"
                                 :options="$rescanOptions" />
                         </div>
                     </x-application.settings-subsection>
-                    <x-application.settings-subsection id="image-scan-limits-section" title="Scanner limits"
-                        helper="Limits of each scanner step on this server. Raise one when a scan stops because it took too long or ran out of memory. A new limit applies to the next scan.">
+                    <x-application.settings-subsection id="image-scan-limits-section" :title="__('server.scanner_limits')"
+                        :helper="__('server.limits_of_each_scanner_step_on')">
                         <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-                            <x-forms.listbox id="scannerSyftTimeout" label="Syft time limit" onChange="$commit"
+                            <x-forms.listbox id="scannerSyftTimeout" :label="__('server.syft_time_limit')" onChange="$commit"
                                 :disabled="$cannotUpdate"
-                                helper="Time to export one local image from Docker, and time to list its packages. Large images and slow disks need more time."
+                                :helper="__('server.time_to_export_one_local_image')"
                                 :options="$timeoutOptions" />
-                            <x-forms.listbox id="scannerGrypeTimeout" label="Grype time limit" onChange="$commit"
+                            <x-forms.listbox id="scannerGrypeTimeout" :label="__('server.grype_time_limit')" onChange="$commit"
                                 :disabled="$cannotUpdate"
-                                helper="Time to check the vulnerability database, and time to match the packages of one image with it. Slow disks need more time."
+                                :helper="__('server.time_to_check_the_vulnerability_database')"
                                 :options="$timeoutOptions" />
-                            <x-forms.listbox id="scannerCpus" label="Scanner CPU limit" onChange="$commit"
+                            <x-forms.listbox id="scannerCpus" :label="__('server.scanner_cpu_limit')" onChange="$commit"
                                 :disabled="$cannotUpdate"
-                                helper="CPUs that each scanner step can use. Values above the CPU count of this server are not listed."
+                                :helper="__('server.cpus_that_each_scanner_step_can')"
                                 :options="$cpuOptions" />
-                            <x-forms.listbox id="scannerMemoryMb" label="Scanner memory limit" onChange="$commit"
+                            <x-forms.listbox id="scannerMemoryMb" :label="__('server.scanner_memory_limit')" onChange="$commit"
                                 :disabled="$cannotUpdate"
-                                helper="Memory that each scanner step can use. Values above the memory of this server are not listed. The server must also have this much free memory when a scan runs."
+                                :helper="__('server.memory_that_each_scanner_step_can')"
                                 :options="$memoryOptions" />
                         </div>
                     </x-application.settings-subsection>

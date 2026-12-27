@@ -98,7 +98,7 @@ class Access extends Component
         SaveTeamMemberAccess::run(Team::findOrFail($this->teamId), $member, $grants);
 
         $this->open = false;
-        $this->dispatch('success', 'Access saved.');
+        $this->dispatch('success', __('team.access_saved'));
         $this->dispatch('reloadWindow');
     }
 

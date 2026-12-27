@@ -10,7 +10,7 @@
         $configUrl = route('project.environment.configuration', ['project_uuid' => $environment->project->uuid, 'environment_uuid' => $environment->uuid]);
     @endphp
     <div class="relative" x-data="{ open: false }" @click.outside="open = false" @keydown.escape.window="open = false">
-        <button type="button" aria-label="Managed by coolify.json" aria-haspopup="dialog" :aria-expanded="open" @click="open = !open"
+        <button type="button" aria-label="{{ __('project.managed_by_coolify_json') }}" aria-haspopup="dialog" :aria-expanded="open" @click="open = !open"
             class="flex h-8 items-center justify-center gap-1.5 rounded-lg px-2 text-neutral-600 transition-colors hover:bg-neutral-100 hover:text-black dark:text-fg-dim dark:hover:bg-white/[0.06] dark:hover:text-fg">
             <x-reicon name="file-content" class="size-4" />
             <span class="hidden text-xs font-medium lg:inline">coolify.json</span>
@@ -24,20 +24,20 @@
                     <x-reicon name="file-content" class="size-4" />
                 </span>
                 <div class="min-w-0 flex-1">
-                    <p class="text-[13px] font-semibold leading-4 text-neutral-950 dark:text-fg">Managed by coolify.json</p>
+                    <p class="text-[13px] font-semibold leading-4 text-neutral-950 dark:text-fg">{{ __('project.managed_by_coolify_json') }}</p>
                     <p class="mt-1 text-[12px] leading-4 text-neutral-600 dark:text-fg-dim">
                         @if ($configLink->isGit())
                             Settings come from <code>{{ $configLink->file_path }}</code> in <span class="break-all">{{ $configLink->repository }}</span>
                             on {{ $configLink->branch }}@if ($commit), commit <code>{{ substr($commit, 0, 7) }}</code>@endif.
                             Change the file and push to update them.
                         @else
-                            Settings come from a coolify.json file applied through the API.
+                            {{ __('project.settings_come_from_a_coolify_json') }}
                         @endif
-                        Deploys, logs, and the terminal work as usual.
+                        {{ __('project.deploys_logs_and_the_terminal_work') }}
                     </p>
                     <a href="{{ $configUrl }}" @if (wireNavigate()) wire:navigate @endif
                         class="mt-2 inline-flex items-center gap-0.5 text-[12px] font-semibold text-coollabs transition-colors hover:text-coollabs-100 dark:text-brand-light dark:hover:text-brand-light/80">
-                        Open Config as code
+                        {{ __('project.open_config_as_code') }}
                         <x-reicon name="arrow-right" class="size-2.5" />
                     </a>
                 </div>

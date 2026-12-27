@@ -62,7 +62,7 @@ class Show extends Component
             $this->authorize('manageCaCertificate', $this->server);
             $this->certificateContent = SaveServerCaCertificate::run($this->server, $this->certificateContent);
             $this->loadCaCertificate();
-            $this->dispatch('success', 'CA Certificate saved successfully.');
+            $this->dispatch('success', __('server.ca_certificate_saved_successfully'));
         } catch (\Throwable $e) {
             return handleError($e, $this);
         }
@@ -78,7 +78,7 @@ class Show extends Component
             $this->authorize('manageCaCertificate', $this->server);
             RegenerateServerCaCertificate::run($this->server);
             $this->loadCaCertificate();
-            $this->dispatch('success', 'CA Certificate regenerated successfully.');
+            $this->dispatch('success', __('server.ca_certificate_regenerated_successfully'));
         } catch (\Throwable $e) {
             return handleError($e, $this);
         }

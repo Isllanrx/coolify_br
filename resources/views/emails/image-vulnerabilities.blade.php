@@ -2,7 +2,7 @@
 {{ $intro }}
 @if (count($resources) > 0)
 
-## Resources
+{{ __('emails.resources') }}
 
 @foreach ($resources as $resource)
 @if ($resource['url'])
@@ -22,7 +22,7 @@
 @endforeach
 @endif
 @if (count($ignores) > 0)
-## Ignores that end within 7 days
+{{ __('emails.ignores_that_end_within_7_days') }}
 
 @foreach ($ignores as $ignore)
 - {{ $ignore['subject'] }}{{ $ignore['resource'] ? ' on '.$ignore['resource'] : ' on all resources' }}, ends on {{ $ignore['expires_at'] }}
@@ -30,14 +30,12 @@
 
 @endif
 @if (count($servers) > 0)
-## Servers whose scans failed for 2 days
+{{ __('emails.servers_whose_scans_failed_for_2') }}
 
 @foreach ($servers as $server)
 - [{{ $server['name'] }}]({{ $server['url'] }})
 @endforeach
 
 @endif
----
-
-See all results on the [Security page]({{ $url }}).
+{{ __('emails.see_all_results_on_the_security', ['url' => $url]) }}
 </x-emails.layout>

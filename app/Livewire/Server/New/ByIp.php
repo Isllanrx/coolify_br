@@ -78,7 +78,7 @@ class ByIp extends Component
             $this->authorize('create', PrivateKey::class);
 
             if (! in_array($type, GenerateNewServerPrivateKey::TYPES, true)) {
-                $this->dispatch('error', 'Invalid private key type.');
+                $this->dispatch('error', __('common.invalid_private_key_type'));
 
                 return;
             }
@@ -86,7 +86,7 @@ class ByIp extends Component
             $privateKey = GenerateNewServerPrivateKey::run($type, currentTeam()->id);
 
             $this->handlePrivateKeyCreated($privateKey->id);
-            $this->dispatch('success', 'Private key created successfully.');
+            $this->dispatch('success', __('common.private_key_created_successfully'));
         } catch (\Throwable $e) {
             handleError($e, $this);
         }
@@ -101,7 +101,7 @@ class ByIp extends Component
 
     public function instantSave()
     {
-        // $this->dispatch('success', 'Application settings updated!');
+        // $this->dispatch('success', __('common.application_settings_updated'));
     }
 
     public function submit()

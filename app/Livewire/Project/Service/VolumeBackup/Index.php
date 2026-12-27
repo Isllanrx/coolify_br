@@ -91,7 +91,7 @@ class Index extends Component
                 $this->authorize('manageBackups', $this->selectedDatabaseBackup->database);
                 if (! str($this->selectedDatabaseBackup->database->status)->startsWith('running')) {
                     $this->selectedDatabaseBackup = null;
-                    $this->dispatch('error', 'The database must be running to start a backup.');
+                    $this->dispatch('error', __('service.the_database_must_be_running_to'));
 
                     return;
                 }
@@ -106,7 +106,7 @@ class Index extends Component
 
             $this->selectedDatabaseBackup = null;
             $this->selectedVolumeBackup = null;
-            $this->dispatch('success', 'Backup queued.');
+            $this->dispatch('success', __('service.backup_queued'));
         } catch (\Throwable $e) {
             // A selected schedule opens the edit modal, which a refused call must not show.
             $this->selectedDatabaseBackup = null;

@@ -331,7 +331,7 @@ class Change extends Component
             $this->syncData(true);
             $this->isConnected = $this->github_app->isConnected();
             $this->dispatch('name-changed', uuid: $this->github_app->uuid, name: $this->github_app->name);
-            $this->dispatch('success', 'Github App updated.');
+            $this->dispatch('success', __('source.github_app_updated'));
         } catch (ValidationException $e) {
             throw $e;
         } catch (\Throwable $e) {
@@ -363,7 +363,7 @@ class Change extends Component
 
             $this->syncData(true);
             $this->isConnected = $this->github_app->isConnected();
-            $this->dispatch('success', 'Github App updated.');
+            $this->dispatch('success', __('source.github_app_updated'));
         } catch (ValidationException $e) {
             throw $e;
         } catch (\Throwable $e) {

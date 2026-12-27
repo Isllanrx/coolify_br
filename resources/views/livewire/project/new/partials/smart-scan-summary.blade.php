@@ -13,13 +13,13 @@
     };
     $nestedFiles = collect([
         count($detectedDockerfiles) ? count($detectedDockerfiles).' '.Str::plural('Dockerfile', count($detectedDockerfiles)) : null,
-        count($detectedDockerComposeFiles) ? count($detectedDockerComposeFiles).' '.Str::plural('Compose file', count($detectedDockerComposeFiles)) : null,
+        count($detectedDockerComposeFiles) ? count($detectedDockerComposeFiles).' '.Str::plural(__('new_resource.compose_file'), count($detectedDockerComposeFiles)) : null,
     ])->filter()->join(' and ');
     $showPort = $detectionRan && $build_pack === 'dockerfile' && in_array($selectedDockerfile, $detectedDockerfiles, true);
 @endphp
 
 @if ($detectedConfigFile)
-    <div role="radiogroup" aria-label="How to create the resources" class="grid gap-2 sm:grid-cols-3">
+    <div role="radiogroup" aria-label="{{ __('new_resource.how_to_create_the_resources') }}" class="grid gap-2 sm:grid-cols-3">
         @foreach ([
             'template' => ['Use coolify.json', 'Create the resources with the settings of the file. You edit them in Coolify after that.'],
             'file' => ['Config as code', 'The file manages the resources. Each push to the branch updates them.'],
@@ -44,7 +44,7 @@
                     <span class="flex items-center gap-2 text-[13px] font-medium text-black dark:text-fg">
                         {{ $title }}
                         @if ($value !== 'manual')
-                            <x-experimental-icon label="Beta" class="shrink-0" />
+                            <x-experimental-icon :label="__('common.beta')" class="shrink-0" />
                         @endif
                     </span>
                     <span class="text-[12px] text-neutral-500 dark:text-fg-dim">{{ $description }}</span>
@@ -64,21 +64,21 @@
             </p>
             <x-forms.button type="button" wire:click="detectRepository">
                 <x-reicon name="search" class="size-3.5" />
-                Scan again
+                {{ __('new_resource.scan_again') }}
             </x-forms.button>
         </div>
 
         <div wire:loading.block wire:target="detectRepository, previewConfigFile, configSource">
-            <x-checkpoint-item status="running" title="Reading coolify.json"
-                description="Coolify reads the file and plans the resources for this environment." />
+            <x-checkpoint-item status="running" :title="__('new_resource.reading_coolify_json')"
+                :description="__('new_resource.coolify_reads_the_file_and_plans')" />
         </div>
 
         <div wire:loading.remove wire:target="detectRepository, previewConfigFile, configSource">
             @if ($configPlanError)
-                <x-checkpoint-item status="error" title="Could not plan the file" :description="$configPlanError" />
+                <x-checkpoint-item status="error" :title="__('new_resource.could_not_plan_the_file')" :description="$configPlanError" />
             @elseif ($configPlan && ! empty($configPlan['errors']))
                 <x-checkpoint-item status="error" title="The file has {{ count($configPlan['errors']) }} {{ Str::plural('error', count($configPlan['errors'])) }}"
-                    description="Fix the file on the branch, then scan again." />
+                    :description="__('new_resource.fix_the_file_on_the_branch')" />
                 <ul class="space-y-1 border-t border-neutral-200 px-4 py-3 text-[12px] dark:border-white/[0.06]">
                     @foreach ($configPlan['errors'] as $error)
                         <li><code class="text-red-600 dark:text-red-400">{{ $error['path'] ?: '(file)' }}</code> {{ $error['message'] }}</li>
@@ -90,27 +90,27 @@
                 </p>
                 <x-project-config.plan-groups :changes="$configPlan['changes'] ?? []" compact :values="$canLinkConfigFile" />
             @else
-                <x-checkpoint-item icon="file-content" title="Plan not loaded"
-                    description="Show the plan to see the resources that the file creates." />
+                <x-checkpoint-item icon="file-content" :title="__('new_resource.plan_not_loaded')"
+                    :description="__('new_resource.show_the_plan_to_see_the')" />
             @endif
         </div>
 
         @if ($configPlan && empty($configPlan['errors']) && $configSource === 'template')
             <div class="border-t border-neutral-200 px-4 py-3 text-[12px] text-neutral-500 dark:border-white/[0.06] dark:text-fg-dim">
-                Nothing deploys yet. Set the values that the file needs, then deploy. Later changes of the file do not change these resources.
+                {{ __('new_resource.nothing_deploys_yet_set_the_values') }}
                 @unless ($this->canCreateFromConfigFile())
-                    <span class="mt-1 block text-amber-600 dark:text-amber-400">You cannot create resources in this environment.</span>
+                    <span class="mt-1 block text-amber-600 dark:text-amber-400">{{ __('new_resource.you_cannot_create_resources_in_this') }}</span>
                 @endunless
             </div>
         @elseif ($configPlan && empty($configPlan['errors']))
             <div class="flex flex-col gap-2 border-t border-neutral-200 p-3 dark:border-white/[0.06]">
-                <x-callout type="warning" title="Protect the branch">
+                <x-callout type="warning" :title="__('new_resource.protect_the_branch')">
                     Anyone who can push to <code>{{ $configPlan['link']['branch'] }}</code> of
                     <code>{{ $configPlan['link']['repository'] }}</code> can change these resources and use the team's shared variables.
                 </x-callout>
                 @unless ($canLinkConfigFile)
-                    <x-callout type="danger" title="Team admin needed">
-                        Only a team admin can link coolify.json. Ask an admin, or configure it manually.
+                    <x-callout type="danger" :title="__('new_resource.team_admin_needed')">
+                        {{ __('new_resource.only_a_team_admin_can_link') }}
                     </x-callout>
                 @endunless
             </div>
@@ -120,7 +120,7 @@
     <div class="overflow-hidden rounded-[10px] border border-neutral-200 dark:border-white/[0.08]">
         <div class="flex min-h-10 items-center justify-between gap-3 border-b border-neutral-200 py-1.5 pr-1.5 pl-4 dark:border-white/[0.08]">
             <p class="text-[10px] font-semibold uppercase tracking-[0.08em] text-neutral-400 dark:text-fg-faint">
-                Smart Scan
+                {{ __('new_resource.smart_scan') }}
             </p>
             <x-forms.button type="button" wire:click="detectRepository">
                 <x-reicon name="search" class="size-3.5" />
@@ -129,17 +129,17 @@
         </div>
 
         <div wire:loading.block wire:target="detectRepository">
-            <x-checkpoint-item status="running" title="Scanning the repository"
-                description="Looking for Dockerfiles, Compose files, and env files." />
+            <x-checkpoint-item status="running" :title="__('new_resource.scanning_the_repository')"
+                :description="__('new_resource.looking_for_dockerfiles_compose_files_and')" />
         </div>
 
         <div wire:loading.remove wire:target="detectRepository" class="divide-y divide-neutral-200 dark:divide-white/[0.07]">
             @if (! $detectionRan)
-                <x-checkpoint-item icon="search" title="Not scanned yet"
-                    description="Scan the repository to find Dockerfiles, Compose files, and env files." />
+                <x-checkpoint-item icon="search" :title="__('new_resource.not_scanned_yet')"
+                    :description="__('new_resource.scan_the_repository_to_find_dockerfiles')" />
             @elseif ($detectionFailed)
-                <x-checkpoint-item status="error" title="Could not read the repository"
-                    description="Check the repository access and the branch, or select the build pack manually." />
+                <x-checkpoint-item status="error" :title="__('new_resource.could_not_read_the_repository')"
+                    :description="__('new_resource.check_the_repository_access_and_the')" />
             @elseif ($suggestedBuildPack)
                 <x-checkpoint-item status="success"
                     title="{{ $buildPackLabels[$suggestedBuildPack] }} {{ $build_pack === $suggestedBuildPack ? 'selected' : 'suggested' }}"
@@ -147,8 +147,8 @@
             @elseif ($nestedFiles !== '')
                 <x-checkpoint-item icon="brain" title="Found {{ $nestedFiles }} in subdirectories" />
             @else
-                <x-checkpoint-item icon="brain" title="No Dockerfile or Compose file found"
-                    description="Select the build pack that fits the repository." />
+                <x-checkpoint-item icon="brain" :title="__('new_resource.no_dockerfile_or_compose_file_found')"
+                    :description="__('new_resource.select_the_build_pack_that_fits')" />
             @endif
 
             @if ($showPort)

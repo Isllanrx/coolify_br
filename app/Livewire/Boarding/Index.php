@@ -192,7 +192,7 @@ class Index extends Component
             $this->createdServer = Server::find(0);
             $this->selectedExistingServer = 0;
             if (! $this->createdServer) {
-                return $this->dispatch('error', 'Localhost server is not found. Something went wrong during installation. Please try to reinstall or contact support.');
+                return $this->dispatch('error', __('onboarding.localhost_server_is_not_found_something'));
             }
             $this->authorize('update', $this->createdServer);
             $this->serverPublicKey = $this->createdServer->privateKey->getPublicKey();
@@ -244,7 +244,7 @@ class Index extends Component
     public function selectExistingPrivateKey()
     {
         if (is_null($this->selectedExistingPrivateKey)) {
-            $this->dispatch('error', 'Please select a private key.');
+            $this->dispatch('error', __('onboarding.please_select_a_private_key'));
 
             return;
         }
@@ -295,7 +295,7 @@ class Index extends Component
             $this->privateKey = null;
             $this->currentState = 'create-server';
         } catch (\Exception $e) {
-            $this->addError('privateKey', 'Failed to save private key: '.$e->getMessage());
+            $this->addError('privateKey', __('onboarding.failed_to_save_private_key_error', ['error' => $e->getMessage()]));
         }
     }
 
@@ -306,7 +306,7 @@ class Index extends Component
         $this->validate();
 
         if (Server::sshEndpointInUse($this->remoteServerHost, $this->remoteServerPort)) {
-            return $this->dispatch('error', 'A server with this IP/Domain and SSH port already exists.');
+            return $this->dispatch('error', __('onboarding.a_server_with_this_ip_domain'));
         }
         $privateKeyId = $this->createdPrivateKey?->id ?? $this->selectedExistingPrivateKey;
         $this->createdPrivateKey = PrivateKey::ownedByCurrentTeam(['team_id'])->findOrFail($privateKeyId);
@@ -323,7 +323,7 @@ class Index extends Component
                 'team_id' => currentTeam()->id,
             ]);
         } catch (ValidationException) {
-            return $this->dispatch('error', 'You have reached the server limit for your subscription.');
+            return $this->dispatch('error', __('common.you_have_reached_the_server_limit'));
         }
         $this->createdServer->settings->is_cloudflare_tunnel = $this->isCloudflareTunnel;
         $this->createdServer->settings->save();
@@ -436,7 +436,7 @@ class Index extends Component
     {
         $this->createdProject = Project::ownedByCurrentTeam()->find($this->selectedProject);
         if (! $this->createdProject) {
-            return $this->dispatch('error', 'Project not found.');
+            return $this->dispatch('error', __('onboarding.project_not_found'));
         }
         $this->currentState = 'create-resource';
     }

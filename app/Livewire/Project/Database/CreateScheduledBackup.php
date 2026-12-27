@@ -47,7 +47,7 @@ class CreateScheduledBackup extends Component
         try {
             $database = $this->selectedDatabase();
             if (! $database) {
-                $this->addError('selectedDatabaseUuid', 'Select a database of this resource that supports scheduled backups.');
+                $this->addError('selectedDatabaseUuid', __('database.select_a_database_of_this_resource'));
 
                 return;
             }
@@ -55,7 +55,7 @@ class CreateScheduledBackup extends Component
             $this->authorize('manageBackups', $database);
 
             if (! $database->isBackupSolutionAvailable()) {
-                $this->dispatch('error', 'Scheduled backups are not supported for this database type.');
+                $this->dispatch('error', __('database.scheduled_backups_are_not_supported_for'));
 
                 return;
             }
@@ -64,7 +64,7 @@ class CreateScheduledBackup extends Component
 
             $isValid = validate_cron_expression($this->frequency);
             if (! $isValid) {
-                $this->dispatch('error', 'Invalid Cron / Human expression.');
+                $this->dispatch('error', __('common.invalid_cron_human_expression'));
 
                 return;
             }

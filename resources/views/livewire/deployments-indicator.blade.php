@@ -18,7 +18,7 @@
             <div class="max-h-96 overflow-y-auto p-1.5 scrollbar">
                 @foreach ($this->deployments as $deployment)
                     @php
-                        $deploymentStatus = $deployment->status === 'in_progress' ? 'In progress' : 'Queued';
+                        $deploymentStatus = $deployment->status === 'in_progress' ? __('common.in_progress') : __('common.queued');
                         $deploymentStatusType = $deployment->status === 'in_progress' ? 'warning' : 'neutral';
                         $deploymentDetails = collect([$deployment->server_name, $deployment->pull_request_id ? 'PR #'.$deployment->pull_request_id : null])->filter()->join(' · ');
                     @endphp
@@ -38,7 +38,7 @@
             </div>
         </div>
         <button type="button" x-on:click="expanded = !expanded" title="{{ $deploymentLabel }}"
-            aria-label="Active deployments" :aria-expanded="expanded.toString()"
+            aria-label="{{ __('common.active_deployments') }}" :aria-expanded="expanded.toString()"
             :class="expanded && 'bg-neutral-100 dark:bg-white/[0.06]'"
             class="flex h-8 items-center gap-1.5 rounded-md px-2.5 text-[13px] font-medium text-coollabs transition-colors hover:bg-neutral-100 dark:text-brand-light dark:hover:bg-white/[0.06]">
             {{-- A pulsing dot, not a spinner: the "Deploying…" button of the current resource already spins next to it. --}}

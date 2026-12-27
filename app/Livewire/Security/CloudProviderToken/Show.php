@@ -45,7 +45,7 @@ class Show extends Component
             $this->name = $this->cloudProviderToken->name;
             $this->description = $this->cloudProviderToken->description;
         } catch (AuthorizationException) {
-            abort(403, 'You do not have permission to view this cloud token.');
+            abort(403, __('security.you_do_not_have_permission_to'));
         } catch (\Throwable) {
             abort(404);
         }
@@ -58,7 +58,7 @@ class Show extends Component
 
         UpdateCloudProviderToken::run($this->cloudProviderToken, $this->name, $this->description);
 
-        $this->dispatch('success', 'Cloud provider token updated.');
+        $this->dispatch('success', __('security.cloud_provider_token_updated'));
         $this->dispatch('securityResourceChanged');
     }
 

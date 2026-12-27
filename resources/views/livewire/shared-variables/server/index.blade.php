@@ -1,6 +1,5 @@
 <div>
-    <x-slot:title>Server Variables | Coolify</x-slot>
-
+    <x-slot:title>{{ __('server.server_variables') }} | Coolify</x-slot>
     <x-shared-variables.layout>
         <div class="w-full" x-data="{
             search: '',
@@ -11,7 +10,7 @@
             }
         }">
             @if ($servers->isEmpty())
-                <x-empty title="No servers yet" description="Add a server before creating server-wide variables." icon-name="servers" />
+                <x-empty :title="__('common.no_servers_yet')" :description="__('server.add_a_server_before_creating_server')" icon-name="servers" />
             @else
                 <x-shared-variables.view-controls label="servers" storage-key="shared-variables-servers-view" />
 

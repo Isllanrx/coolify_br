@@ -1,7 +1,7 @@
 <x-emails.layout>
-Your server ({{ $name }}) has high disk usage ({{ $disk_usage }}% used). Threshold is {{ $threshold }}%.
+{{ __('emails.your_server_name_has_high_disk', ['name' => $name, 'usage' => $disk_usage, 'threshold' => $threshold]) }}
 
-Please cleanup your disk to prevent data-loss. Here are some [tips](https://coolify.io/docs/knowledge-base/server/automated-cleanup).
+{{ __('emails.please_cleanup_your_disk_to_prevent') }}
 
-(You can change the threshold in the Server Settings menu.)
+{{ __('emails.you_can_change_the_threshold_in') }}
 </x-emails.layout>

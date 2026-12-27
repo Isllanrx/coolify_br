@@ -134,7 +134,7 @@ class Destination extends Component
         try {
             $this->authorize('update', $this->resource);
             if (! verifyPasswordConfirmation($password, $this)) {
-                return 'The provided password is incorrect.';
+                return __('common.the_provided_password_is_incorrect');
             }
 
             $toast = ResourceServerOperations::for($this->resource)->remove($network_id, $server_id);

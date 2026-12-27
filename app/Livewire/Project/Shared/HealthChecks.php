@@ -97,7 +97,7 @@ class HealthChecks extends Component
         $this->validate();
 
         SaveResourceHealthCheck::run($this->resource, $this->formFields());
-        $this->dispatch('success', 'Healthcheck updated.');
+        $this->dispatch('success', __('project.healthcheck_updated'));
         $this->dispatch('configurationChanged');
     }
 
@@ -108,7 +108,7 @@ class HealthChecks extends Component
             $this->validate();
 
             SaveResourceHealthCheck::run($this->resource, $this->formFields());
-            $this->dispatch('success', 'Healthcheck updated.');
+            $this->dispatch('success', __('project.healthcheck_updated'));
             $this->dispatch('configurationChanged');
         } catch (\Throwable $e) {
             return handleError($e, $this);
@@ -125,9 +125,9 @@ class HealthChecks extends Component
             SaveResourceHealthCheck::run($this->resource, $this->formFields());
 
             if ($this->healthCheckEnabled && ! $wasEnabled && $this->resource->isRunning()) {
-                $this->dispatch('info', 'Healthcheck has been enabled. A restart is required to apply the new settings.');
+                $this->dispatch('info', __('project.healthcheck_has_been_enabled_a_restart'));
             } else {
-                $this->dispatch('success', 'Healthcheck '.($this->healthCheckEnabled ? 'enabled' : 'disabled').'.');
+                $this->dispatch('success', $this->healthCheckEnabled ? __('project.healthcheck_enabled') : __('project.healthcheck_disabled'));
             }
             $this->dispatch('configurationChanged');
         } catch (\Throwable $e) {

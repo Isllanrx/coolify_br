@@ -34,7 +34,7 @@ class Show extends Component
 
     public $public_key = 'Loading...';
 
-    public string $deleteDisabledReason = 'This private key is currently used by a server, application, or Git app and cannot be deleted.';
+    public string $deleteDisabledReason = 'security.this_private_key_is_currently_used';
 
     protected function rules(): array
     {
@@ -78,7 +78,7 @@ class Show extends Component
             $this->syncData();
             $this->isInUse = $this->private_key->isInUse();
         } catch (AuthorizationException $e) {
-            abort(403, 'You do not have permission to view this private key.');
+            abort(403, __('security.you_do_not_have_permission_to_view_this_private'));
         } catch (\Throwable) {
             abort(404);
         }
@@ -91,7 +91,7 @@ class Show extends Component
 
             if ($this->private_key->isInUse()) {
                 $this->isInUse = true;
-                $this->dispatch('error', $this->deleteDisabledReason);
+                $this->dispatch('error', __($this->deleteDisabledReason));
 
                 return;
             }
@@ -115,7 +115,7 @@ class Show extends Component
 
             UpdatePrivateKey::run($this->private_key, $this->name, $this->description, $this->newPrivateKey, $this->isGitRelated);
             $this->syncData();
-            $this->dispatch('success', 'Private key updated.');
+            $this->dispatch('success', __('security.private_key_updated'));
             $this->dispatch('privateKeyUpdated');
         } catch (\Throwable $e) {
             return handleError($e, $this);

@@ -127,7 +127,7 @@ class Show extends Component
     {
         try {
             RedeployTagResources::run($this->applications, $this->services);
-            $this->dispatch('success', 'Mass deployment started.');
+            $this->dispatch('success', __('common.mass_deployment_started'));
         } catch (\Exception $e) {
             return handleError($e, $this);
         }
@@ -145,7 +145,7 @@ class Show extends Component
     {
         try {
             if (! ToggleTagOnResource::run($this->tag, $uuid)) {
-                $this->dispatch('error', 'Resource not found.');
+                $this->dispatch('error', __('common.resource_not_found'));
 
                 return;
             }

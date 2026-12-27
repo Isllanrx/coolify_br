@@ -83,7 +83,7 @@ class RestartLimitReached extends CustomEmailNotification
     public function toMail(): MailMessage
     {
         $mail = new MailMessage;
-        $mail->subject("Coolify: {$this->resource_name} stopped - restart limit reached ({$this->restart_count}/{$this->max_restart_count})");
+        $mail->subject(__('notifications.coolify_name_stopped_restart_limit_reached', ['name' => $this->resource_name, 'count' => $this->restart_count, 'max' => $this->max_restart_count]));
         $mail->view('emails.application-restart-limit-reached', [
             'name' => $this->resource_name,
             'fqdn' => $this->fqdn,
@@ -98,8 +98,8 @@ class RestartLimitReached extends CustomEmailNotification
     public function toDiscord(): DiscordMessage
     {
         return new DiscordMessage(
-            title: ':warning: Restart limit reached',
-            description: "{$this->resource_name} has been stopped after {$this->restart_count} restarts (limit: {$this->max_restart_count}).\n\n[Open Resource in Coolify]({$this->resource_url})",
+            title: ':warning: '.__('common.restart_limit_reached'),
+            description: __('notifications.name_has_been_stopped_after_count_restarts', ['name' => $this->resource_name, 'count' => $this->restart_count, 'max' => $this->max_restart_count])."\n\n[".__('notifications.open_resource_in_coolify')."]({$this->resource_url})",
             color: DiscordMessage::errorColor(),
             isCritical: true,
         );
@@ -107,13 +107,13 @@ class RestartLimitReached extends CustomEmailNotification
 
     public function toTelegram(): array
     {
-        $message = "Coolify: {$this->resource_name} has been stopped after {$this->restart_count} restarts (limit: {$this->max_restart_count}).";
+        $message = __('notifications.coolify_name_has_been_stopped_after', ['name' => $this->resource_name, 'count' => $this->restart_count, 'max' => $this->max_restart_count]);
 
         return [
             'message' => $message,
             'buttons' => [
                 [
-                    'text' => 'Open Resource in Coolify',
+                    'text' => __('notifications.open_resource_in_coolify'),
                     'url' => $this->resource_url,
                 ],
             ],
@@ -122,15 +122,15 @@ class RestartLimitReached extends CustomEmailNotification
 
     public function toPushover(): PushoverMessage
     {
-        $message = "{$this->resource_name} has been stopped after {$this->restart_count} restarts (limit: {$this->max_restart_count}).";
+        $message = __('notifications.name_has_been_stopped_after_count_restarts', ['name' => $this->resource_name, 'count' => $this->restart_count, 'max' => $this->max_restart_count]);
 
         return new PushoverMessage(
-            title: 'Restart limit reached',
+            title: __('common.restart_limit_reached'),
             level: 'error',
             message: $message,
             buttons: [
                 [
-                    'text' => 'Open Resource in Coolify',
+                    'text' => __('notifications.open_resource_in_coolify'),
                     'url' => $this->resource_url,
                 ],
             ],
@@ -140,9 +140,9 @@ class RestartLimitReached extends CustomEmailNotification
     public function toNtfy(): NtfyMessage
     {
         return new NtfyMessage(
-            title: 'Restart limit reached',
+            title: __('common.restart_limit_reached'),
             level: 'error',
-            message: "{$this->resource_name} has been stopped after {$this->restart_count} restarts (limit: {$this->max_restart_count}).",
+            message: __('notifications.resource_name_has_been_stopped_after', ['resource_name' => $this->resource_name, 'restart_count' => $this->restart_count, 'max_restart_count' => $this->max_restart_count]),
             buttons: [
                 [
                     'text' => 'Open Resource in Coolify',
@@ -155,9 +155,9 @@ class RestartLimitReached extends CustomEmailNotification
     public function toGotify(): GotifyMessage
     {
         return new GotifyMessage(
-            title: 'Restart limit reached',
+            title: __('common.restart_limit_reached'),
             level: 'error',
-            message: "{$this->resource_name} has been stopped after {$this->restart_count} restarts (limit: {$this->max_restart_count}).",
+            message: __('notifications.resource_name_has_been_stopped_after', ['resource_name' => $this->resource_name, 'restart_count' => $this->restart_count, 'max_restart_count' => $this->max_restart_count]),
             buttons: [
                 [
                     'text' => 'Open Resource in Coolify',
@@ -169,15 +169,15 @@ class RestartLimitReached extends CustomEmailNotification
 
     public function toSlack(): SlackMessage
     {
-        $title = 'Restart limit reached';
-        $description = "{$this->resource_name} has been stopped after {$this->restart_count} restarts (limit: {$this->max_restart_count})";
+        $title = __('common.restart_limit_reached');
+        $description = __('notifications.name_has_been_stopped_after_count', ['name' => $this->resource_name, 'count' => $this->restart_count, 'max' => $this->max_restart_count]);
         $environment = data_get($this->resource, 'environment')
             ?? data_get($this->resource, 'application.environment')
             ?? data_get($this->resource, 'service.environment');
 
-        $description .= "\n\n*Project:* ".data_get($environment, 'project.name');
-        $description .= "\n*Environment:* {$this->environment_name}";
-        $description .= "\n*Resource URL:* {$this->resource_url}";
+        $description .= "\n\n*".__('notifications.project').'* '.data_get($environment, 'project.name');
+        $description .= "\n*".__('notifications.environment').'* '.$this->environment_name;
+        $description .= "\n*".__('notifications.resource_url').'* '.$this->resource_url;
 
         return new SlackMessage(
             title: $title,

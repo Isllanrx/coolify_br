@@ -14,10 +14,10 @@
     @endteleport
     <div>
         @if ($application->build_pack === 'nixpacks' && $activeRouteName !== 'project.application.configuration')
-            <x-callout type="warning" title="Nixpacks is deprecated" class="mb-4">
+            <x-callout type="warning" :title="__('common.nixpacks_is_deprecated')" class="mb-4">
                 {{ config('deprecations.nixpacks') }}
                 <a class="underline" href="{{ route('project.application.configuration', $parameters) }}" {{ wireNavigate() }}>
-                    Switch to Railpack in General settings.
+                    {{ __('application.switch_to_railpack_in_general_settings') }}
                 </a>
             </x-callout>
         @endif
@@ -50,13 +50,13 @@
                 @if ($this->needsComposeFile())
                     <div class="flex items-center gap-1">
                         @can('update', $application)
-                            <x-forms.button wire:click="loadComposeFile">Load compose</x-forms.button>
+                            <x-forms.button wire:click="loadComposeFile">{{ __('application.load_compose') }}</x-forms.button>
                         @endcan
                         @can('deploy', $application)
                             <x-forms.button id="application-mobile-actions" disabled default-class="split-action-main rounded-md!"
-                                tooltip="Load the Compose file before you deploy.">
+                                :tooltip="__('application.load_the_compose_file_before_you')">
                                 <x-reicon name="play-circle" class="size-3.5" />
-                                Deploy
+                                {{ __('common.deploy') }}
                             </x-forms.button>
                         @endcan
                     </div>
@@ -66,21 +66,21 @@
                             @if (str($application->status)->startsWith('exited'))
                                 <x-slot:main wire:click="deploy">
                                     <x-reicon name="play-circle" class="size-3.5" />
-                                    {{ $application->stoppedAfterRestartLimit() ? 'Retry deployment' : 'Deploy' }}
+                                    {{ $application->stoppedAfterRestartLimit() ? __('application.retry_deployment') : __('common.deploy') }}
                                 </x-slot:main>
                                 @if (!$application->destination?->server?->isSwarm())
                                     <button type="button" class="listbox-option justify-start! gap-2.5! {{ $application->is_archive_source ? 'listbox-option-disabled' : '' }}" wire:click="deploy(true)"
-                                        @disabled($application->is_archive_source) @if ($application->is_archive_source) title="Archive sites build only from a new upload." @endif
+                                        @disabled($application->is_archive_source) @if ($application->is_archive_source) title="{{ __('application.archive_sites_build_only_from_a') }}" @endif
                                         @click="open = false" role="menuitem">
                                         <x-reicon name="refresh" class="size-3.5 opacity-70" />
-                                        {{ $application->stoppedAfterRestartLimit() ? 'Retry deployment (without cache)' : 'Deploy (without cache)' }}
+                                        {{ $application->stoppedAfterRestartLimit() ? __('application.retry_deployment_without_cache') : __('application.deploy_without_cache') }}
                                     </button>
                                 @endif
                                 @if ($application->container_present !== false)
                                     <button type="button" class="listbox-option justify-start! gap-2.5!"
                                         @click="open = false; document.getElementById('application-mobile-stop-trigger')?.click()" role="menuitem">
                                         <x-reicon name="stop-circle" class="size-3.5 text-error" />
-                                        Remove container
+                                        {{ __('common.remove_container') }}
                                     </button>
                                 @endif
                             @else
@@ -88,32 +88,32 @@
                                     @if ($application->build_pack !== 'dockercompose')
                                         <x-slot:main wire:click="deploy">
                                             <x-reicon name="refresh" class="size-3.5" />
-                                            Update Service
+                                            {{ __('application.update_service') }}
                                         </x-slot:main>
                                     @else
                                         <x-slot:main @click="document.getElementById('application-mobile-stop-trigger')?.click()">
                                             <x-reicon name="stop-circle" class="size-3.5" />
-                                            Stop
+                                            {{ __('common.stop') }}
                                         </x-slot:main>
                                     @endif
                                 @else
                                     <x-slot:main wire:click="deploy">
                                         <x-reicon name="refresh" class="size-3.5" />
-                                        Redeploy
+                                        {{ __('application.redeploy') }}
                                     </x-slot:main>
                                     <button type="button" class="listbox-option justify-start! gap-2.5! {{ $application->is_archive_source ? 'listbox-option-disabled' : '' }}"
                                         wire:click="{{ str($application->status)->startsWith('running') ? 'force_deploy_without_cache' : 'deploy(true)' }}"
-                                        @disabled($application->is_archive_source) @if ($application->is_archive_source) title="Archive sites build only from a new upload." @endif
+                                        @disabled($application->is_archive_source) @if ($application->is_archive_source) title="{{ __('application.archive_sites_build_only_from_a') }}" @endif
                                         @click="open = false" role="menuitem">
                                         <x-reicon name="refresh" class="size-3.5 opacity-70" />
-                                        Redeploy (without cache)
+                                        {{ __('application.redeploy_without_cache') }}
                                     </button>
                                     @if ($application->build_pack !== 'dockercompose')
                                         <button type="button" class="listbox-option justify-start! gap-2.5!"
                                             @click="open = false; $wire.loadRestartPlan().then(() => document.getElementById('application-mobile-restart-trigger')?.click())"
                                             role="menuitem">
                                             <x-reicon name="restart" class="size-3.5 opacity-70" />
-                                            Restart
+                                            {{ __('common.restart') }}
                                         </button>
                                     @endif
                                 @endif
@@ -122,7 +122,7 @@
                                         @click="open = false; document.getElementById('application-mobile-stop-trigger')?.click()"
                                         role="menuitem">
                                         <x-reicon name="stop-circle" class="size-3.5 text-error" />
-                                        Stop
+                                        {{ __('common.stop') }}
                                     </button>
                                 @endunless
                             @endif
@@ -132,15 +132,15 @@
                 <div class="hidden" aria-hidden="true">
                     <x-modal-confirmation
                         canGate="deploy" :canResource="$application"
-                        title="{{ str($application->status)->startsWith('exited') ? 'Confirm Container Removal?' : 'Confirm Application Stopping?' }}"
-                        buttonTitle="{{ str($application->status)->startsWith('exited') ? 'Remove container' : 'Stop' }}"
+                        title="{{ str($application->status)->startsWith('exited') ? __('common.confirm_container_removal') : __('application.confirm_application_stopping') }}"
+                        buttonTitle="{{ str($application->status)->startsWith('exited') ? __('common.remove_container') : __('common.stop') }}"
                         submitAction="stop" :checkboxes="$checkboxes" :actions="[
-                            str($application->status)->startsWith('exited') ? 'The exited application container will be removed.' : 'This application will be stopped.',
-                            str($application->status)->startsWith('exited') ? 'Anonymous volumes may become eligible for Docker cleanup.' : 'All non-persistent data of this application will be deleted.',
+                            str($application->status)->startsWith('exited') ? __('application.the_exited_application_container_will_be') : __('application.this_application_will_be_stopped'),
+                            str($application->status)->startsWith('exited') ? __('application.anonymous_volumes_may_become_eligible_for') : __('application.all_non_persistent_data_of_this'),
                         ]" :confirmWithText="false" :confirmWithPassword="false"
                         step1ButtonText="Continue" step2ButtonText="Confirm">
                         <x-slot:trigger>
-                            <button id="application-mobile-stop-trigger" type="button">Stop</button>
+                            <button id="application-mobile-stop-trigger" type="button">{{ __('common.stop') }}</button>
                         </x-slot:trigger>
                     </x-modal-confirmation>
                     @php
@@ -149,7 +149,7 @@
                         $restartReasonText = $restartReasons->take(3)->implode(', ')
                             . ($restartReasons->count() > 3 ? ' and ' . ($restartReasons->count() - 3) . ' more' : '');
                     @endphp
-                    <x-modal-confirmation title="Confirm Application Restart?" buttonTitle="Restart"
+                    <x-modal-confirmation :title="__('application.confirm_application_restart')" :buttonTitle="__('common.restart')"
                         submitAction="restart" :ignoreWire="false"
                         :warningMessage="$restartPlan['builds']
                             ? 'This restart builds a new image, because a build setting changed: ' . e($restartReasonText) . '.'
@@ -167,7 +167,7 @@
                         :confirmWithText="false" :confirmWithPassword="false"
                         step2ButtonText="Confirm">
                         <x-slot:trigger>
-                            <button id="application-mobile-restart-trigger" type="button">Restart</button>
+                            <button id="application-mobile-restart-trigger" type="button">{{ __('common.restart') }}</button>
                         </x-slot:trigger>
                     </x-modal-confirmation>
                 </div>
@@ -193,13 +193,13 @@
                 <div class="resource-heading-actions flex shrink-0 items-center gap-0.5">
                     @if ($this->needsComposeFile())
                         @can('update', $application)
-                            <x-forms.button wire:click="loadComposeFile">Load compose</x-forms.button>
+                            <x-forms.button wire:click="loadComposeFile">{{ __('application.load_compose') }}</x-forms.button>
                         @endcan
                         @can('deploy', $application)
                             <x-forms.button id="application-desktop-actions" disabled default-class="split-action-main rounded-md!"
-                                tooltip="Load the Compose file before you deploy.">
+                                :tooltip="__('application.load_the_compose_file_before_you')">
                                 <x-reicon name="play-circle" class="size-3.5" />
-                                Deploy
+                                {{ __('common.deploy') }}
                             </x-forms.button>
                         @endcan
                     @else
@@ -211,21 +211,21 @@
                                 @if (str($application->status)->startsWith('exited'))
                                     <x-slot:main wire:click="deploy">
                                         <x-reicon name="play-circle" class="size-3.5" />
-                                        {{ $application->stoppedAfterRestartLimit() ? 'Retry deployment' : 'Deploy' }}
+                                        {{ $application->stoppedAfterRestartLimit() ? __('application.retry_deployment') : __('common.deploy') }}
                                     </x-slot:main>
                                     @if (!$application->destination?->server?->isSwarm())
                                         <button type="button" class="listbox-option justify-start! gap-2.5! {{ $application->is_archive_source ? 'listbox-option-disabled' : '' }}" wire:click="deploy(true)"
-                                            @disabled($application->is_archive_source) @if ($application->is_archive_source) title="Archive sites build only from a new upload." @endif
+                                            @disabled($application->is_archive_source) @if ($application->is_archive_source) title="{{ __('application.archive_sites_build_only_from_a') }}" @endif
                                             @click="open = false" role="menuitem">
                                             <x-reicon name="refresh" class="size-3.5 opacity-70" />
-                                            {{ $application->stoppedAfterRestartLimit() ? 'Retry deployment (without cache)' : 'Deploy (without cache)' }}
+                                            {{ $application->stoppedAfterRestartLimit() ? __('application.retry_deployment_without_cache') : __('application.deploy_without_cache') }}
                                         </button>
                                     @endif
                                     @if ($application->container_present !== false)
                                         <button type="button" class="listbox-option justify-start! gap-2.5!"
                                             @click="open = false; document.getElementById('application-mobile-stop-trigger')?.click()" role="menuitem">
                                             <x-reicon name="stop-circle" class="size-3.5 text-error" />
-                                            Remove container
+                                            {{ __('common.remove_container') }}
                                         </button>
                                     @endif
                                 @else
@@ -233,32 +233,32 @@
                                         @if ($application->build_pack !== 'dockercompose')
                                             <x-slot:main wire:click="deploy">
                                                 <x-reicon name="refresh" class="size-3.5" />
-                                                Update Service
+                                                {{ __('application.update_service') }}
                                             </x-slot:main>
                                         @else
                                             <x-slot:main @click="document.getElementById('application-mobile-stop-trigger')?.click()">
                                                 <x-reicon name="stop-circle" class="size-3.5" />
-                                                Stop
+                                                {{ __('common.stop') }}
                                             </x-slot:main>
                                         @endif
                                     @else
                                         <x-slot:main wire:click="deploy">
                                             <x-reicon name="refresh" class="size-3.5" />
-                                            Redeploy
+                                            {{ __('application.redeploy') }}
                                         </x-slot:main>
                                         <button type="button" class="listbox-option justify-start! gap-2.5! {{ $application->is_archive_source ? 'listbox-option-disabled' : '' }}"
                                             wire:click="{{ str($application->status)->startsWith('running') ? 'force_deploy_without_cache' : 'deploy(true)' }}"
-                                            @disabled($application->is_archive_source) @if ($application->is_archive_source) title="Archive sites build only from a new upload." @endif
+                                            @disabled($application->is_archive_source) @if ($application->is_archive_source) title="{{ __('application.archive_sites_build_only_from_a') }}" @endif
                                             @click="open = false" role="menuitem">
                                             <x-reicon name="refresh" class="size-3.5 opacity-70" />
-                                            Redeploy (without cache)
+                                            {{ __('application.redeploy_without_cache') }}
                                         </button>
                                         @if ($application->build_pack !== 'dockercompose')
                                             <button type="button" class="listbox-option justify-start! gap-2.5!"
                                                 @click="open = false; $wire.loadRestartPlan().then(() => document.getElementById('application-mobile-restart-trigger')?.click())"
                                                 role="menuitem">
                                                 <x-reicon name="restart" class="size-3.5 opacity-70" />
-                                                Restart
+                                                {{ __('common.restart') }}
                                             </button>
                                         @endif
                                     @endif
@@ -267,7 +267,7 @@
                                             @click="open = false; document.getElementById('application-mobile-stop-trigger')?.click()"
                                             role="menuitem">
                                             <x-reicon name="stop-circle" class="size-3.5 text-error" />
-                                            Stop
+                                            {{ __('common.stop') }}
                                         </button>
                                     @endunless
                                 @endif

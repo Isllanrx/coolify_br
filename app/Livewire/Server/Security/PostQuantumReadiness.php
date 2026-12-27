@@ -38,8 +38,8 @@ class PostQuantumReadiness extends Component
             $this->authorize('update', $this->server);
             Server::throttleValidation($this->server->team_id, $this->server->ip);
             $this->server->gatherServerMetadata()
-                ? $this->dispatch('success', 'SSH checked.')
-                : $this->dispatch('error', 'Could not connect to the server.');
+                ? $this->dispatch('success', __('server.ssh_checked'))
+                : $this->dispatch('error', __('server.could_not_connect_to_the_server'));
             $this->server->refresh();
         } catch (\Throwable $e) {
             handleError($e, $this);

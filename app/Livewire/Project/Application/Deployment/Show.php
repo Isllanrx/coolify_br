@@ -138,7 +138,7 @@ class Show extends Component
             }
             $deploymentUuid = $result['deployment_uuid'];
 
-            $this->dispatch('success', 'Deploy started.');
+            $this->dispatch('success', __('application.deploy_started'));
 
             return redirectRoute($this, 'project.application.deployment.show', [
                 'project_uuid' => $this->application->environment->project->uuid,

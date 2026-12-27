@@ -13,67 +13,67 @@
 
         $configurationMenuItems = [
             [
-                'label' => 'General',
+                'label' => __('common.general'),
                 'route' => 'project.application.configuration',
                 'active' => $currentRoute === 'project.application.configuration',
                 'recommendations' => $openRecommendations,
             ],
             [
-                'label' => 'Domains',
+                'label' => __('common.domains'),
                 'route' => 'project.application.domains',
                 'active' => $currentRoute === 'project.application.domains',
             ],
             [
-                'label' => 'Advanced',
+                'label' => __('common.advanced'),
                 'route' => 'project.application.advanced',
                 'active' => $currentRoute === 'project.application.advanced',
             ],
             [
-                'label' => 'Swarm',
+                'label' => __('common.swarm'),
                 'route' => 'project.application.swarm',
                 'active' => $currentRoute === 'project.application.swarm',
                 'visible' => $application->destination?->server?->isSwarm(),
             ],
             [
-                'label' => 'Environment Variables',
+                'label' => __('common.environment_variables'),
                 'route' => 'project.application.environment-variables',
                 'active' => $currentRoute === 'project.application.environment-variables',
             ],
             [
-                'label' => 'Persistent Storage',
+                'label' => __('common.persistent_storage'),
                 'route' => 'project.application.persistent-storage',
                 'active' => $currentRoute === 'project.application.persistent-storage',
             ],
             [
-                'label' => 'Backups',
+                'label' => __('common.backups'),
                 'route' => 'project.application.backup.index',
                 'active' => str($currentRoute)->startsWith('project.application.backup'),
             ],
             [
-                'label' => 'Terminal',
+                'label' => __('common.terminal'),
                 'route' => 'project.application.command',
                 'active' => $currentRoute === 'project.application.command',
                 'navigate' => false,
                 'visible' => ! $application->destination?->server?->isSwarm() && auth()->user()?->can('canAccessTerminal'),
             ],
             [
-                'label' => 'Files',
+                'label' => __('common.files'),
                 'route' => 'project.application.files',
                 'active' => $currentRoute === 'project.application.files',
                 'visible' => ! $application->destination?->server?->isSwarm() && auth()->user()?->can('canAccessTerminal'),
             ],
             [
-                'label' => 'Deployment Logs',
+                'label' => __('common.deployment_logs'),
                 'route' => 'project.application.deployment.index',
                 'active' => str($currentRoute)->startsWith('project.application.deployment'),
             ],
             [
-                'label' => 'Runtime Logs',
+                'label' => __('common.runtime_logs'),
                 'route' => 'project.application.logs',
                 'active' => $currentRoute === 'project.application.logs',
             ],
             [
-                'label' => 'Git Source',
+                'label' => __('common.git_source'),
                 'route' => 'project.application.source',
                 'active' => $currentRoute === 'project.application.source',
                 'visible' => $application->git_based(),
@@ -85,40 +85,40 @@
                 'badge' => true,
             ],
             [
-                'label' => 'Scheduled Tasks',
+                'label' => __('common.scheduled_tasks'),
                 'route' => 'project.application.scheduled-tasks.show',
                 'active' => str($currentRoute)->startsWith('project.application.scheduled-tasks'),
             ],
             [
-                'label' => 'Webhooks',
+                'label' => __('common.webhooks'),
                 'route' => 'project.application.webhooks',
                 'active' => $currentRoute === 'project.application.webhooks',
             ],
             [
-                'label' => 'Preview Deployments',
+                'label' => __('common.preview_deployments'),
                 'route' => 'project.application.preview-deployments',
                 'active' => $currentRoute === 'project.application.preview-deployments',
                 'visible' => $application->git_based() || $application->build_pack === 'dockerimage',
             ],
             [
-                'label' => 'Healthcheck',
+                'label' => __('common.healthcheck'),
                 'route' => 'project.application.healthcheck',
                 'active' => $currentRoute === 'project.application.healthcheck',
                 'visible' => $application->build_pack !== 'dockercompose',
             ],
             [
-                'label' => 'Rollback',
+                'label' => __('common.rollback'),
                 'route' => 'project.application.rollback',
                 'active' => $currentRoute === 'project.application.rollback',
             ],
             [
-                'label' => 'Resource Limits',
+                'label' => __('common.resource_limits'),
                 'route' => 'project.application.resource-limits',
                 'active' => $currentRoute === 'project.application.resource-limits',
                 'visible' => $application->build_pack !== 'dockercompose',
             ],
             [
-                'label' => 'Resource Operations',
+                'label' => __('common.resource_operations'),
                 'route' => 'project.application.resource-operations',
                 'active' => $currentRoute === 'project.application.resource-operations',
             ],
@@ -128,28 +128,28 @@
                 'active' => $currentRoute === 'project.application.maintenance',
             ],
             [
-                'label' => 'Metrics',
+                'label' => __('common.metrics'),
                 'route' => 'project.application.metrics',
                 'active' => $currentRoute === 'project.application.metrics',
             ],
             [
-                'label' => 'Analytics',
+                'label' => __('common.analytics'),
                 'route' => 'project.application.analytics',
                 'active' => $currentRoute === 'project.application.analytics',
             ],
             [
-                'label' => 'Security',
+                'label' => __('common.security'),
                 'route' => 'project.application.vulnerabilities',
                 'active' => $currentRoute === 'project.application.vulnerabilities',
                 'security' => \App\Services\ImageScan\SecurityStatus::stored($application)->status->value,
             ],
             [
-                'label' => 'Tags',
+                'label' => __('common.tags'),
                 'route' => 'project.application.tags',
                 'active' => $currentRoute === 'project.application.tags',
             ],
             [
-                'label' => 'Danger Zone',
+                'label' => __('common.danger_zone'),
                 'route' => 'project.application.danger',
                 'active' => $currentRoute === 'project.application.danger',
             ],
@@ -162,42 +162,42 @@
 
         // Icons follow the main sidebar's reicon set
         $menuIcons = [
-            'General' => 'settings',
-            'Domains' => 'globe',
-            'Advanced' => 'grid',
-            'Swarm' => 'destinations',
-            'Environment Variables' => 'variables',
-            'Persistent Storage' => 'storages',
-            'Backups' => 'database',
-            'Terminal' => 'browser-terminal',
-            'Files' => 'folder',
-            'Deployment Logs' => 'time-back',
-            'Runtime Logs' => 'unordered-list',
-            'Git Source' => 'sources',
+            __('common.general') => 'settings',
+            __('common.domains') => 'globe',
+            __('common.advanced') => 'grid',
+            __('common.swarm') => 'destinations',
+            __('common.environment_variables') => 'variables',
+            __('common.persistent_storage') => 'storages',
+            __('common.backups') => 'database',
+            __('common.terminal') => 'browser-terminal',
+            __('common.files') => 'folder',
+            __('common.deployment_logs') => 'time-back',
+            __('common.runtime_logs') => 'unordered-list',
+            __('common.git_source') => 'sources',
             'Scaling' => 'servers',
-            'Scheduled Tasks' => 'calendar',
-            'Webhooks' => 'webhook',
-            'Preview Deployments' => 'eye',
-            'Healthcheck' => 'feedback',
-            'Rollback' => 'time-back',
-            'Resource Limits' => 'cpu',
-            'Resource Operations' => 'server-update',
+            __('common.scheduled_tasks') => 'calendar',
+            __('common.webhooks') => 'webhook',
+            __('common.preview_deployments') => 'eye',
+            __('common.healthcheck') => 'feedback',
+            __('common.rollback') => 'time-back',
+            __('common.resource_limits') => 'cpu',
+            __('common.resource_operations') => 'server-update',
             'Maintenance Mode' => 'bandage',
-            'Metrics' => 'graph',
-            'Analytics' => 'analytics',
+            __('common.metrics') => 'graph',
+            __('common.analytics') => 'analytics',
             'Security' => 'shield-alert',
-            'Tags' => 'tags',
-            'Danger Zone' => 'danger',
+            __('common.tags') => 'tags',
+            __('common.danger_zone') => 'danger',
         ];
 
         // Discord-style groups for the settings sidebar
         $menuGroups = [
-            'Settings' => ['General', 'Domains', 'Environment Variables', 'Persistent Storage', 'Advanced', 'Swarm', 'Healthcheck'],
+            __('common.settings') => [__('common.general'), __('common.domains'), __('common.environment_variables'), __('common.persistent_storage'), __('common.advanced'), __('common.swarm'), __('common.healthcheck')],
             'Observe & troubleshoot' => ['Runtime Logs', 'Deployment Logs', 'Terminal', 'Files', 'Metrics', 'Analytics', 'Security'],
             'Deploy' => ['Git Source', 'Scaling', 'Preview Deployments'],
-            'Automation' => ['Scheduled Tasks', 'Webhooks', 'Backups'],
+            __('common.automation') => [__('common.scheduled_tasks'), __('common.webhooks'), __('common.backups')],
             'Operations' => ['Resource Operations', 'Maintenance Mode', 'Resource Limits', 'Rollback', 'Tags'],
-            'Danger Zone' => ['Danger Zone'],
+            __('common.danger_zone') => [__('common.danger_zone')],
         ];
         $groupedMenuItems = collect($menuGroups)
             ->map(fn (array $labels) => collect($labels)
@@ -211,30 +211,30 @@
         $pageSections = [
             'project.application.configuration' => array_values(array_filter([
                 $hasRecommendationsSection ? ['id' => 'recommendations-section', 'label' => 'Recommendations'] : null,
-                ['id' => 'application-details-section', 'label' => 'Application details'],
-                ['id' => 'access-section', 'label' => 'Access'],
-                ['id' => 'build-pipeline-section', 'label' => 'Build & deploy'],
-                $isComposeApp ? null : ['id' => 'container-section', 'label' => 'Container'],
+                ['id' => 'application-details-section', 'label' => __('common.application_details')],
+                ['id' => 'access-section', 'label' => __('common.access')],
+                ['id' => 'build-pipeline-section', 'label' => __('common.build_deploy')],
+                $isComposeApp ? null : ['id' => 'container-section', 'label' => __('common.container')],
             ])),
             'project.application.advanced' => [
-                ['id' => 'advanced-build-section', 'label' => 'Build & deploy'],
-                ['id' => 'advanced-container-section', 'label' => 'Container'],
-                ['id' => 'advanced-proxy-section', 'label' => 'Proxy'],
+                ['id' => 'advanced-build-section', 'label' => __('common.build_deploy')],
+                ['id' => 'advanced-container-section', 'label' => __('common.container')],
+                ['id' => 'advanced-proxy-section', 'label' => __('common.proxy')],
             ],
             'project.application.webhooks' => [
-                ['id' => 'deploy-webhook-section', 'label' => 'Deploy webhook'],
-                ['id' => 'manual-git-webhooks-section', 'label' => 'Manual Git webhooks'],
+                ['id' => 'deploy-webhook-section', 'label' => __('common.deploy_webhook')],
+                ['id' => 'manual-git-webhooks-section', 'label' => __('common.manual_git_webhooks')],
             ],
             'project.application.preview-deployments' => array_values(array_filter([
-                ['id' => 'preview-template-section', 'label' => 'URL template'],
+                ['id' => 'preview-template-section', 'label' => __('common.url_template')],
                 $application->build_pack === 'dockerimage'
-                    ? ['id' => 'manual-preview-section', 'label' => 'Manual preview']
+                    ? ['id' => 'manual-preview-section', 'label' => __('common.manual_preview')]
                     : null,
-                ['id' => 'preview-deployments-section', 'label' => 'Deployments'],
+                ['id' => 'preview-deployments-section', 'label' => __('common.deployments')],
             ])),
             'project.application.resource-operations' => [
-                ['id' => 'clone-resource-section', 'label' => 'Clone resource'],
-                ['id' => 'move-resource-section', 'label' => 'Move resource'],
+                ['id' => 'clone-resource-section', 'label' => __('common.clone_resource')],
+                ['id' => 'move-resource-section', 'label' => __('common.move_resource')],
             ],
         ];
 
@@ -269,7 +269,7 @@
     'is-flush' => $flush,
 ]) data-settings-search-items="{{ json_encode($settingsSearchItems) }}">
 @endif
-                <nav aria-label="Configuration sections"
+                <nav aria-label="{{ __('common.configuration_sections') }}"
                     class="grid grid-cols-1 gap-0.5">
                     <x-starred-menu.group menu="application" :items="$starrableMenuItems" />
                     @foreach ($groupedMenuItems as $groupLabel => $groupItems)
@@ -290,7 +290,7 @@
                                     >
                                     <x-reicon :name="$menuIcons[$menuItem['label']] ?? 'settings'" class="menu-item-icon" />
                                     <span class="menu-item-label">{{ $menuItem['label'] }}</span>
-                                    @if ($menuItem['label'] === 'Files')
+                                    @if ($menuItem['label'] === __('common.files'))
                                         <x-experimental-icon class="ml-auto shrink-0" />
                                     @endif
                                     @if (filled($menuItem['recommendations'] ?? null))

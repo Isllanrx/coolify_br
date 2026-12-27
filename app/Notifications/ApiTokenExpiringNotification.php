@@ -34,7 +34,7 @@ class ApiTokenExpiringNotification extends CustomEmailNotification
     public function toMail(): MailMessage
     {
         $mail = new MailMessage;
-        $mail->subject("Coolify: API token '{$this->tokenName}' expires on {$this->expiresAt}");
+        $mail->subject(__('notifications.coolify_api_token_token_name_expires', ['token_name' => $this->tokenName, 'expires_at' => $this->expiresAt]));
         $mail->view('emails.api-token-expiring', [
             'tokenName' => $this->tokenName,
             'expiresAt' => $this->expiresAt,
@@ -47,25 +47,25 @@ class ApiTokenExpiringNotification extends CustomEmailNotification
     public function toDiscord(): DiscordMessage
     {
         $message = new DiscordMessage(
-            title: '🔑 API token expiring soon',
-            description: "API token **{$this->tokenName}** expires on {$this->expiresAt}.\n\n**Action Required:** Rotate this token before it expires to avoid API outages.",
+            title: '🔑 '.__('notifications.api_token_expiring_soon'),
+            description: __('notifications.api_token_name_expires_on_date', ['name' => $this->tokenName, 'date' => $this->expiresAt])."\n\n**".__('notifications.action_required_2').'** '.__('notifications.rotate_this_token_before_it_expires'),
             color: DiscordMessage::warningColor(),
         );
 
-        $message->addField('Manage tokens', "[Open API Tokens]({$this->manageUrl})");
+        $message->addField(__('notifications.manage_tokens'), '['.__('notifications.open_api_tokens')."]({$this->manageUrl})");
 
         return $message;
     }
 
     public function toTelegram(): array
     {
-        $message = "Coolify: API token '{$this->tokenName}' expires on {$this->expiresAt}.\n\nAction Required: Rotate this token before it expires to avoid API outages.";
+        $message = __('notifications.coolify_api_token_name_expires_on', ['name' => $this->tokenName, 'date' => $this->expiresAt])."\n\n".__('notifications.action_required_2').' '.__('notifications.rotate_this_token_before_it_expires');
 
         return [
             'message' => $message,
             'buttons' => [
                 [
-                    'text' => 'Manage API tokens',
+                    'text' => __('notifications.manage_api_tokens'),
                     'url' => $this->manageUrl,
                 ],
             ],
@@ -74,16 +74,16 @@ class ApiTokenExpiringNotification extends CustomEmailNotification
 
     public function toPushover(): PushoverMessage
     {
-        $message = "API token <b>{$this->tokenName}</b> expires on {$this->expiresAt}.<br/><br/>";
-        $message .= '<b>Action Required:</b> Rotate this token before it expires to avoid API outages.';
+        $message = __('notifications.api_token_name_expires_on_date_3', ['name' => $this->tokenName, 'date' => $this->expiresAt]).'<br/><br/>';
+        $message .= '<b>'.__('notifications.action_required_2').'</b> '.__('notifications.rotate_this_token_before_it_expires');
 
         return new PushoverMessage(
-            title: 'API token expiring soon',
+            title: __('notifications.api_token_expiring_soon'),
             level: 'warning',
             message: $message,
             buttons: [
                 [
-                    'text' => 'Manage API tokens',
+                    'text' => __('notifications.manage_api_tokens'),
                     'url' => $this->manageUrl,
                 ],
             ],
@@ -93,9 +93,9 @@ class ApiTokenExpiringNotification extends CustomEmailNotification
     public function toNtfy(): NtfyMessage
     {
         return new NtfyMessage(
-            title: 'API token expiring soon',
+            title: __('notifications.api_token_expiring_soon'),
             level: 'warning',
-            message: "API token {$this->tokenName} expires on {$this->expiresAt}.\n\nAction Required: Rotate this token before it expires to avoid API outages.",
+            message: __('notifications.api_token_token_name_expires_on', ['token_name' => $this->tokenName, 'expires_at' => $this->expiresAt]),
             buttons: [
                 [
                     'text' => 'Manage API tokens',
@@ -108,9 +108,9 @@ class ApiTokenExpiringNotification extends CustomEmailNotification
     public function toGotify(): GotifyMessage
     {
         return new GotifyMessage(
-            title: 'API token expiring soon',
+            title: __('notifications.api_token_expiring_soon'),
             level: 'warning',
-            message: "API token {$this->tokenName} expires on {$this->expiresAt}.\n\nAction Required: Rotate this token before it expires to avoid API outages.",
+            message: __('notifications.api_token_token_name_expires_on', ['token_name' => $this->tokenName, 'expires_at' => $this->expiresAt]),
             buttons: [
                 [
                     'text' => 'Manage API tokens',
@@ -122,12 +122,12 @@ class ApiTokenExpiringNotification extends CustomEmailNotification
 
     public function toSlack(): SlackMessage
     {
-        $description = "API token *{$this->tokenName}* expires on {$this->expiresAt}.\n\n";
-        $description .= "*Action Required:* Rotate this token before it expires to avoid API outages.\n\n";
-        $description .= "Manage tokens: {$this->manageUrl}";
+        $description = __('notifications.api_token_name_expires_on_date_2', ['name' => $this->tokenName, 'date' => $this->expiresAt])."\n\n";
+        $description .= '*'.__('notifications.action_required_2').'* '.__('notifications.rotate_this_token_before_it_expires')."\n\n";
+        $description .= __('notifications.manage_tokens_2')." {$this->manageUrl}";
 
         return new SlackMessage(
-            title: '🔑 API token expiring soon',
+            title: '🔑 '.__('notifications.api_token_expiring_soon'),
             description: $description,
             color: SlackMessage::warningColor(),
         );

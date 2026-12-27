@@ -92,7 +92,7 @@ class Webhooks extends Component
             $this->validate(SaveManualWebhookSecrets::changedSecretRules($this->resource, $secrets), [], SaveManualWebhookSecrets::attributeNames());
             SaveManualWebhookSecrets::run($this->resource, $secrets);
             $this->syncSavedSecrets();
-            $this->dispatch('success', 'Webhook secrets saved.');
+            $this->dispatch('success', __('project.webhook_secrets_saved'));
         } catch (ValidationException $e) {
             throw $e;
         } catch (\Exception $e) {
@@ -113,7 +113,7 @@ class Webhooks extends Component
             $field = self::SECRET_FIELDS[$provider];
             $this->{$field['property']} = $secret;
             $this->savedSecrets[$field['property']] = $secret;
-            $this->dispatch('success', "New {$field['label']} generated and saved.");
+            $this->dispatch('success', __('project.new_label_generated_and_saved', ['label' => $field['label']]));
         } catch (\Exception $e) {
             handleError($e, $this);
         }

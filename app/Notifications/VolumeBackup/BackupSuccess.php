@@ -140,9 +140,9 @@ class BackupSuccess extends CustomEmailNotification implements ThrottledNotifica
             },
         );
 
-        $message->addField('Frequency', $this->frequency, true);
+        $message->addField(__('common.frequency'), $this->frequency, true);
         if ($this->url) {
-            $message->addField('Resource', '[Link]('.$this->url.')');
+            $message->addField(__('common.resource'), '['.__('common.link').']('.$this->url.')');
         }
 
         return $message;
@@ -150,10 +150,10 @@ class BackupSuccess extends CustomEmailNotification implements ThrottledNotifica
 
     public function toTelegram(): array
     {
-        $data = ['message' => "Coolify: {$this->summary()}\n\nFrequency: {$this->frequency}"];
+        $data = ['message' => __('notifications.coolify_summary', ['summary' => $this->summary()])."\n\n".__('notifications.frequency')." {$this->frequency}"];
 
         if ($this->url) {
-            $data['buttons'] = [['text' => 'Open resource in Coolify', 'url' => $this->url]];
+            $data['buttons'] = [['text' => __('notifications.open_resource_in_coolify_2'), 'url' => $this->url]];
         }
 
         return $data;
@@ -164,8 +164,8 @@ class BackupSuccess extends CustomEmailNotification implements ThrottledNotifica
         return new PushoverMessage(
             title: $this->title(),
             level: $this->level(),
-            message: "{$this->summary()}<br/><br/><b>Frequency:</b> {$this->frequency}.",
-            buttons: $this->url ? [['text' => 'Open resource in Coolify', 'url' => $this->url]] : [],
+            message: $this->summary().'<br/><br/><b>'.__('notifications.frequency').'</b> '.$this->frequency.'.',
+            buttons: $this->url ? [['text' => __('notifications.open_resource_in_coolify_2'), 'url' => $this->url]] : [],
         );
     }
 
@@ -174,7 +174,7 @@ class BackupSuccess extends CustomEmailNotification implements ThrottledNotifica
         return new NtfyMessage(
             title: $this->warning ? 'Storage backup succeeded with a warning' : 'Storage backup successful',
             level: $this->warning ? 'warning' : 'success',
-            message: "{$this->summary()}\n\nFrequency: {$this->frequency}.",
+            message: __('notifications.summary_frequency_frequency', ['summary' => $this->summary(), 'frequency' => $this->frequency]),
             buttons: $this->url ? [['text' => 'Open resource in Coolify', 'url' => $this->url]] : [],
         );
     }
@@ -184,7 +184,7 @@ class BackupSuccess extends CustomEmailNotification implements ThrottledNotifica
         return new GotifyMessage(
             title: $this->warning ? 'Storage backup succeeded with a warning' : 'Storage backup successful',
             level: $this->warning ? 'warning' : 'success',
-            message: "{$this->summary()}\n\nFrequency: {$this->frequency}.",
+            message: __('notifications.summary_frequency_frequency', ['summary' => $this->summary(), 'frequency' => $this->frequency]),
             buttons: $this->url ? [['text' => 'Open resource in Coolify', 'url' => $this->url]] : [],
         );
     }
@@ -193,7 +193,7 @@ class BackupSuccess extends CustomEmailNotification implements ThrottledNotifica
     {
         return new SlackMessage(
             title: $this->title(),
-            description: $this->summary()."\n\n*Frequency:* {$this->frequency}".($this->url ? "\n\n<{$this->url}|Open resource in Coolify>" : ''),
+            description: $this->summary()."\n\n*".__('notifications.frequency')."* {$this->frequency}".($this->url ? "\n\n<{$this->url}|".__('notifications.open_resource_in_coolify_2').'>' : ''),
             color: match ($this->level()) {
                 'error' => SlackMessage::errorColor(),
                 'warning' => SlackMessage::warningColor(),

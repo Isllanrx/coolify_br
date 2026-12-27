@@ -61,7 +61,7 @@ class Scaling extends Component
 
                 return;
             }
-            $this->dispatch('success', 'Scaling updated.', 'Redeploy to apply the change.');
+            $this->dispatch('success', __('application.scaling_updated'), __('application.redeploy_to_apply_the_change'));
             $this->dispatch('configurationChanged');
             $this->dispatch('refresh')->to(Destination::class);
         } catch (\Throwable $e) {

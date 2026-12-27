@@ -119,7 +119,7 @@ class EnvironmentConfiguration extends Component
                 return false;
             }
             $this->deleteData = [];
-            $this->dispatch('success', 'Plan approved. Coolify applies it now.');
+            $this->dispatch('success', __('project.plan_approved_coolify_applies_it_now'));
 
             return true;
         } catch (\Throwable $e) {
@@ -168,7 +168,7 @@ class EnvironmentConfiguration extends Component
             PlanEnvironmentConfigJob::dispatch($link, 'link');
             $this->reset('connectPlan', 'connectError');
             $this->dispatch('close-modal');
-            $this->dispatch('success', 'Connected. Coolify reads the file now.');
+            $this->dispatch('success', __('project.connected_coolify_reads_the_file_now'));
         } catch (\Throwable $e) {
             handleError($e, $this);
         }
@@ -205,7 +205,7 @@ class EnvironmentConfiguration extends Component
             $this->awaitingPlanAfter = $link->isGit() ? $latestId : null;
             $this->reset('serverPlan', 'serverError', 'serverDestinationUuid');
             $this->dispatch('close-modal');
-            $this->dispatch('success', 'Server changed. Coolify plans the file again. Resources that move wait for approval.');
+            $this->dispatch('success', __('project.server_changed_coolify_plans_the_file'));
         } catch (\Throwable $e) {
             handleError($e, $this);
         }
@@ -216,7 +216,7 @@ class EnvironmentConfiguration extends Component
         try {
             $link = $this->link() ?? abort(404);
             app(ConfigLinks::class)->disconnect($link, auth()->user());
-            $this->dispatch('success', 'Disconnected. The resources stay and can be edited in Coolify.');
+            $this->dispatch('success', __('project.disconnected_the_resources_stay_and_can'));
         } catch (\Throwable $e) {
             handleError($e, $this);
         }
@@ -243,7 +243,7 @@ class EnvironmentConfiguration extends Component
             $link = $this->link() ?? abort(404);
             $this->authorizeTeamAdmin($link);
             app(ConfigLinks::class)->suspend($link, auth()->user());
-            $this->dispatch('success', 'Link suspended. Settings can be edited in Coolify again.');
+            $this->dispatch('success', __('project.link_suspended_settings_can_be_edited'));
         } catch (\Throwable $e) {
             handleError($e, $this);
         }
@@ -270,7 +270,7 @@ class EnvironmentConfiguration extends Component
             app(ConfigLinks::class)->resume($link, auth()->user(), true);
             $this->resumePlan = null;
             $this->resumeModalOpen = false;
-            $this->dispatch('success', 'Link resumed. coolify.json manages this environment again.');
+            $this->dispatch('success', __('project.link_resumed_coolify_json_manages_this'));
         } catch (\Throwable $e) {
             handleError($e, $this);
         }
@@ -292,7 +292,7 @@ class EnvironmentConfiguration extends Component
         try {
             $this->authorize('update', $this->environment());
             app(ConfigLinks::class)->retry($this->revision($revisionUuid), auth()->user());
-            $this->dispatch('success', 'Coolify plans the file again.');
+            $this->dispatch('success', __('project.coolify_plans_the_file_again'));
         } catch (\Throwable $e) {
             handleError($e, $this);
         }

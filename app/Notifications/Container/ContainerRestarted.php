@@ -46,7 +46,7 @@ class ContainerRestarted extends CustomEmailNotification implements ThrottledNot
     public function toMail(): MailMessage
     {
         $mail = new MailMessage;
-        $mail->subject("Coolify: A resource ({$this->name}) has been restarted automatically on {$this->server->name}");
+        $mail->subject(__('notifications.coolify_a_resource_name_has_been', ['name' => $this->name, 'server' => $this->server->name]));
         $mail->view('emails.container-restarted', [
             'containerName' => $this->name,
             'serverName' => $this->server->name,
@@ -59,13 +59,13 @@ class ContainerRestarted extends CustomEmailNotification implements ThrottledNot
     public function toDiscord(): DiscordMessage
     {
         $message = new DiscordMessage(
-            title: ':warning: Resource restarted',
-            description: "{$this->name} has been restarted automatically on {$this->server->name}.",
+            title: ':warning: '.__('notifications.resource_restarted'),
+            description: __('notifications.name_has_been_restarted_automatically_on', ['name' => $this->name, 'server' => $this->server->name]),
             color: DiscordMessage::infoColor(),
         );
 
         if ($this->url) {
-            $message->addField('Resource', '[Link]('.$this->url.')');
+            $message->addField(__('common.resource'), '['.__('common.link').']('.$this->url.')');
         }
 
         return $message;
@@ -73,7 +73,7 @@ class ContainerRestarted extends CustomEmailNotification implements ThrottledNot
 
     public function toTelegram(): array
     {
-        $message = "Coolify: A resource ({$this->name}) has been restarted automatically on {$this->server->name}";
+        $message = __('notifications.coolify_a_resource_name_has_been', ['name' => $this->name, 'server' => $this->server->name]);
         $payload = [
             'message' => $message,
         ];
@@ -81,7 +81,7 @@ class ContainerRestarted extends CustomEmailNotification implements ThrottledNot
             $payload['buttons'] = [
                 [
                     [
-                        'text' => 'Check Proxy in Coolify',
+                        'text' => __('notifications.check_proxy_in_coolify'),
                         'url' => $this->url,
                     ],
                 ],
@@ -96,15 +96,15 @@ class ContainerRestarted extends CustomEmailNotification implements ThrottledNot
         $buttons = [];
         if ($this->url) {
             $buttons[] = [
-                'text' => 'Check Proxy in Coolify',
+                'text' => __('notifications.check_proxy_in_coolify'),
                 'url' => $this->url,
             ];
         }
 
         return new PushoverMessage(
-            title: 'Resource restarted',
+            title: __('notifications.resource_restarted'),
             level: 'warning',
-            message: "A resource ({$this->name}) has been restarted automatically on {$this->server->name}",
+            message: __('notifications.a_resource_name_has_been_restarted_automatically', ['name' => $this->name, 'server' => $this->server->name]),
             buttons: $buttons,
         );
     }
@@ -120,8 +120,8 @@ class ContainerRestarted extends CustomEmailNotification implements ThrottledNot
         }
 
         return new NtfyMessage(
-            title: 'Resource restarted',
-            message: "A resource ({$this->name}) has been restarted automatically on {$this->server->name}",
+            title: __('notifications.resource_restarted'),
+            message: __('notifications.a_resource_name_has_been_restarted', ['name' => $this->name, 'name_2' => $this->server->name]),
             buttons: $buttons,
             level: 'warning',
         );
@@ -138,8 +138,8 @@ class ContainerRestarted extends CustomEmailNotification implements ThrottledNot
         }
 
         return new GotifyMessage(
-            title: 'Resource restarted',
-            message: "A resource ({$this->name}) has been restarted automatically on {$this->server->name}",
+            title: __('notifications.resource_restarted'),
+            message: __('notifications.a_resource_name_has_been_restarted', ['name' => $this->name, 'name_2' => $this->server->name]),
             buttons: $buttons,
             level: 'warning',
         );
@@ -147,11 +147,11 @@ class ContainerRestarted extends CustomEmailNotification implements ThrottledNot
 
     public function toSlack(): SlackMessage
     {
-        $title = 'Resource restarted';
-        $description = "A resource ({$this->name}) has been restarted automatically on {$this->server->name}";
+        $title = __('notifications.resource_restarted');
+        $description = __('notifications.a_resource_name_has_been_restarted_automatically', ['name' => $this->name, 'server' => $this->server->name]);
 
         if ($this->url) {
-            $description .= "\n*Resource URL:* {$this->url}";
+            $description .= "\n*".__('notifications.resource_url').'* '.$this->url;
         }
 
         return new SlackMessage(

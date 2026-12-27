@@ -77,7 +77,7 @@ class AutomaticSecurityUpdatesFinished extends CustomEmailNotification
     public function toMail(): MailMessage
     {
         $mail = new MailMessage;
-        $mail->subject('Coolify: '.$this->title());
+        $mail->subject(__('notifications.coolify_title', ['title' => $this->title()]));
         $mail->view('emails.server-auto-security-updates', [
             'name' => $this->server->name,
             'failed' => $this->failed(),
@@ -95,7 +95,7 @@ class AutomaticSecurityUpdatesFinished extends CustomEmailNotification
     {
         return new DiscordMessage(
             title: ($this->failed() ? ':cross_mark:' : ':white_check_mark:').' Coolify: '.$this->title(),
-            description: $this->details()."\n\n[Manage Server]({$this->serverUrl})",
+            description: __('notifications.details_manage_server_server_url', ['details' => $this->details(), 'server_url' => $this->serverUrl]),
             color: match (true) {
                 $this->failed() => DiscordMessage::errorColor(),
                 $this->rebootRequired() => DiscordMessage::warningColor(),
@@ -165,8 +165,8 @@ class AutomaticSecurityUpdatesFinished extends CustomEmailNotification
     public function toSlack(): SlackMessage
     {
         return new SlackMessage(
-            title: 'Coolify: '.$this->title(),
-            description: $this->details()."\n\n<{$this->serverUrl}|Manage Server>",
+            title: __('notifications.coolify_title', ['title' => $this->title()]),
+            description: __('notifications.details', ['details' => $this->details(), 'server_url' => $this->serverUrl]),
             color: match (true) {
                 $this->failed() => SlackMessage::errorColor(),
                 $this->rebootRequired() => SlackMessage::warningColor(),

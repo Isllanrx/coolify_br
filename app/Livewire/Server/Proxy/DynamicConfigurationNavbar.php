@@ -26,7 +26,7 @@ class DynamicConfigurationNavbar extends Component
         try {
             $this->authorize('update', $this->server);
             DeleteDynamicConfiguration::run($this->server, $fileName);
-            $this->dispatch('success', 'File deleted.');
+            $this->dispatch('success', __('server.file_deleted'));
             $this->dispatch('loadDynamicConfigurations');
             $this->dispatch('refresh');
         } catch (\Throwable $e) {

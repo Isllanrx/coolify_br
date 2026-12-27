@@ -78,7 +78,7 @@ class Index extends Component
 
         try {
             if (SaveSharedVariablesDevView::run($this->team, 'team', $variables)) {
-                $this->dispatch('success', 'Environment variables updated.');
+                $this->dispatch('success', __('common.environment_variables_updated'));
             }
             $this->getDevView();
         } catch (\Throwable $e) {

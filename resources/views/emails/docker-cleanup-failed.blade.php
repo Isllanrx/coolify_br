@@ -1,5 +1,5 @@
 <x-emails.layout>
-Docker Cleanup on {{ $name }} FAILED with the following error:
+{{ __('emails.docker_cleanup_on_name_failed_with', ['name' => $name]) }}
 
 <pre>
 {{ $text }}

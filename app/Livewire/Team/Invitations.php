@@ -46,9 +46,9 @@ class Invitations extends Component
 
             RevokeTeamInvitation::run($this->team(), $invitation_id);
             $this->refreshInvitations();
-            $this->dispatch('success', 'Invitation revoked.');
+            $this->dispatch('success', __('team.invitation_revoked'));
         } catch (\Exception) {
-            return $this->dispatch('error', 'Invitation not found.');
+            return $this->dispatch('error', __('team.invitation_not_found'));
         }
     }
 
