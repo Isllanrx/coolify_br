@@ -152,6 +152,25 @@ return [
 
     'fallback_locale' => 'en',
 
+    'available_locales' => [
+        'ar' => 'العربية',
+        'bn' => 'বাংলা',
+        'de' => 'Deutsch',
+        'en' => 'English',
+        'es' => 'Español',
+        'fa' => 'فارسی',
+        'fr' => 'Français',
+        'hi' => 'हिन्दी',
+        'id' => 'Bahasa Indonesia',
+        'ja' => '日本語',
+        'ko' => '한국어',
+        'pt' => 'Português',
+        'pt-br' => 'Português (Brasil)',
+        'ru' => 'Русский',
+        'tr' => 'Türkçe',
+        'zh-cn' => '简体中文',
+    ],
+
     /*
     |--------------------------------------------------------------------------
     | Faker Locale

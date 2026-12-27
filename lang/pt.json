@@ -44,5 +44,13 @@
     "resource.delete_connected_networks": "Excluir permanentemente todas as redes não predefinidas associadas a este recurso.",
     "resource.delete_configurations": "Excluir permanentemente todos os arquivos de configuração do servidor.",
     "database.delete_backups_locally": "Todos os backups serão excluídos permanentemente do armazenamento local.",
-    "warning.sslipdomain": "Sua configuração foi salva, mas o domínio sslip com https <span class='dark:text-red-500 text-red-500 font-bold'>NÃO</span> é recomendado, porque os servidores do Let's Encrypt com este domínio público têm limitação de taxa (a validação do certificado SSL falhará). <br><br>Use seu próprio domínio em vez disso."
+    "warning.sslipdomain": "Sua configuração foi salva, mas o domínio sslip com https <span class='dark:text-red-500 text-red-500 font-bold'>NÃO</span> é recomendado, porque os servidores do Let's Encrypt com este domínio público têm limitação de taxa (a validação do certificado SSL falhará). <br><br>Use seu próprio domínio em vez disso.",
+    "auth.login.oidc": "Iniciar sessão com SSO",
+    "auth.forgot_password_disabled_tooltip": "A recuperação da palavra-passe não está disponível porque o e-mail transacional (SMTP ou Resend) não está configurado nesta instância.",
+    "repository.url.public": "Repositório público",
+    "repository.url.private": "Repositório privado",
+    "repository.url.branch": "O URL seleciona o branch:",
+    "auth.failed.oauth_invitation_account": "Um convite criou esta conta e ela já está em uso. Inicie sessão com a palavra-passe da conta, ou reponha-a através da ligação enviada por e-mail, e depois inicie sessão com este fornecedor. Se o e-mail não estiver configurado, contacte o administrador.",
+    "resource.delete_backups": "Eliminar permanentemente todas as cópias de segurança de base de dados e de armazenamento deste recurso, no servidor e no S3.",
+    "resource.keep_backups": "As cópias de segurança de base de dados e de armazenamento deste recurso permanecem no servidor e no S3. O Coolify deixa de as gerir, pelo que tem de as eliminar manualmente."
 }

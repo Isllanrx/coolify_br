@@ -44,5 +44,13 @@
     "resource.delete_connected_networks": "Bu kaynakla ilişkili önceden tanımlanmamış tüm ağlar kalıcı olarak silinecek.",
     "resource.delete_configurations": "Sunucudaki tüm yapılandırma dosyaları kalıcı olarak silinecek.",
     "database.delete_backups_locally": "Tüm yedekler yerel depolamadan kalıcı olarak silinecek.",
-    "warning.sslipdomain": "Yapılandırmanız kaydedildi, ancak sslip domain ile https <span class='dark:text-red-500 text-red-500 font-bold'>ÖNERİLMEZ</span>, çünkü Let's Encrypt sunucuları bu genel domain ile sınırlandırılmıştır (SSL sertifikası doğrulaması başarısız olur). <br><br>Bunun yerine kendi domaininizi kullanın."
+    "warning.sslipdomain": "Yapılandırmanız kaydedildi, ancak sslip domain ile https <span class='dark:text-red-500 text-red-500 font-bold'>ÖNERİLMEZ</span>, çünkü Let's Encrypt sunucuları bu genel domain ile sınırlandırılmıştır (SSL sertifikası doğrulaması başarısız olur). <br><br>Bunun yerine kendi domaininizi kullanın.",
+    "auth.login.oidc": "SSO ile Giriş Yap",
+    "auth.forgot_password_disabled_tooltip": "Bu örnekte işlemsel e-posta (SMTP veya Resend) yapılandırılmadığı için parola sıfırlama kullanılamıyor.",
+    "repository.url.public": "Herkese açık depo",
+    "repository.url.private": "Özel depo",
+    "repository.url.branch": "URL şu dalı seçiyor:",
+    "auth.failed.oauth_invitation_account": "Bu hesap bir davetle oluşturuldu ve zaten kullanılıyor. Hesabın parolasıyla giriş yapın veya parolayı e-postadaki bağlantıyla sıfırlayın, ardından bu sağlayıcıyla giriş yapın. E-posta ayarlı değilse yöneticinize başvurun.",
+    "resource.delete_backups": "Bu kaynağın tüm veritabanı ve depolama yedeklerini sunucudan ve S3 üzerinden kalıcı olarak sil.",
+    "resource.keep_backups": "Bu kaynağın veritabanı ve depolama yedekleri sunucuda ve S3 üzerinde kalır. Coolify artık bunları yönetmez, bu yüzden kendiniz silmelisiniz."
 }

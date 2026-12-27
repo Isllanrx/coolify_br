@@ -12,6 +12,7 @@ use App\Services\Access\AccessResolver;
 use App\Services\ChangelogService;
 use App\Traits\DeletesUserSessions;
 use DateTimeInterface;
+use Illuminate\Contracts\Translation\HasLocalePreference;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -44,9 +45,10 @@ use OpenApi\Attributes as OA;
         'two_factor_confirmed_at' => ['type' => 'string', 'nullable' => true, 'description' => 'The date when the user two factor was confirmed. Only returned to team admins and owners.'],
         'force_password_reset' => ['type' => 'boolean', 'description' => 'The flag to force the user to reset the password. Only returned to team admins and owners.'],
         'marketing_emails' => ['type' => 'boolean', 'description' => 'The flag to receive marketing emails.'],
+        'locale' => ['type' => 'string', 'nullable' => true, 'description' => 'The user interface language.'],
     ],
 )]
-class User extends Authenticatable implements PasskeyUser, SendsEmail
+class User extends Authenticatable implements HasLocalePreference, PasskeyUser, SendsEmail
 {
     use DeletesUserSessions, HasApiTokens, HasFactory, Notifiable, PasskeyAuthenticatable, TwoFactorAuthenticatable;
 
@@ -63,6 +65,7 @@ class User extends Authenticatable implements PasskeyUser, SendsEmail
         'avatar_path',
         'avatar_storage_type',
         'avatar_s3_storage_id',
+        'locale',
     ];
 
     protected $hidden = [
@@ -346,6 +349,13 @@ class User extends Authenticatable implements PasskeyUser, SendsEmail
     public function getRecipients(?Notification $notification = null): array
     {
         return [$this->email];
+    }
+
+    public function preferredLocale(): ?string
+    {
+        return $this->locale && isset(config('app.available_locales')[$this->locale])
+            ? $this->locale
+            : null;
     }
 
     public function sendVerificationEmail()
