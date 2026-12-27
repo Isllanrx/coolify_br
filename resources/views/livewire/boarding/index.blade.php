@@ -398,7 +398,8 @@
                             <x-highlighted :text="__('Public Key Distribution:')" /> {!! __('Deploy the public key to :path on your target server for the specified user.', ['path' => '<code class="text-xs bg-coolgray-300 dark:bg-coolgray-400 px-1 py-0.5 rounded">~/.ssh/authorized_keys</code>']) !!}
                         </p>
                         <p>
-                            <x-highlighted :text="__('Key Format:')" /> {{ __('Supports RSA, ED25519, ECDSA, and DSA key types in OpenSSH format.') }}
+                            <x-highlighted text="Key Format:" /> Supports ED25519, ECDSA, and RSA (2048 bits or more) key types in OpenSSH
+                            format.
                         </p>
                     </x-slot:explanation>
                 </x-boarding-step>

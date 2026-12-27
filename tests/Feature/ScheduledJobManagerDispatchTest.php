@@ -201,6 +201,24 @@ it('does not publish a task occurrence when its application is not running', fun
         ->toBeFalse();
 });
 
+it('does not run a task occurrence skipped during a deployment when the application runs again', function () {
+    config(['constants.coolify.self_hosted' => true]);
+    Carbon::setTestNow(Carbon::create(2026, 9, 17, 0, 5, 0, 'UTC'));
+    Queue::fake();
+
+    $application = createScheduledTaskApplication();
+    $application->update(['status' => 'restarting']);
+    $task = createScheduledApplicationTask($application, ['frequency' => 'daily']);
+
+    (new ScheduledJobManager)->handle();
+
+    $application->update(['status' => 'running:healthy']);
+    Carbon::setTestNow(Carbon::create(2026, 9, 17, 0, 6, 0, 'UTC'));
+    (new ScheduledJobManager)->handle();
+
+    Queue::assertNotPushed(ScheduledTaskJob::class);
+});
+
 it('publishes a pending occurrence after a previous publisher interruption', function () {
     config(['constants.coolify.self_hosted' => true]);
     Carbon::setTestNow(Carbon::create(2026, 9, 17, 12, 0, 0, 'UTC'));
@@ -506,7 +524,11 @@ it('reports occurrences that stay open after fifteen minutes', function () {
     $log = file_get_contents($logPath);
     @unlink($logPath);
 
-    expect($log)->toContain('"open_occurrences_over_15_minutes":{"claimed":1,"enqueued":1}');
+    $context = str($log)->after('ScheduledJobManager completed ')->before("\n")->value();
+    $counts = json_decode($context, true, flags: JSON_THROW_ON_ERROR)['open_occurrences_over_15_minutes'];
+    ksort($counts);
+
+    expect($counts)->toBe(['claimed' => 1, 'enqueued' => 1]);
 });
 
 it('keeps publishing pending occurrences after one of them fails', function () {
@@ -779,7 +801,7 @@ it('records a missed database backup that is too old to run late as a failed exe
     Event::assertDispatched(BackupCreated::class);
 });
 
-it('sends at most one missed-run notification per hour for the same schedule', function (string $jobType) {
+it('sends at most one missed-run notification per day while the same schedule keeps failing', function (string $jobType) {
     config(['constants.coolify.self_hosted' => true]);
     Carbon::setTestNow(Carbon::create(2026, 9, 17, 12, 0, 0, 'UTC'));
     Queue::fake();
@@ -809,13 +831,20 @@ it('sends at most one missed-run notification per hour for the same schedule', f
     expect($executions())->toBe(3);
     Notification::assertSentToTimes($team, $notification, 1);
 
-    // More than an hour later, a new missed run is reported again.
+    // While the schedule keeps failing, it notifies at most once a day (06c41f57d6), also more than an hour later.
     Carbon::setTestNow(Carbon::create(2026, 9, 17, 13, 5, 0, 'UTC'));
     createStaleEnqueuedOccurrence($scheduleKey, $jobType, $resourceId, Carbon::create(2026, 9, 17, 11, 30, 0, 'UTC'));
     (new ScheduledJobManager)->handle();
 
     // Each missed run still gets its own failed execution (Docker cleanup also has its own 12:00 run).
     expect($executions())->toBeGreaterThanOrEqual(4);
+    Notification::assertSentToTimes($team, $notification, 1);
+
+    // A day later, a new missed run is reported again.
+    Carbon::setTestNow(Carbon::create(2026, 9, 18, 13, 5, 0, 'UTC'));
+    createStaleEnqueuedOccurrence($scheduleKey, $jobType, $resourceId, Carbon::create(2026, 9, 18, 11, 30, 0, 'UTC'));
+    (new ScheduledJobManager)->handle();
+
     Notification::assertSentToTimes($team, $notification, 2);
 })->with(['scheduled task' => 'scheduled-task', 'docker cleanup' => 'docker-cleanup']);
 

@@ -1,9 +1,15 @@
 <x-emails.layout>
-{{ __('Scheduled task (:name) was FAILED with the following error:', ['name' => $task->name]) }}
+{{ $title ?? "Scheduled task ({$task->name}) failed." }}
+
+{{ $summary ?? '' }}
+
+@isset($output)
+Last error:
 
 <pre>
 {{ $output }}
 </pre>
+@endisset
 
 {{ __('Click [here](:url) to view the task.', ['url' => $url]) }}
 </x-emails.layout>

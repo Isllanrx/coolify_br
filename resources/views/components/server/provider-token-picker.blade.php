@@ -8,7 +8,7 @@
 <x-application.settings-section :title="__(':provider account', ['provider' => $providerLabel])"
     :description="__('Choose the cloud credential Coolify should use for this server.')" flush>
     @if ($tokens->isEmpty())
-        <x-empty :title="__('No :provider tokens', ['provider' => $providerLabel])"
+        <x-empty :title="'No '.$providerLabel.' tokens'"
             :description="__('Add an API token to continue provisioning.')" icon-name="keys" size="sm">
             <x-slot:actions>
                 <x-modal-input :title="__('Add :provider Token', ['provider' => $providerLabel])">

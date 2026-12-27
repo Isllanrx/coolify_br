@@ -5,14 +5,15 @@ namespace App\Traits;
 use App\Data\RepositoryDetectionResult;
 use App\Models\Application;
 use App\Models\ApplicationSetting;
-use App\Models\EnvironmentVariable;
 use App\Models\GiteaApp;
 use App\Models\GithubApp;
 use App\Models\GitlabApp;
 use App\Models\PrivateKey;
+use App\Models\Project;
 use App\Rules\ValidGitBranch;
 use App\Services\RepositoryDetector;
 use App\Support\ValidationPatterns;
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 use Livewire\Attributes\Locked;
@@ -70,9 +71,15 @@ trait HasRepositoryDetection
 
     public function detectRepository(): void
     {
-        $this->authorize('create', Application::class);
+        // The scan needs the same access as the creation of the application: create in the environment, and
+        // placeResource on the server (authorized in find_resource_destination_for_current_team()).
+        $environment = Project::ownedByCurrentTeam()->where('uuid', data_get($this->parameters, 'project_uuid'))->first()
+            ?->environments()->where('uuid', data_get($this->parameters, 'environment_uuid'))->first();
+        $this->authorize('create', [Application::class, $environment]);
         try {
             $application = $this->applicationForDetection();
+        } catch (AuthorizationException $e) {
+            throw $e;
         } catch (\Throwable $e) {
             handleError($e, $this);
 
@@ -92,7 +99,12 @@ trait HasRepositoryDetection
 
             return;
         }
-        $this->authorize('update', $destination->server);
+        // Like the server picker: only a validated server. A scan logs in over SSH outside the validation limit.
+        if (! $destination->server->isFunctional()) {
+            $this->dispatch('error', 'The server is not validated or not reachable. Validate it first.');
+
+            return;
+        }
 
         $this->detectionRan = false;
         $this->detectionFailed = false;
@@ -144,8 +156,8 @@ trait HasRepositoryDetection
                 if (! preg_match('/^[A-Z_][A-Z0-9_]*$/i', (string) $key)) {
                     continue;
                 }
-                EnvironmentVariable::create([
-                    'key' => $key,
+                // The created hook of the application can already have added a default for this key.
+                $application->environment_variables()->updateOrCreate(['key' => $key], [
                     'value' => $value,
                     'resourceable_type' => $application->getMorphClass(),
                     'resourceable_id' => $application->id,

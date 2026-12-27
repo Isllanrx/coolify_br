@@ -7,6 +7,7 @@ use App\Actions\Shared\MigrateResourceToDestination;
 use App\Jobs\VolumeCloneJob;
 use App\Models\Application;
 use App\Models\Environment;
+use App\Models\EnvironmentVariable;
 use App\Models\Project;
 use App\Models\Server;
 use App\Models\StandaloneClickhouse;
@@ -21,6 +22,7 @@ use App\Models\StandaloneRedis;
 use App\Models\StandaloneSqlite;
 use App\Models\SwarmDocker;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\ValidationException;
 use Livewire\Component;
 use RuntimeException;
@@ -53,7 +55,9 @@ class ResourceOperations extends Component
         $teamId = $this->resourceTeamId();
         $this->projects = Project::query()->where('team_id', $teamId)->orderByRaw('LOWER(name)')->get();
         $servers = Server::query()->where('team_id', $teamId)->get();
-        $this->servers = $servers->reject(fn ($server) => $server->isBuildServer());
+        $this->servers = $servers->reject(fn ($server) => $server->isBuildServer())
+            ->filter(fn ($server) => Gate::allows('placeResource', $server))
+            ->values();
         $this->buildServers = $servers->filter(fn ($server) => $server->isBuildServer());
     }
 
@@ -81,6 +85,10 @@ class ResourceOperations extends Component
                 if (! $new_environment) {
                     return $this->addError('environment_id', 'Environment not found.');
                 }
+            }
+            $this->authorize('createAnyResource', [$new_environment]);
+            if ((int) $new_environment->id !== (int) $this->resource->environment_id) {
+                EnvironmentVariable::authorizeSharedVariableReferencesInEnvironment($this->resource, $new_environment);
             }
 
             $new_destination = $this->findResourceTeamDestination($destination_uuid);
@@ -205,14 +213,7 @@ class ResourceOperations extends Component
 
                 $fileStorages = $this->resource->fileStorages()->get();
                 foreach ($fileStorages as $storage) {
-                    $newStorage = $storage->replicate([
-                        'id',
-                        'created_at',
-                        'updated_at',
-                    ])->fill([
-                        'resource_id' => $new_resource->id,
-                    ]);
-                    $newStorage->save();
+                    $storage->replicateForClone($this->resource, $new_resource)->save();
                 }
 
                 $scheduledBackups = $this->resource->scheduledBackups()->get();
@@ -281,6 +282,8 @@ class ResourceOperations extends Component
             if (! $new_environment) {
                 return $this->addError('environment_id', 'Environment not found.');
             }
+            $this->authorize('createAnyResource', [$new_environment]);
+            EnvironmentVariable::authorizeSharedVariableReferencesInEnvironment($this->resource, $new_environment);
             $this->resource->fill([
                 'environment_id' => $new_environment->id,
             ])->save();
@@ -394,8 +397,12 @@ class ResourceOperations extends Component
         $teamId = $this->resourceTeamId();
         $destination = StandaloneDocker::query()->whereRelation('server', 'team_id', $teamId)->where('uuid', $uuid)->first()
             ?? SwarmDocker::query()->whereRelation('server', 'team_id', $teamId)->where('uuid', $uuid)->first();
+        if (! $destination?->server?->canHostResources()) {
+            return null;
+        }
+        $this->authorize('placeResource', $destination->server);
 
-        return $destination?->server?->canHostResources() ? $destination : null;
+        return $destination;
     }
 
     public function render()

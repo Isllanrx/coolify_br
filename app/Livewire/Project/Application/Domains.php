@@ -9,6 +9,7 @@ use App\Livewire\Concerns\InteractsWithDnsProviders;
 use App\Livewire\Project\Shared\ConfigurationChecker;
 use App\Models\Application;
 use App\Models\Server;
+use App\Services\Dns\ServerDnsAddresses;
 use App\Support\DomainPortOverrides;
 use App\Support\DomainUrlParts;
 use App\Support\ValidationPatterns;
@@ -106,19 +107,7 @@ class Domains extends Component
 
     public bool $forceSaveDomains = false;
 
-    public bool $forceSaveDns = false;
-
-    public bool $addDomainDnsFailed = false;
-
-    public string $addDomainDnsMessage = '';
-
     public bool $showEditDomainModal = false;
-
-    public bool $forceSaveEditDns = false;
-
-    public bool $editDomainDnsFailed = false;
-
-    public string $editDomainDnsMessage = '';
 
     /** Pending save path after conflict confirmation: add | update | suggested | redirect */
     public ?string $pendingAction = null;
@@ -294,25 +283,10 @@ class Domains extends Component
         $settings = instanceSettings();
         $this->dnsValidationEnabled = (bool) data_get($settings, 'is_dns_validation_enabled', true);
 
-        $server = $this->application->destination?->server;
-        if ($server) {
-            if ($server->id === 0) {
-                $configured = data_get($settings, 'public_ipv4')
-                    ?: data_get($settings, 'public_ipv6')
-                    ?: $server->ip;
-            } else {
-                $configured = $server->ip;
-            }
-
-            $resolved = resolveServerIpAddress(is_string($configured) ? $configured : null);
-            $this->serverIpConfigured = $resolved['configured'];
-            // Prefer real IP so users know what DNS record to set even when the
-            // server address is stored as a hostname (e.g. coolify-testing-host).
-            $this->serverIp = $resolved['ip'] ?? $resolved['configured'];
-        } else {
-            $this->serverIp = null;
-            $this->serverIpConfigured = null;
-        }
+        $addresses = ServerDnsAddresses::forServer($this->application->destination?->server);
+        $this->serverIpConfigured = $addresses->configured;
+        // Prefer the real IP so users know what DNS record to set when the server address is a hostname.
+        $this->serverIp = $addresses->address;
 
         $pendingRedirect = $this->pendingRedirectService !== null
             ? ($this->serviceRedirects[$this->serviceRedirectWireKey($this->pendingRedirectService)] ?? null)
@@ -432,7 +406,7 @@ class Domains extends Component
             return $this->sortDomainRowsByDnsStatus($rows);
         }
 
-        foreach ($this->splitDomains($this->application->fqdn) as $url) {
+        foreach ($this->application->publicUrls() as $url) {
             $rows[] = $this->domainRowFromStored($url, null, $stored);
         }
 
@@ -731,9 +705,9 @@ class Domains extends Component
         $this->authorize('update', $this->application);
     }
 
-    protected function usesInstanceNetworkAddressesForDnsHints(): bool
+    protected function dnsTargetServer(): ?Server
     {
-        return $this->application->destination?->server?->id === 0;
+        return $this->application->destination?->server;
     }
 
     public function checkAllDns(): void
@@ -895,27 +869,9 @@ class Domains extends Component
         return $this->serverIp;
     }
 
-    public function updatedNewDomain(): void
-    {
-        $this->resetAddDomainDnsGate();
-    }
-
     public function updatedNewDomainParts(): void
     {
         $this->newDomainPartsChanged = true;
-        $this->resetAddDomainDnsGate();
-    }
-
-    public function updatedNewDomainService(): void
-    {
-        $this->resetAddDomainDnsGate();
-    }
-
-    public function resetAddDomainDnsGate(): void
-    {
-        $this->addDomainDnsFailed = false;
-        $this->addDomainDnsMessage = '';
-        $this->forceSaveDns = false;
     }
 
     public function resetAddDomainForm(): void
@@ -923,14 +879,7 @@ class Domains extends Component
         $this->newDomain = '';
         $this->newDomainParts = DomainUrlParts::empty();
         $this->newDomainPartsChanged = false;
-        $this->resetAddDomainDnsGate();
         $this->resetErrorBag('newDomain');
-    }
-
-    public function confirmAddDomainDespiteDns(): void
-    {
-        $this->forceSaveDns = true;
-        $this->addDomain();
     }
 
     public function confirmDomainUsage(): void
@@ -1299,22 +1248,9 @@ class Domains extends Component
         return null;
     }
 
-    public function updatedEditingDomain(): void
-    {
-        $this->resetEditDomainDnsGate();
-    }
-
     public function updatedEditingDomainParts(): void
     {
         $this->editingDomainPartsChanged = true;
-        $this->resetEditDomainDnsGate();
-    }
-
-    public function resetEditDomainDnsGate(): void
-    {
-        $this->editDomainDnsFailed = false;
-        $this->editDomainDnsMessage = '';
-        $this->forceSaveEditDns = false;
     }
 
     public function startEdit(int $index): void
@@ -1339,7 +1275,6 @@ class Domains extends Component
         $this->editingDomainWasRegenerated = false;
         $this->editingGeneratedHost = null;
         $this->editingInheritedPort = $this->domainRows[$index]['inherited_port'] ?? null;
-        $this->resetEditDomainDnsGate();
         $this->resetErrorBag('editingDomain');
         $this->showEditDomainModal = true;
         $this->dispatch('open-edit-domain');
@@ -1430,19 +1365,12 @@ class Domains extends Component
         $this->editingDomainWasRegenerated = false;
         $this->editingGeneratedHost = null;
         $this->editingInheritedPort = null;
-        $this->resetEditDomainDnsGate();
         $this->resetErrorBag('editingDomain');
         if ($this->pendingAction === 'update') {
             $this->pendingAction = null;
             $this->forceSaveDomains = false;
             $this->showDomainConflictModal = false;
         }
-    }
-
-    public function confirmUpdateDomainDespiteDns(): void
-    {
-        $this->forceSaveEditDns = true;
-        $this->updateDomain();
     }
 
     public function regenerateEditingDomain(): void
@@ -1474,7 +1402,6 @@ class Domains extends Component
             : $generatedHost;
         $this->editingDomainPartsChanged = true;
         $this->editingDomainWasRegenerated = true;
-        $this->resetEditDomainDnsGate();
         $this->resetErrorBag('editingDomain');
     }
 
@@ -1607,6 +1534,7 @@ class Domains extends Component
             $this->dispatch('edit-domain-saved');
             $this->dispatch('success', __('Domain updated.'));
             $this->refreshDomains();
+            $urlsToCheck = $this->configureDnsAfterDomainEdit($urlsToCheck, $previousDnsHostnames);
             if ($urlsToCheck !== []) {
                 $this->queueUrlsDns($urlsToCheck, $service);
             }

@@ -222,6 +222,7 @@ class Change extends Component
         Cache::put(self::oauthStateCacheKey($state), [
             'gitlab_app_id' => $this->gitlab_app->id,
             'team_id' => currentTeam()->id,
+            'user_id' => auth()->id(),
         ], now()->addMinutes(60));
 
         return $state;
@@ -307,7 +308,7 @@ class Change extends Component
     public function testConnection()
     {
         try {
-            $this->authorize('view', $this->gitlab_app);
+            $this->authorize('update', $this->gitlab_app);
 
             if (! $this->gitlab_app->isConnected()) {
                 $this->dispatch('error', __('GitLab App is not connected. Please complete the OAuth flow first.'));

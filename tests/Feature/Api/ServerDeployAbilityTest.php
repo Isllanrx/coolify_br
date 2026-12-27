@@ -127,6 +127,37 @@ describe('proxy type', function () {
     ]);
 });
 
+describe('proxy settings', function () {
+    test('write-only token cannot change proxy settings that Coolify applies on the server', function (array $payload) {
+        $this->server->settings->update(['traefik_certificate_resolver' => 'letsencrypt']);
+
+        $this->withHeaders(serverDeployAbilityHeaders($this->user, $this->team->id, ['write']))
+            ->patchJson("/api/v1/servers/{$this->server->uuid}/proxy", $payload)
+            ->assertForbidden()
+            ->assertJsonPath('message', 'Missing required permissions: deploy. Coolify applies the redirect, the error page, and the certificate resolver on the server at once, so they need a token with the deploy permission.');
+
+        $server = $this->server->fresh();
+        expect(data_get($server->proxy, 'redirect_url'))->toBeNull()
+            ->and($server->proxy_error_page)->toBeNull()
+            ->and($server->settings->traefik_certificate_resolver)->toBe('letsencrypt');
+    })->with([
+        'redirect url' => [['redirect_url' => 'https://example.com/landing']],
+        'redirect enabled' => [['redirect_enabled' => false]],
+        'error page' => [['proxy_error_page' => '<h1>Down</h1>']],
+        'certificate resolver' => [['traefik_certificate_resolver' => 'other']],
+    ]);
+
+    test('write-only token can change settings that apply on the next deployment', function () {
+        $this->server->settings->update(['traefik_certificate_resolver' => 'letsencrypt']);
+
+        $this->withHeaders(serverDeployAbilityHeaders($this->user, $this->team->id, ['write']))
+            ->patchJson("/api/v1/servers/{$this->server->uuid}/proxy", ['generate_exact_labels' => true, 'traefik_certificate_resolver' => 'letsencrypt'])
+            ->assertSuccessful();
+
+        expect($this->server->settings->fresh()->generate_exact_labels)->toBeTrue();
+    });
+});
+
 describe('validate with install', function () {
     test('write-only token cannot install the server', function () {
         $this->withHeaders(serverDeployAbilityHeaders($this->user, $this->team->id, ['write']))
@@ -157,11 +188,11 @@ describe('validate with install', function () {
 });
 
 describe('delete', function () {
-    test('write-only token cannot delete with force or delete_from_provider', function (string $query) {
+    test('token without the deploy permission cannot delete with force or delete_from_provider', function (string $query) {
         CloudProviderToken::factory()->create(['team_id' => $this->team->id, 'provider' => 'hetzner']);
         $this->server->update(['hetzner_server_id' => 123]);
 
-        $this->withHeaders(serverDeployAbilityHeaders($this->user, $this->team->id, ['write']))
+        $this->withHeaders(serverDeployAbilityHeaders($this->user, $this->team->id, ['write', 'delete']))
             ->deleteJson("/api/v1/servers/{$this->server->uuid}?{$query}")
             ->assertForbidden()
             ->assertJsonPath('message', 'Missing required permissions: deploy. Deleting the resources or the cloud server needs a token with the deploy permission.');
@@ -169,16 +200,16 @@ describe('delete', function () {
         expect(Server::query()->whereKey($this->server->id)->exists())->toBeTrue();
     })->with(['force=true', 'delete_from_provider=true']);
 
-    test('write-only token can delete an empty server', function () {
-        $this->withHeaders(serverDeployAbilityHeaders($this->user, $this->team->id, ['write']))
+    test('delete token can delete an empty server', function () {
+        $this->withHeaders(serverDeployAbilityHeaders($this->user, $this->team->id, ['delete']))
             ->deleteJson("/api/v1/servers/{$this->server->uuid}")
             ->assertOk();
 
         expect(Server::query()->whereKey($this->server->id)->exists())->toBeFalse();
     });
 
-    test('write and deploy token can delete with force', function () {
-        $this->withHeaders(serverDeployAbilityHeaders($this->user, $this->team->id, ['write', 'deploy']))
+    test('delete and deploy token can delete with force', function () {
+        $this->withHeaders(serverDeployAbilityHeaders($this->user, $this->team->id, ['delete', 'deploy']))
             ->deleteJson("/api/v1/servers/{$this->server->uuid}?force=true")
             ->assertOk();
 

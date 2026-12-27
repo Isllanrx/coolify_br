@@ -12,6 +12,10 @@
                 :description="__('Automate database backups and track the latest execution for each schedule.')">
                 @can('update', $database)
                     <x-slot:actions>
+                        <x-modal-input title="Import backup" buttonTitle="Import backup">
+                            <livewire:project.database.import :resource="$database"
+                                wire:key="database-import-{{ $database->uuid }}" />
+                        </x-modal-input>
                         <x-modal-input :title="__('New Scheduled Backup')" isHighlightedButton :buttonTitle="__('+ Add')">
                             <livewire:project.database.create-scheduled-backup :database="$database" />
                         </x-modal-input>
@@ -22,25 +26,27 @@
                     <div>
                         <p class="text-xs font-medium text-neutral-500 dark:text-fg-dim">{{ __('Schedules') }}</p>
                         <p class="mt-1 text-xl font-semibold tabular-nums text-neutral-950 dark:text-fg">
-                            {{ $database->scheduledBackups->count() }}
+                            {{ $scheduleCount }}
                         </p>
                     </div>
                     <div>
                         <p class="text-xs font-medium text-neutral-500 dark:text-fg-dim">{{ __('Enabled') }}</p>
                         <p class="mt-1 text-xl font-semibold tabular-nums text-neutral-950 dark:text-fg">
-                            {{ $database->scheduledBackups->where('enabled', true)->count() }}
+                            {{ $enabledScheduleCount }}
                         </p>
                     </div>
                     <div>
                         <p class="text-xs font-medium text-neutral-500 dark:text-fg-dim">{{ __('Total executions') }}</p>
                         <p class="mt-1 text-xl font-semibold tabular-nums text-neutral-950 dark:text-fg">
-                            {{ $database->scheduledBackups->sum('executions_count') }}
+                            {{ $executionCount }}
                         </p>
                     </div>
                 </div>
             </x-application.settings-section>
 
             <livewire:project.database.scheduled-backups :database="$database" />
+            <livewire:project.database.backup.execution-history :database="$database"
+                wire:key="database-backup-execution-history-{{ $database->uuid }}" />
         </div>
     </div>
 </div>

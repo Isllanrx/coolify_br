@@ -17,7 +17,8 @@
         </span>
     </button>
     <div x-show="dnsEntriesOpen" x-cloak role="menu" x-transition.origin.top.right
-        class="listbox-panel left-auto! right-0! z-[90]! w-56! min-w-56!">
+        x-anchor.bottom-end.fixed.offset.4="$el.parentElement"
+        class="listbox-panel z-[90]! w-56! min-w-56!">
         @if ($showCheckAllDns ?? false)
             <button type="button" class="listbox-option justify-start! gap-2.5!" role="menuitem"
                 wire:click="checkAllDns" wire:loading.attr="disabled" wire:target="checkAllDns,checkDomainDns"
@@ -54,7 +55,7 @@
                     class="absolute inset-0 h-full w-full bg-black/50 backdrop-blur-[2px]"
                     @click="modalOpen = false; $wire.closeCloudflareAutoconfigureModal()"></div>
                 <div class="relative flex min-h-full items-start justify-center p-4 sm:items-center">
-                    <div x-show="modalOpen" x-trap.inert.noscroll="modalOpen"
+                    <div x-show="modalOpen" x-trap.inert.noscroll="modalOpen" role="dialog" aria-modal="true" aria-labelledby="{{ $this->getId() }}-configure-dns-on-cloudflare-title"
                         x-transition:enter="ease-out duration-100"
                         x-transition:enter-start="opacity-0 -translate-y-2 sm:scale-95"
                         x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100"
@@ -64,7 +65,7 @@
                         class="application-settings-form application-settings-section relative flex w-full max-w-lg flex-col overflow-hidden"
                         style="box-shadow: 0 0 0 1px var(--coollabs-hairline), var(--shadow-modal)">
                         <header class="flex-nowrap!">
-                            <h3 class="min-w-0 flex-1 truncate">{{ __('Configure DNS on Cloudflare') }}</h3>
+                            <h3 id="{{ $this->getId() }}-configure-dns-on-cloudflare-title" class="min-w-0 flex-1 truncate">Configure DNS on Cloudflare</h3>
                             <button type="button" wire:click="closeCloudflareAutoconfigureModal"
                                 class="icon-button shrink-0" aria-label="{{ __('Close') }}">
                                 <x-reicon name="x" class="size-4" />
@@ -146,7 +147,7 @@
                 class="absolute inset-0 h-full w-full bg-black/50 backdrop-blur-[2px]"
                 @click="closeDnsRecords()"></div>
             <div class="relative flex min-h-full items-start justify-center p-4 sm:items-center">
-                <div x-show="modalOpen" x-trap.inert.noscroll="modalOpen"
+                <div x-show="modalOpen" x-trap.inert.noscroll="modalOpen" role="dialog" aria-modal="true" aria-labelledby="{{ $this->getId() }}-dns-entries-title"
                     x-transition:enter="ease-out duration-100"
                     x-transition:enter-start="opacity-0 -translate-y-2 sm:scale-95"
                     x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100"
@@ -156,7 +157,7 @@
                     class="application-settings-form application-settings-section relative flex w-full max-w-2xl flex-col overflow-hidden"
                     style="box-shadow: 0 0 0 1px var(--coollabs-hairline), var(--shadow-modal)">
                     <header class="flex-nowrap!">
-                        <h3 class="min-w-0 flex-1 truncate">{{ __('DNS entries') }}</h3>
+                        <h3 id="{{ $this->getId() }}-dns-entries-title" class="min-w-0 flex-1 truncate">DNS entries</h3>
                         <button type="button" @click="closeDnsRecords()"
                             class="icon-button shrink-0" aria-label="{{ __('Close') }}">
                             <x-reicon name="x" class="size-4" />

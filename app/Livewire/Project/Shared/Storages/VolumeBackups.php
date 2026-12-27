@@ -246,7 +246,7 @@ class VolumeBackups extends Component
 
     public function delete(?string $password = null, array $selectedActions = []): bool|string
     {
-        $this->authorize('update', $this->resource);
+        $this->authorize('delete', $this->resource);
 
         if (! verifyPasswordConfirmation($password, $this)) {
             return __('The provided password is incorrect.');
@@ -282,7 +282,7 @@ class VolumeBackups extends Component
 
     public function cleanupFailed(): void
     {
-        $this->authorize('update', $this->resource);
+        $this->authorize('delete', $this->resource);
 
         $deletedCount = $this->backup?->executions()
             ->where('status', 'failed')
@@ -301,7 +301,7 @@ class VolumeBackups extends Component
 
     public function cleanupDeleted(): void
     {
-        $this->authorize('update', $this->resource);
+        $this->authorize('delete', $this->resource);
 
         $deletedCount = $this->backup?->executions()
             ->where('local_storage_deleted', true)
@@ -345,9 +345,14 @@ class VolumeBackups extends Component
         $this->dispatch('success', __('Backup recovery queued.'));
     }
 
-    public function downloadBackup(int $executionId): void
+    protected function authorizeBackupDownload(): void
     {
         $this->authorize('update', $this->resource);
+    }
+
+    public function downloadBackup(int $executionId): void
+    {
+        $this->authorizeBackupDownload();
 
         $execution = $this->backup?->executions()->whereKey($executionId)->first();
         if (! $execution) {
@@ -369,7 +374,7 @@ class VolumeBackups extends Component
 
     public function deleteBackup(int $executionId, string $password, array $selectedActions = []): bool|string
     {
-        $this->authorize('update', $this->resource);
+        $this->authorize('delete', $this->resource);
 
         if (! verifyPasswordConfirmation($password, $this)) {
             return __('The provided password is incorrect.');
@@ -414,6 +419,14 @@ class VolumeBackups extends Component
         }
     }
 
+    /**
+     * Backup output can contain secrets, so only users who can read the secrets of the resource may read it.
+     */
+    public function canReadOutput(): bool
+    {
+        return $this->resource && (auth()->user()?->can('viewSensitive', $this->resource) ?? false);
+    }
+
     public function render()
     {
         $executions = $this->backup?->executions()->with('s3Replicas.s3')->paginate($this->perPage);
@@ -453,6 +466,9 @@ class VolumeBackups extends Component
     private function persistBackup(bool $enabled): ScheduledVolumeBackup
     {
         $backup = $this->storage->scheduledBackups()->firstOrNew();
+        if ($backup->newS3StorageIds($this->selectedS3StorageIds(), $this->saveToS3)->isNotEmpty()) {
+            $this->authorize('useTeamCredentials', $this->resource);
+        }
         $backup->fill([
             'team_id' => $this->resourceTeamId(),
             'frequency' => $this->frequency,

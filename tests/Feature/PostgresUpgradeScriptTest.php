@@ -49,9 +49,6 @@ it('detects the current Coolify image tag from the running container image', fun
     expect($exitCode)->toBe(0)
         ->and($output)->toBe($expectedTag);
 })->with([
-    'nightly standard registry image' => ['other/nightly/upgrade-postgres.sh', 'ghcr.io/coollabsio/coolify:4.0.0-beta.420', '4.0.0-beta.420'],
-    'nightly registry with port' => ['other/nightly/upgrade-postgres.sh', 'registry.example.com:5000/coollabsio/coolify:4.0.1', '4.0.1'],
-    'nightly digest suffix' => ['other/nightly/upgrade-postgres.sh', 'ghcr.io/coollabsio/coolify:4.0.2@sha256:abcdef', '4.0.2'],
     'scripts standard registry image' => ['scripts/upgrade-postgres.sh', 'ghcr.io/coollabsio/coolify:4.0.0-beta.420', '4.0.0-beta.420'],
     'scripts registry with port' => ['scripts/upgrade-postgres.sh', 'registry.example.com:5000/coollabsio/coolify:4.0.1', '4.0.1'],
     'scripts digest suffix' => ['scripts/upgrade-postgres.sh', 'ghcr.io/coollabsio/coolify:4.0.2@sha256:abcdef', '4.0.2'],
@@ -66,6 +63,44 @@ it('passes the preserved Coolify image tag to docker compose when starting the s
         ->and($output)->toBe('')
         ->and($latestImage)->toBe('4.0.0-beta.420');
 })->with([
-    'nightly script' => 'other/nightly/upgrade-postgres.sh',
     'release script' => 'scripts/upgrade-postgres.sh',
 ]);
+
+it('stops the upgrade when the dump is restored with errors', function (string $psqlOutput, int $expectedExitCode) {
+    [$exitCode] = runPostgresUpgradeScriptCommand(sprintf(
+        'source scripts/upgrade-postgres.sh; directory=$(mktemp -d); LOGFILE="$directory/upgrade.log"; DUMP_FILE="$directory/dump.sql.gz"; echo "SELECT 1;" | gzip > "$DUMP_FILE"; docker() { if [ "$1" = "exec" ]; then cat > /dev/null; printf "%%s\n" %s; fi; }; restore_dump',
+        escapeshellarg($psqlOutput),
+    ));
+
+    expect($exitCode)->toBe($expectedExitCode);
+})->with([
+    'no errors' => ['CREATE TABLE', 0],
+    'postgres role exists in the new cluster' => ['ERROR:  role "postgres" already exists', 0],
+    'lost table data' => ["ERROR:  role \"postgres\" already exists\nERROR:  invalid input syntax for type json", 1],
+]);
+
+it('rolls back with metadata that has the volume of PostgreSQL 18 twice', function () {
+    [$exitCode, $output] = runPostgresUpgradeScriptCommand(<<<'BASH'
+        source scripts/upgrade-postgres.sh
+        directory=$(mktemp -d); LOGFILE="$directory/upgrade.log"; ROLLBACK_FILE="$directory/rollback.env"; OVERRIDE_FILE="$directory/override.yml"
+        printf '%s\n' "PREVIOUS_IMAGE='postgres:18-alpine'" "PREVIOUS_VOLUME='coolify-db-pg18coolify-db-pg18'" "PREVIOUS_MOUNT_PATH='/var/lib/postgresql/var/lib/postgresql/data'" "PREVIOUS_OVERRIDE_PRESENT='true'" > "$ROLLBACK_FILE"
+        validate_common_requirements() { :; }
+        start_stack() { :; }
+        docker() { if [ "$1 $2" = "volume inspect" ]; then [ "$3" = "coolify-db-pg18" ]; fi; }
+        rollback_postgres > /dev/null
+        cat "$OVERRIDE_FILE"
+        BASH);
+
+    expect($exitCode)->toBe(0)
+        ->and($output)->toBe(<<<'YAML'
+            services:
+              postgres:
+                image: "postgres:18-alpine"
+                volumes:
+                  - coolify-db:/var/lib/postgresql
+            volumes:
+              coolify-db:
+                name: "coolify-db-pg18"
+                external: true
+            YAML);
+});

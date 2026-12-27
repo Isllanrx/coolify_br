@@ -3,12 +3,13 @@
 namespace App\Models;
 
 use App\Traits\HasS3Replicas;
+use App\Traits\RecordsWorkerHost;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class ScheduledDatabaseBackupExecution extends BaseModel
 {
-    use HasS3Replicas;
+    use HasS3Replicas, RecordsWorkerHost;
 
     protected static function booted(): void
     {
@@ -50,5 +51,29 @@ class ScheduledDatabaseBackupExecution extends BaseModel
     public function s3Replicas(): HasMany
     {
         return $this->hasMany(DatabaseBackupS3Replica::class, 'execution_id');
+    }
+
+    /**
+     * The output with secrets hidden. Outputs stored before write-time redaction can still hold them.
+     *
+     * @param  array{known: array<int, string>, locked: array<int, string>}  $secrets  From messageRedactionSecretsFor().
+     */
+    public function redactedMessage(array $secrets): ?string
+    {
+        return $this->message === null ? null : sanitizeLogsForExport($this->message, $secrets);
+    }
+
+    /**
+     * The values to hide in the outputs of this database's backups. Remote secrets are not fetched: the backup commands use only the database password of
+     * the running container, and the backup job hides it.
+     *
+     * @return array{known: array<int, string>, locked: array<int, string>}
+     */
+    public static function messageRedactionSecretsFor(mixed $database): array
+    {
+        return EnvironmentVariable::logRedactionSecretsFor(
+            $database instanceof ServiceDatabase ? $database->service : $database,
+            resolveRemoteSecrets: false,
+        );
     }
 }

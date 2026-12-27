@@ -1,6 +1,7 @@
 <?php
 
 use App\Actions\Application\CleanupPreviewDeployment;
+use App\Livewire\Project\Application\Source;
 use App\Models\Application;
 use App\Models\ApplicationDeploymentQueue;
 use App\Models\ApplicationPreview;
@@ -11,9 +12,12 @@ use App\Models\InstanceSettings;
 use App\Models\Project;
 use App\Models\Server;
 use App\Models\Team;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Testing\TestResponse;
+use Livewire\Livewire;
 use Tests\TestCase;
 
 uses(RefreshDatabase::class);
@@ -144,6 +148,106 @@ describe('Gitea App webhook authentication', function () {
     test('answers ping deliveries', function () {
         sendGiteaAppWebhook($this, 'ping', ['hook_id' => 1])->assertOk()->assertSee('pong');
     });
+
+    test('takes no part of the payload from the unsigned query string', function (string $contentType) {
+        $application = giteaAppWebhookApplication($this->team, $this->giteaApp->id);
+        // A signed delivery that is not a push: it has no ref and no commit.
+        $body = json_encode(['hook_id' => 1, 'repository' => ['id' => 555, 'full_name' => 'test-org/test-repo']]);
+        $push = giteaAppWebhookPayload('push');
+        $query = http_build_query($push + ['payload' => json_encode($push)]);
+
+        $this->call('POST', "/webhooks/source/gitea/events?{$query}", [], [], [], [
+            'CONTENT_TYPE' => $contentType,
+            'HTTP_X-Gitea-Event' => 'push',
+            'HTTP_X-Gitea-Signature' => hash_hmac('sha256', $body, 'gitea-app-secret'),
+        ], $body)->assertOk();
+
+        expect(ApplicationDeploymentQueue::query()->where('application_id', $application->id)->exists())->toBeFalse();
+    })->with(['application/json', 'application/x-www-form-urlencoded', 'text/plain']);
+
+    test('reads a form encoded delivery from the signed body', function () {
+        $application = giteaAppWebhookApplication($this->team, $this->giteaApp->id);
+        $body = 'payload='.urlencode(json_encode(giteaAppWebhookPayload('push')));
+
+        $this->call('POST', '/webhooks/source/gitea/events', [], [], [], [
+            'CONTENT_TYPE' => 'application/x-www-form-urlencoded',
+            'HTTP_X-Gitea-Event' => 'push',
+            'HTTP_X-Gitea-Signature' => hash_hmac('sha256', $body, 'gitea-app-secret'),
+        ], $body)->assertOk();
+
+        expect(ApplicationDeploymentQueue::query()->where('application_id', $application->id)->where('commit', 'e83c5163316f89bfbde7d9ab23ca2e25604af290')->exists())->toBeTrue();
+    });
+});
+
+describe('Gitea App webhook AGit pull request', function () {
+    // Gitea reports the base repository as the head repository of a push to refs/for/<branch>.
+    test('is handled like a fork and not like a branch of the repository', function (bool $publicPreviews) {
+        $application = giteaAppWebhookApplication($this->team, $this->giteaApp->id);
+        $application->settings->update(['is_pr_deployments_public_enabled' => $publicPreviews]);
+        $payload = giteaAppWebhookPayload('pull_request');
+        $payload['pull_request']['head']['ref'] = 'refs/pull/7/head';
+
+        sendGiteaAppWebhook($this, 'pull_request', $payload)->assertOk();
+
+        $preview = ApplicationPreview::query()->where('application_id', $application->id)->where('pull_request_id', 7)->first();
+        expect(ApplicationDeploymentQueue::query()->where('application_id', $application->id)->exists())->toBe($publicPreviews);
+        if ($publicPreviews) {
+            expect($preview?->is_same_repository)->toBeFalse();
+        } else {
+            expect($preview)->toBeNull();
+        }
+    })->with(['public previews off' => [false], 'public previews on' => [true]]);
+});
+
+describe('Gitea repository changes', function () {
+    beforeEach(function () {
+        $owner = User::factory()->create();
+        $this->team->members()->attach($owner->id, ['role' => 'owner']);
+        $this->actingAs($owner);
+        session(['currentTeam' => $this->team]);
+        $this->giteaApp->update([
+            'api_url' => 'https://1.1.1.1/api/v1',
+            'html_url' => 'https://1.1.1.1',
+            'access_token' => 'test-access',
+            'refresh_token' => 'test-refresh',
+            'expires_at' => time() + 3600,
+            'organization' => 'test-org',
+        ]);
+        $this->application = giteaAppWebhookApplication($this->team, $this->giteaApp->id);
+    });
+
+    test('only pushes from the new repository deploy after saving Git Source', function () {
+        Http::fake(['1.1.1.1/api/v1/repos/test-org/new' => Http::response(['id' => 777, 'owner' => ['login' => 'test-org']])]);
+
+        Livewire::test(Source::class, ['application' => $this->application])
+            ->set('gitRepository', 'test-org/new')
+            ->call('submit');
+
+        expect($this->application->refresh()->git_repository)->toBe('test-org/new')
+            ->and($this->application->repository_project_id)->toBe(777);
+
+        $push = giteaAppWebhookPayload('push');
+        sendGiteaAppWebhook($this, 'push', $push)->assertOk();
+        expect(ApplicationDeploymentQueue::where('application_id', $this->application->id)->exists())->toBeFalse();
+
+        $push['repository'] = ['id' => 777, 'full_name' => 'test-org/new'];
+        sendGiteaAppWebhook($this, 'push', $push)->assertOk();
+        expect(ApplicationDeploymentQueue::where('application_id', $this->application->id)->value('commit'))->toBe($push['after']);
+    });
+
+    test('keeps the previous repository when Gitea cannot verify the new one', function (array $response) {
+        Http::fake(['1.1.1.1/api/v1/repos/test-org/new' => Http::response($response)]);
+
+        Livewire::test(Source::class, ['application' => $this->application])
+            ->set('gitRepository', 'test-org/new')
+            ->call('submit');
+
+        expect($this->application->refresh()->git_repository)->toBe('test-org/test-repo')
+            ->and($this->application->repository_project_id)->toBe(555);
+    })->with([
+        'missing id' => [['owner' => ['login' => 'test-org']]],
+        'restricted owner' => [['id' => 777, 'owner' => ['login' => 'other']]],
+    ]);
 });
 
 describe('Gitea App webhook push', function () {

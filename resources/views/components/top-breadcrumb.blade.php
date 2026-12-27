@@ -2,7 +2,7 @@
     $team = auth()->user()?->currentTeam();
     $projectUuid = request()->route('project_uuid');
     $environmentUuid = request()->route('environment_uuid');
-    $projects = $projectUuid && $team ? $team->projects()->get() : collect();
+    $projects = $projectUuid && $team ? \App\Models\Project::ownedByCurrentTeam()->orderBy('id')->get() : collect();
     $currentProject = $projectUuid ? $projects->firstWhere('uuid', $projectUuid) : null;
     $environments = $currentProject ? $currentProject->environments()->get() : collect();
     $currentEnvironment = $environmentUuid ? $environments->firstWhere('uuid', $environmentUuid) : null;
@@ -85,24 +85,24 @@
         ? \App\Models\Tag::ownedByCurrentTeam()->orderBy('name')->get()->unique('name')->values()
         : collect();
     $currentTag = $tags->firstWhere('name', $tagName);
-    $dashboardContext = match (true) {
-        request()->routeIs('dashboard') => __('Dashboard'),
-        request()->routeIs('project.index', 'project.canvas.index') => __('Projects'),
-        request()->routeIs('terminal') => __('Terminal'),
-        request()->routeIs('server.*') => __('Servers'),
-        request()->routeIs('source.*') => __('Sources'),
-        request()->routeIs('destination.*') => __('Destinations'),
-        request()->routeIs('registries.*') => __('Registries'),
-        request()->routeIs('storage.*') => __('S3 Storage'),
-        request()->routeIs('shared-variables.*') => __('Shared Variables'),
-        request()->routeIs('team.*') => __('Team'),
-        request()->routeIs('notifications.*') => __('Notifications'),
-        request()->routeIs('security.*') => __('Keys & Tokens'),
-        request()->routeIs('tags.*') => __('Tags'),
-        request()->routeIs('settings.*') => __('Settings'),
-        request()->routeIs('profile*') => __('Profile'),
-        request()->routeIs('admin.*') => __('Admin'),
-        default => null,
+    [$dashboardContext, $dashboardContextRoute] = match (true) {
+        request()->routeIs('dashboard') => ['Dashboard', 'dashboard'],
+        request()->routeIs('project.index', 'project.canvas.index') => ['Projects', 'project.index'],
+        request()->routeIs('terminal') => ['Terminal', 'terminal'],
+        request()->routeIs('server.*') => ['Servers', 'server.index'],
+        request()->routeIs('source.*') => ['Sources', 'source.all'],
+        request()->routeIs('destination.*') => ['Destinations', 'destination.index'],
+        request()->routeIs('registries.*') => ['Registries', 'registries.index'],
+        request()->routeIs('storage.*') => ['Storage', 'storage.index'],
+        request()->routeIs('shared-variables.*') => ['Shared Variables', 'shared-variables.index'],
+        request()->routeIs('team.*') => ['Team', 'team.index'],
+        request()->routeIs('notifications.*') => ['Notifications', 'notifications.email'],
+        request()->routeIs('security.*') => ['Keys & Tokens', 'security.private-key.index'],
+        request()->routeIs('tags.*') => ['Tags', 'tags.show'],
+        request()->routeIs('settings.*') => ['Settings', 'settings.index'],
+        request()->routeIs('profile*') => ['Profile', 'profile'],
+        request()->routeIs('admin.*') => ['Admin', 'admin.index'],
+        default => [null, null],
     };
 @endphp
 <div class="flex min-w-0 items-center gap-0.5 text-[13px]" data-page-context="{{ $dashboardContext }}"
@@ -130,19 +130,19 @@
 
     @if (!$currentProject && $dashboardContext)
         <span x-show="!titleRepeats" x-cloak class="shrink-0 px-0.5 text-neutral-300 dark:text-fg-faint">/</span>
-        <span x-show="!titleRepeats" x-cloak
-            class="flex h-8 min-w-0 items-center truncate px-2 font-semibold text-black opacity-70 dark:text-fg">{{ $dashboardContext }}</span>
+        <a href="{{ route($dashboardContextRoute) }}" {{ wireNavigate() }} x-show="!titleRepeats" x-cloak
+            class="flex h-8 min-w-0 items-center truncate rounded-md px-2 font-semibold text-black opacity-70 transition-[background-color,opacity] hover:bg-neutral-100 hover:opacity-100 dark:text-fg dark:hover:bg-white/[0.05]">{{ $dashboardContext }}</a>
     @endif
 
     @if ($currentStorage)
-        <x-breadcrumb-switcher :title="__('S3 Storage')" :label="$currentStorage->name" :uuid="$currentStorage->uuid" :items="$storages->map(fn ($storage) => [
+        <x-breadcrumb-switcher title="Storage" :label="$currentStorage->name" :uuid="$currentStorage->uuid" :items="$storages->map(fn ($storage) => [
             'label' => $storage->name,
             'uuid' => $storage->uuid,
             'href' => route('storage.show', ['storage_uuid' => $storage->uuid]),
             'active' => $storage->uuid === $currentStorage->uuid,
         ])">
             <x-slot:meta>
-                <span class="inline-flex h-[22px] shrink-0 items-center gap-1.5 rounded-full border border-neutral-200 bg-neutral-100 px-2.5 text-xs font-medium text-black dark:border-white/[0.12] dark:bg-white/[0.08] dark:text-fg"
+                <span class="inline-flex h-[22px] shrink-0 items-center gap-1.5 text-xs text-neutral-700 dark:text-fg"
                     x-data="{ usable: @js((bool) $currentStorage->is_usable) }"
                     @storage-status-changed.window="usable = $event.detail.isUsable">
                     <span class="size-1.5 rounded-full" :class="usable ? 'bg-[#3fb950]' : 'bg-red-500'"></span>
@@ -169,7 +169,7 @@
             'active' => $source->getMorphClass() === $currentSource->getMorphClass() && $source->uuid === $currentSource->uuid,
         ])">
             <x-slot:meta>
-                <span class="inline-flex h-[22px] shrink-0 items-center gap-1.5 rounded-full border border-neutral-200 bg-neutral-100 px-2.5 text-xs font-medium text-black dark:border-white/[0.12] dark:bg-white/[0.08] dark:text-fg">
+                <span class="inline-flex h-[22px] shrink-0 items-center gap-1.5 text-xs text-neutral-700 dark:text-fg">
                 <span @class([
                     'size-1.5 rounded-full',
                     'bg-[#3fb950]' => $sourceConnected,
@@ -189,7 +189,7 @@
             'active' => $destination->getMorphClass() === $currentDestination->getMorphClass() && $destination->uuid === $currentDestination->uuid,
         ])">
             <x-slot:meta>
-                <span class="inline-flex h-[22px] shrink-0 items-center gap-1.5 rounded-full border border-neutral-200 bg-neutral-100 px-2.5 text-xs font-medium text-black dark:border-white/[0.12] dark:bg-white/[0.08] dark:text-fg">
+                <span class="inline-flex h-[22px] shrink-0 items-center gap-1.5 text-xs text-neutral-700 dark:text-fg">
                 <span @class([
                     'size-1.5 rounded-full',
                     'bg-[#3fb950]' => $currentDestination->getMorphClass() === 'App\\Models\\StandaloneDocker',
@@ -214,43 +214,30 @@
     @endif
 
     @if ($currentProject)
-        <span class="shrink-0 text-neutral-300 dark:text-fg-faint px-0.5">/</span>
-        {{-- Project switcher --}}
-        <div class="relative min-w-0 shrink" x-data="{ open: false }" @keydown.escape.window="open = false">
-            <button type="button" @click="open = !open" @click.outside="open = false" title="{{ __('Switch project') }}"
-                class="flex items-center gap-1.5 min-w-0 max-w-full h-8 px-2 rounded-md opacity-70 transition-[background-color,opacity] hover:opacity-100 hover:bg-neutral-100 dark:hover:bg-white/[0.05]">
-                <span class="min-w-0 truncate font-semibold text-black dark:text-fg"
-                    x-text="nameOf(@js($currentProject->uuid), @js($currentProject->name))">{{ $currentProject->name }}</span>
-                <svg class="size-4 shrink-0 text-neutral-400 dark:text-fg-faint" viewBox="0 0 24 24" fill="none">
-                    <path d="M8 9l4-4 4 4M8 15l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-            </button>
-            <div x-show="open" x-cloak x-transition.opacity.duration.120ms
-                class="listbox-panel scrollbar left-0! z-[90]! max-h-80! min-w-56 max-w-72">
-                <div class="px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-neutral-400 dark:text-fg-faint">
-                    {{ __('Projects') }}
-                </div>
-                @foreach ($projects as $p)
-                    <a href="{{ route($projectDestinationRoute, ['project_uuid' => $p->uuid]) }}" {{ wireNavigate() }} @click="open = false"
-                        class="listbox-option {{ $p->uuid === $currentProject->uuid ? 'bg-neutral-100 font-medium text-black dark:bg-white/[0.07] dark:text-fg' : '' }}">
-                        <span class="min-w-0 flex-1 truncate" x-text="nameOf(@js($p->uuid), @js($p->name))">{{ $p->name }}</span>
-                    </a>
-                @endforeach
-            </div>
-        </div>
+        <x-breadcrumb-switcher title="Projects" :label="$currentProject->name" :uuid="$currentProject->uuid" :items="$projects->map(fn ($project) => [
+            'label' => $project->name,
+            'uuid' => $project->uuid,
+            'href' => route($projectDestinationRoute, ['project_uuid' => $project->uuid]),
+            'active' => $project->uuid === $currentProject->uuid,
+        ])" />
     @endif
 
     @if ($currentProject && $currentEnvironment)
         <span class="shrink-0 text-neutral-300 dark:text-fg-faint px-0.5">/</span>
         {{-- Environment switcher --}}
         <div class="relative min-w-0 shrink" x-data="{ open: false }" @keydown.escape.window="open = false">
-            <button type="button" @click="open = !open" @click.outside="open = false" title="{{ __('Switch environment') }}"
-                class="flex items-center gap-1.5 min-w-0 max-w-full h-8 px-2 rounded-md opacity-70 transition-[background-color,opacity] hover:opacity-100 hover:bg-neutral-100 dark:hover:bg-white/[0.05]">
-                <span class="min-w-0 truncate font-semibold text-black dark:text-fg">{{ $currentEnvironment->name }}</span>
-                <svg class="size-4 shrink-0 text-neutral-400 dark:text-fg-faint" viewBox="0 0 24 24" fill="none">
-                    <path d="M8 9l4-4 4 4M8 15l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-            </button>
+            <div class="flex h-8 min-w-0 items-center rounded-md opacity-70 transition-[background-color,opacity] hover:bg-neutral-100 hover:opacity-100 dark:hover:bg-white/[0.05]">
+                <a href="{{ route('project.resource.index', ['project_uuid' => $currentProject->uuid, 'environment_uuid' => $currentEnvironment->uuid]) }}" {{ wireNavigate() }} title="Go to environment"
+                    class="flex h-8 min-w-0 items-center pr-1 pl-2">
+                    <span class="min-w-0 truncate font-semibold text-black dark:text-fg">{{ $currentEnvironment->name }}</span>
+                </a>
+                <button type="button" @click="open = !open" @click.outside="open = false" title="{{ __('Switch environment') }}"
+                    class="flex h-8 shrink-0 items-center px-0.5">
+                    <svg class="size-4 shrink-0 text-neutral-400 dark:text-fg-faint" viewBox="0 0 24 24" fill="none">
+                        <path d="M8 9l4-4 4 4M8 15l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </button>
+            </div>
             <div x-show="open" x-cloak x-transition.opacity.duration.120ms
                 class="listbox-panel scrollbar left-0! z-[90]! max-h-80! min-w-52 max-w-72">
                 <div class="px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-neutral-400 dark:text-fg-faint">
@@ -282,6 +269,8 @@
                             :wire:key="'service-status-'.$currentService->uuid" />
                     @endif
                 </div>
+                <livewire:star-toggle :resource="$currentResource"
+                    :wire:key="'star-'.$currentResource->getMorphClass().'-'.$currentResource->uuid" />
             </x-slot:meta>
         </x-breadcrumb-switcher>
     @endif

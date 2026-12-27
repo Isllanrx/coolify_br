@@ -9,11 +9,6 @@
             <x-unsaved-bar action="submit" />
             <x-application.settings-section :title="__('General')"
                 :description="__('Manage this team\'s identity and shared API access.')">
-                <x-slot:actions>
-                    <x-modal-input :buttonTitle="__('New team')" :title="__('New Team')">
-                        <livewire:team.create />
-                    </x-modal-input>
-                </x-slot:actions>
                 <div class="grid gap-4 lg:grid-cols-2">
                     <div class="lg:col-span-2" x-data="{
                         processing: false,

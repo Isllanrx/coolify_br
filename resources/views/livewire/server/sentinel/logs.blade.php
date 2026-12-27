@@ -29,7 +29,7 @@
                     </div>
                 @else
                     <x-empty size="sm" :title="__('Sentinel is unavailable')"
-                        :description="__('Sentinel does not run on build or Swarm servers.')"
+                        :description="$server->sentinelUnavailableReason()"
                         icon-name="dashboard" />
                 @endif
             </x-application.settings-section>

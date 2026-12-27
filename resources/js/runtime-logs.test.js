@@ -43,6 +43,27 @@ test('detects log levels by keyword', () => {
     assert.equal(getLogLevel('warning: disk'), 'warning');
     assert.equal(getLogLevel('trace id=1'), 'debug');
     assert.equal(getLogLevel('ready'), 'info');
+    assert.equal(getLogLevel('time=2026-10-30t16:35:49z level=debug msg="read failed" err=eof'), 'debug');
+    assert.equal(getLogLevel('{"level":"info","msg":"conn closed","err":"eof"}'), 'info');
+    assert.equal(getLogLevel('level=error msg="db down"'), 'error');
+    assert.equal(getLogLevel('{"level":50,"msg":"failed"}'), 'error');
+    assert.equal(getLogLevel('2026-10-29t03:17:00.849341z  info logs: pruned 840 requests, 0 error events'), 'info');
+    assert.equal(getLogLevel('2026/10/30 16:35:49 [debug] read failed'), 'debug');
+    assert.equal(getLogLevel('warn: retry failed'), 'warning');
+    assert.equal(getLogLevel('connection failed'), 'error');
+});
+
+test('detects the declared level after a bracketed tag or a log channel', () => {
+    assert.equal(
+        getLogLevel("[ntgcalls] 2026/12/13 17:31:45 [info] (media_source_factory.cpp:38) using shell reader for ffmpeg -v error pipe:1"),
+        'info',
+    );
+    assert.equal(getLogLevel('[worker] [warn] job failed, retrying'), 'warning');
+    assert.equal(getLogLevel('[info] [worker] 0 error events'), 'info');
+    assert.equal(getLogLevel('[2026-12-13 17:31:45] production.info: sync error count=0'), 'info');
+    assert.equal(getLogLevel('[2026-12-13 17:31:45] production.error: sync failed'), 'error');
+    assert.equal(getLogLevel('[worker] could not connect'), 'info');
+    assert.equal(getLogLevel('[worker] connection failed'), 'error');
 });
 
 test('filters by level and case-insensitive query', () => {

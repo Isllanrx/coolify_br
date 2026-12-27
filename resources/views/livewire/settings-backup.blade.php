@@ -23,8 +23,7 @@
                     </x-application.settings-section>
                 </form>
 
-                <livewire:project.database.backup-edit :backup="$backup" :available-s3-storages="$s3s"
-                    :status="data_get($database, 'status')" />
+                <livewire:project.database.backup-edit :backup="$backup" :available-s3-storages="$s3s" />
 
                 <x-application.settings-section :title="__('Backup before update')"
                     :description="__('Back up the Coolify database before an update is installed. If the backup fails, the update is not installed.')">
@@ -34,7 +33,7 @@
                                 ['value' => true, 'label' => __('Enabled')],
                                 ['value' => false, 'label' => __('Disabled')],
                             ]"
-                            :helper="__('Runs this backup once before every manual or automatic update, in addition to the schedule.')" />
+                            helper="Runs this backup once before every manual or automatic update, in addition to the schedule. It does not run when the backup schedule is disabled." />
                     </div>
                 </x-application.settings-section>
 

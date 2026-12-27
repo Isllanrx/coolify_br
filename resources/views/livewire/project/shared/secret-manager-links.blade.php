@@ -6,15 +6,20 @@
     <x-application.settings-section :title="__('Secret manager')" :description="$secretManagerDescription">
 
         @if (! $link && $availableTokens->isEmpty())
-            <x-empty :title="__('No secret manager tokens')"
-                :description="__('Add a Doppler, Infisical, or HashiCorp Vault token first.')"
-                icon-name="keys" size="sm">
-                <x-slot:actions>
-                    <a class="button" href="{{ route('security.integration-tokens') }}" {{ wireNavigate() }}>
-                        {{ __('Integration tokens') }}
-                    </a>
-                </x-slot:actions>
-            </x-empty>
+            @can('viewAny', \App\Models\IntegrationToken::class)
+                <x-empty :title="__('No secret manager tokens')"
+                    :description="__('Add a Doppler, Infisical, or HashiCorp Vault token first.')"
+                    icon-name="keys" size="sm">
+                    <x-slot:actions>
+                        <a class="button" href="{{ route('security.integration-tokens') }}" {{ wireNavigate() }}>
+                            {{ __('Integration tokens') }}
+                        </a>
+                    </x-slot:actions>
+                </x-empty>
+            @else
+                <x-empty title="No secret manager source" description="This resource does not use a secret manager."
+                    icon-name="keys" size="sm" />
+            @endcan
         @else
             @can('update', $resource)
                 <div class="application-settings-form flex w-full flex-col gap-4">
@@ -40,9 +45,9 @@
                             @if ($selectedToken->dopplerTokenType() === 'service_account')
                                 <div class="grid gap-4 lg:grid-cols-2">
                                     <x-forms.input required id="settings.project" :label="__('Project (required)')"
-                                        wire:blur="saveSettings" />
+                                        canGate="useTeamCredentials" :canResource="$resource" wire:blur="saveSettings" />
                                     <x-forms.input required id="settings.config" :label="__('Config (required)')" placeholder="prd"
-                                        wire:blur="saveSettings" />
+                                        canGate="useTeamCredentials" :canResource="$resource" wire:blur="saveSettings" />
                                 </div>
                             @else
                                 <p class="text-[12px] text-neutral-500 dark:text-fg-dim">
@@ -52,18 +57,18 @@
                         @elseif ($selectedToken?->provider === 'infisical')
                             <div class="grid gap-4 lg:grid-cols-3">
                                 <x-forms.input required id="settings.project_id" :label="__('Project ID')"
-                                    wire:blur="saveSettings" />
+                                    canGate="useTeamCredentials" :canResource="$resource" wire:blur="saveSettings" />
                                 <x-forms.input required id="settings.environment" :label="__('Environment slug')"
-                                    placeholder="prod" wire:blur="saveSettings" />
+                                    placeholder="prod" canGate="useTeamCredentials" :canResource="$resource" wire:blur="saveSettings" />
                                 <x-forms.input id="settings.secret_path" :label="__('Secret path')" placeholder="/"
-                                    wire:blur="saveSettings" />
+                                    canGate="useTeamCredentials" :canResource="$resource" wire:blur="saveSettings" />
                             </div>
                         @elseif ($selectedToken?->provider === 'vault')
                             <div class="grid gap-4 lg:grid-cols-2">
                                 <x-forms.input required id="settings.mount" :label="__('KV v2 mount')" placeholder="secret"
-                                    wire:blur="saveSettings" />
+                                    canGate="useTeamCredentials" :canResource="$resource" wire:blur="saveSettings" />
                                 <x-forms.input required id="settings.path" :label="__('Secret path')"
-                                    placeholder="my-app/production" wire:blur="saveSettings" />
+                                    placeholder="my-app/production" canGate="useTeamCredentials" :canResource="$resource" wire:blur="saveSettings" />
                             </div>
                         @endif
 
@@ -128,6 +133,9 @@
                             {{ $link->integrationToken->name }} &middot; {{ $link->sourceSummary() }}
                         </span>
                     </div>
+                @else
+                    <x-empty title="No secret manager source" description="This resource does not use a secret manager."
+                        icon-name="keys" size="sm" />
                 @endif
             @endcan
         @endif

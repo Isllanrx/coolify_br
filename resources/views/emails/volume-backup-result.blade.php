@@ -9,6 +9,10 @@
 {{ $output }}
 @endisset
 
+@isset($reminder)
+{{ $reminder }}
+@endisset
+
 @if ($url)
 {{ __('Click [here](:url) to open the resource.', ['url' => $url]) }}
 @endif

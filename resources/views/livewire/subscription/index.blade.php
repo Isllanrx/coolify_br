@@ -36,7 +36,9 @@
         <x-application.settings-section :title="__('Subscription')"
             :description="__('Only team administrators can manage billing and plan limits.')">
             <x-callout type="danger" :title="__('Insufficient Permissions')">
-                {!! __('You are not an admin so you cannot manage your Team\'s subscription. If this does not make sense, please :link.', ['link' => '<span class="underline cursor-pointer dark:text-white" wire:click="help">'.e(__('contact us')).'</span>']) !!}
+                You are not an admin so you cannot manage your Team's subscription. If this does not make sense, please
+                <a class="underline dark:text-white" href="{{ config('constants.urls.contact') }}"
+                    target="_blank">contact us</a>.
             </x-callout>
         </x-application.settings-section>
     @endif

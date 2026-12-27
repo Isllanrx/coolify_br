@@ -9,6 +9,8 @@ import {
 import {
     TERMINAL_CONNECT_TIMEOUT_MS,
     TERMINAL_CONNECTION_ERRORS,
+    isTerminalOutputFrame,
+    isTerminalSessionEndedNotice,
     isTerminalStartupRejection,
     resolveTerminalCloseOutcome,
     terminalSessionStartMethods,
@@ -205,6 +207,8 @@ export function initializeTerminalComponent() {
             // Resize handling
             resizeObserver: null,
             resizeTimeout: null,
+            // Size last sent to the current PTY. The server starts each PTY at 80x30.
+            ptySize: null,
             // Visibility handling - prevent disconnects when tab loses focus
             isDocumentVisible: true,
             wasConnectedBeforeHidden: false,
@@ -233,6 +237,12 @@ export function initializeTerminalComponent() {
             scrollLockStyles: null,
             preventPageScrollHandler: null,
             themeObserver: null,
+            initialConnectTimeout: null,
+            handleBeforeUnload: null,
+            handleDocumentVisibilityChange: null,
+            handleWindowResize: null,
+            // Set once Alpine tears the component down; nothing may open a socket after it.
+            destroyed: false,
             terminalSessionStartedAt: null,
             terminalSessionRemainingSeconds: null,
             terminalSessionCountdownInterval: null,
@@ -313,7 +323,8 @@ export function initializeTerminalComponent() {
                 this.setupTerminal();
 
                 // Add a small delay for initial connection to ensure everything is ready
-                setTimeout(() => {
+                this.initialConnectTimeout = setTimeout(() => {
+                    this.initialConnectTimeout = null;
                     this.initializeWebSocket();
                 }, 100);
 
@@ -382,20 +393,16 @@ export function initializeTerminalComponent() {
                     });
                 });
 
-                ['livewire:navigated', 'beforeunload'].forEach((event) => {
-                    document.addEventListener(event, () => {
-                        this.cleanup();
-                    }, { once: true });
-                });
+                // Leaving with wire:navigate runs destroy(). A full page unload does not.
+                this.handleBeforeUnload = () => this.cleanup();
+                window.addEventListener('beforeunload', this.handleBeforeUnload);
 
                 // Handle visibility changes to prevent disconnects when tab loses focus
-                document.addEventListener('visibilitychange', () => {
-                    this.handleVisibilityChange();
-                });
+                this.handleDocumentVisibilityChange = () => this.handleVisibilityChange();
+                document.addEventListener('visibilitychange', this.handleDocumentVisibilityChange);
 
-                window.onresize = () => {
-                    this.resizeTerminal()
-                };
+                this.handleWindowResize = () => this.resizeTerminal();
+                window.onresize = this.handleWindowResize;
 
                 // Set up ResizeObserver for more reliable terminal resizing
                 if (window.ResizeObserver) {
@@ -409,12 +416,24 @@ export function initializeTerminalComponent() {
                 }
             },
 
+            /** Closes the session and its socket. Safe to call more than once. */
             cleanup() {
+                if (this.socket) {
+                    const socket = this.socket;
+                    this.checkIfProcessIsRunningAndKillIt();
+                    this.socket = null;
+                    socket.onopen = null;
+                    socket.onmessage = null;
+                    socket.onerror = null;
+                    socket.onclose = null;
+                    socket.close(1000, 'Client cleanup');
+                }
+                clearTimeout(this.initialConnectTimeout);
+                this.initialConnectTimeout = null;
                 window.visualViewport?.removeEventListener('resize', this.syncKeyboardInset);
                 window.visualViewport?.removeEventListener('scroll', this.syncKeyboardInset);
                 window.removeEventListener('resize', this.syncKeyboardInset);
                 clearTimeout(this.keyboardInsetSettleTimeout);
-                this.checkIfProcessIsRunningAndKillIt();
                 this.clearAllTimers();
                 this.clearSessionStartTimeout();
                 this.connectionState = 'disconnected';
@@ -422,9 +441,6 @@ export function initializeTerminalComponent() {
                 this.resetTerminalSessionCountdown();
                 this.exitFullscreen();
                 this.unlockPageScroll();
-                if (this.socket) {
-                    this.socket.close(1000, 'Client cleanup');
-                }
 
                 // Clean up resize observer
                 if (this.resizeObserver) {
@@ -604,6 +620,8 @@ export function initializeTerminalComponent() {
             setupTerminal() {
                 const terminalElement = document.getElementById('terminal');
                 if (terminalElement) {
+                    // The Back button restores the page from the Livewire history snapshot, with the old xterm in it.
+                    terminalElement.replaceChildren();
                     const isApplicationConsole = terminalElement.dataset.terminalStyle === 'application';
                     this.term = new Terminal({
                         cols: 80,
@@ -616,7 +634,6 @@ export function initializeTerminalComponent() {
                         cursorBlink: true,
                         cursorStyle: 'block',
                         rendererType: 'canvas',
-                        convertEol: true,
                         disableStdin: false,
                         scrollback: 5000,
                         theme: isApplicationConsole
@@ -633,6 +650,10 @@ export function initializeTerminalComponent() {
             },
 
             initializeWebSocket() {
+                if (this.destroyed) {
+                    return;
+                }
+
                 if (this.socket && this.socket.readyState !== WebSocket.CLOSED) {
                     logTerminal('log', '[Terminal] WebSocket already connecting/connected, skipping');
                     return; // Already connecting or connected
@@ -673,6 +694,8 @@ export function initializeTerminalComponent() {
 
                 try {
                     this.socket = new WebSocket(url);
+                    // PTY output arrives in binary frames; text frames are control messages.
+                    this.socket.binaryType = 'arraybuffer';
 
                     // Set connection timeout - increased for initial connection
                     const timeoutMs = this.reconnectAttempts === 0 ? TERMINAL_CONNECT_TIMEOUT_MS : this.connectionTimeout;
@@ -1032,6 +1055,11 @@ export function initializeTerminalComponent() {
             },
 
             handleSocketMessage(event) {
+                if (isTerminalOutputFrame(event.data)) {
+                    this.writeTerminalOutput(new Uint8Array(event.data));
+                    return;
+                }
+
                 // Handle pong responses
                 if (event.data === 'pong') {
                     this.heartbeatMissed = 0;
@@ -1061,6 +1089,7 @@ export function initializeTerminalComponent() {
                         }
                     }
                     this.terminalActive = true;
+                    this.ptySize = null;
                     this.startTerminalSessionCountdown();
                     // In console (attach) mode the user types into the command box, not the
                     // read-only xterm, so keep focus on that input instead of the terminal.
@@ -1107,6 +1136,9 @@ export function initializeTerminalComponent() {
 
                     // Notify parent component that terminal disconnected
                     this.$wire.dispatch('terminalDisconnected');
+                } else if (isTerminalSessionEndedNotice(event.data)) {
+                    // The server ends the PTY next; 'pty-exited' then resets the terminal.
+                    this.$wire.dispatch('error', event.data);
                 } else if (isTerminalStartupRejection(event.data)) {
                     logTerminal('error', '[Terminal] Backend rejected terminal startup:', event.data);
                     this.pendingCommand = null;
@@ -1114,18 +1146,22 @@ export function initializeTerminalComponent() {
                     this.resetTerminalSessionCountdown();
                     this.failTerminalConnection(event.data, { override: true });
                 } else {
-                    try {
-                        this.pendingWrites++;
-                        this.term.write(event.data, (err) => {
-                            if (err) {
-                                logTerminal('error', '[Terminal] Write error:', err);
-                            }
-                            this.flowControlCallback();
-                        });
-                    } catch (error) {
-                        logTerminal('error', '[Terminal] Write operation failed:', error);
-                        this.pendingWrites = Math.max(0, this.pendingWrites - 1);
-                    }
+                    logTerminal('warn', '[Terminal] Ignoring unknown control message:', event.data);
+                }
+            },
+
+            writeTerminalOutput(data) {
+                try {
+                    this.pendingWrites++;
+                    this.term.write(data, (err) => {
+                        if (err) {
+                            logTerminal('error', '[Terminal] Write error:', err);
+                        }
+                        this.flowControlCallback();
+                    });
+                } catch (error) {
+                    logTerminal('error', '[Terminal] Write operation failed:', error);
+                    this.pendingWrites = Math.max(0, this.pendingWrites - 1);
                 }
             },
 
@@ -1186,13 +1222,16 @@ export function initializeTerminalComponent() {
                 });
             },
 
+            /** Alpine calls this when the component leaves the page, also on wire:navigate. */
             destroy() {
-                this.clearSessionStartTimeout();
+                this.destroyed = true;
+                this.cleanup();
                 this.themeObserver?.disconnect();
-                window.visualViewport?.removeEventListener('resize', this.syncKeyboardInset);
-                window.visualViewport?.removeEventListener('scroll', this.syncKeyboardInset);
-                window.removeEventListener('resize', this.syncKeyboardInset);
-                clearTimeout(this.keyboardInsetSettleTimeout);
+                window.removeEventListener('beforeunload', this.handleBeforeUnload);
+                document.removeEventListener('visibilitychange', this.handleDocumentVisibilityChange);
+                if (window.onresize === this.handleWindowResize) {
+                    window.onresize = null;
+                }
             },
 
 
@@ -1701,9 +1740,6 @@ export function initializeTerminalComponent() {
                         return;
                     }
 
-                    const previousCols = this.term.cols;
-                    const previousRows = this.term.rows;
-
                     this.fitAddon.fit();
 
                     // Keep the xterm chrome inside the host so overflow becomes scrollback,
@@ -1714,14 +1750,10 @@ export function initializeTerminalComponent() {
                         this.term.element.style.maxHeight = '100%';
                     }
 
-                    if (
-                        this.term.cols > 0 &&
-                        this.term.rows > 0 &&
-                        (this.term.cols !== previousCols || this.term.rows !== previousRows)
-                    ) {
-                        this.sendMessage({
-                            resize: { cols: this.term.cols, rows: this.term.rows },
-                        });
+                    const { cols, rows } = this.term;
+                    if (cols > 0 && rows > 0 && (cols !== this.ptySize?.cols || rows !== this.ptySize?.rows)) {
+                        this.sendMessage({ resize: { cols, rows } });
+                        this.ptySize = { cols, rows };
                     }
                 } catch (error) {
                     logTerminal('error', '[Terminal] Resize error:', error);

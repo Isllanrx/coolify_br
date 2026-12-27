@@ -13,7 +13,7 @@ const GITEA_PAGE_SIZE = 50;
 function refreshGiteaToken(GiteaApp $source): void
 {
     if (! $source->refresh_token) {
-        throw new RuntimeException('Gitea source has no refresh token. Please reconnect the Gitea app.');
+        throw new RuntimeException('Gitea / Forgejo source has no refresh token. Please reconnect the Gitea / Forgejo App.');
     }
 
     $safetyMargin = 60;
@@ -86,6 +86,28 @@ function giteaApi(GiteaApp $source, string $endpoint, string $method = 'get', ?a
     ];
 }
 
+function giteaRepositoryId(GiteaApp $giteaApp, string $repositoryPath): ?int
+{
+    refreshGiteaToken($giteaApp);
+    $response = Http::Gitea($giteaApp->apiUrlBase(), $giteaApp->access_token)
+        ->timeout(20)
+        ->retry(3, 200, throw: false)
+        ->get('/repos/'.collect(explode('/', $repositoryPath))->map(fn (string $part) => rawurlencode($part))->implode('/'));
+
+    if ($response->status() === 404 || $response->status() === 403
+        || ($response->successful() && ! $giteaApp->allowsRepositoryOwner(data_get($response->json(), 'owner.login')))) {
+        throw new RuntimeException('Repository not found or not accessible by the Gitea App.', 404);
+    }
+
+    if (! $response->successful()) {
+        throw new RuntimeException('Failed to verify repository access: '.data_get($response->json(), 'message', 'Unknown error'));
+    }
+
+    $id = data_get($response->json(), 'id');
+
+    return is_int($id) ? $id : null;
+}
+
 function giteaAppPrivateKey(GiteaApp $source): ?PrivateKey
 {
     $privateKey = $source->privateKey;
@@ -119,14 +141,9 @@ function loadGiteaRepositories(GiteaApp $source, int $page = 1): array
     $repositories = collect($response->json());
     $hasMore = count($response->json()) === GITEA_PAGE_SIZE;
 
-    $organizations = collect(explode(',', (string) $source->organization))
-        ->map(fn ($organization) => strtolower(trim($organization)))
-        ->filter();
-    if ($organizations->isNotEmpty()) {
-        $repositories = $repositories->filter(
-            fn ($repository) => $organizations->contains(strtolower((string) data_get($repository, 'owner.login')))
-        );
-    }
+    $repositories = $repositories->filter(
+        fn ($repository) => $source->allowsRepositoryOwner(data_get($repository, 'owner.login'))
+    );
 
     return [
         'total_count' => $repositories->count(),

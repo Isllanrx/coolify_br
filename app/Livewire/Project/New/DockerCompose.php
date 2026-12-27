@@ -6,6 +6,7 @@ use App\Models\Environment;
 use App\Models\EnvironmentVariable;
 use App\Models\Project;
 use App\Models\Service;
+use App\Services\Dns\ResourceDnsRecords;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Support\Facades\DB;
 use Livewire\Attributes\Locked;
@@ -38,8 +39,6 @@ class DockerCompose extends Component
     public function submit()
     {
         try {
-            $this->authorize('create', Service::class);
-
             $this->validate([
                 'dockerComposeRaw' => 'required',
             ]);
@@ -53,6 +52,7 @@ class DockerCompose extends Component
 
             $project = Project::ownedByCurrentTeam()->where('uuid', $this->parameters['project_uuid'])->firstOrFail();
             $environment = $project->environments()->where('uuid', $this->parameters['environment_uuid'])->firstOrFail();
+            $this->authorize('create', [Service::class, $environment]);
 
             $destination_uuid = $this->query['destination'] ?? null;
             $destination = find_resource_destination_for_current_team($destination_uuid);
@@ -92,6 +92,7 @@ class DockerCompose extends Component
                     ]);
                 }
                 $service->parse(isNew: true);
+                app(ResourceDnsRecords::class)->queueAutomaticRecords($service, []);
 
                 // Apply service-specific application prerequisites
                 applyServiceApplicationPrerequisites($service);

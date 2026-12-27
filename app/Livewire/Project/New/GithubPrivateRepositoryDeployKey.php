@@ -10,9 +10,11 @@ use App\Models\PrivateKey;
 use App\Models\Project;
 use App\Rules\ValidGitBranch;
 use App\Rules\ValidGitRepositoryUrl;
+use App\Services\Dns\ResourceDnsRecords;
 use App\Support\ValidationPatterns;
 use App\Traits\HasRepositoryDetection;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Str;
 use Livewire\Component;
 use Spatie\Url\Url;
@@ -69,7 +71,7 @@ class GithubPrivateRepositoryDeployKey extends Component
             'branch' => ['required', 'string', new ValidGitBranch],
             'port' => 'required|numeric',
             'is_static' => 'required|boolean',
-            'publish_directory' => 'nullable|string',
+            'publish_directory' => ValidationPatterns::directoryPathRules(),
             'build_pack' => 'required|string',
             'base_directory' => ValidationPatterns::directoryPathRules(),
             'docker_compose_location' => ValidationPatterns::filePathRules(),
@@ -93,10 +95,14 @@ class GithubPrivateRepositoryDeployKey extends Component
         }
         $this->parameters = get_route_parameters();
         $this->query = request()->query();
-        if (isDev()) {
-            $this->private_keys = PrivateKey::where('team_id', currentTeam()->id)->get();
+        if (! Gate::allows('useTeamCredentials')) {
+            $this->private_keys = [];
         } else {
-            $this->private_keys = PrivateKey::where('team_id', currentTeam()->id)->where('id', '!=', 0)->get();
+            $this->private_keys = PrivateKey::where('team_id', currentTeam()->id)
+                ->when(! isDev(), fn ($query) => $query->where('id', '!=', 0))
+                ->get()
+                ->filter(fn (PrivateKey $key): bool => Gate::allows('useAsDeployKey', $key))
+                ->values();
         }
     }
 
@@ -130,11 +136,27 @@ class GithubPrivateRepositoryDeployKey extends Component
 
     public function setPrivateKey($private_key_id)
     {
-        $this->authorize('create', Application::class);
+        $project = Project::ownedByCurrentTeam()->where('uuid', $this->parameters['project_uuid'])->firstOrFail();
+        $environment = $project->environments()->where('uuid', $this->parameters['environment_uuid'])->firstOrFail();
+        $this->authorize('create', [Application::class, $environment]);
 
-        $privateKey = PrivateKey::ownedByCurrentTeam()->findOrFail($private_key_id);
+        // The key column is an integer: PostgreSQL rejects another value with a query error (500), not a miss.
+        $privateKey = $this->authorizedPrivateKey(filter_var($private_key_id, FILTER_VALIDATE_INT, FILTER_NULL_ON_FAILURE));
         $this->private_key_id = $privateKey->id;
         $this->current_step = 'repository';
+    }
+
+    /**
+     * The deploy key of the current team, when the user can use it. The access of the user can change after the
+     * key was selected, so each use checks it again.
+     */
+    private function authorizedPrivateKey(?int $privateKeyId): PrivateKey
+    {
+        $this->authorize('useTeamCredentials');
+        $privateKey = PrivateKey::ownedByCurrentTeam()->findOrFail($privateKeyId);
+        $this->authorize('useAsDeployKey', $privateKey);
+
+        return $privateKey;
     }
 
     protected function applicationForDetection(): Application
@@ -145,15 +167,16 @@ class GithubPrivateRepositoryDeployKey extends Component
             $this->git_repository,
             $this->branch ?? 'main',
             $this->git_source instanceof GithubApp || $this->git_source instanceof GitlabApp || $this->git_source instanceof GiteaApp ? $this->git_source : null,
-            PrivateKey::ownedByCurrentTeam()->findOrFail($this->private_key_id),
+            $this->authorizedPrivateKey($this->private_key_id ?? null),
         );
     }
 
     public function submit()
     {
-        $this->authorize('create', Application::class);
-
         $privateKey = PrivateKey::ownedByCurrentTeam()->findOrFail($this->private_key_id);
+
+        $this->base_directory = ValidationPatterns::normalizeDirectoryPath($this->base_directory);
+        $this->publish_directory = filled($this->publish_directory) ? ValidationPatterns::normalizeDirectoryPath($this->publish_directory) : null;
 
         $this->validate();
         try {
@@ -171,6 +194,9 @@ class GithubPrivateRepositoryDeployKey extends Component
 
             $project = Project::ownedByCurrentTeam()->where('uuid', $this->parameters['project_uuid'])->firstOrFail();
             $environment = $project->environments()->where('uuid', $this->parameters['environment_uuid'])->firstOrFail();
+            $this->authorize('create', [Application::class, $environment]);
+            $this->authorize('useTeamCredentials');
+            $this->authorize('useAsDeployKey', $privateKey);
             if ($this->git_source === 'other') {
                 $application_init = [
                     'name' => generate_random_name(),
@@ -220,6 +246,7 @@ class GithubPrivateRepositoryDeployKey extends Component
             $application->fqdn = $fqdn;
             $application->name = generate_random_name($application->uuid);
             $application->save();
+            app(ResourceDnsRecords::class)->queueAutomaticRecords($application, []);
 
             $this->importDetectedEnvironmentVariables($application);
 
@@ -266,7 +293,7 @@ class GithubPrivateRepositoryDeployKey extends Component
         $this->git_repository = $this->repository_url_parsed->getSegment(1).'/'.$this->repository_url_parsed->getSegment(2);
 
         if ($this->git_host === 'github.com') {
-            $this->git_source = GithubApp::where('name', 'Public GitHub')->first();
+            $this->git_source = GithubApp::query()->whereKey(0)->where('is_public', true)->first();
 
             return;
         }

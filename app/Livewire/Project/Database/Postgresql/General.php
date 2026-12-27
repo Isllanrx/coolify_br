@@ -6,9 +6,11 @@ use App\Actions\Database\StartDatabaseProxy;
 use App\Actions\Database\StopDatabaseProxy;
 use App\Models\Server;
 use App\Models\StandalonePostgresql;
+use App\Rules\DockerImageFormat;
 use App\Support\ValidationPatterns;
 use Exception;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+use Livewire\Attributes\Locked;
 use Livewire\Component;
 
 class General extends Component
@@ -35,6 +37,7 @@ class General extends Component
 
     public ?string $postgresConf = null;
 
+    #[Locked]
     public ?array $initScripts = null;
 
     public string $image;
@@ -80,10 +83,10 @@ class General extends Component
             'postgresHostAuthMethod' => 'nullable',
             'postgresConf' => 'nullable',
             'initScripts' => 'nullable',
-            'image' => 'required',
+            'image' => ['required', 'string', 'max:255', new DockerImageFormat],
             'portsMappings' => ValidationPatterns::portMappingRules(),
             'isPublic' => 'nullable|boolean',
-            'publicPort' => 'nullable|integer|min:1|max:65535',
+            'publicPort' => 'nullable|required_if:isPublic,true|integer|min:1|max:65535',
             'publicPortTimeout' => 'nullable|integer|min:1',
             'isLogDrainEnabled' => 'nullable|boolean',
             'customDockerRunOptions' => 'nullable',
@@ -101,6 +104,7 @@ class General extends Component
                 ...ValidationPatterns::databasePasswordMessages('postgresPassword', 'Postgres Password'),
                 ...ValidationPatterns::databaseIdentifierMessages('postgresDb', 'Postgres Database'),
                 'image.required' => 'The Docker Image field is required.',
+                'publicPort.required_if' => 'The Public Port is required when the database is public.',
                 'publicPort.integer' => 'The Public Port must be an integer.',
                 'publicPort.min' => 'The Public Port must be at least 1.',
                 'publicPort.max' => 'The Public Port must not exceed 65535.',
@@ -232,6 +236,12 @@ class General extends Component
             $this->syncData(true);
             if ($this->isPublic) {
                 StartDatabaseProxy::run($this->database);
+                if (! $this->database->is_public) {
+                    $this->isPublic = false;
+                    $this->dispatch('error', "Public port {$this->publicPort} is already in use on the server.");
+
+                    return;
+                }
                 $this->dispatch('success', __('Database is now publicly accessible.'));
             } else {
                 StopDatabaseProxy::run($this->database);
@@ -265,11 +275,19 @@ class General extends Component
         $container_name = $this->database->uuid;
         $configuration_dir = database_configuration_dir().'/'.$container_name;
 
+        // Only an unchanged filename of an existing script skips validation, so legacy rows stay editable.
+        if (! $oldScript || $oldScript['filename'] !== $script['filename']) {
+            try {
+                validateFilenameSafe((string) data_get($script, 'filename'), 'init script filename');
+            } catch (Exception $e) {
+                $this->dispatch('error', $e->getMessage());
+
+                return;
+            }
+        }
+
         if ($oldScript && $oldScript['filename'] !== $script['filename']) {
             try {
-                // New filename is user-supplied — must be safe before accepting the rename.
-                validateFilenameSafe($script['filename'], 'init script filename');
-
                 // Old filename may be a legacy value written before this validation existed.
                 // basename() scopes the rm to the initdb.d directory; escapeshellarg() contains
                 // any remaining shell-metachars. No validator — don't block cleanup of legacy rows.

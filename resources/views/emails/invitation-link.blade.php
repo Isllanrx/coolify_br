@@ -1,5 +1,5 @@
 <x-emails.layout>
-{{ __('You have been invited to ":team" on ":app".', ['team' => $team, 'app' => config('app.name')]) }}
+You have been invited to "{{ \App\Notifications\ImageScan\NotificationText::mailMarkdown($team) }}" on "{{ config('app.name') }}".
 
 {{ __('Please [click here](:url) to accept the invitation.', ['url' => $invitation_link]) }}
 

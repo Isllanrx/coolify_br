@@ -50,6 +50,10 @@ class ApplicationConfigurationSnapshot
                     'label' => 'Environment Variables',
                     'items' => $this->environmentItems(),
                 ],
+                'shared_variables' => [
+                    'label' => 'Shared Variables',
+                    'items' => $this->sharedVariableItems(),
+                ],
                 'storage' => [
                     'label' => 'Storage',
                     'items' => $this->storageItems(),
@@ -176,6 +180,7 @@ class ApplicationConfigurationSnapshot
             $this->item('use_build_secrets', 'Use build secrets', data_get($this->application, 'settings.use_build_secrets'), 'build'),
             $this->item('inject_build_args_to_dockerfile', 'Inject build args to Dockerfile', data_get($this->application, 'settings.inject_build_args_to_dockerfile'), 'build'),
             $this->item('include_source_commit_in_build', 'Include source commit in build', data_get($this->application, 'settings.include_source_commit_in_build'), 'build'),
+            $this->item('include_network_hosts_in_build', 'Include network hosts in build', data_get($this->application, 'settings.include_network_hosts_in_build'), 'build'),
             $this->item('disable_build_cache', 'Disable build cache', data_get($this->application, 'settings.disable_build_cache'), 'build'),
             $this->item('is_build_server_enabled', 'Build server', data_get($this->application, 'settings.is_build_server_enabled'), 'build'),
         ];
@@ -255,7 +260,35 @@ class ApplicationConfigurationSnapshot
             ->get()
             ->sortBy('key', SORT_NATURAL | SORT_FLAG_CASE)
             ->values()
-            ->map(fn (EnvironmentVariable $environmentVariable): array => $this->environmentItem($environmentVariable))
+            // The uuid is not compared or hashed. It tells the differ whether a key still belongs to the same variable.
+            ->map(fn (EnvironmentVariable $environmentVariable): array => [
+                ...$this->environmentItem($environmentVariable),
+                'variable_uuid' => $environmentVariable->uuid,
+            ])
+            ->all();
+    }
+
+    /**
+     * The resolved value of each variable that references shared variables ({{team.KEY}} and others).
+     * A shared variable can change without a change of the variable that references it.
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    private function sharedVariableItems(): array
+    {
+        return $this->application->environment_variables()
+            ->get()
+            ->filter(fn (EnvironmentVariable $environmentVariable): bool => preg_match(SHARED_VARIABLE_REFERENCE_PATTERN, (string) $environmentVariable->value) === 1)
+            ->sortBy('key', SORT_NATURAL | SORT_FLAG_CASE)
+            ->map(fn (EnvironmentVariable $environmentVariable): array => $this->item(
+                key: "shared:{$environmentVariable->key}",
+                label: (string) $environmentVariable->key,
+                value: $environmentVariable->getResolvedValueWithServer(),
+                impact: $environmentVariable->is_buildtime ? 'build' : 'redeploy',
+                sensitive: true,
+                displayValue: 'Hidden',
+            ))
+            ->values()
             ->all();
     }
 

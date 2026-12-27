@@ -116,7 +116,7 @@
                         <span>{{ __('Scope') }}</span>
                         <span>{{ count($readOnlyKeys) ? __('Value / comment') : __('Comment') }}</span>
                         <span class="text-center">{{ __('Multiline') }}</span>
-                        <span></span>
+                        <span class="text-right">{{ __('Actions') }}</span>
                     </div>
                     @foreach ($variables as $env)
                         @if (in_array($env->key, $readOnlyKeys))

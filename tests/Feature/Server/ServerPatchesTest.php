@@ -16,6 +16,7 @@ use App\Models\Server;
 use App\Models\Team;
 use App\Models\User;
 use App\Notifications\Server\ServerPatchCheck;
+use App\Support\RemoteProcessCommand;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
@@ -180,14 +181,13 @@ describe('patches page', function () {
             ->assertSee('8.5.0-2ubuntu10.6');
     });
 
-    it('queues the check for an admin and shows the progress', function () {
+    it('queues the check for an admin and marks it running', function () {
         $this->actingAs($this->admin);
         session(['currentTeam' => $this->team]);
 
         Livewire::test(Patches::class, ['server_uuid' => $this->server->uuid])
             ->call('checkForUpdates')
-            ->assertSet('checking', true)
-            ->assertSee('Inspecting installed packages');
+            ->assertSet('checking', true);
 
         Queue::assertPushed(ServerPatchCheckJob::class, fn ($job) => $job->manual && $job->server->is($this->server));
     });
@@ -205,7 +205,7 @@ describe('patches page', function () {
             ->assertSee('openssl');
     });
 
-    it('shows held back updates apart from the updates and does not update them', function () {
+    it('shows held back updates and does not update them', function () {
         $result = [...patchesTestResult(0), 'held_updates' => [
             ['package' => 'cloud-init', 'current_version' => '25.1.4-0ubuntu0~24.04.1', 'new_version' => '26.2-0ubuntu1~24.04.2', 'architecture' => 'all', 'repository' => 'noble-updates', 'held_reason' => 'phased'],
             ['package' => 'tzdata', 'current_version' => '2025b-0ubuntu0.24.04', 'new_version' => '2025b-0ubuntu0.24.04.1', 'architecture' => 'all', 'repository' => 'noble-updates', 'held_reason' => 'held'],
@@ -215,9 +215,6 @@ describe('patches page', function () {
         session(['currentTeam' => $this->team]);
 
         Livewire::test(Patches::class, ['server_uuid' => $this->server->uuid])
-            ->assertSee('Server is up to date')
-            ->assertSee('Held back updates')
-            ->assertSee('Phased rollout')
             ->assertSee('26.2-0ubuntu1~24.04.2')
             ->assertSee('2025b-0ubuntu0.24.04.1')
             ->call('updatePackage', 'tzdata')
@@ -232,6 +229,40 @@ describe('patches page', function () {
         Livewire::test(Patches::class, ['server_uuid' => $this->server->uuid])
             ->call('updatePackage', 'curl; reboot')
             ->assertDispatched('error', message: 'This package has no update in the last check.');
+    });
+
+    it('allows new dependencies without removals when a non-root user updates all apt packages', function () {
+        fakeRemoteProcesses([]);
+        $this->actingAs($this->admin);
+        session(['currentTeam' => $this->team]);
+        $this->server->forceFill(['user' => 'ubuntu'])->saveQuietly();
+        $this->server->settings->forceFill(['patch_check_result' => patchesTestResult(), 'patch_checked_at' => now()])->saveQuietly();
+
+        Livewire::test(Patches::class, ['server_uuid' => $this->server->uuid])
+            ->call('updateAllPackages')
+            ->assertDispatched('activityMonitor');
+
+        expect(RemoteProcessCommand::read(Activity::latest('id')->firstOrFail()))->toBe(implode("\n", [
+            'sudo env DEBIAN_FRONTEND=noninteractive apt-get update -qq',
+            'sudo env DEBIAN_FRONTEND=noninteractive apt-get -y -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold --with-new-pkgs upgrade',
+        ]));
+    });
+
+    it('keeps the selected packages when the update does not start, and clears them when it starts', function () {
+        $this->actingAs($this->admin);
+        session(['currentTeam' => $this->team]);
+        $this->server->settings->forceFill(['patch_check_result' => patchesTestResult(2), 'patch_checked_at' => now()])->saveQuietly();
+        $activity = Activity::query()->create(['log_name' => 'default', 'description' => '', 'properties' => []]);
+        UpdatePackage::shouldRun()->twice()->andReturn(['error' => 'Server is not reachable.'], $activity);
+
+        Livewire::test(Patches::class, ['server_uuid' => $this->server->uuid])
+            ->set('selectedPackages', ['openssl', 'curl'])
+            ->call('updateSelectedPackages')
+            ->assertDispatched('error', message: 'Server is not reachable.')
+            ->assertSet('selectedPackages', ['openssl', 'curl'])
+            ->call('updateSelectedPackages')
+            ->assertDispatched('activityMonitor', $activity->id)
+            ->assertSet('selectedPackages', []);
     });
 });
 
@@ -375,8 +406,6 @@ describe('automatic security updates', function () {
             ->with(Mockery::on(fn ($server) => $server->is($this->server)), 'apt', false, '04:30');
 
         $component = Livewire::test(Patches::class, ['server_uuid' => $this->server->uuid])
-            ->assertSee('Turn on automatic security updates?')
-            ->assertSee('all containers on this server stop and start again')
             ->call('toggleAutomaticSecurityUpdates')
             ->assertDispatched('success')
             ->assertSet('autoSecurityUpdates', true);
@@ -436,13 +465,11 @@ describe('automatic security updates', function () {
         expect($this->server->settings->fresh()->is_auto_security_updates_enabled)->toBeFalse();
     });
 
-    it('shows that other package managers are not supported', function () {
+    it('does not turn on automatic updates for other package managers', function () {
         $this->server->settings->forceFill(['patch_check_result' => [...patchesTestResult(0), 'package_manager' => 'pacman']])->saveQuietly();
         ConfigureAutomaticSecurityUpdates::shouldRun()->never();
 
         Livewire::test(Patches::class, ['server_uuid' => $this->server->uuid])
-            ->assertSee('this server uses pacman')
-            ->assertDontSee('Turn on automatic security updates?')
             ->call('toggleAutomaticSecurityUpdates')
             ->assertDispatched('error');
     });

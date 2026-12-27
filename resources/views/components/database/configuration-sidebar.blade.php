@@ -12,7 +12,6 @@
         ['label' => __('Environment Variables'), 'route' => 'project.database.environment-variables', 'icon' => 'variables'],
         ['label' => __('Persistent Storage'), 'route' => 'project.database.persistent-storage', 'icon' => 'storages'],
         ['label' => __('Backups'), 'route' => 'project.database.backup.index', 'icon' => 'database', 'visible' => $database->isBackupSolutionAvailable()],
-        ['label' => __('Import Backup'), 'route' => 'project.database.import-backup', 'icon' => 'upload', 'navigate' => false, 'visible' => auth()->user()?->can('update', $database)],
         ['label' => __('Servers'), 'route' => 'project.database.servers', 'icon' => 'servers'],
         ['label' => __('Runtime Logs'), 'route' => 'project.database.logs', 'icon' => 'unordered-list', 'navigate' => false],
         ['label' => __('Terminal'), 'route' => 'project.database.command', 'icon' => 'browser-terminal', 'navigate' => false, 'visible' => auth()->user()?->can('canAccessTerminal')],
@@ -22,6 +21,8 @@
         ['label' => __('Resource Limits'), 'route' => 'project.database.resource-limits', 'icon' => 'cpu'],
         ['label' => __('Resource Operations'), 'route' => 'project.database.resource-operations', 'icon' => 'server-update'],
         ['label' => __('Metrics'), 'route' => 'project.database.metrics', 'icon' => 'graph'],
+        ['label' => 'Security', 'route' => 'project.database.vulnerabilities', 'icon' => 'shield-alert',
+            'security' => \App\Services\ImageScan\SecurityStatus::stored($database)->status->value],
         ['label' => __('Tags'), 'route' => 'project.database.tags', 'icon' => 'tags'],
         ['label' => __('Danger Zone'), 'route' => 'project.database.danger', 'icon' => 'danger'],
     ])->filter(fn (array $item): bool => $item['visible'] ?? true)
@@ -34,9 +35,9 @@
 
     $menuGroups = [
         __('Settings') => [__('General'), __('Environment Variables'), __('Persistent Storage'), __('Healthcheck')],
-        __('Observe & troubleshoot') => [__('Runtime Logs'), __('Terminal'), __('Files'), __('Metrics')],
+        'Observe & troubleshoot' => ['Runtime Logs', 'Terminal', 'Files', 'Metrics', 'Security'],
         __('Deploy') => [__('Servers')],
-        __('Automation') => [__('Webhooks'), __('Backups'), __('Import Backup')],
+        'Automation' => ['Webhooks', 'Backups'],
         __('Operations') => [__('Resource Operations'), __('Resource Limits'), __('Tags')],
         __('Danger Zone') => [__('Danger Zone')],
     ];
@@ -60,7 +61,7 @@
 
 @php
     // The main sidebar and the mobile drawer show this menu (see components/navbar.blade.php).
-    registerMainNavContext(0, __('Dashboard'), __('Back to the main menu'));
+    registerMainNavContext(0, 'Dashboard', 'Back to the main menu', $database->name);
 @endphp
 
 {{-- Rendered twice: in the page (CSS hides it; it keeps the command palette items), and teleported into the main sidebar.
@@ -88,25 +89,8 @@
                     @if ($menuItem['label'] === __('Files'))
                         <x-beta-badge class="ml-auto shrink-0" />
                     @endif
+                    <x-image-scan.security-dot :status="$menuItem['security'] ?? null" />
                 </a>
-                @if ($menuItem['active'] && $menuItem['route'] === 'project.database.configuration' && $pageSections !== [])
-                    <div class="nav-children flex flex-col gap-0.5 py-1"
-                        x-data="{
-                            activeSection: '',
-                            scrollToSection(id) {
-                                this.activeSection = id;
-                                window.scrollToSettingsSection?.(id);
-                            },
-                        }">
-                        @foreach ($pageSections as $section)
-                            <button type="button" class="menu-subitem"
-                                :class="activeSection === '{{ $section['id'] }}' && 'menu-subitem-active'"
-                                @click="scrollToSection('{{ $section['id'] }}')">
-                                <span class="menu-item-label text-left">{{ $section['label'] }}</span>
-                            </button>
-                        @endforeach
-                    </div>
-                @endif
             @endforeach
         @endforeach
     </nav>

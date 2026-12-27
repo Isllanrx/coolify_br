@@ -56,7 +56,7 @@
                     <div class="grid w-full items-end gap-4 sm:grid-cols-2">
                         <x-forms.listbox id="redact_all_env_values_in_logs" :label="__('Environment values in logs')"
                             onChange="saveLogRedactionSetting"
-                            :helper="__('Hide every environment variable value in deployment logs, scheduled task output, copied or downloaded logs, and logs from the API and MCP. Live log streaming is not changed. Locked variables and known secret formats are always hidden.')"
+                            helper="Hide environment variable values in deployment logs, scheduled task output, copied or downloaded logs, and logs from the API and MCP. Live log streaming is not changed. Numbers, IP addresses, environment names such as production, and generated service URLs stay visible, unless the key looks sensitive. Locked variables and known secret formats are always hidden."
                             :options="[
                                 ['value' => true, 'label' => __('Hide all values')],
                                 ['value' => false, 'label' => __('Hide locked values only')],
@@ -170,14 +170,17 @@
                             @endforeach
                         @endif
             </x-table.filter>
-            <x-table.sort>
-                        @foreach (['default' => __('Default order'), 'name_asc' => __('Name A–Z'), 'name_desc' => __('Name Z–A')] as $value => $label)
-                            <button type="button" class="listbox-option" wire:click="setTableSort('{{ $value }}')" @click="open = false">
-                                <span>{{ $label }}</span>
-                                @if ($tableSort === $value)<span>✓</span>@endif
-                            </button>
-                        @endforeach
-            </x-table.sort>
+            {{-- The table header, with its Name sort, is hidden on small screens (app.css, max-width: 768px). --}}
+            <div class="min-[769px]:hidden">
+                <x-table.sort>
+                            @foreach (['default' => __('Default order'), 'name_asc' => __('Name A–Z'), 'name_desc' => __('Name Z–A')] as $value => $label)
+                                <button type="button" class="listbox-option" wire:click="setTableSort('{{ $value }}')" @click="open = false">
+                                    <span>{{ $label }}</span>
+                                    @if ($tableSort === $value)<span>✓</span>@endif
+                                </button>
+                            @endforeach
+                </x-table.sort>
+            </div>
                 @can('manageEnvironment', $resource)
                     {{-- Do not disable Add based on readyToLoad: modal-input uses wire:ignore, so a
                          disabled attribute painted on first load would never re-enable. --}}
@@ -222,7 +225,8 @@
                                 wire:loading.class="pointer-events-none opacity-40 blur-[2px]"
                                 wire:target="toggleVariableFilter,toggleServiceFilter,clearFilters,setEnvironmentFilter,setTableSort,setEnvironmentVariablePage,previousEnvironmentVariablePage,nextEnvironmentVariablePage">
                             <div class="data-table-header env-table-grid {{ $showEnvironmentType ? '' : 'env-table-grid-no-type' }}">
-                            <span>{{ __('Name') }}</span>
+                            <x-table.sort-header label="Name" asc="name_asc" desc="name_desc"
+                                action="setTableSort" :current="$tableSort" />
                             <span class="text-center">{{ __('Managed') }}</span>
                             @if ($showEnvironmentType)
                                 <span>{{ __('Type') }}</span>
@@ -231,7 +235,7 @@
                             <span class="text-center">{{ __('Multiline') }}</span>
                             <span class="text-center">{{ __('Buildtime') }}</span>
                             <span class="text-center">{{ __('Runtime') }}</span>
-                            <span></span>
+                            <span class="text-right">{{ __('Actions') }}</span>
                         </div>
                             @php $renderedScope = null; @endphp
                             @foreach ($this->environmentVariablePageRows as $row)

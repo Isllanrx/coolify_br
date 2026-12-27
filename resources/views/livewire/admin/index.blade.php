@@ -57,14 +57,14 @@
                 @if ($search)
                     @if ($foundUsers->isEmpty())
                         <x-empty size="sm" :title="__('No users found')"
-                            description="No account matches {{ $search }}." icon-name="profile" />
+                            :description="'No account matches '.$search.'.'" icon-name="profile" />
                     @else
                         <div class="data-table">
                             <div class="data-table-header admin-search-table-grid">
                                 <span>{{ __('Name') }}</span>
                                 <span>{{ __('Email') }}</span>
                                 <span>{{ __('Subscription') }}</span>
-                                <span class="text-right">{{ __('Action') }}</span>
+                                <span class="text-right">{{ __('Actions') }}</span>
                             </div>
                             @foreach ($foundUsers as $user)
                                 @php

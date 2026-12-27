@@ -32,7 +32,7 @@ class ApiTokenExpiringNotification extends CustomEmailNotification
     public function toMail(): MailMessage
     {
         $mail = new MailMessage;
-        $mail->subject(__("Coolify: API token ':name' expires in 24 hours", ['name' => $this->tokenName]));
+        $mail->subject("Coolify: API token '{$this->tokenName}' expires on {$this->expiresAt}");
         $mail->view('emails.api-token-expiring', [
             'tokenName' => $this->tokenName,
             'expiresAt' => $this->expiresAt,

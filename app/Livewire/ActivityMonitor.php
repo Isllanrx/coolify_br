@@ -2,6 +2,7 @@
 
 namespace App\Livewire;
 
+use App\Enums\ProcessStatus;
 use App\Events\ServiceStatusChanged;
 use App\Models\Server;
 use App\Models\Service;
@@ -40,6 +41,10 @@ class ActivityMonitor extends Component
 
     public bool $fullHeight = false;
 
+    /**
+     * Set only on the server, after the policy check in hydrateActivity().
+     */
+    #[Locked]
     public $activity;
 
     public bool $showWaiting = true;
@@ -51,7 +56,7 @@ class ActivityMonitor extends Component
         'processDialogClosed' => 'clearActivity',
     ];
 
-    public function newMonitorActivity($activityId, $eventToDispatch = 'activityFinished', $eventData = null, $header = null)
+    public function newMonitorActivity(int $activityId, $eventToDispatch = 'activityFinished', $eventData = null, $header = null)
     {
         // Reset event dispatched flag for new activity
         self::$eventDispatched = false;
@@ -118,7 +123,8 @@ class ActivityMonitor extends Component
 
         // Service starts store the service uuid instead of a subject.
         $typeUuid = data_get($activity, 'properties.type_uuid');
-        if (filled($typeUuid) && ($service = Service::where('uuid', $typeUuid)->first())) {
+        $service = filled($typeUuid) ? Service::where('uuid', $typeUuid)->first() : null;
+        if ($service !== null && $this->ranForTeam($activity, $service->team()?->id)) {
             return $user->can('update', $service);
         }
 
@@ -126,13 +132,31 @@ class ActivityMonitor extends Component
         $server = filled($serverUuid) ? Server::where('uuid', $serverUuid)->first() : null;
 
         // Fail closed: an activity without a resource or server cannot be authorized.
-        return $server !== null && $user->can('update', $server);
+        return $server !== null && $this->ranForTeam($activity, $server->team_id) && $user->can('update', $server);
+    }
+
+    /**
+     * The uuids stay in the activity after its resource or server is deleted, and another team can
+     * then create one with the same uuid. A record found by uuid counts only when it belongs to the
+     * team stored in the activity. A missing team id never matches, so it cannot become the root team (0).
+     */
+    private function ranForTeam(Activity $activity, mixed $teamId): bool
+    {
+        $activityTeamId = data_get($activity, 'properties.team_id');
+
+        return is_numeric($activityTeamId) && is_numeric($teamId) && (int) $activityTeamId === (int) $teamId;
     }
 
     public function polling()
     {
         $this->hydrateActivity();
         $exit_code = data_get($this->activity, 'properties.exitCode');
+        // A task that timed out or lost its worker fails without an exit code.
+        if ($exit_code === null && data_get($this->activity, 'properties.status') === ProcessStatus::ERROR->value) {
+            $this->isPollingActive = false;
+
+            return;
+        }
         if ($exit_code !== null) {
             $this->isPollingActive = false;
             if ($exit_code === 0) {
@@ -144,7 +168,7 @@ class ActivityMonitor extends Component
                             $teamId = data_get($this->activity, 'properties.team_id')
                                 ?? $user->currentTeam()?->id
                                 ?? $user->teams->first()?->id;
-                            if ($teamId && ! self::$eventDispatched) {
+                            if ($teamId !== null && ! self::$eventDispatched) {
                                 $this->eventToDispatch::dispatch($teamId);
                                 self::$eventDispatched = true;
                             }

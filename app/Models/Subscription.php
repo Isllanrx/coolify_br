@@ -26,8 +26,13 @@ class Subscription extends Model
     protected function casts(): array
     {
         return [
+            'stripe_cancel_at_period_end' => 'boolean',
+            'stripe_invoice_paid' => 'boolean',
+            'stripe_past_due' => 'boolean',
+            'stripe_trial_already_ended' => 'boolean',
             'stripe_refunded_at' => 'datetime',
             'ended_at' => 'datetime',
+            'stripe_checkout_reminder_sent_at' => 'datetime',
         ];
     }
 

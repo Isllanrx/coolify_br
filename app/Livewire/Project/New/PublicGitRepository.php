@@ -9,6 +9,7 @@ use App\Models\GitlabApp;
 use App\Models\Project;
 use App\Rules\ValidGitBranch;
 use App\Rules\ValidGitRepositoryUrl;
+use App\Services\Dns\ResourceDnsRecords;
 use App\Support\ValidationPatterns;
 use App\Traits\HasRepositoryDetection;
 use Carbon\Carbon;
@@ -20,6 +21,11 @@ class PublicGitRepository extends Component
 {
     use AuthorizesRequests;
     use HasRepositoryDetection;
+
+    /**
+     * The path after /tree/ holds the branch name and the base directory, and each possible split costs one GitHub request.
+     */
+    private const MAX_BRANCH_LOOKUPS = 10;
 
     public string $repository_url;
 
@@ -71,7 +77,7 @@ class PublicGitRepository extends Component
             'repository_url' => ['required', 'string', new ValidGitRepositoryUrl],
             'port' => 'required|numeric',
             'isStatic' => 'required|boolean',
-            'publish_directory' => 'nullable|string',
+            'publish_directory' => ValidationPatterns::directoryPathRules(),
             'build_pack' => 'required|string',
             'base_directory' => ValidationPatterns::directoryPathRules(),
             'docker_compose_location' => ValidationPatterns::filePathRules(),
@@ -190,7 +196,8 @@ class PublicGitRepository extends Component
         }
         if ($this->branchFound) {
             $this->selectedBranch = $this->git_branch;
-            $this->detectRepository();
+            // The scan runs in its own request, so the branch shows at once and the scan shows its loading state.
+            $this->js('$wire.detectRepository()');
         }
     }
 
@@ -229,7 +236,7 @@ class PublicGitRepository extends Component
             $this->git_branch = 'main';
         }
         if ($this->git_host === 'github.com') {
-            $this->git_source = GithubApp::where('name', 'Public GitHub')->first();
+            $this->git_source = GithubApp::query()->whereKey(0)->where('is_public', true)->first();
 
             return;
         }
@@ -248,7 +255,7 @@ class PublicGitRepository extends Component
             $originalBranch = $this->git_branch;
             $branchToTry = $originalBranch;
 
-            while (true) {
+            for ($lookup = 1; ; $lookup++) {
                 try {
                     $encodedBranch = urlencode($branchToTry);
                     ['rate_limit_remaining' => $this->rate_limit_remaining, 'rate_limit_reset' => $this->rate_limit_reset] = githubApi(source: $this->git_source, endpoint: "/repos/{$this->git_repository}/branches/{$encodedBranch}");
@@ -262,7 +269,8 @@ class PublicGitRepository extends Component
 
                     return;
                 } catch (\Throwable $e) {
-                    if (str_contains($branchToTry, '/')) {
+                    // Only a missing branch means that the split was wrong. A rate limit or an outage fails for every split.
+                    if ($e->getCode() === 404 && $lookup < self::MAX_BRANCH_LOOKUPS && str_contains($branchToTry, '/')) {
                         $branchToTry = str($branchToTry)->beforeLast('/')->value();
 
                         continue;
@@ -277,7 +285,8 @@ class PublicGitRepository extends Component
     public function submit()
     {
         try {
-            $this->authorize('create', Application::class);
+            $this->base_directory = ValidationPatterns::normalizeDirectoryPath($this->base_directory);
+            $this->publish_directory = filled($this->publish_directory) ? ValidationPatterns::normalizeDirectoryPath($this->publish_directory) : null;
 
             $this->validate();
 
@@ -313,6 +322,7 @@ class PublicGitRepository extends Component
 
             $project = Project::ownedByCurrentTeam()->where('uuid', $project_uuid)->firstOrFail();
             $environment = $project->environments()->where('uuid', $environment_uuid)->firstOrFail();
+            $this->authorize('create', [Application::class, $environment]);
 
             if ($this->git_source === 'other') {
                 $application_init = [
@@ -361,6 +371,7 @@ class PublicGitRepository extends Component
             $fqdn = generateUrl(server: $destination->server, random: $application->uuid);
             $application->fqdn = $fqdn;
             $application->save();
+            app(ResourceDnsRecords::class)->queueAutomaticRecords($application, []);
 
             $this->importDetectedEnvironmentVariables($application);
 

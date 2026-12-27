@@ -5,4 +5,8 @@
 {{ $text }}
 </pre>
 
+@isset($reminder)
+{{ $reminder }}
+@endisset
+
 </x-emails.layout>

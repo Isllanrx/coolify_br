@@ -1,4 +1,4 @@
-@props(['service', 'currentRoute', 'navOnly' => false, 'storageSections' => collect()])
+@props(['service', 'currentRoute', 'navOnly' => false])
 
 @php
     $serviceRouteParameters = [
@@ -13,7 +13,6 @@
         ['label' => __('Environment Variables'), 'route' => 'project.service.environment-variables', 'icon' => 'variables', 'hasWarning' => ! $service->isDeployable],
         ['label' => __('Persistent Storage'), 'route' => 'project.service.storages', 'icon' => 'storages'],
         ['label' => __('Backups'), 'route' => 'project.service.volume-backups.index', 'icon' => 'database'],
-        ['label' => __('Import Backup'), 'route' => 'project.service.import-backup', 'icon' => 'upload', 'navigate' => false],
         ['label' => __('Runtime Logs'), 'route' => 'project.service.logs', 'icon' => 'unordered-list', 'navigate' => false],
         ['label' => __('Terminal'), 'route' => 'project.service.command', 'icon' => 'browser-terminal', 'navigate' => false, 'visible' => auth()->user()?->can('canAccessTerminal')],
         ['label' => __('Files'), 'route' => 'project.service.files', 'icon' => 'folder', 'visible' => auth()->user()?->can('canAccessTerminal')],
@@ -21,6 +20,9 @@
         ['label' => __('Scheduled Tasks'), 'route' => 'project.service.scheduled-tasks.show', 'icon' => 'calendar'],
         ['label' => __('Webhooks'), 'route' => 'project.service.webhooks', 'icon' => 'webhook'],
         ['label' => __('Resource Operations'), 'route' => 'project.service.resource-operations', 'icon' => 'server-update'],
+        ['label' => 'Maintenance Mode', 'route' => 'project.service.maintenance', 'icon' => 'bandage'],
+        ['label' => 'Security', 'route' => 'project.service.vulnerabilities', 'icon' => 'shield-alert',
+            'security' => \App\Services\ImageScan\SecurityStatus::stored($service)->status->value],
         ['label' => __('Tags'), 'route' => 'project.service.tags', 'icon' => 'tags'],
         ['label' => __('Danger Zone'), 'route' => 'project.service.danger', 'icon' => 'danger'],
     ])->filter(fn (array $item): bool => $item['visible'] ?? true)
@@ -30,16 +32,14 @@
                 || ($item['route'] === 'project.service.scheduled-tasks.show'
                     && str($currentRoute)->startsWith('project.service.scheduled-tasks'))
                 || ($item['route'] === 'project.service.volume-backups.index'
-                    && str($currentRoute)->startsWith('project.service.volume-backups'))
-                || ($item['route'] === 'project.service.import-backup'
-                    && str($currentRoute)->startsWith('project.service.import-backup')),
+                    && str($currentRoute)->startsWith('project.service.volume-backups')),
         ]);
 
     $menuGroups = [
         __('Settings') => [__('General'), __('Domains'), __('Environment Variables'), __('Persistent Storage')],
-        __('Observe & troubleshoot') => [__('Runtime Logs'), __('Terminal'), __('Files'), __('Analytics')],
-        __('Automation') => [__('Scheduled Tasks'), __('Webhooks'), __('Backups'), __('Import Backup')],
-        __('Operations') => [__('Resource Operations'), __('Tags')],
+        'Observe & troubleshoot' => ['Runtime Logs', 'Terminal', 'Files', 'Analytics', 'Security'],
+        __('Automation') => [__('Scheduled Tasks'), __('Webhooks'), __('Backups')],
+        'Operations' => ['Resource Operations', 'Maintenance Mode', 'Tags'],
         __('Danger Zone') => [__('Danger Zone')],
     ];
 
@@ -51,7 +51,7 @@
         ->filter(fn ($items) => $items->isNotEmpty());
 @endphp
 
-<x-main-nav-menu :back-label="__('Dashboard')" :nav-only="$navOnly"
+<x-main-nav-menu back-label="Dashboard" :name="$service->name" :nav-only="$navOnly"
     data-settings-search-items="{{ json_encode(settingsSearchItems($groupedItems, $serviceRouteParameters)) }}">
     <nav aria-label="{{ __('Service settings') }}"
         class="grid grid-cols-1 gap-0.5">
@@ -68,23 +68,11 @@
                     @if ($menuItem['label'] === __('Files'))
                         <x-beta-badge class="ml-auto shrink-0" />
                     @endif
+                    <x-image-scan.security-dot :status="$menuItem['security'] ?? null" />
                     @if ($menuItem['hasWarning'] ?? false)
                         <span class="ml-auto size-2 shrink-0 rounded-full bg-error" title="{{ __('Required environment variables missing') }}"></span>
                     @endif
                 </a>
-                @if ($menuItem['active'] && $menuItem['route'] === 'project.service.storages' && $storageSections->isNotEmpty())
-                    <div class="nav-children flex flex-col gap-0.5 py-1"
-                        x-data="{ activeSection: '' }">
-                        @foreach ($storageSections as $section)
-                            <button type="button" class="menu-subitem"
-                                :class="activeSection === '{{ $section['id'] }}' && 'menu-subitem-active'"
-                                @click="activeSection = '{{ $section['id'] }}'; window.scrollToSettingsSection?.('{{ $section['id'] }}')">
-                                <span class="menu-item-label truncate text-left"
-                                    title="{{ $section['label'] }}">{{ $section['label'] }}</span>
-                            </button>
-                        @endforeach
-                    </div>
-                @endif
             @endforeach
         @endforeach
     </nav>

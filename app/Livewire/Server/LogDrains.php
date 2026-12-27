@@ -230,6 +230,9 @@ class LogDrains extends Component
                 throw $e;
             }
         }
+
+        // Every field is saved, also the fields of a disabled log drain, so each must be valid.
+        $this->validate();
     }
 
     public function instantSave()
@@ -371,6 +374,11 @@ class LogDrains extends Component
             'custom' => $this->validate([
                 'logDrainCustomConfig' => ['required', new ValidFluentBitConfig],
                 'logDrainCustomConfigParser' => ['string', 'nullable', new ValidFluentBitConfig(parsersOnly: true)],
+            ]),
+            'cloudwatch' => $this->validate([
+                'logDrainCloudwatchRegion' => ['required', 'max:64', 'regex:/^[a-z]{2}(-[a-z]+)+-\d+$/'],
+                'logDrainCloudwatchGroup' => ['required', 'regex:/^[\.\-_\/#A-Za-z0-9]{1,512}$/'],
+                'logDrainCloudwatchStreamPrefix' => ['string', 'nullable', 'max:256', 'regex:/^[A-Za-z0-9_\-\.\/#]*$/'],
             ]),
             'cloudwatch' => $this->validate([
                 'logDrainCloudwatchRegion' => ['required', 'max:64', 'regex:/^[a-z]{2}(-[a-z]+)+-\d+$/'],

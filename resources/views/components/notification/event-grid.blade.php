@@ -14,12 +14,17 @@
             [
                 'key' => 'statusChange',
                 'label' => __('Resource status changes'),
-                'helper' => __('Notify when a resource stops or Coolify automatically restarts it.'),
+                'helper' => 'Notify when a resource stops unexpectedly (for example a crash) or Coolify automatically restarts it. Stops from Coolify send no notification.',
             ],
             [
                 'key' => 'restartLimitReached',
                 'label' => __('Restart limit reached'),
                 'helper' => __('Notify when a resource is stopped after reaching its restart limit.'),
+            ],
+            [
+                'key' => 'imageVulnerabilities',
+                'label' => 'Image vulnerabilities',
+                'helper' => 'A daily summary of new vulnerabilities with a fix, and an alert for known exploited ones.',
             ],
         ],
         __('Backups') => [

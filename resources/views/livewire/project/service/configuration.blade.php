@@ -5,19 +5,9 @@
 
     <livewire:project.service.heading :service="$service" :parameters="$parameters" :query="$query" />
 
-    @php
-        $storageSections = $applications
-            ->concat($databases)
-            ->map(fn ($resource): array => [
-                'id' => 'storage-service-'.$resource->uuid,
-                'label' => Str::headline($resource->name),
-            ]);
-    @endphp
-
     <section class="application-settings-workspace mt-4 w-full max-w-none lg:mt-0">
         <div class="grid min-w-0 gap-8 xl:grid-cols-[210px_minmax(0,1fr)] xl:gap-8">
-            <x-service.configuration-sidebar :service="$service" :current-route="$currentRoute"
-                :storage-sections="$storageSections" />
+            <x-service.configuration-sidebar :service="$service" :current-route="$currentRoute" />
 
             <div class="min-w-0">
                 @if ($currentRoute === 'project.service.configuration')
@@ -51,7 +41,7 @@
                                         <div>{{ __('Resource') }}</div>
                                         <div>{{ __('Image') }}</div>
                                         <div class="justify-self-start">{{ __('Status') }}</div>
-                                        <div></div>
+                                        <span class="text-right">{{ __('Actions') }}</span>
                                     </div>
                                 @endif
 
@@ -81,6 +71,7 @@
                         :lazy="(bool) ($service->server ?? $service->destination?->server)?->isTrafficAnalyticsEnabled()" />
                 @elseif ($currentRoute === 'project.service.domains')
                     <livewire:project.service.domains :service="$service" />
+                @elseif ($currentRoute === 'project.service.maintenance')
                     <livewire:project.shared.maintenance :resource="$service" />
                 @elseif ($currentRoute === 'project.service.environment-variables')
                     <livewire:project.shared.environment-variable.all :resource="$service" />
@@ -106,6 +97,12 @@
                     <livewire:project.shared.webhooks :resource="$service" />
                 @elseif ($currentRoute === 'project.service.resource-operations')
                     <livewire:project.shared.resource-operations :resource="$service" />
+                @elseif ($currentRoute === 'project.service.vulnerabilities')
+                    <div class="flex flex-col gap-6">
+                        <livewire:image-scan.vulnerabilities resource-type="service" :resource-uuid="$service->uuid" />
+                        <livewire:image-scan.packages resource-type="service" :resource-uuid="$service->uuid" />
+                        <livewire:image-scan.scan-settings scope-type="service" :scope-uuid="$service->uuid" />
+                    </div>
                 @elseif ($currentRoute === 'project.service.tags')
                     <livewire:project.shared.tags :resource="$service" />
                 @elseif ($currentRoute === 'project.service.danger')

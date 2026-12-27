@@ -10,6 +10,14 @@
         class="server-settings-workspace application-settings-workspace mt-4 grid w-full max-w-none min-w-0 gap-8 lg:mt-0 xl:grid-cols-[210px_minmax(0,1fr)] xl:gap-8">
         <x-server.sidebar :server="$server" activeMenu="general" />
         <div class="w-full min-w-0">
+            {{-- Outside the layout switch, so that the localhost server shows it too. --}}
+            @if (filled($server->settings->ssh_host_key_pending))
+                <x-callout type="danger" title="The SSH host key of this server changed" class="mb-4">
+                    The server sent a host key that does not match the key that Coolify trusts. Check it on the
+                    <a href="{{ route('server.security', ['server_uuid' => $server->uuid]).'#server-host-key-section' }}" {{ wireNavigate() }}
+                        class="underline">Security</a> page.
+                </x-callout>
+            @endif
             @if ($server->isLocalhost())
                 @include('livewire.server.partials.localhost-general')
             @else
@@ -28,6 +36,7 @@
                         'Hostinger' => $hostingerVirtualMachineStatus,
                         default => null,
                     };
+                    $canRefreshProvider = $provider && $server->cloudProviderToken && ! $server->isTransferredAway();
                     $providerStatusType = match (true) {
                         in_array($providerStatus, ['running', 'active']) => 'success',
                         in_array($providerStatus, ['starting', 'initializing', 'pending', 'new', 'initial', 'creating', 'unsuspending', 'recreating', 'restoring']) => 'warning',
@@ -71,7 +80,7 @@
                 <form wire:submit.prevent="submit" class="application-settings-form flex flex-col gap-6">
                     {{-- Server role saves separately; keep dirty tracking on explicit-save fields. --}}
                     <x-unsaved-bar action="submit"
-                        targets="name,description,ip,user,port,connectionTimeout,serverTimezone,wildcardDomain" />
+                        targets="name,description,ip,user,port,connectionTimeout,serverTimezone,wildcardDomain,publicIpv4,publicIpv6" />
 
                     <x-application.settings-section id="server-connection-section" :title="__('Connection')"
                         :helper="__('Configure how Coolify identifies, reaches, and validates this server.')">
@@ -91,7 +100,8 @@
                                         {{ __('Link provider') }}
                                     </button>
                                     <div x-cloak x-show="open" x-transition.origin.top.right
-                                        class="absolute top-9 right-0 z-50 w-56 rounded-lg border border-neutral-200 bg-white p-1 shadow-dropdown dark:border-white/[0.1] dark:bg-raised">
+                                        x-anchor.bottom-end.fixed.offset.4="$el.parentElement"
+                                        class="fixed z-50 w-56 rounded-lg border border-neutral-200 bg-white p-1 shadow-dropdown dark:border-white/[0.1] dark:bg-raised">
                                         @if (!$server->hetzner_server_id && $availableHetznerTokens->isNotEmpty())
                                             <x-server.provider-link-modal :server="$server" provider="hetzner"
                                                 providerLabel="Hetzner" tokenModel="selectedHetznerTokenId"
@@ -142,7 +152,8 @@
                             @endif
 
                             @if ($server->canBeValidated())
-                                <x-process-dialog closeWithX mobileFullscreen size="xl" :open="$isValidating">
+                                <x-process-dialog closeWithX mobileFullscreen size="xl" :open="$isValidating"
+                                    x-on:background-validation-finished.window="processDialogOpen = false">
                                     <x-slot:title>{{ __('Validate and configure') }}</x-slot:title>
                                     <x-slot:content>
                                         <livewire:server.validate-and-install :server="$server"
@@ -209,6 +220,8 @@
                             </x-callout>
                         @endif
 
+                        @include('livewire.server.partials.force-disabled-callout')
+
                         <div class="grid gap-4 sm:grid-cols-2">
                             <x-forms.input canGate="update" :canResource="$server" id="name" :label="__('Name')"
                                 required :disabled="$isValidating" />
@@ -247,6 +260,19 @@
                             @endif
                         </div>
 
+                        @if (!$server->isLocalhost() && !$isSwarmWorker && $serverRole !== 'build')
+                            <div class="mt-4 grid gap-4 lg:grid-cols-3">
+                                <x-forms.input canGate="update" :canResource="$server" id="publicIpv4"
+                                    label="Public IPv4" placeholder="203.0.113.10"
+                                    helper="Set this when Coolify connects to the server over a private network. DNS checks and DNS records use this address instead of the IP address above."
+                                    :disabled="$isValidating" />
+                                <x-forms.input canGate="update" :canResource="$server" id="publicIpv6"
+                                    label="Public IPv6" placeholder="2001:db8::10"
+                                    helper="Set this when Coolify connects to the server over a private network. DNS checks and DNS records use this address instead of the IP address above."
+                                    :disabled="$isValidating" />
+                            </div>
+                        @endif
+
                         @if (!$server->isLocalhost())
                             <div class="mt-4 border-t border-neutral-200 pt-4 dark:border-white/[0.08]">
                                 <x-forms.listbox canGate="update" :canResource="$server" id="serverRole"
@@ -254,8 +280,8 @@
                                     :helper="__('Builds can use large amounts of CPU and memory. Deployments on the same server can become slow or unreachable during a build. GitHub Actions runners need the Builds only or the Deployments and builds role.')"
                                     :disabled="$isValidating" :options="[
                                         ['value' => 'deployment', 'label' => __('Deployments only'), 'description' => __('Runs your resources. Images are built on a build server.')],
-                                        ['value' => 'build', 'label' => __('Builds only'), 'description' => __('Builds images for other servers and runs GitHub Actions runners.')],
-                                        ['value' => 'both', 'label' => __('Deployments and builds'), 'description' => __('Builds and runs your resources on this server. Can also run GitHub Actions runners.')],
+                                        ['value' => 'build', 'label' => 'Builds only', 'description' => 'The only role that builds images for other servers. Can also run GitHub Actions runners.'],
+                                        ['value' => 'both', 'label' => 'Deployments and builds', 'description' => 'Builds and runs only the resources on this server. Not used as a build server for other servers. Can also run GitHub Actions runners.'],
                                     ]" />
                             </div>
                         @endif
@@ -263,35 +289,14 @@
 
                     <x-application.settings-section id="server-overview-section" :title="__('Server overview')"
                         :helper="__('Provider state, operating system, and hardware details.')">
-                        <x-slot:actions>
-                            @if ($provider)
+                        @if ($provider)
+                            <x-slot:badges>
                                 <x-status-badge :label="$provider . ($providerStatus ? ' · ' . ucfirst($providerStatus) : '')"
                                     :type="$providerStatusType" />
-                                @if ($provider === 'Hetzner')
-                                    <x-forms.button type="button" class="size-8! px-0!"
-                                        wire:click.prevent="checkHetznerServerStatus(true)"
-                                        :title="__('Refresh provider status')">
-                                        <x-reicon name="refresh" class="size-3.5" />
-                                    </x-forms.button>
-                                @elseif ($provider === 'DigitalOcean')
-                                    <x-forms.button type="button" class="size-8! px-0!"
-                                        wire:click.prevent="checkDigitalOceanDropletStatus(true)"
-                                        :title="__('Refresh provider status')">
-                                        <x-reicon name="refresh" class="size-3.5" />
-                                    </x-forms.button>
-                                @elseif ($provider === 'Vultr')
-                                    <x-forms.button type="button" class="size-8! px-0!"
-                                        wire:click.prevent="checkVultrInstanceStatus(true)"
-                                        :title="__('Refresh provider status')">
-                                        <x-reicon name="refresh" class="size-3.5" />
-                                    </x-forms.button>
-                                @elseif ($provider === 'Hostinger')
-                                    <x-forms.button type="button" class="size-8! px-0!"
-                                        wire:click.prevent="checkHostingerVirtualMachineStatus(true)"
-                                        :title="__('Refresh provider status')">
-                                        <x-reicon name="refresh" class="size-3.5" />
-                                    </x-forms.button>
-                                @endif
+                            </x-slot:badges>
+                        @endif
+                        <x-slot:actions>
+                            @if ($provider)
                                 @if ($server->cloudProviderToken && ! $server->isTransferredAway())
                                     @if ($provider === 'Hetzner' && !$server->isFunctional() && $hetznerServerStatus === 'off')
                                         <x-forms.button type="button" wire:click.prevent="startHetznerServer" isHighlighted
@@ -312,8 +317,8 @@
                                 @endif
                             @endif
                             <x-forms.button type="button" wire:click="refreshServerMetadata"
-                                :disabled="! $server->isFunctional()"
-                                :tooltip="$server->isFunctional() ? null : __('Validate the connection first.')">
+                                :disabled="! $server->isFunctional() && ! $canRefreshProvider"
+                                :tooltip="$server->isFunctional() || $canRefreshProvider ? null : 'Validate the connection first.'">
                                 <x-reicon name="refresh" class="size-3.5" />
                                 {{ $server->server_metadata ? __('Refresh details') : __('Fetch server details') }}
                             </x-forms.button>

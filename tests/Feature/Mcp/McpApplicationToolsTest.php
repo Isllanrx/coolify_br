@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\ApplicationDeploymentStatus;
 use App\Jobs\DeleteResourceJob;
 use App\Models\Application;
 use App\Models\ApplicationDeploymentQueue;
@@ -72,7 +73,7 @@ function mcpAppCreateApplication(Environment $environment, StandaloneDocker $des
     return $application;
 }
 
-function mcpAppToken(User $user, array $abilities = ['write']): string
+function mcpAppToken(User $user, array $abilities = ['write', 'delete']): string
 {
     return $user->createToken('mcp-app', $abilities)->plainTextToken;
 }
@@ -307,13 +308,13 @@ test('manage_application updates, clones and moves an application of the token t
         ->and($this->application->fresh()->environment_id)->toBe($target->id);
 });
 
-test('manage_application deletes an application only with confirm=true and a deploy token', function () {
-    $writeOnly = mcpAppCall(mcpAppToken($this->user), 'manage_application', ['action' => 'delete', 'uuid' => $this->application->uuid, 'confirm' => true]);
+test('manage_application deletes an application only with confirm=true and a delete token', function () {
+    $writeOnly = mcpAppCall(mcpAppToken($this->user, ['write']), 'manage_application', ['action' => 'delete', 'uuid' => $this->application->uuid, 'confirm' => true]);
     expect(mcpAppIsError($writeOnly))->toBeTrue()
-        ->and(mcpAppText($writeOnly))->toContain('Missing required permissions: deploy')
+        ->and(mcpAppText($writeOnly))->toContain('Missing required permissions: delete')
         ->and(Application::find($this->application->id))->not->toBeNull();
 
-    $token = mcpAppToken($this->user, ['write', 'deploy']);
+    $token = mcpAppToken($this->user, ['write', 'delete']);
 
     $denied = mcpAppCall($token, 'manage_application', ['action' => 'delete', 'uuid' => $this->application->uuid]);
     expect(mcpAppIsError($denied))->toBeTrue()
@@ -418,7 +419,12 @@ test('manage_preview creates, updates and deletes a preview of the token team', 
     expect(mcpAppIsError($writeOnly))->toBeTrue()
         ->and(mcpAppText($writeOnly))->toContain('deploy');
 
-    $created = mcpAppCall($deployToken, 'manage_preview', ['action' => 'create', 'uuid' => $this->application->uuid, 'data' => ['pull_request_id' => 7, 'git_type' => 'github', 'instant_deploy' => false]]);
+    $deployOnly = mcpAppCall($deployToken, 'manage_preview', ['action' => 'create', 'uuid' => $this->application->uuid, 'data' => ['pull_request_id' => 7, 'git_type' => 'github', 'instant_deploy' => false]]);
+    expect(mcpAppIsError($deployOnly))->toBeTrue()
+        ->and(mcpAppText($deployOnly))->toContain('Missing required permissions: write')
+        ->and(ApplicationPreview::where('application_id', $this->application->id)->exists())->toBeFalse();
+
+    $created = mcpAppCall(mcpAppToken($this->user, ['write', 'deploy']), 'manage_preview', ['action' => 'create', 'uuid' => $this->application->uuid, 'data' => ['pull_request_id' => 7, 'git_type' => 'github', 'instant_deploy' => false]]);
     expect(mcpAppIsError($created))->toBeFalse(mcpAppText($created))
         ->and(ApplicationPreview::where('application_id', $this->application->id)->where('pull_request_id', 7)->exists())->toBeTrue();
 
@@ -428,14 +434,14 @@ test('manage_preview creates, updates and deletes a preview of the token team', 
 
     $writeOnlyDelete = mcpAppCall($writeToken, 'manage_preview', ['action' => 'delete', 'uuid' => $this->application->uuid, 'pull_request_id' => '7', 'confirm' => true]);
     expect(mcpAppIsError($writeOnlyDelete))->toBeTrue()
-        ->and(mcpAppText($writeOnlyDelete))->toContain('Missing required permissions: deploy');
+        ->and(mcpAppText($writeOnlyDelete))->toContain('Missing required permissions: delete');
 
-    $writeDeployToken = mcpAppToken($this->user, ['write', 'deploy']);
-    $denied = mcpAppCall($writeDeployToken, 'manage_preview', ['action' => 'delete', 'uuid' => $this->application->uuid, 'pull_request_id' => '7']);
+    $deleteToken = mcpAppToken($this->user, ['delete']);
+    $denied = mcpAppCall($deleteToken, 'manage_preview', ['action' => 'delete', 'uuid' => $this->application->uuid, 'pull_request_id' => '7']);
     expect(mcpAppIsError($denied))->toBeTrue()
         ->and(mcpAppText($denied))->toContain('confirm=true');
 
-    $deleted = mcpAppCall($writeDeployToken, 'manage_preview', ['action' => 'delete', 'uuid' => $this->application->uuid, 'pull_request_id' => '7', 'confirm' => true]);
+    $deleted = mcpAppCall($deleteToken, 'manage_preview', ['action' => 'delete', 'uuid' => $this->application->uuid, 'pull_request_id' => '7', 'confirm' => true]);
     expect(mcpAppIsError($deleted))->toBeFalse(mcpAppText($deleted))
         ->and(ApplicationPreview::where('application_id', $this->application->id)->where('pull_request_id', 7)->exists())->toBeFalse();
 });
@@ -505,6 +511,13 @@ test('rollback_application needs confirm and the deploy ability, then queues a r
         ->and(mcpAppText($unconfirmed))->toContain('confirm=true')
         ->and(ApplicationDeploymentQueue::count())->toBe(0);
 
+    // A rollback target must be a successful deployment of the application (c75e7078b7).
+    ApplicationDeploymentQueue::create([
+        'deployment_uuid' => 'mcp-rollback-source',
+        'application_id' => $this->application->id,
+        'commit' => 'abc1234',
+        'status' => ApplicationDeploymentStatus::FINISHED->value,
+    ]);
     $queued = mcpAppCall($deployToken, 'rollback_application', ['action' => 'rollback', 'uuid' => $this->application->uuid, 'confirm' => true, 'data' => ['commit' => 'abc1234']]);
     expect(mcpAppIsError($queued))->toBeFalse(mcpAppText($queued))
         ->and(ApplicationDeploymentQueue::where('application_id', $this->application->id)->where('commit', 'abc1234')->where('rollback', true)->exists())->toBeTrue();

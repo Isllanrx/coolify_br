@@ -4,6 +4,7 @@
             ['label' => __('General'), 'route' => 'settings.index', 'icon' => 'settings'],
             ['label' => __('Advanced'), 'route' => 'settings.advanced', 'icon' => 'grid'],
             ['label' => __('Updates'), 'route' => 'settings.updates', 'icon' => 'refresh3'],
+            ['label' => 'Image Scanning', 'route' => 'settings.image-scanning', 'icon' => 'shield-alert'],
         ],
         __('Instance') => [
             ['label' => __('Authentication'), 'route' => 'settings.oauth', 'icon' => 'keys'],

@@ -4,8 +4,7 @@
     <x-application.settings-section :title="__('Backup schedule')"
         :description="__('Choose what to back up, when it runs, and how long it may run.')">
         <x-slot:actions>
-            {{-- Below xl the header bar is hidden, so keep the buttons here. --}}
-            <div @class(['flex items-center gap-2', 'xl:hidden' => $actionsInHeader])>
+            <div class="flex items-center gap-2">
                 @if (! $backupEnabled)
                     <x-forms.button type="button" wire:click="toggleEnabled" wire:loading.attr="disabled"
                         wire:target="toggleEnabled" isHighlighted>
@@ -17,16 +16,20 @@
                         {{ __('Disable backup') }}
                     </x-forms.button>
                 @endif
-                <x-forms.button type="button" wire:click="backupNow"
-                    :disabled="! str($status)->startsWith('running')"
-                    :tooltip="! str($status)->startsWith('running') ? __('The database must be running to start a backup.') : null">{{ __('Back up now') }}</x-forms.button>
+                <livewire:project.database.backup-now-button :backup="$backup"
+                    :key="'backup-now-'.$backup->uuid" />
             </div>
         </x-slot:actions>
 
         <div class="space-y-5">
+            @php
+                $isServiceSqlDatabase = $backup->database instanceof \App\Models\ServiceDatabase
+                    && str($backup->database->databaseType())->contains(['postgres', 'mysql', 'mariadb']);
+            @endphp
             @if ($backup->database_type === 'App\Models\StandalonePostgresql' && $backup->database_id !== 0
                     || $backup->database_type === 'App\Models\StandaloneMysql'
-                    || $backup->database_type === 'App\Models\StandaloneMariadb')
+                    || $backup->database_type === 'App\Models\StandaloneMariadb'
+                    || $isServiceSqlDatabase)
                 <div class="grid w-full gap-4">
                     <x-forms.listbox id="dumpAll" :label="__('Database selection')" onChange="instantSave" :options="[
                         ['value' => true, 'label' => __('All databases')],
@@ -49,7 +52,7 @@
                                 this.value = this.databases.filter((_, itemIndex) => itemIndex !== index).join(',');
                             },
                         }">
-                            <label class="mb-1.5 block text-sm font-medium">{{ __('Databases to back up') }}</label>
+                            <label for="{{ $this->getId() }}-databases-to-back-up" class="mb-1.5 block text-sm font-medium">Databases to back up</label>
                             <div class="chip-input">
                                 <template x-for="(database, index) in databases" :key="database">
                                     <span class="chip font-mono">
@@ -61,13 +64,17 @@
                                         </button>
                                     </span>
                                 </template>
-                                <input x-model="draft" @keydown.enter.prevent="addDatabase()"
+                                <input id="{{ $this->getId() }}-databases-to-back-up" x-model="draft" @keydown.enter.prevent="addDatabase()"
                                     @keydown="if ($event.key === ',') { $event.preventDefault(); addDatabase(); }"
                                     @blur="addDatabase()" type="text"
                                     placeholder="{{ __('Type a database and press Enter') }}" />
                             </div>
                             <p class="mt-1.5 text-xs text-neutral-500 dark:text-fg-dim">
-                                {{ __('Add one or more database names. Leave empty to include the default database.') }}
+                                @if ($isServiceSqlDatabase)
+                                    Add one or more database names. Leave empty to back up the database that the container env names.
+                                @else
+                                    {{ __('Add one or more database names. Leave empty to include the default database.') }}
+                                @endif
                             </p>
                         </div>
                     @endif
@@ -92,7 +99,7 @@
                     :helper="__('Uses the deployment server timezone, or the instance timezone when none is configured.')"
                     required />
                 <x-forms.input :label="__('Timeout')" id="timeout" type="number" min="60"
-                    :helper="__('Maximum backup runtime in seconds.')" required />
+                    helper="Maximum runtime in seconds of the complete backup run: the dumps and S3 uploads of all databases." required />
                 <x-forms.input :label="__('Missing backup alert after')" id="missingBackupNotificationDays" type="number"
                     min="0" max="365" suffix="days" canGate="manageBackups" :canResource="$backup->database"
                     :helper="__('Notify through backup failure channels after this many days without an execution. Use 0 to disable.')" required />

@@ -126,8 +126,10 @@ test('stopping a service quotes every container name', function (bool $nonRoot, 
 
     StopService::run($this->service, dockerCleanup: false);
 
-    quotingAssertCommandRan("{$sudo}docker stop --timeout=30 {$this->containerName} {$databaseContainer}\n");
-    quotingAssertCommandRan("\n{$sudo}docker rm -f {$this->containerName} {$databaseContainer}\n");
+    // Each command runs in `bash -c '...'`, so the quotes of the names are escaped again inside the script.
+    $quotedNames = str_replace("'", "'\\''", "{$this->containerName} {$databaseContainer}");
+    quotingAssertCommandRan("\n{$sudo}bash -c '{ errors=\$({ docker stop --timeout=30 {$quotedNames}; } 2>&1 1>&3 3>&-);");
+    quotingAssertCommandRan("\n{$sudo}bash -c '{ errors=\$({ docker rm -f {$quotedNames}; } 2>&1 1>&3 3>&-);");
     quotingAssertNoUnquotedName();
 })->with(['root' => [false, ''], 'non-root' => [true, 'sudo ']]);
 
@@ -145,6 +147,25 @@ test('a scheduled task in a service quotes the container name', function (bool $
     (new ScheduledTaskJob($task))->handle();
 
     quotingAssertCommandRan("{$sudo}docker exec {$this->containerName} sh -c 'echo '\\''hello'\\''' 2>&1 |");
+    quotingAssertNoUnquotedName();
+    expect($task->executions()->sole()->status)->toBe('success');
+})->with(['root' => [false, ''], 'non-root' => [true, 'sudo ']]);
+
+test('a scheduled task without a shell runs the command arguments directly', function (bool $nonRoot, string $sudo) {
+    if ($nonRoot) {
+        quotingUseNonRootUser();
+    }
+    $task = ScheduledTask::factory()->create([
+        'team_id' => $this->team->id,
+        'service_id' => $this->service->id,
+        'container' => QUOTING_HOSTILE_NAME,
+        'command' => '/surreal export --conn "http://localhost:8000" $HOME;id',
+        'use_shell' => false,
+    ]);
+
+    (new ScheduledTaskJob($task))->handle();
+
+    quotingAssertCommandRan("{$sudo}docker exec {$this->containerName} '/surreal' 'export' '--conn' 'http://localhost:8000' '\$HOME;id' 2>&1 |");
     quotingAssertNoUnquotedName();
     expect($task->executions()->sole()->status)->toBe('success');
 })->with(['root' => [false, ''], 'non-root' => [true, 'sudo ']]);

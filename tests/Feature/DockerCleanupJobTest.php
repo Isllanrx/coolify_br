@@ -570,7 +570,7 @@ it('broadcasts DockerCleanupDone without the cleanup log so large logs fit the R
     $execution = DockerCleanupExecution::create([
         'server_id' => $server->id,
         'status' => 'success',
-        'cleanup_log' => str_repeat('x', 50_000),
+        'cleanup_log' => json_encode([['command' => 'docker image prune -af', 'output' => str_repeat('x', 50_000)]]),
     ]);
     $event = new DockerCleanupDone($execution);
     $event->broadcastOn();
@@ -845,6 +845,30 @@ it('keeps the images of each Docker Compose service separately, so a new build o
     }
 });
 
+it('applies the retention to the images of an application that pulls its image by digest', function (string $containerImage) {
+    $server = dockerCleanupReachableServer();
+    $app = dockerCleanupApplication($server);
+    $app->update(['build_pack' => 'dockerimage', 'docker_registry_image_name' => 'ghcr.io/acme/web']);
+    $app->settings()->update(['docker_images_to_keep' => 1]);
+
+    $removals = dockerCleanupImageRemovals($server, [
+        "{$app->uuid}-123456789#{$containerImage}",
+    ], [
+        'ghcr.io/acme/web#<none>#2026-01-01 00:00:00 +0000 UTC#sha256:aaa#aaa000000000',
+        'ghcr.io/acme/web#<none>#2026-01-02 00:00:00 +0000 UTC#sha256:bbb#bbb000000000',
+        'ghcr.io/acme/web#<none>#2026-01-03 00:00:00 +0000 UTC#sha256:ccc#ccc000000000',
+        'ghcr.io/acme/web#<none>#2026-01-04 00:00:00 +0000 UTC#sha256:ddd#ddd000000000',
+        'ghcr.io/acme/web#<none>#2026-01-05 00:00:00 +0000 UTC#sha256:eee#eee000000000',
+        '<none>#<none>#2026-01-05 00:00:00 +0000 UTC#<none>#fff000000000',
+    ]);
+
+    expect($removals)->toHaveCount(1)
+        ->and($removals->first())->toContain("\ndocker rmi 'ghcr.io/acme/web@sha256:ddd' 'ghcr.io/acme/web@sha256:ccc' 'ghcr.io/acme/web@sha256:aaa' 2>/dev/null || true\n");
+})->with([
+    'listed by reference' => 'ghcr.io/acme/web@sha256:bbb',
+    'listed by image ID (containerd image store)' => 'bbb000000000',
+]);
+
 it('keeps the images of an application while it deploys, because its new images are not used by a container yet', function (string $status) {
     $server = dockerCleanupReachableServer();
     $server->settings()->update(['disable_application_image_retention' => true]);
@@ -867,3 +891,135 @@ it('keeps the images of an application while it deploys, because its new images 
         ->and($removals->first())->toContain("'{$idle->uuid}:old'")
         ->not->toContain($deploying->uuid);
 })->with(['queued', 'in_progress']);
+
+it('fails an interrupted cleanup of a deleted server without breaking its broadcast', function () {
+    Carbon::setTestNow(Carbon::create(2026, 10, 28, 12, 0, 0, 'UTC'));
+    Queue::fake();
+    Notification::fake();
+    $server = dockerCleanupReachableServer();
+    $interrupted = DockerCleanupExecution::create(['server_id' => $server->id]);
+    $server->delete();
+    Carbon::setTestNow(now()->addSeconds(CleanupDocker::overlapLockExpiresAfter() + 1));
+
+    DockerCleanupJob::failInterruptedExecutions();
+
+    expect($interrupted->fresh()->status)->toBe('failed');
+    Queue::assertPushed(BroadcastEvent::class, fn (BroadcastEvent $job) => $job->event instanceof DockerCleanupDone
+        && $job->event->broadcastOn() === []);
+});
+
+/**
+ * Creates an execution at an exact age, so tests can place it on either side of the stale cutoff.
+ *
+ * @param  array<string, mixed>  $attributes
+ */
+function dockerCleanupExecutionCreatedSecondsAgo(Server $server, int $secondsAgo, array $attributes = []): DockerCleanupExecution
+{
+    $execution = DockerCleanupExecution::create(['server_id' => $server->id, ...$attributes]);
+    $execution->forceFill(['created_at' => now()->subSeconds($secondsAgo)])->saveQuietly();
+
+    return $execution;
+}
+
+it('fails only running, unfinished cleanups that are older than the server lock and sends one event and notification each', function () {
+    Carbon::setTestNow(Carbon::create(2026, 10, 28, 12, 0, 0, 'UTC'));
+    Event::fake([DockerCleanupDone::class]);
+    Notification::fake();
+    $server = dockerCleanupReachableServer();
+    $server->team->emailNotificationSettings->update(['smtp_enabled' => true, 'docker_cleanup_failure_email_notifications' => true]);
+    $cutoff = CleanupDocker::overlapLockExpiresAfter();
+
+    $stale = dockerCleanupExecutionCreatedSecondsAgo($server, $cutoff + 1, ['message' => 'still running', 'cleanup_log' => '["kept"]']);
+    $atCutoff = dockerCleanupExecutionCreatedSecondsAgo($server, $cutoff);
+    $recent = dockerCleanupExecutionCreatedSecondsAgo($server, 60);
+    $finished = dockerCleanupExecutionCreatedSecondsAgo($server, $cutoff + 3600, ['finished_at' => now()->subHour()]);
+    $succeeded = dockerCleanupExecutionCreatedSecondsAgo($server, $cutoff + 3600, ['status' => 'success', 'message' => 'Saved 3%']);
+    $failed = dockerCleanupExecutionCreatedSecondsAgo($server, $cutoff + 3600, ['status' => 'failed', 'message' => 'original error']);
+
+    DockerCleanupJob::failInterruptedExecutions();
+
+    $stale->refresh();
+    expect($stale->status)->toBe('failed')
+        ->and($stale->message)->toBe(DockerCleanupJob::INTERRUPTED_MESSAGE)
+        ->and($stale->finished_at)->not->toBeNull()
+        ->and($stale->cleanup_log)->toBe('["kept"]');
+    foreach ([$atCutoff, $recent] as $running) {
+        expect($running->fresh()->only(['status', 'finished_at']))->toBe(['status' => 'running', 'finished_at' => null]);
+    }
+    expect($finished->fresh()->status)->toBe('running')
+        ->and($succeeded->fresh()->only(['status', 'message', 'finished_at']))->toBe(['status' => 'success', 'message' => 'Saved 3%', 'finished_at' => null])
+        ->and($failed->fresh()->only(['status', 'message', 'finished_at']))->toBe(['status' => 'failed', 'message' => 'original error', 'finished_at' => null]);
+
+    Event::assertDispatchedTimes(DockerCleanupDone::class, 1);
+    Event::assertDispatched(DockerCleanupDone::class, fn (DockerCleanupDone $event) => $event->execution->is($stale)
+        && $event->execution->status === 'failed'
+        && $event->teamId === $server->team_id);
+    Notification::assertSentToTimes($server->team, DockerCleanupFailed::class, 1);
+    Notification::assertSentTo($server->team, DockerCleanupFailed::class, fn (DockerCleanupFailed $notification) => $notification->server->is($server)
+        && str_contains($notification->message, DockerCleanupJob::INTERRUPTED_MESSAGE));
+});
+
+it('fails interrupted cleanups across more than one batch', function () {
+    Carbon::setTestNow(Carbon::create(2026, 10, 28, 12, 0, 0, 'UTC'));
+    Event::fake([DockerCleanupDone::class]);
+    $server = dockerCleanupReachableServer();
+    $count = DockerCleanupJob::INTERRUPTED_EXECUTIONS_CHUNK_SIZE * 2 + 1;
+    $staleAge = CleanupDocker::overlapLockExpiresAfter() + 1;
+    foreach (range(1, $count) as $ignored) {
+        dockerCleanupExecutionCreatedSecondsAgo($server, $staleAge);
+    }
+
+    DockerCleanupJob::failInterruptedExecutions();
+
+    expect(DockerCleanupExecution::query()->where('status', 'failed')->whereNotNull('finished_at')->count())->toBe($count)
+        ->and(DockerCleanupExecution::query()->where('status', 'running')->count())->toBe(0);
+    Event::assertDispatchedTimes(DockerCleanupDone::class, $count);
+});
+
+it('does not fail a cleanup again when it finished after the stale lookup read it', function () {
+    Carbon::setTestNow(Carbon::create(2026, 10, 28, 12, 0, 0, 'UTC'));
+    Event::fake([DockerCleanupDone::class]);
+    $server = dockerCleanupReachableServer();
+    $staleAge = CleanupDocker::overlapLockExpiresAfter() + 1;
+    $first = dockerCleanupExecutionCreatedSecondsAgo($server, $staleAge);
+    $finishesMeanwhile = dockerCleanupExecutionCreatedSecondsAgo($server, $staleAge);
+    DB::listen(function ($query) use ($first, $finishesMeanwhile) {
+        static $done = false;
+        if (! $done && str_starts_with(strtolower($query->sql), 'update') && in_array($first->id, $query->bindings, true)) {
+            $done = true;
+            DockerCleanupExecution::query()->whereKey($finishesMeanwhile->id)->update(['status' => 'success', 'message' => 'done', 'finished_at' => now()]);
+        }
+    });
+
+    DockerCleanupJob::failInterruptedExecutions();
+
+    expect($first->fresh()->status)->toBe('failed')
+        ->and($finishesMeanwhile->fresh()->only(['status', 'message']))->toBe(['status' => 'success', 'message' => 'done']);
+    Event::assertDispatchedTimes(DockerCleanupDone::class, 1);
+});
+
+it('keeps the current rclone image of storage transfers, so each SFTP backup does not pull it again', function (string $configured, string $listed) {
+    config(['constants.coolify.rclone_image' => $configured]);
+    $commands = dockerCleanupFakeProcesses();
+
+    CleanupDocker::run(dockerCleanupReachableServer());
+
+    $pruneCommand = $commands->first(fn (string $command) => str_contains($command, 'docker images --digests'));
+    $remoteScript = str($pruneCommand)->after("\n")->toString();
+    $output = dockerCleanupRunImageCommand($remoteScript, [
+        $listed,
+        'rclone/rclone@sha256:0000000000000000000000000000000000000000000000000000000000000000',
+        'rclone/rclone:1.70.0',
+        'postgres:16',
+    ]);
+
+    expect(explode("\n", $output))->toBe([
+        'rmi rclone/rclone@sha256:0000000000000000000000000000000000000000000000000000000000000000',
+        'rmi rclone/rclone:1.70.0',
+        'rmi postgres:16',
+    ]);
+})->with([
+    'default image from Docker Hub' => ['docker.io/rclone/rclone:1.75.2@sha256:2687085f718d3c628f7fdfb77c52a1d344332aed543110bb88088f2c70d43eb5', 'rclone/rclone@sha256:2687085f718d3c628f7fdfb77c52a1d344332aed543110bb88088f2c70d43eb5'],
+    'default image from GitHub Container Registry' => ['ghcr.io/rclone/rclone:1.75.2@sha256:2687085f718d3c628f7fdfb77c52a1d344332aed543110bb88088f2c70d43eb5', 'ghcr.io/rclone/rclone@sha256:2687085f718d3c628f7fdfb77c52a1d344332aed543110bb88088f2c70d43eb5'],
+    'custom image by tag' => ['registry.example.com/mirror/rclone:1.75.2', 'registry.example.com/mirror/rclone:1.75.2'],
+]);

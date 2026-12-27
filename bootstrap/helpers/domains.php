@@ -5,7 +5,12 @@ use App\Models\EnvironmentVariable;
 use App\Models\Service;
 use App\Models\ServiceApplication;
 use App\Models\ServiceDatabase;
+use App\Services\Access\AccessResolver;
+use App\Support\DomainPortOverrides;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Gate;
+use Spatie\Url\Url;
 
 /**
  * Count domains in a comma-separated FQDN string (e.g. "https://a.com,https://b.com").
@@ -76,7 +81,10 @@ function domainConflictKey(string $domain): string
         ? str($domain)->beforeLast('/')->toString()
         : $domain;
 
-    return preg_replace('#^https?://#i', '', $domain) ?? $domain;
+    $domain = preg_replace('#^https?://#i', '', $domain) ?? $domain;
+
+    // The URL port is the container port. The public address does not include it.
+    return preg_replace('#^([^/:\[]+|\[[^\]]+\]):\d+#', '$1', $domain) ?? $domain;
 }
 
 /**
@@ -84,8 +92,8 @@ function domainConflictKey(string $domain): string
  */
 function applicationDomainEntries(Application $application): Collection
 {
-    $entries = collect(explode(',', (string) $application->fqdn))
-        ->filter(fn ($domain) => $domain !== '')
+    // Manually managed labels route their own hosts, not the stored domains.
+    $entries = collect($application->publicUrls())
         ->map(fn ($domain) => [
             'domain' => str($domain)->finish('/')->beforeLast('/')->toString(),
             'service_name' => null,
@@ -101,7 +109,7 @@ function applicationDomainEntries(Application $application): Collection
     }
 
     foreach ($composeDomains as $serviceName => $domainConfig) {
-        foreach (explode(',', (string) data_get($domainConfig, 'domain')) as $domain) {
+        foreach (explode(',', (string) composeDomainEntryString($domainConfig)) as $domain) {
             if ($domain === '') {
                 continue;
             }
@@ -114,6 +122,29 @@ function applicationDomainEntries(Application $application): Collection
     }
 
     return $entries->values();
+}
+
+/**
+ * True when the authenticated user cannot see the resource, so a conflict must not reveal its name.
+ */
+function domainConflictResourceIsHidden(Model $resource): bool
+{
+    return auth()->check() && Gate::denies('view', $resource);
+}
+
+/**
+ * @return array{domain: string, resource_name: string, resource_link: null, resource_uuid: null, resource_type: string, message: string}
+ */
+function hiddenDomainConflict(string $domain, string $type): array
+{
+    return [
+        'domain' => $domain,
+        'resource_name' => 'another resource',
+        'resource_link' => null,
+        'resource_uuid' => null,
+        'resource_type' => $type,
+        'message' => "Domain $domain is already in use by another resource in this team",
+    ];
 }
 
 function checkDomainUsage(ServiceApplication|Application|null $resource = null, ?string $domain = null)
@@ -146,79 +177,72 @@ function checkDomainUsage(ServiceApplication|Application|null $resource = null, 
         return domainConflictKey((string) $domain);
     });
 
-    // Filter applications by team if we have a current team
-    $appsQuery = Application::query();
-    if ($currentTeam) {
-        $appsQuery = $appsQuery->whereHas('environment.project', function ($query) use ($currentTeam) {
-            $query->where('team_id', $currentTeam->id);
-        });
-    }
-    $apps = $appsQuery->get();
+    // A member limited to some projects must still see conflicts with every resource of the team.
+    [$apps, $serviceApps] = app(AccessResolver::class)->withoutVisibilityScope(function () use ($currentTeam) {
+        $appsQuery = Application::query()->with('settings');
+        $serviceAppsQuery = ServiceApplication::query()->with('service');
+        if ($currentTeam) {
+            $appsQuery->whereHas('environment.project', function ($query) use ($currentTeam) {
+                $query->where('team_id', $currentTeam->id);
+            });
+            $serviceAppsQuery->whereHas('service.environment.project', function ($query) use ($currentTeam) {
+                $query->where('team_id', $currentTeam->id);
+            });
+        }
+
+        return [$appsQuery->get(), $serviceAppsQuery->get()];
+    });
+
     foreach ($apps as $app) {
         foreach (applicationDomainEntries($app) as $domainEntry) {
             $naked_domain = $domainEntry['domain'];
-            if ($domains->contains(domainConflictKey($naked_domain))) {
-                if (data_get($resource, 'uuid')) {
-                    if ($resource->uuid !== $app->uuid) {
-                        $conflicts[] = [
-                            'domain' => $naked_domain,
-                            'resource_name' => $app->name,
-                            'resource_link' => $app->link(),
-                            'resource_type' => 'application',
-                            'message' => "Domain $naked_domain is already in use by application '{$app->name}'".($domainEntry['service_name'] ? " (service: {$domainEntry['service_name']})" : ''),
-                            ...($domainEntry['service_name'] ? ['service_name' => $domainEntry['service_name']] : []),
-                        ];
-                    }
-                } else {
-                    $conflicts[] = [
-                        'domain' => $naked_domain,
-                        'resource_name' => $app->name,
-                        'resource_link' => $app->link(),
-                        'resource_type' => 'application',
-                        'message' => "Domain $naked_domain is already in use by application '{$app->name}'".($domainEntry['service_name'] ? " (service: {$domainEntry['service_name']})" : ''),
-                        ...($domainEntry['service_name'] ? ['service_name' => $domainEntry['service_name']] : []),
-                    ];
-                }
+            if (! $domains->contains(domainConflictKey($naked_domain))) {
+                continue;
             }
+            if (data_get($resource, 'uuid') && $resource->uuid === $app->uuid) {
+                continue;
+            }
+            if (domainConflictResourceIsHidden($app)) {
+                $conflicts[] = hiddenDomainConflict($naked_domain, 'application');
+
+                continue;
+            }
+            $conflicts[] = [
+                'domain' => $naked_domain,
+                'resource_name' => $app->name,
+                'resource_link' => $app->link(),
+                'resource_type' => 'application',
+                'message' => "Domain $naked_domain is already in use by application '{$app->name}'".($domainEntry['service_name'] ? " (service: {$domainEntry['service_name']})" : ''),
+                ...($domainEntry['service_name'] ? ['service_name' => $domainEntry['service_name']] : []),
+            ];
         }
     }
 
-    // Filter service applications by team if we have a current team
-    $serviceAppsQuery = ServiceApplication::query();
-    if ($currentTeam) {
-        $serviceAppsQuery = $serviceAppsQuery->whereHas('service.environment.project', function ($query) use ($currentTeam) {
-            $query->where('team_id', $currentTeam->id);
-        });
-    }
-    $apps = $serviceAppsQuery->get();
-    foreach ($apps as $app) {
+    foreach ($serviceApps as $app) {
         $list_of_domains = collect(explode(',', $app->fqdn))->filter(fn ($fqdn) => $fqdn !== '');
         foreach ($list_of_domains as $domain) {
             if (str($domain)->endsWith('/')) {
                 $domain = str($domain)->beforeLast('/');
             }
             $naked_domain = str($domain)->value();
-            if ($domains->contains(domainConflictKey($naked_domain))) {
-                if (data_get($resource, 'uuid')) {
-                    if ($resource->uuid !== $app->uuid) {
-                        $conflicts[] = [
-                            'domain' => $naked_domain,
-                            'resource_name' => $app->service->name,
-                            'resource_link' => $app->service->link(),
-                            'resource_type' => 'service',
-                            'message' => "Domain $naked_domain is already in use by service '{$app->service->name}'",
-                        ];
-                    }
-                } elseif ($domain) {
-                    $conflicts[] = [
-                        'domain' => $naked_domain,
-                        'resource_name' => $app->service->name,
-                        'resource_link' => $app->service->link(),
-                        'resource_type' => 'service',
-                        'message' => "Domain $naked_domain is already in use by service '{$app->service->name}'",
-                    ];
-                }
+            if (! $domains->contains(domainConflictKey($naked_domain))) {
+                continue;
             }
+            if (data_get($resource, 'uuid') && $resource->uuid === $app->uuid) {
+                continue;
+            }
+            if (domainConflictResourceIsHidden($app->service)) {
+                $conflicts[] = hiddenDomainConflict($naked_domain, 'service');
+
+                continue;
+            }
+            $conflicts[] = [
+                'domain' => $naked_domain,
+                'resource_name' => $app->service->name,
+                'resource_link' => $app->service->link(),
+                'resource_type' => 'service',
+                'message' => "Domain $naked_domain is already in use by service '{$app->service->name}'",
+            ];
         }
     }
 
@@ -267,8 +291,11 @@ function checkIfDomainIsAlreadyUsedViaAPI(Collection|array $domains, ?string $te
         return domainConflictKey((string) $domain);
     });
 
-    $applications = Application::ownedByCurrentTeamAPI($teamId)->get(['fqdn', 'uuid', 'name', 'id', 'docker_compose_domains', 'build_pack']);
-    $serviceApplications = ServiceApplication::ownedByCurrentTeamAPI($teamId)->with('service:id,name')->get(['fqdn', 'uuid', 'id', 'service_id']);
+    // A token or member limited to some projects must still see conflicts with every resource of the team.
+    [$applications, $serviceApplications] = app(AccessResolver::class)->withoutVisibilityScope(fn () => [
+        Application::ownedByCurrentTeamAPI($teamId)->with('settings')->get(['fqdn', 'custom_labels', 'uuid', 'name', 'id', 'docker_compose_domains', 'build_pack', 'environment_id']),
+        ServiceApplication::ownedByCurrentTeamAPI($teamId)->with('service:id,name,uuid,environment_id')->get(['fqdn', 'uuid', 'id', 'service_id']),
+    ]);
 
     if ($uuid) {
         $applications = $applications->filter(fn ($app) => $app->uuid !== $uuid);
@@ -279,6 +306,11 @@ function checkIfDomainIsAlreadyUsedViaAPI(Collection|array $domains, ?string $te
         foreach (applicationDomainEntries($app) as $domainEntry) {
             $naked_domain = $domainEntry['domain'];
             if ($domains->contains(domainConflictKey($naked_domain))) {
+                if (domainConflictResourceIsHidden($app)) {
+                    $conflicts[] = hiddenDomainConflict($naked_domain, 'application');
+
+                    continue;
+                }
                 $conflicts[] = [
                     'domain' => $naked_domain,
                     'resource_name' => $app->name,
@@ -302,6 +334,11 @@ function checkIfDomainIsAlreadyUsedViaAPI(Collection|array $domains, ?string $te
             }
             $naked_domain = str($domain)->value();
             if ($domains->contains(domainConflictKey($naked_domain))) {
+                if ($app->service !== null && domainConflictResourceIsHidden($app->service)) {
+                    $conflicts[] = hiddenDomainConflict($naked_domain, 'service');
+
+                    continue;
+                }
                 $conflicts[] = [
                     'domain' => $naked_domain,
                     'resource_name' => $app->service->name ?? 'Unknown Service',
@@ -678,38 +715,77 @@ function putComposeServiceDomain(
 }
 
 /**
- * Set the stored SERVICE_URL_ and SERVICE_FQDN_ variables of a compose service from its domain.
- * Port variables (SERVICE_URL_API_8000) get the same URL or host with their port appended.
- * A null URL and host clear the variables.
+ * The domain in a comma-separated domain list that routes to $port: by the port in the URL, or by
+ * the port in $portOverrides (portless domain => internal port, as saved on the Domains page).
+ * Without $port, or when no domain has that port, it is the first domain.
+ *
+ * @param  array<string, int|string>|null  $portOverrides
  */
-function syncComposeServiceUrlVariables(Application $application, string $serviceEnvKey, ?string $url, ?string $host): void
+function domainForPort(string $domains, ?string $port = null, ?array $portOverrides = null): string
 {
-    if ($url !== null) {
-        foreach (['URL' => $url, 'FQDN' => $host] as $type => $value) {
-            $application->environment_variables()->updateOrCreate([
-                'resourceable_type' => Application::class,
-                'resourceable_id' => $application->id,
-                'key' => "SERVICE_{$type}_{$serviceEnvKey}",
-            ], [
-                'value' => $value,
-                'is_preview' => false,
-            ]);
+    $list = str($domains)->explode(',')->map(fn (string $domain) => trim($domain))->filter()->values();
+    $match = $port === null ? null : $list->first(function (string $domain) use ($port, $portOverrides) {
+        $domainPort = Url::fromString($domain)->getPort() ?? ($portOverrides[DomainPortOverrides::withoutPort($domain)] ?? null);
+
+        return (string) $domainPort === $port;
+    });
+
+    return $match ?? $list->first() ?? '';
+}
+
+/**
+ * SERVICE_URL_ and SERVICE_FQDN_ values of a compose service from its comma-separated domains.
+ * The base variables use the first domain. A port variable (SERVICE_URL_API_8000) uses the domain
+ * of that port, or the first domain when no domain has that port, with the port appended.
+ *
+ * @param  iterable<string>  $keys  Stored variable keys; the port variables among them get a value.
+ * @param  array<string, int|string>|null  $portOverrides
+ * @return array<string, string>
+ */
+function composeServiceUrlValues(string $serviceEnvKey, string $domains, iterable $keys, ?array $portOverrides = null): array
+{
+    $values = [];
+    $pattern = '/^SERVICE_(URL|FQDN)_'.preg_quote($serviceEnvKey, '/').'(?:_(\d+))?$/';
+    foreach (["SERVICE_URL_{$serviceEnvKey}", "SERVICE_FQDN_{$serviceEnvKey}", ...$keys] as $key) {
+        if (! preg_match($pattern, $key, $matches)) {
+            continue;
         }
+        $port = $matches[2] ?? null;
+        $url = Url::fromString(domainForPort($domains, $port, $portOverrides))->withPort(null);
+        $value = $matches[1] === 'URL' ? $url->__toString() : $url->getHost();
+        $values[$key] = $port === null ? $value : "{$value}:{$port}";
     }
 
-    $pattern = '/^SERVICE_(URL|FQDN)_'.preg_quote($serviceEnvKey, '/').'(?:_(\d+))?$/';
-    $application->environment_variables()
+    return $values;
+}
+
+/**
+ * Set the stored SERVICE_URL_ and SERVICE_FQDN_ variables of a compose service from its domains.
+ * Blank domains clear the variables.
+ */
+function syncComposeServiceUrlVariables(Application $application, string $serviceEnvKey, ?string $domains): void
+{
+    $variables = $application->environment_variables()
         ->where(fn ($query) => $query->where('key', 'LIKE', "SERVICE_URL_{$serviceEnvKey}%")
             ->orWhere('key', 'LIKE', "SERVICE_FQDN_{$serviceEnvKey}%"))
-        ->get()
-        ->each(function (EnvironmentVariable $variable) use ($pattern, $url, $host) {
-            if (! preg_match($pattern, $variable->key, $matches)) {
-                return;
-            }
-            $value = $matches[1] === 'URL' ? $url : $host;
-            if ($value !== null && isset($matches[2])) {
-                $value = "{$value}:{$matches[2]}";
-            }
-            $variable->update(['value' => $value]);
-        });
+        ->get();
+
+    if (blank($domains)) {
+        $pattern = '/^SERVICE_(URL|FQDN)_'.preg_quote($serviceEnvKey, '/').'(?:_\d+)?$/';
+        $variables->filter(fn (EnvironmentVariable $variable) => preg_match($pattern, $variable->key))
+            ->each(fn (EnvironmentVariable $variable) => $variable->update(['value' => null]));
+
+        return;
+    }
+
+    foreach (composeServiceUrlValues($serviceEnvKey, $domains, $variables->pluck('key'), $application->domain_port_overrides) as $key => $value) {
+        $application->environment_variables()->updateOrCreate([
+            'resourceable_type' => Application::class,
+            'resourceable_id' => $application->id,
+            'key' => $key,
+        ], [
+            'value' => $value,
+            'is_preview' => false,
+        ]);
+    }
 }
