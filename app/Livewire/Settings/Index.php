@@ -105,7 +105,7 @@ class Index extends Component
         $this->settings->dev_helper_version = $this->dev_helper_version;
         if ($isSave) {
             $this->saveAndAudit();
-            $this->dispatch('success', __('Settings updated!'));
+            $this->dispatch('success', __('settings.settings_updated'));
         }
     }
 
@@ -146,13 +146,13 @@ class Index extends Component
 
             if (! validate_timezone($this->instance_timezone)) {
                 $this->instance_timezone = config('app.timezone');
-                throw new \Exception(__('Invalid timezone.'));
+                throw new \Exception(__('settings.invalid_timezone'));
             } else {
                 $this->settings->instance_timezone = $this->instance_timezone;
             }
 
             if ($this->settings->public_port_min > $this->settings->public_port_max) {
-                $this->addError('settings.public_port_min', __('The minimum port must be lower than the maximum port.'));
+                $this->addError('settings.public_port_min', __('settings.the_minimum_port_must_be_lower'));
 
                 return;
             }
@@ -168,7 +168,7 @@ class Index extends Component
                 if (! validateDNSEntry($this->fqdn, $this->server)) {
                     $target = serverDnsTargetIp($this->server) ?? $this->server->ip;
                     $guidance = dnsMismatchGuidanceMessage($target, $target);
-                    $this->dispatch('error', __('Validating DNS failed.<br><br>:guidance<br><br>Check this <a target=\'_blank\' class=\'underline dark:text-white\' href=\'https://coolify.io/docs/knowledge-base/dns-configuration\'>documentation</a> for further help.', ['guidance' => $guidance]));
+                    $this->dispatch('error', __('settings.validating_dns_failed_guidance_check_this', ['guidance' => $guidance]));
                     $error_show = true;
                 }
             }
@@ -194,7 +194,7 @@ class Index extends Component
                 $this->server->setupDynamicProxyConfiguration();
             }
             if (! $error_show) {
-                $this->dispatch('success', __('Instance settings updated successfully!'));
+                $this->dispatch('success', __('common.instance_settings_updated_successfully'));
             }
         } catch (\Exception $e) {
             return handleError($e, $this);
@@ -211,7 +211,7 @@ class Index extends Component
 
             $detected = detect_public_ips();
             if ($detected === []) {
-                $this->dispatch('error', __('Could not detect a public IP address.'));
+                $this->dispatch('error', __('settings.could_not_detect_a_public_ip'));
 
                 return;
             }
@@ -220,7 +220,7 @@ class Index extends Component
             $this->saveAndAudit();
             $this->public_ipv4 = $this->settings->public_ipv4;
             $this->public_ipv6 = $this->settings->public_ipv6;
-            $this->dispatch('success', __('Detected :addresses.', ['addresses' => implode(' and ', $detected)]));
+            $this->dispatch('success', __('settings.detected_addresses', ['addresses' => implode(' and ', $detected)]));
         } catch (\Throwable $e) {
             return handleError($e, $this);
         }

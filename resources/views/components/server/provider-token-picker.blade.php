@@ -5,18 +5,18 @@
     'tokens',
 ])
 
-<x-application.settings-section :title="__(':provider account', ['provider' => $providerLabel])"
-    :description="__('Choose the cloud credential Coolify should use for this server.')" flush>
+<x-application.settings-section :title="__('server.provider_account', ['provider' => $providerLabel])"
+    :description="__('server.choose_the_cloud_credential_coolify_should')" flush>
     @if ($tokens->isEmpty())
         <x-empty :title="'No '.$providerLabel.' tokens'"
-            :description="__('Add an API token to continue provisioning.')" icon-name="keys" size="sm">
+            :description="__('server.add_an_api_token_to_continue')" icon-name="keys" size="sm">
             <x-slot:actions>
-                <x-modal-input :title="__('Add :provider Token', ['provider' => $providerLabel])">
+                <x-modal-input :title="__('server.add_provider_token', ['provider' => $providerLabel])">
                     <x-slot:content>
                         <button type="button"
                             class="button button-highlighted">
                             <x-reicon name="plus" class="size-3.5" />
-                            {{ __('Add token') }}
+                            {{ __('server.add_token') }}
                         </button>
                     </x-slot:content>
                     <livewire:security.cloud-provider-token-form :modal_mode="true" :provider="$provider"
@@ -38,10 +38,10 @@
                         </span>
                         <div class="min-w-0 flex-1">
                             <h3 class="truncate text-[13px]! font-semibold! text-black dark:text-fg">
-                                {{ $token->name ?? __(':provider token', ['provider' => $providerLabel]) }}
+                                {{ $token->name ?? __('server.provider_token', ['provider' => $providerLabel]) }}
                             </h3>
                             <p class="mt-1 line-clamp-2 text-[11px] leading-4 text-neutral-500 dark:text-fg-faint">
-                                {{ $token->description ?: __('Use this token to provision the server.') }}
+                                {{ $token->description ?: __('server.use_this_token_to_provision_the') }}
                             </p>
                         </div>
                     </div>

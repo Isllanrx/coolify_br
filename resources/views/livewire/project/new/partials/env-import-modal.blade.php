@@ -1,12 +1,12 @@
-<x-modal-input :title="__('Import environment variables')" :wireIgnore="false"
-    :subtitle="__('The variables are added to the application when you continue.')">
+<x-modal-input :title="__('new_resource.import_environment_variables')" :wireIgnore="false"
+    :subtitle="__('new_resource.the_variables_are_added_to_the')">
     <x-slot:content>
-        <x-forms.button type="button">{{ $envImported ? __('Edit') : __('Review') }}</x-forms.button>
+        <x-forms.button type="button">{{ $envImported ? __('common.edit') : __('new_resource.review') }}</x-forms.button>
     </x-slot:content>
 
     <div class="flex flex-col gap-4">
         @if (count($detectedEnvFiles) > 1)
-            <x-forms.listbox id="selectedEnvFile" :label="__('Env file')" live
+            <x-forms.listbox id="selectedEnvFile" :label="__('new_resource.env_file')" live
                 :options="collect($detectedEnvFiles)->map(fn ($file) => ['value' => $file, 'label' => $file])->all()" />
         @endif
         <div class="flex flex-col gap-2">
@@ -22,10 +22,10 @@
 
     <x-slot:footer>
         @if ($envImported)
-            <x-forms.button type="button" wire:click="clearEnvVars" @click="modalOpen = false">{{ __('Remove import') }}</x-forms.button>
+            <x-forms.button type="button" wire:click="clearEnvVars" @click="modalOpen = false">{{ __('new_resource.remove_import') }}</x-forms.button>
         @endif
         <x-forms.button type="button" isHighlighted wire:click="confirmEnvImport" @click="modalOpen = false">
-            {{ $envImported ? __('Update') : __('Import') }} {{ count($envExampleVars) }} {{ Str::plural('variable', count($envExampleVars)) }}
+            {{ $envImported ? __('common.update') : __('new_resource.import') }} {{ count($envExampleVars) }} {{ Str::plural('variable', count($envExampleVars)) }}
         </x-forms.button>
     </x-slot:footer>
 </x-modal-input>

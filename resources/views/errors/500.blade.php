@@ -5,8 +5,8 @@
         <x-toast />
         <x-error-page
             code="500"
-            :title="__('error.500_title')"
-            :description="__('error.500_desc')"
+            :title="__('errors.500_title')"
+            :description="__('errors.500_desc')"
             tone="danger">
             @if ($exception->getMessage() !== '')
                 <div class="error-message">

@@ -186,13 +186,13 @@ class GiteaPrivateRepository extends Component
             ]);
 
             if ($validator->fails()) {
-                throw new \RuntimeException(__('Invalid repository data: :error', ['error' => $validator->errors()->first()]));
+                throw new \RuntimeException(__('new_resource.invalid_repository_data_error', ['error' => $validator->errors()->first()]));
             }
 
             $destination_uuid = $this->query['destination'] ?? null;
             $destination = find_resource_destination_for_current_team($destination_uuid);
             if (! $destination) {
-                throw new \Exception(__('Destination not found.'));
+                throw new \Exception(__('common.destination_not_found'));
             }
             $destination_class = $destination->getMorphClass();
 
@@ -250,6 +250,6 @@ class GiteaPrivateRepository extends Component
             $this->port = 3000;
             $this->publish_directory = null;
         }
-        $this->dispatch('success', __('Application settings updated!'));
+        $this->dispatch('success', __('common.application_settings_updated'));
     }
 }

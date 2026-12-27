@@ -1,0 +1,28 @@
+<?php
+
+return [
+    'add_a_variable_to_make_it' => 'Tambahkan variabel agar tersedia bagi resource dalam cakupan ini.',
+    'built_in_read_only' => 'Bawaan · Hanya baca',
+    'built_in_variable_managed_by_coolify' => 'Variabel bawaan, dikelola oleh Coolify',
+    'count_reference_in_resource_variables_points' => ':count referensi pada variabel resource menunjuk ke variabel bersama yang tidak ada. Buka kanvas cakupan untuk menemukannya.',
+    'count_references_in_resource_variables_point' => ':count referensi pada variabel resource menunjuk ke variabel bersama yang tidak ada. Buka kanvas cakupan untuk menemukannya.',
+    'developer' => 'Developer',
+    'directly_above_its_line_without_this' => 'tepat di atas barisnya. Tanpa baris ini, flag tidak berubah.',
+    'environment_shared_variables' => 'Variabel bersama environment',
+    'every_shared_variable_is_in_use' => 'Setiap variabel bersama sedang digunakan.',
+    'most_used' => 'Paling banyak digunakan',
+    'new_shared_variable' => 'Variabel Bersama Baru',
+    'no_environments_in_this_project' => 'Tidak ada environment di proyek ini.',
+    'no_resource_uses_a_shared_variable' => 'Belum ada resource yang menggunakan variabel bersama.',
+    'no_shared_variables' => 'Tidak ada variabel bersama',
+    'no_shared_variables_yet' => 'Belum ada variabel bersama.',
+    'normal' => 'Normal',
+    'project_environments' => 'Environment proyek',
+    'recently_changed' => 'Baru diubah',
+    'reusable_environment_variables_across_resources' => 'Environment variable yang dapat digunakan ulang di seluruh resource',
+    'search_variables' => 'Cari variabel',
+    'shared_variables' => 'Variabel Bersama',
+    'to_make_a_variable_literal_put' => 'Untuk menjadikan variabel literal, letakkan',
+    'value_comment' => 'Nilai / Komentar',
+    'variables' => 'Variabel',
+];

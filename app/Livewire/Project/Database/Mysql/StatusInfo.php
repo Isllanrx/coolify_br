@@ -22,16 +22,16 @@ class StatusInfo extends Component
     protected function sslModeOptions(): array
     {
         return [
-            'PREFERRED' => ['title' => __('Prefer secure connections'), 'label' => 'Prefer (secure)'],
-            'REQUIRED' => ['title' => __('Require secure connections'), 'label' => 'Require (secure)'],
-            'VERIFY_CA' => ['title' => __('Verify CA certificate'), 'label' => 'Verify CA (secure)'],
-            'VERIFY_IDENTITY' => ['title' => __('Verify full certificate'), 'label' => 'Verify Full (secure)'],
+            'PREFERRED' => ['title' => __('database.prefer_secure_connections'), 'label' => 'Prefer (secure)'],
+            'REQUIRED' => ['title' => __('database.require_secure_connections'), 'label' => 'Require (secure)'],
+            'VERIFY_CA' => ['title' => __('database.verify_ca_certificate'), 'label' => 'Verify CA (secure)'],
+            'VERIFY_IDENTITY' => ['title' => __('database.verify_full_certificate'), 'label' => 'Verify Full (secure)'],
         ];
     }
 
     protected function sslModeHelper(): string
     {
-        return __('Choose the SSL verification mode for MySQL connections');
+        return __('database.choose_the_ssl_verification_mode_for_mysql');
     }
 
     protected function afterRefresh(): void

@@ -2,7 +2,7 @@
     'title',
     'subtitle' => null,
     'href' => null,
-    'actionLabel' => __('View all'),
+    'actionLabel' => __('common.view_all'),
     'icon' => null,
 ])
 

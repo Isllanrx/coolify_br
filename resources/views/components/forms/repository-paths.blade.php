@@ -38,26 +38,26 @@
         this.base = this.directory + fileDirectory;
     },
 }">
-    <x-forms.input :label="__('Base directory')" placeholder="/"
-        :helper="__('Repository directory used as the build root. Useful for monorepos.')" x-model="base"
+    <x-forms.input :label="__('common.base_directory')" placeholder="/"
+        :helper="__('common.repository_directory_used_as_the_build')" x-model="base"
         x-bind:disabled="{{ $disabled }}" @blur="base = directory || '/'" />
     @if ($file)
-        <x-forms.input :label="$fileLabel" :placeholder="$defaultFile" :helper="__('Path relative to the base directory.')"
+        <x-forms.input :label="$fileLabel" :placeholder="$defaultFile" :helper="__('common.path_relative_to_the_base_directory')"
             x-model="file" x-bind:disabled="{{ $disabled }}" @blur="file = location" />
         <p class="col-span-full text-xs text-neutral-500 dark:text-fg-dim">
-            {{ __('Resolved file:') }}
+            {{ __('common.resolved_file') }}
             <code class="font-mono text-coollabs dark:text-brand-light" x-text="directory + location"></code>
         </p>
-        <x-callout class="col-span-full" x-cloak x-show="repeatsBase" :title="__('Base directory is repeated')">
-            {{ $fileLabel }} {{ __('is relative to the base directory, so it should not start with') }}
+        <x-callout class="col-span-full" x-cloak x-show="repeatsBase" :title="__('common.base_directory_is_repeated')">
+            {{ $fileLabel }} {{ __('common.is_relative_to_the_base_directory') }}
             <code class="rounded bg-black/10 px-1 dark:bg-white/10" x-text="directory"></code> again.
             <button type="button" class="font-medium underline" x-show="!({{ $disabled }})"
-                @click="file = suggestion">{{ __('Use') }} <span x-text="suggestion"></span></button>
+                @click="file = suggestion">{{ __('common.use') }} <span x-text="suggestion"></span></button>
         </x-callout>
         @if ($compose)
             <x-callout class="col-span-full" x-cloak x-show="composeInSubdirectory"
-                title="Relative paths resolve from the base directory">
-                Docker Compose runs in the base directory
+                :title="__('common.relative_paths_resolve_from_the_base')">
+                {{ __('common.docker_compose_runs_in_the_base') }}
                 <code class="rounded bg-black/10 px-1 dark:bg-white/10" x-text="directory || '/'"></code>,
                 not in the directory of the Compose file. Relative paths in the file, such as a build context of
                 <code class="rounded bg-black/10 px-1 dark:bg-white/10">..</code>, resolve from the base directory.

@@ -1,3 +1,3 @@
 <x-emails.layout>
-{{ __('Verify your email [here](:url).', ['url' => $url]) }}
+{{ __('emails.verify_your_email_here_url', ['url' => $url]) }}
 </x-emails.layout>

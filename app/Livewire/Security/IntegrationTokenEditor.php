@@ -75,8 +75,8 @@ class IntegrationTokenEditor extends Component
     protected function messages(): array
     {
         return [
-            'capabilities.required' => __('Select at least one capability.'),
-            'capabilities.min' => __('Select at least one capability.'),
+            'capabilities.required' => __('security.select_at_least_one_capability'),
+            'capabilities.min' => __('security.select_at_least_one_capability'),
         ];
     }
 
@@ -118,7 +118,7 @@ class IntegrationTokenEditor extends Component
             name: $this->integrationToken->name,
             capabilities: $this->integrationToken->capabilities,
         );
-        $this->dispatch('success', __('Integration token updated successfully.'));
+        $this->dispatch('success', __('security.integration_token_updated_successfully'));
     }
 
     public function delete(string $password = ''): void
@@ -145,7 +145,7 @@ class IntegrationTokenEditor extends Component
 
         $this->dispatch('integration-token-deleted', uuid: $this->integrationToken->uuid);
         $this->dispatch('close-modal');
-        $this->dispatch('success', __('Integration token deleted successfully.'));
+        $this->dispatch('success', __('security.integration_token_deleted_successfully'));
     }
 
     public function refreshZones(CloudflareDnsProvider $cloudflare): void
@@ -155,7 +155,7 @@ class IntegrationTokenEditor extends Component
             $cloudflare->syncZones($this->integrationToken);
             $this->integrationToken->refresh();
             $this->loadZones();
-            $this->dispatch('success', __('Cloudflare zones refreshed. :count accessible zones found.', ['count' => $this->zoneCount]));
+            $this->dispatch('success', __('security.cloudflare_zones_refreshed_count_accessible_zones', ['count' => $this->zoneCount]));
         } catch (\Throwable $e) {
             handleError($e, $this);
         }

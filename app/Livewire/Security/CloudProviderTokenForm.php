@@ -54,10 +54,10 @@ class CloudProviderTokenForm extends Component
     protected function messages(): array
     {
         return [
-            'provider.required' => __('Please select a cloud provider.'),
-            'provider.in' => __('Invalid cloud provider selected.'),
-            'token.required' => __('API token is required.'),
-            'name.required' => __('Token name is required.'),
+            'provider.required' => __('security.please_select_a_cloud_provider'),
+            'provider.in' => __('security.invalid_cloud_provider_selected'),
+            'token.required' => __('security.api_token_is_required'),
+            'name.required' => __('security.token_name_is_required'),
         ];
     }
 
@@ -114,7 +114,7 @@ class CloudProviderTokenForm extends Component
 
             // Validate the token with the provider's API
             if (! $this->validateToken($this->provider, $this->token)) {
-                return $this->dispatch('error', __('Invalid API token. Please check your token and try again.'));
+                return $this->dispatch('error', __('security.invalid_api_token_please_check_your'));
             }
 
             $description = trim($this->description ?? '');
@@ -159,7 +159,7 @@ class CloudProviderTokenForm extends Component
                 $this->dispatch('close-modal');
             }
 
-            $this->dispatch('success', __('Cloud provider token added successfully.'));
+            $this->dispatch('success', __('security.cloud_provider_token_added_successfully'));
         } catch (\Throwable $e) {
             return handleError($e, $this);
         }

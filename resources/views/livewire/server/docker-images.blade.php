@@ -1,6 +1,6 @@
 <div wire:init="load">
     <x-slot:title>
-        {{ data_get_str($server, 'name')->limit(10) }} > {{ __('Images') }} | Coolify
+        {{ data_get_str($server, 'name')->limit(10) }} > {{ __('common.images') }} | Coolify
     </x-slot>
 
     <livewire:server.navbar :server="$server" />
@@ -10,19 +10,19 @@
         <x-server.sidebar :server="$server" activeMenu="docker-images" />
 
         <div class="application-settings-form w-full min-w-0">
-            <x-application.settings-section id="server-docker-images-section" :title="__('Images')"
-                :helper="__('Docker images stored on this server. Images that no container uses can be deleted here.')"
+            <x-application.settings-section id="server-docker-images-section" :title="__('common.images')"
+                :helper="__('server.docker_images_stored_on_this_server')"
                 flush>
                 @if ($usage)
                     <x-slot:badges>
-                        <x-status-badge :status="__('Total :size', ['size' => $usage['size']])" type="neutral" />
-                        <x-status-badge :status="__('Reclaimable :size', ['size' => $usage['reclaimable']])" type="warning" />
+                        <x-status-badge :status="__('server.total_size', ['size' => $usage['size']])" type="neutral" />
+                        <x-status-badge :status="__('server.reclaimable_size', ['size' => $usage['reclaimable']])" type="warning" />
                     </x-slot:badges>
                 @endif
                 <x-slot:actions>
                     <x-forms.button wire:click="load">
                         <x-reicon name="refresh" class="size-3.5" />
-                        {{ __('Refresh') }}
+                        {{ __('common.refresh') }}
                     </x-forms.button>
                 </x-slot:actions>
 
@@ -31,38 +31,38 @@
                         <x-reicon name="search"
                             class="pointer-events-none absolute top-1/2 left-2.5 z-10 size-3.5 -translate-y-1/2 text-neutral-400 dark:text-fg-faint" />
                         <input wire:model.live.debounce.300ms="search" type="search"
-                            placeholder="{{ __('Search images by repository, tag or ID') }}" aria-label="{{ __('Search images') }}"
+                            placeholder="{{ __('server.search_images_by_repository_tag_or') }}" aria-label="{{ __('server.search_images') }}"
                             class="h-8! w-full rounded-lg! border-neutral-200! bg-white! py-0! pr-8! pl-8! text-[12px]! shadow-none! placeholder:text-neutral-400 focus:border-accent! focus:ring-0! dark:border-white/[0.08]! dark:bg-white/[0.035]! dark:text-fg! dark:placeholder:text-fg-faint">
                     </div>
                 </div>
 
                 @if (!$loaded)
                     <div role="status">
-                        <span class="sr-only">{{ __('Reading images from the Docker daemon') }}</span>
+                        <span class="sr-only">{{ __('server.reading_images_from_the_docker_daemon') }}</span>
                         <x-skeleton.table flush :rows="6" />
                     </div>
                 @elseif ($visibleImages->isEmpty())
                     <div class="p-6">
-                        <x-empty size="sm" :title="trim($search) !== '' ? __('No matching images') : __('No images found')" :description="trim($search) !== ''
-                            ? __('Try another repository, tag or ID, or clear the search.')
-                            : __('Images pulled or built on this server will appear here.')" icon-name="layers" />
+                        <x-empty size="sm" :title="trim($search) !== '' ? __('server.no_matching_images') : __('server.no_images_found')" :description="trim($search) !== ''
+                            ? __('server.try_another_repository_tag_or_id')
+                            : __('server.images_pulled_or_built_on_this')" icon-name="layers" />
                     </div>
                 @else
                     <div class="data-table transition-opacity" wire:loading.class="opacity-50 pointer-events-none" wire:target="setSort">
                         <div class="data-table-header server-images-table-grid">
-                            <x-table.sort-header label="Repository" asc="repository_asc" desc="repository_desc"
+                            <x-table.sort-header :label="__('common.repository')" asc="repository_asc" desc="repository_desc"
                                 action="setSort" :current="$sort" />
-                            <x-table.sort-header label="Tag" asc="tag_asc" desc="tag_desc" action="setSort"
+                            <x-table.sort-header :label="__('common.tag')" asc="tag_asc" desc="tag_desc" action="setSort"
                                 :current="$sort" />
-                            <x-table.sort-header label="Image ID" asc="id_asc" desc="id_desc" action="setSort"
+                            <x-table.sort-header :label="__('server.image_id')" asc="id_asc" desc="id_desc" action="setSort"
                                 :current="$sort" />
-                            <x-table.sort-header label="Created" asc="created_asc" desc="created_desc" first="desc"
+                            <x-table.sort-header :label="__('common.created')" asc="created_asc" desc="created_desc" first="desc"
                                 action="setSort" :current="$sort" />
-                            <x-table.sort-header label="Size" asc="size_asc" desc="size_desc" first="desc"
+                            <x-table.sort-header :label="__('common.size')" asc="size_asc" desc="size_desc" first="desc"
                                 action="setSort" :current="$sort" />
-                            <x-table.sort-header label="Used by" asc="used_asc" desc="used_desc" action="setSort"
+                            <x-table.sort-header :label="__('common.used_by')" asc="used_asc" desc="used_desc" action="setSort"
                                 :current="$sort" />
-                            <span class="text-right">{{ __('Actions') }}</span>
+                            <span class="text-right">{{ __('common.actions') }}</span>
                         </div>
                         @foreach ($visibleImages as $image)
                             <div wire:key="image-{{ $image['reference'] }}"
@@ -78,7 +78,7 @@
                                     <span class="truncate font-mono text-[11px] text-neutral-600 dark:text-fg-dim">
                                         {{ $image['short_id'] }}
                                     </span>
-                                    <x-copy-button :value="$image['id']" :label="__('Copy image ID')" />
+                                    <x-copy-button :value="$image['id']" :label="__('server.copy_image_id')" />
                                 </div>
                                 <div class="truncate text-[11px] text-neutral-600 dark:text-fg-dim">
                                     {{ $image['created'] }}
@@ -86,7 +86,7 @@
                                 <div class="text-[11px] text-neutral-600 dark:text-fg-dim">{{ $image['size'] }}</div>
                                 <div class="min-w-0">
                                     @if ($image['containers'] === [])
-                                        <x-status-badge :status="__('Unused')" type="warning" />
+                                        <x-status-badge :status="__('common.unused')" type="warning" />
                                     @else
                                         <span class="block truncate text-[11px] text-neutral-600 dark:text-fg-dim"
                                             title="{{ implode(', ', $image['containers']) }}">
@@ -97,19 +97,19 @@
                                 <div class="flex justify-end">
                                     @if ($image['containers'] === [])
                                         @can('update', $server)
-                                            <x-modal-confirmation title="Delete Docker Image?"
+                                            <x-modal-confirmation :title="__('server.delete_docker_image')"
                                                 submitAction="delete({{ $image['reference'] }})" :actions="[
-                                                    __('Delete :name from this server.', ['name' => $image['reference']]),
-                                                    __('It has to be pulled or built again before it can be used.'),
+                                                    __('server.delete_name_from_this_server', ['name' => $image['reference']]),
+                                                    __('server.it_has_to_be_pulled_or'),
                                                 ]"
                                                 confirmationText="{{ $image['reference'] }}"
-                                                :confirmationLabel="__('Confirm by entering the image reference')"
-                                                :shortConfirmationLabel="__('Image')" :step2ButtonText="__('Delete Image')"
+                                                :confirmationLabel="__('server.confirm_by_entering_the_image_reference')"
+                                                :shortConfirmationLabel="__('common.image')" :step2ButtonText="__('server.delete_image')"
                                                 isErrorButton :confirmWithPassword="false">
                                                 <x-slot:trigger>
                                                     <button type="button"
                                                         class="icon-button shrink-0 text-red-500 hover:text-red-600 dark:text-red-400 dark:hover:text-red-300"
-                                                        title="Delete image" aria-label="Delete {{ $image['reference'] }}">
+                                                        title="{{ __('server.delete_image_2') }}" aria-label="Delete {{ $image['reference'] }}">
                                                         <x-reicon name="trash" class="size-3.5" />
                                                     </button>
                                                 </x-slot:trigger>

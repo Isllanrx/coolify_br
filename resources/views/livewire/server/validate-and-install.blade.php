@@ -30,38 +30,38 @@
 
     $checkpoints = [
         [
-            'title' => __('Server is reachable'),
-            'description' => __('Verify SSH connectivity and key-based authentication'),
+            'title' => __('server.server_is_reachable'),
+            'description' => __('server.verify_ssh_connectivity_and_key_based'),
             'status' => $resolveStatus($uptime === null ? null : (bool) $uptime, $showUptime, (bool) $error && ! $uptime),
             'visible' => $showUptime,
         ],
         [
-            'title' => __('Supported OS type'),
-            'description' => __('Confirm a supported Linux distribution'),
+            'title' => __('server.supported_os_type'),
+            'description' => __('server.confirm_a_supported_linux_distribution'),
             'status' => $resolveStatus($supported_os_type === null ? null : (bool) $supported_os_type, $showOs, (bool) $error && $showOs && ! $supported_os_type),
             'visible' => $showOs,
         ],
         [
-            'title' => __('Prerequisites are installed'),
-            'description' => __('Install required system packages when missing'),
+            'title' => __('server.prerequisites_are_installed'),
+            'description' => __('server.install_required_system_packages_when_missing'),
             'status' => $resolveStatus($prerequisites_installed === null ? null : (bool) $prerequisites_installed, $showPrerequisites, (bool) $error && $showPrerequisites && ! $prerequisites_installed),
             'visible' => $showPrerequisites,
         ],
         [
-            'title' => __('Docker is installed'),
-            'description' => __('Install or detect Docker Engine'),
+            'title' => __('server.docker_is_installed'),
+            'description' => __('server.install_or_detect_docker_engine'),
             'status' => $resolveStatus($docker_installed === null ? null : (bool) $docker_installed, $showDocker, (bool) $error && $showDocker && ! $docker_installed),
             'visible' => $showDocker,
         ],
         [
-            'title' => __('Docker Compose is installed'),
-            'description' => __('Install or detect Docker Compose'),
+            'title' => __('server.docker_compose_is_installed'),
+            'description' => __('server.install_or_detect_docker_compose'),
             'status' => $resolveStatus($docker_compose_installed === null ? null : (bool) $docker_compose_installed, $showCompose, (bool) $error && $showCompose && ! $docker_compose_installed),
             'visible' => $showCompose,
         ],
         [
-            'title' => __('Minimum Docker version'),
-            'description' => __('Require Docker Engine :version or newer', ['version' => str(config('constants.docker.minimum_required_version'))->before('.')]),
+            'title' => __('server.minimum_docker_version'),
+            'description' => __('server.require_docker_engine_version_or_newer', ['version' => str(config('constants.docker.minimum_required_version'))->before('.')]),
             'status' => $resolveStatus(
                 isset($docker_version) ? (bool) $docker_version : null,
                 $showVersion,
@@ -76,18 +76,18 @@
     @if ($ask)
         <div
             class="rounded-[10px] border border-neutral-200 bg-neutral-50 px-4 py-3 text-[13px] leading-5 text-neutral-600 dark:border-white/[0.08] dark:bg-white/[0.05] dark:text-fg-dim">
-            {{ __('This will revalidate the server, install or update Docker Engine, Docker Compose, and related configuration. Docker Engine will restart, so running containers may be briefly unreachable.') }}
+            {{ __('server.this_will_revalidate_the_server_install') }}
         </div>
         <x-forms.button isHighlighted wire:click="startValidatingAfterAsking">
-            {{ __('Continue') }}
+            {{ __('common.continue') }}
         </x-forms.button>
     @else
         <div data-validation-checkpoints
             class="shrink-0 overflow-hidden rounded-[10px] border border-neutral-200 dark:border-white/[0.08]">
             <div class="border-b border-neutral-200 px-4 py-2.5 dark:border-white/[0.08]">
-                <h3 class="text-[13px] font-medium text-neutral-600 dark:text-fg-dim">{{ __('Validation checkpoints') }}</h3>
+                <h3 class="text-[13px] font-medium text-neutral-600 dark:text-fg-dim">{{ __('common.validation_checkpoints') }}</h3>
             </div>
-            <div class="divide-y divide-neutral-200 dark:divide-white/[0.07]" role="list" aria-label="Validation checkpoints">
+            <div class="divide-y divide-neutral-200 dark:divide-white/[0.07]" role="list" aria-label="{{ __('common.validation_checkpoints') }}">
                 @foreach ($checkpoints as $checkpoint)
                     <x-checkpoint-item role="listitem" :title="$checkpoint['title']" :description="$checkpoint['description']"
                         :status="$checkpoint['status']" />
@@ -99,10 +99,10 @@
             <div class="mt-auto flex shrink-0 items-center justify-between gap-3 rounded-[10px] border border-emerald-500/20 bg-emerald-500/[0.06] px-4 py-3">
                 <div class="flex items-center gap-2 text-[13px] font-medium text-emerald-700 dark:text-emerald-300">
                     <x-reicon name="check-circle" class="size-4 shrink-0" />
-                    {{ __('Validation complete') }}
+                    {{ __('server.validation_complete') }}
                 </div>
                 <x-forms.button type="button" @click="processDialogOpen = false">
-                    {{ __('Close') }}
+                    {{ __('common.close') }}
                 </x-forms.button>
             </div>
         @elseif ($isInstalling)
@@ -118,13 +118,13 @@
                 class="rounded-[10px] border border-red-500/20 bg-red-500/[0.06] px-4 py-3 text-[13px] leading-5 text-red-700 dark:text-red-300">
                 <div class="mb-1 flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.06em]">
                     <x-reicon name="alert-circle" class="size-3.5 shrink-0" />
-                    {{ __('Validation failed') }}
+                    {{ __('server.validation_failed') }}
                 </div>
                 <div class="font-mono text-[12px] leading-5 whitespace-pre-line">{!! $error !!}</div>
             </div>
             <x-forms.button canGate="update" :canResource="$server" wire:click="retry">
                 <x-reicon name="refresh" class="size-3.5" />
-                {{ __('Retry validation') }}
+                {{ __('server.retry_validation') }}
             </x-forms.button>
         @endisset
     @endif

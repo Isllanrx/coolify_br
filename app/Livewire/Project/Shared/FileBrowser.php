@@ -176,7 +176,7 @@ class FileBrowser extends Component
         try {
             $this->service()->makeDirectory($this->childPath($name));
             $this->loadEntries();
-            $this->dispatch('success', __('Folder created.'));
+            $this->dispatch('success', __('project.folder_created'));
         } catch (\Throwable $e) {
             handleError($e, $this);
         }
@@ -188,7 +188,7 @@ class FileBrowser extends Component
         try {
             $this->service()->createFile($this->childPath($name));
             $this->loadEntries();
-            $this->dispatch('success', __('File created.'));
+            $this->dispatch('success', __('project.file_created'));
         } catch (\Throwable $e) {
             handleError($e, $this);
         }
@@ -200,7 +200,7 @@ class FileBrowser extends Component
         try {
             $this->service()->chmod($this->childPath($name), $mode);
             $this->loadEntries();
-            $this->dispatch('success', __('Permissions updated.'));
+            $this->dispatch('success', __('project.permissions_updated'));
         } catch (\Throwable $e) {
             handleError($e, $this);
         }
@@ -212,7 +212,7 @@ class FileBrowser extends Component
         try {
             $this->service()->rename($this->childPath($from), $this->childPath($newName));
             $this->loadEntries();
-            $this->dispatch('success', __('Renamed.'));
+            $this->dispatch('success', __('project.renamed'));
         } catch (\Throwable $e) {
             handleError($e, $this);
         }
@@ -224,7 +224,7 @@ class FileBrowser extends Component
         try {
             $this->service()->delete($this->childPath($name));
             $this->loadEntries();
-            $this->dispatch('success', __('Deleted.'));
+            $this->dispatch('success', __('project.deleted'));
         } catch (\Throwable $e) {
             handleError($e, $this);
         }
@@ -247,7 +247,7 @@ class FileBrowser extends Component
             // behind wire:ignore, so a dispatched event is how it receives them.
             $this->dispatch('load-file-editor', content: $this->editorContent, language: $this->editorLanguage);
         } catch (\RuntimeException $e) {
-            $this->dispatch('error', __("Can't edit this file - it's binary or larger than 5 MB. Download it instead."));
+            $this->dispatch('error', __('project.cant_edit_this_file_its_binary'));
         } catch (\Throwable $e) {
             handleError($e, $this);
         }
@@ -265,7 +265,7 @@ class FileBrowser extends Component
             $this->editorOpen = false;
             $this->editorContent = '';
             $this->loadEntries();
-            $this->dispatch('success', __('Saved.'));
+            $this->dispatch('success', __('common.saved'));
         } catch (\Throwable $e) {
             handleError($e, $this);
         }
@@ -297,7 +297,7 @@ class FileBrowser extends Component
             $this->service()->upload($localTmp, $this->childPath($filename));
             $this->upload = null;
             $this->loadEntries();
-            $this->dispatch('success', __('Uploaded.'));
+            $this->dispatch('success', __('project.uploaded'));
         } catch (\Throwable $e) {
             handleError($e, $this);
         }
@@ -316,7 +316,7 @@ class FileBrowser extends Component
             $s3Storage = FileDownloadStorageService::configuredStorage();
             $maxSize = $s3Storage ? FileDownloadStorageService::MAX_SIZE : ContainerFilesystemService::MAX_DOWNLOAD_SIZE;
             if ($target['size'] > $maxSize) {
-                $this->dispatch('error', $target['isDir'] ? __('This folder is larger than :size and cannot be downloaded here. Use the terminal or a volume backup instead.', ['size' => formatBytes($maxSize)]) : __('This file is larger than :size and cannot be downloaded here. Use the terminal or a volume backup instead.', ['size' => formatBytes($maxSize)]));
+                $this->dispatch('error', $target['isDir'] ? __('project.this_folder_is_larger_than_size', ['size' => formatBytes($maxSize)]) : __('project.this_file_is_larger_than_size', ['size' => formatBytes($maxSize)]));
 
                 return;
             }
@@ -324,13 +324,13 @@ class FileBrowser extends Component
             if ($s3Storage) {
                 $downloadId = (string) Str::uuid();
                 if (! FileDownloadStorageService::reserveDownload(auth()->id(), $downloadId)) {
-                    $this->dispatch('error', __('Too many downloads are in progress. Wait for them to finish, then try again.'));
+                    $this->dispatch('error', __('common.too_many_downloads_are_in_progress'));
 
                     return;
                 }
                 $this->pendingDownloads[] = $downloadId;
                 PrepareFileDownloadJob::dispatch($downloadId, auth()->id(), $this->server()->id, $this->container, $path, $target['isDir'], $downloadName, $s3Storage->id, $this->useHelper);
-                $this->dispatch('info', __('Preparing :name. The download starts when it is ready.', ['name' => $downloadName]));
+                $this->dispatch('info', __('project.preparing_name_the_download_starts_when', ['name' => $downloadName]));
 
                 return;
             }
@@ -385,7 +385,7 @@ class FileBrowser extends Component
     {
         $name = basename(str_replace('\\', '/', $name));
         if ($name === '' || preg_match('/^\.+$/', $name) === 1) {
-            throw new \RuntimeException(__('Invalid file name.'));
+            throw new \RuntimeException(__('project.invalid_file_name'));
         }
 
         return $name;
@@ -432,7 +432,7 @@ class FileBrowser extends Component
     protected function childPath(string $name): string
     {
         if ($name === '' || $name === '.' || $name === '..' || str_contains($name, '/') || str_contains($name, '\\') || str_contains($name, "\0")) {
-            throw new \InvalidArgumentException(__('Invalid file name.'));
+            throw new \InvalidArgumentException(__('project.invalid_file_name'));
         }
         validateShellSafePath($name, 'file name');
 
@@ -454,7 +454,7 @@ class FileBrowser extends Component
         $this->containerRunning = (bool) $this->resource->isRunning();
         $this->availableContainers = $this->containerRunning ? $this->resolveContainers() : [];
         if (! $this->containerRunning || is_null($this->container) || ! in_array($this->container, $this->availableContainers, true)) {
-            throw new \RuntimeException(__('Container is not running.'));
+            throw new \RuntimeException(__('project.container_is_not_running_2'));
         }
     }
 
@@ -519,7 +519,7 @@ class FileBrowser extends Component
         if (! $this->useHelper || ! collect($this->entries)->contains(fn (array $entry) => $entry['name'] === $name && $entry['type'] === 'symlink')) {
             return false;
         }
-        $this->dispatch('error', __('Symlinks cannot be opened in a container without a shell. Open the target path instead.'));
+        $this->dispatch('error', __('project.symlinks_cannot_be_opened_in_a'));
 
         return true;
     }

@@ -1,13 +1,13 @@
 <x-emails.layout>
-{{ __('Failed to delete Hetzner server #:id from Hetzner Cloud.', ['id' => $hetznerServerId]) }}
+{{ __('common.failed_to_delete_hetzner_server_id', ['id' => $hetznerServerId]) }}
 
-{{ __('Error:') }}
+{{ __('common.error_2') }}
 <pre>
 {{ $errorMessage }}
 </pre>
 
-{{ __('The server has been removed from Coolify, but may still exist in your Hetzner Cloud account.') }}
+{{ __('emails.the_server_has_been_removed_from') }}
 
-{{ __('Please check your Hetzner Cloud console and manually delete the server if needed to avoid ongoing charges.') }}
+{{ __('emails.please_check_your_hetzner_cloud_console') }}
 
 </x-emails.layout>

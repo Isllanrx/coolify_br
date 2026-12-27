@@ -1,7 +1,7 @@
 @props([
     'id',
     'errorId' => null,
-    'hostLabel' => __('Domain'),
+    'hostLabel' => __('common.domain'),
     'hostPlaceholder' => 'app.example.com',
     'inheritedPortExpression' => null,
     'portPlaceholder' => '3000',
@@ -11,7 +11,7 @@
 
 <div class="grid gap-4 sm:grid-cols-[8rem_minmax(0,1fr)_8rem]">
     <div class="min-w-0">
-        <x-forms.listbox id="{{ $id }}.scheme" htmlId="{{ $id }}-protocol" :label="__('Protocol')" portal :options="[
+        <x-forms.listbox id="{{ $id }}.scheme" htmlId="{{ $id }}-protocol" :label="__('common.protocol')" portal :options="[
             ['value' => 'https', 'label' => 'https'],
             ['value' => 'http', 'label' => 'http'],
         ]" />
@@ -33,7 +33,7 @@
             <p class="mt-1 text-[12px] text-red-500">
                 @if ($validationLink)
                     {{ str($message)->beforeLast($validationLink)->trim() }}
-                    <a class="font-medium underline" href="{{ $validationLink }}">{{ __('Set them here.') }}</a>
+                    <a class="font-medium underline" href="{{ $validationLink }}">{{ __('common.set_them_here') }}</a>
                 @else
                     {{ $message }}
                 @endif
@@ -43,7 +43,7 @@
 
     <div class="min-w-0">
         <div class="mb-1.5 flex h-4 w-full items-center gap-1.5">
-            <label for="{{ $id }}-port" class="mb-0! flex items-center gap-1.5 leading-4">{{ __('Port') }}</label>
+            <label for="{{ $id }}-port" class="mb-0! flex items-center gap-1.5 leading-4">{{ __('common.port') }}</label>
         </div>
         <input id="{{ $id }}-port" type="number" class="input" wire:model="{{ $id }}.port"
             placeholder="{{ $portPlaceholder }}" min="1" max="65535" inputmode="numeric"
@@ -55,15 +55,15 @@
     @if ($inheritedPortExpression)
         <div class="min-w-0 sm:col-span-3"
             x-show="!({{ $inheritedPortExpression }}) && !$wire.{{ $id }}?.port" x-cloak>
-            <x-callout type="danger" :title="__('Port is required')">
-                {{ __('The proxy cannot route this domain. Enter the port your container listens on in the Port field.') }}
+            <x-callout type="danger" :title="__('common.port_is_required')">
+                {{ __('common.the_proxy_cannot_route_this_domain') }}
             </x-callout>
         </div>
     @endif
 
     <div class="min-w-0 sm:col-span-3">
         <div class="mb-1.5 flex h-4 w-full items-center gap-1.5">
-            <label for="{{ $id }}-path" class="mb-0! flex items-center gap-1.5 leading-4">{{ __('Path') }}</label>
+            <label for="{{ $id }}-path" class="mb-0! flex items-center gap-1.5 leading-4">{{ __('common.path') }}</label>
         </div>
         <input id="{{ $id }}-path" type="text" class="input" wire:model="{{ $id }}.path"
             placeholder="{{ $pathPlaceholder }}" autocomplete="off" />

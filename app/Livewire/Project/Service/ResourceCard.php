@@ -43,8 +43,8 @@ class ResourceCard extends Component
             $this->authorize('update', $this->service);
             $this->resource->restart();
             $message = $this->resource instanceof ServiceApplication
-                ? __('Service application restarted successfully.')
-                : __('Service database restarted successfully.');
+                ? __('service.service_application_restarted_successfully')
+                : __('service.service_database_restarted_successfully');
             $this->dispatch('success', $message);
         } catch (\Throwable $e) {
             handleError($e, $this);

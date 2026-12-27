@@ -1,7 +1,7 @@
 @props([
     'status',
-    'title' => __('Application status'),
-    'containerName' => __('Container'),
+    'title' => __('common.application_status'),
+    'containerName' => __('common.container'),
     'align' => 'left',
     'healthcheckUrl' => null,
 ])
@@ -20,11 +20,11 @@
 
     $containerLabel = str($containerStatus ?: 'unknown')->headline()->value();
     $healthLabel = match (true) {
-        $monitoringExcluded => __('Monitoring disabled'),
-        $healthStatus === 'healthy' => __('Healthy'),
-        $healthStatus === 'unhealthy' => __('Unhealthy'),
-        $healthStatus === 'starting' => __('Starting'),
-        default => __('Not configured'),
+        $monitoringExcluded => __('common.monitoring_disabled'),
+        $healthStatus === 'healthy' => __('common.healthy'),
+        $healthStatus === 'unhealthy' => __('common.unhealthy'),
+        $healthStatus === 'starting' => __('common.starting'),
+        default => __('common.not_configured'),
     };
 
     $containerType = match (true) {
@@ -42,12 +42,12 @@
 
     [$summaryLabel, $summaryType] = match (true) {
         $containerType === 'error' => [$containerLabel, 'error'],
-        str($containerStatus)->startsWith('degraded') => [__('Degraded'), 'warning'],
-        $healthType === 'error' => [__('Degraded'), 'error'],
+        str($containerStatus)->startsWith('degraded') => [__('common.degraded'), 'warning'],
+        $healthType === 'error' => [__('common.degraded'), 'error'],
         $containerType === 'warning' => [$containerLabel, 'warning'],
-        $monitoringExcluded => [__(':status (monitoring disabled)', ['status' => $containerLabel]), 'warning'],
-        $healthStatus === 'starting' => [__(':status (healthcheck starting)', ['status' => $containerLabel]), 'warning'],
-        $healthType === 'warning' => [__(':status (no healthcheck)', ['status' => $containerLabel]), 'warning'],
+        $monitoringExcluded => [__('common.status_monitoring_disabled', ['status' => $containerLabel]), 'warning'],
+        $healthStatus === 'starting' => [__('common.status_healthcheck_starting', ['status' => $containerLabel]), 'warning'],
+        $healthType === 'warning' => [__('common.status_no_healthcheck', ['status' => $containerLabel]), 'warning'],
         default => [$containerLabel, 'success'],
     };
 @endphp
@@ -92,30 +92,30 @@
                 'bg-warning' => $healthType === 'warning',
                 'bg-error' => $healthType === 'error',
             ];
-            $healthHelper = __('No healthcheck is configured, so Coolify can only report the container state. Traffic can still be routed to the container, but Coolify cannot verify that the application inside it is ready to receive requests.');
+            $healthHelper = __('common.no_healthcheck_is_configured_so_coolify');
         @endphp
         @if ($healthcheckUrl)
             <div class="listbox-option gap-0! p-0!">
                 <a href="{{ $healthcheckUrl }}" {{ wireNavigate() }} role="menuitem"
                     class="flex min-h-8 flex-1 items-center gap-2.5 px-2 py-1.5">
                     <span @class($healthDot)></span>
-                    <span class="flex-1">{{ __('Healthcheck') }}</span>
+                    <span class="flex-1">{{ __('common.healthcheck') }}</span>
                     <span>{{ $healthLabel }}</span>
                 </a>
-                @if ($healthLabel === __('Not configured'))
+                @if ($healthLabel === __('common.not_configured'))
                     <span class="inline-flex pr-2">
-                        <x-helper :label="__('About unconfigured healthchecks')" :helper="$healthHelper" />
+                        <x-helper :label="__('common.about_unconfigured_healthchecks')" :helper="$healthHelper" />
                     </span>
                 @endif
             </div>
         @else
             <div class="listbox-option cursor-default! gap-2.5!">
                 <span @class($healthDot)></span>
-                <span class="flex-1">{{ __('Healthcheck') }}</span>
+                <span class="flex-1">{{ __('common.healthcheck') }}</span>
                 <span class="inline-flex items-center gap-1.5">
                     {{ $healthLabel }}
-                    @if ($healthLabel === __('Not configured'))
-                        <x-helper :label="__('About unconfigured healthchecks')" :helper="$healthHelper" />
+                    @if ($healthLabel === __('common.not_configured'))
+                        <x-helper :label="__('common.about_unconfigured_healthchecks')" :helper="$healthHelper" />
                     @endif
                 </span>
             </div>

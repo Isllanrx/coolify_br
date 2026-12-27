@@ -56,7 +56,7 @@ class CloudInitScripts extends Component
                 'cloud_init_script_name' => $scriptName,
             ]);
 
-            $this->dispatch('success', __('Cloud-init script deleted successfully.'));
+            $this->dispatch('success', __('security.cloud_init_script_deleted_successfully'));
         } catch (\Throwable $e) {
             return handleError($e, $this);
         }

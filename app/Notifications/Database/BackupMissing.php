@@ -34,14 +34,14 @@ class BackupMissing extends CustomEmailNotification
     public function toMail(): MailMessage
     {
         return (new MailMessage)
-            ->subject(__('Coolify: [ACTION REQUIRED] No recent backup for :name', ['name' => $this->databaseName]))
+            ->subject(__('notifications.coolify_action_required_no_recent_backup', ['name' => $this->databaseName]))
             ->view('emails.backup-missing', $this->messageData());
     }
 
     public function toDiscord(): DiscordMessage
     {
         return new DiscordMessage(
-            title: ':warning: '.__('Scheduled database backup missing'),
+            title: ':warning: '.__('notifications.scheduled_database_backup_missing'),
             description: $this->description(),
             color: DiscordMessage::errorColor(),
             isCritical: true,
@@ -55,12 +55,12 @@ class BackupMissing extends CustomEmailNotification
 
     public function toPushover(): PushoverMessage
     {
-        return new PushoverMessage(title: __('Scheduled database backup missing'), level: 'error', message: $this->description());
+        return new PushoverMessage(title: __('notifications.scheduled_database_backup_missing'), level: 'error', message: $this->description());
     }
 
     public function toSlack(): SlackMessage
     {
-        return new SlackMessage(title: __('Scheduled database backup missing'), description: $this->description(), color: SlackMessage::errorColor());
+        return new SlackMessage(title: __('notifications.scheduled_database_backup_missing'), description: $this->description(), color: SlackMessage::errorColor());
     }
 
     public function toWebhook(): array
@@ -75,7 +75,7 @@ class BackupMissing extends CustomEmailNotification
 
     private function description(): string
     {
-        return __('The enabled backup schedule for :name has produced no executions in the last :days day(s).', ['name' => $this->databaseName, 'days' => $this->backup->missing_backup_notification_days]);
+        return __('common.the_enabled_backup_schedule_for_name', ['name' => $this->databaseName, 'days' => $this->backup->missing_backup_notification_days]);
     }
 
     private function messageData(): array

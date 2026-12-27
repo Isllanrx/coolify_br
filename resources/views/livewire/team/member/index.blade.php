@@ -59,23 +59,23 @@
     }
 }">
     <x-slot:title>
-        {{ __('Team Members') }} | Coolify
+        {{ __('team.team_members') }} | Coolify
     </x-slot>
 
     <x-team.settings-layout>
     <div class="application-settings-form flex flex-col gap-6">
-        <x-application.settings-section :title="__('Members')" flush>
+        <x-application.settings-section :title="__('team.members')" flush>
             <div
                 class="flex flex-col gap-2 border-b border-neutral-200 p-3 sm:flex-row sm:items-center sm:justify-between dark:border-white/[0.08]">
                 <div class="relative w-full max-w-sm">
                     <x-reicon name="search"
                         class="pointer-events-none absolute top-1/2 left-2.5 z-10 size-3.5 -translate-y-1/2 text-neutral-400 dark:text-fg-faint" />
                     <input x-model.debounce.150ms="search" x-on:input="page = 1" type="search"
-                        placeholder="{{ __('Search members') }}" aria-label="{{ __('Search members') }}"
+                        placeholder="{{ __('team.search_members') }}" aria-label="{{ __('team.search_members') }}"
                         class="h-8! w-full rounded-lg! border-neutral-200! bg-white! py-0! pr-8! pl-8! text-[12px]! shadow-none! placeholder:text-neutral-400 focus:border-accent! focus:ring-0! dark:border-white/[0.08]! dark:bg-white/[0.035]! dark:text-fg! dark:placeholder:text-fg-faint">
                     <button x-cloak x-show="search" x-on:click="search = ''; page = 1" type="button"
                         class="absolute top-1/2 right-2 flex size-5 -translate-y-1/2 items-center justify-center rounded text-neutral-400 transition-colors hover:bg-neutral-100 hover:text-black dark:text-fg-faint dark:hover:bg-white/[0.07] dark:hover:text-fg"
-                        aria-label="{{ __('Clear search') }}">
+                        aria-label="{{ __('common.clear_search') }}">
                         <x-reicon name="x" class="size-3" />
                     </button>
                 </div>
@@ -83,10 +83,10 @@
                     <div class="w-full sm:w-36">
                         <x-forms.listbox id="member-role-filter" :wire="false" x-model="roleFilter"
                             x-effect="page = 1" :value="'all'" :options="[
-                                ['value' => 'all', 'label' => __('All roles')],
-                                ['value' => 'owner', 'label' => __('Owner')],
-                                ['value' => 'admin', 'label' => __('Admin')],
-                                ['value' => 'member', 'label' => __('Member')],
+                                ['value' => 'all', 'label' => __('team.all_roles')],
+                                ['value' => 'owner', 'label' => __('common.owner')],
+                                ['value' => 'admin', 'label' => __('common.admin')],
+                                ['value' => 'member', 'label' => __('team.member')],
                             ]" />
                     </div>
                     <div class="w-full sm:w-40 min-[901px]:hidden">
@@ -107,12 +107,12 @@
                     class="border-b border-neutral-200 px-4 py-2.5 text-[12px] dark:border-white/[0.08]">
                     @if ($membersWithoutTwoFactorCount > 0)
                         <span class="text-warning-700 dark:text-warning">{{ match (true) {
-                            $membersWithoutTwoFactorCount === 1 && $members->count() === 1 => __(':count of :total member does not have two-factor authentication enabled.', ['count' => $membersWithoutTwoFactorCount, 'total' => $members->count()]),
-                            $membersWithoutTwoFactorCount === 1 => __(':count of :total members does not have two-factor authentication enabled.', ['count' => $membersWithoutTwoFactorCount, 'total' => $members->count()]),
-                            default => __(':count of :total members do not have two-factor authentication enabled.', ['count' => $membersWithoutTwoFactorCount, 'total' => $members->count()]),
+                            $membersWithoutTwoFactorCount === 1 && $members->count() === 1 => __('team.count_of_total_member_does_not', ['count' => $membersWithoutTwoFactorCount, 'total' => $members->count()]),
+                            $membersWithoutTwoFactorCount === 1 => __('team.count_of_total_members_does_not', ['count' => $membersWithoutTwoFactorCount, 'total' => $members->count()]),
+                            default => __('team.count_of_total_members_do_not', ['count' => $membersWithoutTwoFactorCount, 'total' => $members->count()]),
                         } }}</span>
                     @else
-                        <span class="text-neutral-500 dark:text-fg-dim">{{ __('All members have two-factor authentication enabled.') }}</span>
+                        <span class="text-neutral-500 dark:text-fg-dim">{{ __('team.all_members_have_two_factor_authentication') }}</span>
                     @endif
                 </div>
             @endcan
@@ -122,13 +122,13 @@
                     'data-table-header team-members-table-grid',
                     'team-members-table-grid-2fa' => auth()->user()?->can('manageMembers', currentTeam()),
                 ])>
-                    <x-table.sort-header label="Name" asc="name-asc" desc="name-desc" then="page = 1" />
-                    <x-table.sort-header label="Email" asc="email-asc" desc="email-desc" then="page = 1" />
-                    <x-table.sort-header label="Role" asc="role-asc" desc="role-desc" first="desc" then="page = 1" />
+                    <x-table.sort-header :label="__('common.name')" asc="name-asc" desc="name-desc" then="page = 1" />
+                    <x-table.sort-header :label="__('common.email')" asc="email-asc" desc="email-desc" then="page = 1" />
+                    <x-table.sort-header :label="__('common.role')" asc="role-asc" desc="role-desc" first="desc" then="page = 1" />
                     @can('manageMembers', currentTeam())
                         <x-table.sort-header label="2FA" asc="twofa-asc" desc="twofa-desc" then="page = 1" />
                     @endcan
-                    <span class="text-right">{{ __('Actions') }}</span>
+                    <span class="text-right">{{ __('common.actions') }}</span>
                 </div>
                 @foreach ($members as $member)
                     <livewire:team.member :member="$member" :wire:key="$member->id" />
@@ -136,8 +136,8 @@
             </div>
 
             <div x-cloak x-show="filteredMembers.length === 0">
-                <x-empty size="sm" :title="__('No matching members')"
-                    :description="__('Try a different name, email address, or role.')" />
+                <x-empty size="sm" :title="__('team.no_matching_members')"
+                    :description="__('team.try_a_different_name_email_address')" />
             </div>
 
             <x-client-pagination total="filteredMembers.length" x-cloak x-show="filteredMembers.length > 0"

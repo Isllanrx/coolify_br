@@ -6,20 +6,20 @@
         <section class="application-settings-section overflow-hidden">
             <div class="application-settings-section-header">
                 <div>
-                    <h2>{{ __('Executions') }}</h2>
+                    <h2>{{ __('common.executions') }}</h2>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
-                    <x-forms.button wire:click="cleanupFailed">{{ __('Clean failed backups') }}</x-forms.button>
-                    <x-modal-confirmation :title="__('Cleanup Deleted Backup Entries?')" isErrorButton
+                    <x-forms.button wire:click="cleanupFailed">{{ __('database.clean_failed_backups') }}</x-forms.button>
+                    <x-modal-confirmation :title="__('common.cleanup_deleted_backup_entries')" isErrorButton
                         submitAction="cleanupDeleted()" :actions="[
-                            __('Permanently delete execution records already removed from local storage.'),
-                            __('Actual backup files are not changed.'),
+                            __('database.permanently_delete_execution_records_already_removed'),
+                            __('database.actual_backup_files_are_not_changed'),
                         ]"
-                        confirmationText="cleanup deleted backups"
+                        :confirmationText="__('common.cleanup_deleted_backups')"
                         confirmationLabel="Type cleanup deleted backups to confirm."
-                        shortConfirmationLabel="Confirmation">
+                        :shortConfirmationLabel="__('common.confirmation')">
                         <x-slot:trigger>
-                            <x-forms.button isError>{{ __('Clean deleted entries') }}</x-forms.button>
+                            <x-forms.button isError>{{ __('database.clean_deleted_entries') }}</x-forms.button>
                         </x-slot:trigger>
                     </x-modal-confirmation>
                 </div>
@@ -29,21 +29,21 @@
                 class="application-settings-section-body p-0!">
                 @if ($executions_count === 0)
                     <div class="p-4">
-                        <x-empty size="sm" :title="__('No backup executions')"
-                            :description="__('Execution history appears here after the schedule runs.')"
+                        <x-empty size="sm" :title="__('common.no_backup_executions')"
+                            :description="__('database.execution_history_appears_here_after_the')"
                             icon-name="browser-terminal" />
                     </div>
                 @else
                     <div class="data-table deployment-table-scroll backup-executions-table-scroll">
                         <div
                             class="data-table-header backup-executions-table-grid h-auto rounded-none px-4 py-2.5 text-[11px]">
-                            <span>{{ __('Status') }}</span>
-                            <span>{{ __('Database') }}</span>
-                            <span>{{ __('Archive') }}</span>
-                            <span>{{ __('Time') }}</span>
-                            <span>{{ __('Size') }}</span>
-                            <span>{{ __('Availability') }}</span>
-                            <span class="text-right">{{ __('Actions') }}</span>
+                            <span>{{ __('common.status') }}</span>
+                            <span>{{ __('common.database') }}</span>
+                            <span>{{ __('common.archive') }}</span>
+                            <span>{{ __('common.time') }}</span>
+                            <span>{{ __('common.size') }}</span>
+                            <span>{{ __('common.availability') }}</span>
+                            <span class="text-right">{{ __('common.actions') }}</span>
                         </div>
                         @php
                             $server = $this->server();
@@ -53,7 +53,7 @@
                                 $executionStatus = data_get($execution, 'status');
                                 [$executionStatusLabel, $executionStatusType] = match ($executionStatus) {
                                     'success' => data_get($execution, 's3_uploaded') === false
-                                        ? [__('S3 warning'), 'warning']
+                                        ? [__('common.s3_warning'), 'warning']
                                         : ['Success', 'success'],
                                     'running' => ['In progress', 'warning'],
                                     'failed' => ['Failed', 'error'],
@@ -68,18 +68,18 @@
                                 $deleteActions = [];
 
                                 if (! data_get($execution, 'local_storage_deleted', false)) {
-                                    $deleteActions[] = __('This backup will be permanently deleted from local storage.');
+                                    $deleteActions[] = __('common.this_backup_will_be_permanently_deleted');
                                 }
 
                                 if ($hasLiveS3Copies) {
                                     $executionCheckboxes[] = [
                                         'id' => 'delete_backup_s3',
-                                        'label' => __('Delete the selected backup permanently from every S3 storage'),
+                                        'label' => __('common.delete_the_selected_backup_permanently_from'),
                                     ];
                                 }
 
                                 if (empty($deleteActions)) {
-                                    $deleteActions[] = __('This backup execution record will be deleted.');
+                                    $deleteActions[] = __('common.this_backup_execution_record_will_be');
                                 }
                             @endphp
                             <div wire:key="{{ data_get($execution, 'id') }}"
@@ -96,15 +96,15 @@
                                         @if (filled(data_get($execution, 'filename')))
                                             <span class="truncate font-mono text-[12px] text-black dark:text-fg"
                                                 title="{{ data_get($execution, 'filename') }}">{{ basename(data_get($execution, 'filename')) }}</span>
-                                            <x-copy-button :value="data_get($execution, 'filename')" label="Copy archive path" />
+                                            <x-copy-button :value="data_get($execution, 'filename')" :label="__('database.copy_archive_path')" />
                                         @else
                                             <span class="text-neutral-500 dark:text-fg-faint">-</span>
                                         @endif
                                     </div>
                                     <div class="text-[11px] text-neutral-500 dark:text-fg-faint"
-                                        title="{{ __('Started: :date', ['date' => formatDateInServerTimezone(data_get($execution, 'created_at'), $server)]) }}@if ($executionStatus !== 'running')&#10;{{ __('Ended: :date', ['date' => formatDateInServerTimezone(data_get($execution, 'finished_at'), $server)]) }}@endif">
+                                        title="{{ __('common.started_date', ['date' => formatDateInServerTimezone(data_get($execution, 'created_at'), $server)]) }}@if ($executionStatus !== 'running')&#10;{{ __('common.ended_date', ['date' => formatDateInServerTimezone(data_get($execution, 'finished_at'), $server)]) }}@endif">
                                         @if ($executionStatus === 'running')
-                                            {{ __('Running for') }} {{ calculateDuration(data_get($execution, 'created_at'), now()) }}
+                                            {{ __('common.running_for') }} {{ calculateDuration(data_get($execution, 'created_at'), now()) }}
                                         @else
                                             <div class="text-black dark:text-fg">
                                                 {{ formatDateInServerTimezone($finishedAt, $server) }}
@@ -117,11 +117,11 @@
                                     </div>
                                     <div class="flex flex-wrap items-center gap-1.5">
                                         <x-status-badge
-                                            :status="data_get($execution, 'local_storage_deleted', false) ? __('Local deleted') : 'Local'"
+                                            :status="data_get($execution, 'local_storage_deleted', false) ? __('common.local_deleted') : 'Local'"
                                             :type="data_get($execution, 'local_storage_deleted', false) ? 'neutral' : 'success'" />
                                         @foreach ($s3Replicas as $replica)
                                             <x-status-badge wire:key="database-backup-replica-{{ $replica->id }}"
-                                                :label="$replica->s3?->name ?? __('Removed S3 storage')"
+                                                :label="$replica->s3?->name ?? __('common.removed_s3_storage')"
                                                 :status="$replica->s3_storage_deleted
                                                     ? 'deleted'
                                                     : match ($replica->s3_uploaded) {
@@ -137,8 +137,8 @@
                                         @if ($s3Replicas->isEmpty() && data_get($execution, 's3_uploaded') !== null)
                                             <x-status-badge
                                                 :status="data_get($execution, 's3_storage_deleted', false)
-                                                    ? __('S3 deleted')
-                                                    : (data_get($execution, 's3_uploaded') ? 'S3' : __('S3 failed'))"
+                                                    ? __('common.s3_deleted')
+                                                    : (data_get($execution, 's3_uploaded') ? 'S3' : __('common.s3_failed'))"
                                                 :type="data_get($execution, 's3_storage_deleted', false)
                                                     ? 'neutral'
                                                     : (data_get($execution, 's3_uploaded') ? 'success' : 'error')" />
@@ -148,20 +148,20 @@
                                         @if ($executionStatus === 'success')
                                             <button type="button" class="icon-button shrink-0"
                                                 x-on:click="download_file('{{ data_get($execution, 'id') }}')"
-                                                title="{{ __('Download backup') }}" aria-label="{{ __('Download backup') }}">
+                                                title="{{ __('common.download_backup') }}" aria-label="{{ __('common.download_backup') }}">
                                                 <x-reicon name="upload" class="size-3.5 rotate-180" />
                                             </button>
                                         @endif
-                                        <x-modal-confirmation :title="__('Confirm Backup Deletion?')" isErrorButton
+                                        <x-modal-confirmation :title="__('common.confirm_backup_deletion')" isErrorButton
                                             submitAction="deleteBackup({{ data_get($execution, 'id') }})"
                                             :checkboxes="$executionCheckboxes" :actions="$deleteActions"
                                             confirmationText="{{ data_get($execution, 'filename') }}"
                                         confirmationLabel="Enter the backup filename to confirm."
-                                        shortConfirmationLabel="Backup Filename">
+                                        :shortConfirmationLabel="__('common.backup_filename')">
                                             <x-slot:trigger>
                                                 <button type="button"
                                                     class="icon-button shrink-0 text-red-500 hover:text-red-600 dark:text-red-400 dark:hover:text-red-300"
-                                                    title="{{ __('Delete backup') }}" aria-label="{{ __('Delete backup') }}">
+                                                    title="{{ __('common.delete_backup') }}" aria-label="{{ __('common.delete_backup') }}">
                                                     <x-reicon name="trash" class="size-3.5" />
                                                 </button>
                                             </x-slot:trigger>
@@ -185,15 +185,15 @@
                     <div
                         class="flex min-h-11 items-center justify-between border-t border-neutral-200 px-4 text-[11px] text-neutral-500 dark:border-white/[0.08] dark:text-fg-faint">
                         <span>
-                            {{ __(':from-:to of :total', ['from' => $skip + 1, 'to' => min($skip + $defaultTake, $executions_count), 'total' => $executions_count]) }}
+                            {{ __('database.from_to_of_total', ['from' => $skip + 1, 'to' => min($skip + $defaultTake, $executions_count), 'total' => $executions_count]) }}
                         </span>
                         <div class="flex items-center gap-1">
                             <button type="button" class="icon-button" @disabled(! $showPrev)
-                                wire:click="previousPage('{{ $defaultTake }}')" aria-label="{{ __('Previous page') }}">
+                                wire:click="previousPage('{{ $defaultTake }}')" aria-label="{{ __('common.previous_page_2') }}">
                                 <x-reicon name="arrow-right" class="size-3.5 rotate-180" />
                             </button>
                             <button type="button" class="icon-button" @disabled(! $showNext)
-                                wire:click="nextPage('{{ $defaultTake }}')" aria-label="{{ __('Next page') }}">
+                                wire:click="nextPage('{{ $defaultTake }}')" aria-label="{{ __('common.next_page_2') }}">
                                 <x-reicon name="arrow-right" class="size-3.5" />
                             </button>
                         </div>

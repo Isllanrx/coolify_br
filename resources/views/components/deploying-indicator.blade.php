@@ -1,6 +1,6 @@
 @props([
     'action' => 'reopenDeployment',
-    'label' => __('Deploying'),
+    'label' => __('common.deploying'),
 ])
 
 @php

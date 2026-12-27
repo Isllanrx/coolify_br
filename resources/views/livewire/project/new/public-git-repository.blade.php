@@ -4,14 +4,14 @@
         <section class="application-settings-section">
             <div class="application-settings-section-header">
                 <div>
-                    <h2>{{ __('Public Git repository') }}</h2>
-                    <p>{{ __('Connect a public repository over HTTPS and inspect its default branch.') }}</p>
+                    <h2>{{ __('new_resource.public_git_repository') }}</h2>
+                    <p>{{ __('new_resource.connect_a_public_repository_over_https') }}</p>
                 </div>
             </div>
             <div class="application-settings-section-body">
                 <div class="flex flex-col gap-2 sm:flex-row sm:items-end">
                     <div class="min-w-0 flex-1">
-                        <x-forms.input required id="repository_url" :label="__('Repository URL')"
+                        <x-forms.input required id="repository_url" :label="__('new_resource.repository_url')"
                             helper="{!! __('repository.url') !!}" placeholder="https://github.com/owner/repository"
                             autofocus />
                     </div>
@@ -24,14 +24,14 @@
                             <path class="opacity-75" d="M21 12a9 9 0 0 0-9-9" stroke="currentColor"
                                 stroke-width="3" stroke-linecap="round" />
                         </svg>
-                        {{ __('Check repository') }}
+                        {{ __('new_resource.check_repository') }}
                     </x-forms.button>
                 </div>
                 <p class="mt-2 text-xs text-neutral-500 dark:text-fg-dim">
-                    {{ __('Need a sample? Browse') }}
+                    {{ __('new_resource.need_a_sample_browse') }}
                     <a class="font-medium text-coollabs hover:underline dark:text-brand-light"
                         href="https://github.com/coollabsio/coolify-examples/" target="_blank">
-                        {{ __('Coolify Examples') }}
+                        {{ __('new_resource.coolify_examples') }}
                     </a>.
                 </p>
             </div>
@@ -43,44 +43,44 @@
             <section class="application-settings-section">
                 <div class="application-settings-section-header">
                     <div>
-                        <h2>{{ __('Build configuration') }}</h2>
-                        <p>{{ __('Choose how Coolify builds and runs this repository.') }}</p>
+                        <h2>{{ __('new_resource.build_configuration') }}</h2>
+                        <p>{{ __('new_resource.choose_how_coolify_builds_and_runs') }}</p>
                     </div>
-                    <x-forms.button type="submit" isHighlighted>{{ __('Continue') }}</x-forms.button>
+                    <x-forms.button type="submit" isHighlighted>{{ __('common.continue') }}</x-forms.button>
                 </div>
                 <div class="application-settings-section-body space-y-5">
                     @if ($rate_limit_remaining && $rate_limit_reset)
-                        <x-callout type="info" :title="__('Git provider rate limit')">
-                            {{ __(':count requests remain. The limit resets at :time UTC.', ['count' => $rate_limit_remaining, 'time' => $rate_limit_reset]) }}
+                        <x-callout type="info" :title="__('new_resource.git_provider_rate_limit')">
+                            {{ __('new_resource.count_requests_remain_the_limit_resets', ['count' => $rate_limit_remaining, 'time' => $rate_limit_reset]) }}
                         </x-callout>
                     @endif
 
                     @include('livewire.project.new.partials.smart-scan-summary')
 
                     <div class="grid gap-4 sm:grid-cols-2">
-                        <x-forms.input id="git_branch" :label="__('Branch')"
+                        <x-forms.input id="git_branch" :label="__('common.branch')"
                             :disabled="$git_source !== 'other'"
-                            :helper="__('You can choose another branch after the application is created.')" />
-                        <x-forms.listbox id="build_pack" :label="__('Build pack')" required live :options="[
+                            :helper="__('new_resource.you_can_choose_another_branch_after')" />
+                        <x-forms.listbox id="build_pack" :label="__('new_resource.build_pack')" required live :options="[
                             ['value' => 'railpack', 'label' => 'Railpack'],
-                            ['value' => 'nixpacks', 'label' => __('Nixpacks (deprecated)')],
-                            ['value' => 'static', 'label' => __('Static')],
+                            ['value' => 'nixpacks', 'label' => __('common.nixpacks_deprecated')],
+                            ['value' => 'static', 'label' => __('common.static')],
                             ['value' => 'dockerfile', 'label' => 'Dockerfile'],
                             ['value' => 'dockercompose', 'label' => 'Docker Compose'],
                         ]" />
                         @if ($show_is_static)
-                            <x-forms.listbox id="isStatic" :label="__('Output type')" onChange="instantSave"
+                            <x-forms.listbox id="isStatic" :label="__('new_resource.output_type')" onChange="instantSave"
                                 :options="[
-                                    ['value' => false, 'label' => __('Web application')],
-                                    ['value' => true, 'label' => __('Static site')],
+                                    ['value' => false, 'label' => __('new_resource.web_application')],
+                                    ['value' => true, 'label' => __('new_resource.static_site')],
                                 ]" />
-                            <x-forms.input type="number" id="port" :label="__('Port')"
+                            <x-forms.input type="number" id="port" :label="__('common.port')"
                                 :readonly="$isStatic || $build_pack === 'static'"
-                                :helper="__('Port the application listens on.')" />
+                                :helper="__('new_resource.port_the_application_listens_on')" />
                         @endif
                         @if ($isStatic)
-                            <x-forms.input id="publish_directory" :label="__('Publish directory')"
-                                :helper="__('Directory containing the generated static assets.')" />
+                            <x-forms.input id="publish_directory" :label="__('common.publish_directory')"
+                                :helper="__('new_resource.directory_containing_the_generated_static_assets')" />
                         @endif
                     </div>
 
@@ -90,18 +90,18 @@
 
                     {{-- Dockerfile: pick a detected file or type a path --}}
                     @if ($build_pack === 'dockerfile')
-                        <x-forms.listbox id="selectedDockerfile" label="Dockerfile" live searchable allowCustom placeholder="/Dockerfile"
-                            :emptyText="__('No Dockerfiles detected. Type a path in the search field.')"
-                            :searchPlaceholder="__('Search or type a path…')"
-                            :helper="__('Select a detected Dockerfile, or type a path relative to the base directory.')"
+                        <x-forms.listbox id="selectedDockerfile" :label="__('common.dockerfile')" live searchable allowCustom placeholder="/Dockerfile"
+                            :emptyText="__('new_resource.no_dockerfiles_detected_type_a_path')"
+                            :searchPlaceholder="__('new_resource.search_or_type_a_path')"
+                            :helper="__('new_resource.select_a_detected_dockerfile_or_type')"
                             :options="collect($detectedDockerfiles)->map(fn ($file) => ['value' => $file, 'label' => $file])->all()" />
                     @endif
 
                     {{-- Docker Compose file selector: pick a detected file or type a path --}}
                     @if ($build_pack === 'dockercompose' && count($detectedDockerComposeFiles) > 0)
-                        <x-forms.listbox id="selectedDockerComposeFile" :label="__('Docker Compose File')" live searchable allowCustom
-                            :searchPlaceholder="__('Search or type a path…')"
-                            :helper="__('Select a detected Docker Compose file, or type a path relative to the base directory.')"
+                        <x-forms.listbox id="selectedDockerComposeFile" :label="__('new_resource.docker_compose_file')" live searchable allowCustom
+                            :searchPlaceholder="__('new_resource.search_or_type_a_path')"
+                            :helper="__('new_resource.select_a_detected_docker_compose_file')"
                             :options="collect($detectedDockerComposeFiles)->map(fn ($file) => ['value' => $file, 'label' => $file])->all()" />
                     @endif
 
@@ -110,8 +110,8 @@
                             file="docker_compose_location" fileLabel="Compose file" compose
                             defaultFile="/docker-compose.yaml" />
                     @else
-                        <x-forms.input id="base_directory" label="Base directory" placeholder="/"
-                            :helper="__('Repository directory used as the build root.')" />
+                        <x-forms.input id="base_directory" :label="__('common.base_directory')" placeholder="/"
+                            :helper="__('new_resource.repository_directory_used_as_the_build')" />
                     @endif
                 </div>
             </section>

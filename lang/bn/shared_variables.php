@@ -1,0 +1,28 @@
+<?php
+
+return [
+    'add_a_variable_to_make_it' => 'এই স্কোপের রিসোর্সে উপলব্ধ করতে একটি ভেরিয়েবল যোগ করুন।',
+    'built_in_read_only' => 'বিল্ট-ইন · শুধু পঠনযোগ্য',
+    'built_in_variable_managed_by_coolify' => 'বিল্ট-ইন ভেরিয়েবল, Coolify দ্বারা পরিচালিত',
+    'count_reference_in_resource_variables_points' => 'রিসোর্স ভেরিয়েবলের :count টি রেফারেন্স এমন একটি শেয়ার্ড ভেরিয়েবলের দিকে নির্দেশ করছে যা নেই। এটি খুঁজে পেতে একটি স্কোপ ক্যানভাস খুলুন।',
+    'count_references_in_resource_variables_point' => 'রিসোর্স ভেরিয়েবলের :count টি রেফারেন্স এমন শেয়ার্ড ভেরিয়েবলের দিকে নির্দেশ করছে যা নেই। সেগুলো খুঁজে পেতে একটি স্কোপ ক্যানভাস খুলুন।',
+    'developer' => 'ডেভেলপার',
+    'directly_above_its_line_without_this' => 'এর লাইনের ঠিক উপরে রাখুন। এই লাইন ছাড়া ফ্ল্যাগ বদলায় না।',
+    'environment_shared_variables' => 'এনভায়রনমেন্ট শেয়ার্ড ভেরিয়েবল',
+    'every_shared_variable_is_in_use' => 'প্রতিটি শেয়ার্ড ভেরিয়েবল ব্যবহারে আছে।',
+    'most_used' => 'সবচেয়ে বেশি ব্যবহৃত',
+    'new_shared_variable' => 'নতুন শেয়ার্ড ভেরিয়েবল',
+    'no_environments_in_this_project' => 'এই প্রজেক্টে কোনো এনভায়রনমেন্ট নেই।',
+    'no_resource_uses_a_shared_variable' => 'এখনো কোনো রিসোর্স কোনো শেয়ার্ড ভেরিয়েবল ব্যবহার করে না।',
+    'no_shared_variables' => 'কোনো শেয়ার্ড ভেরিয়েবল নেই',
+    'no_shared_variables_yet' => 'এখনো কোনো শেয়ার্ড ভেরিয়েবল নেই।',
+    'normal' => 'স্বাভাবিক',
+    'project_environments' => 'প্রজেক্ট এনভায়রনমেন্ট',
+    'recently_changed' => 'সম্প্রতি পরিবর্তিত',
+    'reusable_environment_variables_across_resources' => 'রিসোর্স জুড়ে পুনঃব্যবহারযোগ্য এনভায়রনমেন্ট ভেরিয়েবল',
+    'search_variables' => 'ভেরিয়েবল অনুসন্ধান করুন',
+    'shared_variables' => 'শেয়ার করা ভেরিয়েবল',
+    'to_make_a_variable_literal_put' => 'একটি ভেরিয়েবলকে literal করতে,',
+    'value_comment' => 'মান / মন্তব্য',
+    'variables' => 'ভেরিয়েবল',
+];

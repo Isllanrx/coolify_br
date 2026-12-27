@@ -1,14 +1,14 @@
 <div>
     <x-slot:title>
-        {{ __('Telegram Notifications') }} | Coolify
+        {{ __('notification_settings.telegram_notifications') }} | Coolify
     </x-slot>
 
     <x-notification.settings-layout>
     <div class="application-settings-form flex flex-col gap-6">
         <form wire:submit="submit">
             <x-unsaved-bar action="submit" />
-            <x-application.settings-section title="Telegram"
-                :description="__('Deliver team notifications through a Telegram bot and chat.')">
+            <x-application.settings-section :title="__('common.telegram')"
+                :description="__('notification_settings.deliver_team_notifications_through_a_telegram')">
                 <x-slot:actions>
                     <x-notification.channel-actions :enabled="$telegramEnabled" enabledProperty="telegramEnabled"
                         toggleMethod="instantSaveTelegramEnabled" :canUpdate="auth()->user()->can('update', $settings)"
@@ -18,12 +18,12 @@
                 <div class="grid gap-4 lg:grid-cols-2">
                     @can('update', $settings)
                         <x-forms.input type="password" autocomplete="new-password" :required="$telegramEnabled" id="telegramToken"
-                            :label="__('Bot API token')" :helper="__('Create a bot with BotFather to obtain this token.')" />
+                            :label="__('notification_settings.bot_api_token')" :helper="__('notification_settings.create_a_bot_with_botfather_to')" />
                         <x-forms.input type="password" autocomplete="new-password" :required="$telegramEnabled" id="telegramChatId"
-                            :label="__('Chat ID')" :helper="__('Add the bot to your chat, then enter that chat ID.')" />
+                            :label="__('notification_settings.chat_id')" :helper="__('notification_settings.add_the_bot_to_your_chat')" />
                     @else
-                        <x-forms.input disabled :label="__('Bot API token')" value="Hidden (only admins can view)" />
-                        <x-forms.input disabled :label="__('Chat ID')" value="Hidden (only admins can view)" />
+                        <x-forms.input disabled :label="__('notification_settings.bot_api_token')" value="Hidden (only admins can view)" />
+                        <x-forms.input disabled :label="__('notification_settings.chat_id')" value="Hidden (only admins can view)" />
                     @endcan
                 </div>
             </x-application.settings-section>

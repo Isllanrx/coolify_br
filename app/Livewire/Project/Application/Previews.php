@@ -75,7 +75,7 @@ class Previews extends Component
         $this->application->settings->is_pr_deployments_public_enabled = $this->isPrDeploymentsPublicEnabled;
         $this->saveApplicationSettingsWithAudit($this->application);
 
-        $this->dispatch('success', __('Settings saved.'));
+        $this->dispatch('success', __('common.settings_saved'));
         $this->dispatch('configurationChanged');
     }
 
@@ -106,7 +106,7 @@ class Previews extends Component
         try {
             $this->authorize('update', $this->application);
             if (! $this->application->isGithubAppSource()) {
-                throw new \Exception(__('Loading pull requests is only supported for GitHub App sources.'));
+                throw new \Exception(__('application.loading_pull_requests_is_only_supported'));
             }
             ['rate_limit_remaining' => $rate_limit_remaining, 'data' => $data] = githubApi(source: $this->application->source, endpoint: '/repos/'.gitRepositorySlug($this->application->git_repository).'/pulls');
             $this->rate_limit_remaining = $rate_limit_remaining;
@@ -148,7 +148,7 @@ class Previews extends Component
             $preview = $this->application->previews->find($preview_id);
 
             if (! $preview) {
-                throw new \Exception(__('Preview not found'));
+                throw new \Exception(__('application.preview_not_found'));
             }
 
             $this->validateOnly("previewDockerTags.{$preview->id}");
@@ -158,7 +158,7 @@ class Previews extends Component
             if ($changedFields !== []) {
                 $this->auditPreviewEvent('ui.application.preview_updated', $preview->pull_request_id, $changedFields);
             }
-            $this->dispatch('success', __('Preview saved.<br><br>Do not forget to redeploy the preview to apply the changes.'));
+            $this->dispatch('success', __('application.preview_saved_do_not_forget_to'));
         } catch (\Throwable $e) {
             return handleError($e, $this);
         }
@@ -204,7 +204,7 @@ class Previews extends Component
                 $this->application->refresh();
                 $this->syncDockerTags();
                 $this->dispatch('update_links');
-                $this->dispatch('success', __('Preview added.'));
+                $this->dispatch('success', __('application.preview_added'));
             }
         } catch (\Throwable $e) {
             return handleError($e, $this);
@@ -273,12 +273,12 @@ class Previews extends Component
                 docker_registry_image_tag: $this->application->build_pack === 'dockerimage' ? $found?->docker_registry_image_tag : null,
             );
             if ($result['status'] === 'queue_full') {
-                $this->dispatch('error', __('Deployment queue full'), $result['message']);
+                $this->dispatch('error', __('application.deployment_queue_full'), $result['message']);
 
                 return;
             }
             if ($result['status'] === 'skipped') {
-                $this->dispatch('success', __('Deployment skipped'), $result['message']);
+                $this->dispatch('success', __('application.deployment_skipped'), $result['message']);
 
                 return;
             }
@@ -350,13 +350,13 @@ class Previews extends Component
         $this->validateOnly('manualDockerTag');
 
         if ($this->application->build_pack !== 'dockerimage') {
-            $this->dispatch('error', __('Manual Docker Image previews are only available for Docker Image applications.'));
+            $this->dispatch('error', __('application.manual_docker_image_previews_are_only'));
 
             return;
         }
 
         if ($this->manualPullRequestId === null || str($this->manualDockerTag)->isEmpty()) {
-            $this->dispatch('error', __('Both pull request id and docker tag are required.'));
+            $this->dispatch('error', __('application.both_pull_request_id_and_docker'));
 
             return;
         }
@@ -408,7 +408,7 @@ class Previews extends Component
             GetContainersStatus::run($server);
             $this->application->refresh();
             $this->dispatch('containerStatusUpdated');
-            $this->dispatch('success', __('Preview Deployment stopped.'));
+            $this->dispatch('success', __('application.preview_deployment_stopped'));
         } catch (\Throwable $e) {
             return handleError($e, $this);
         }
@@ -423,7 +423,7 @@ class Previews extends Component
                 ->first();
 
             if (! $preview) {
-                $this->dispatch('error', __('Preview not found.'));
+                $this->dispatch('error', __('application.preview_not_found_2'));
 
                 return;
             }
@@ -439,7 +439,7 @@ class Previews extends Component
             $this->application->load('previews');
             unset($this->previewDockerTags[$preview->id]);
             $this->dispatch('update_links');
-            $this->dispatch('success', __('Preview deletion started. It may take a few moments to complete.'));
+            $this->dispatch('success', __('application.preview_deletion_started_it_may_take'));
         } catch (\Throwable $e) {
             return handleError($e, $this);
         }

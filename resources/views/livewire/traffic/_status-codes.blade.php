@@ -61,11 +61,11 @@
                 <span x-text="tip.label"></span>
             </div>
             <div class="mt-0.5 text-[11px] text-neutral-300">
-                <span x-text="tip.count"></span> {{ __('responses ·') }} <span x-text="tip.pct"></span>
+                <span x-text="tip.count"></span> {{ __('common.responses') }} <span x-text="tip.pct"></span>
             </div>
         </div>
     @else
-        <x-empty size="sm" :title="__('No status data')" :description="__('No responses were recorded for the selected range.')"
+        <x-empty size="sm" :title="__('common.no_status_data')" :description="__('common.no_responses_were_recorded_for_the')"
             icon-name="network" />
     @endif
 </div>

@@ -83,7 +83,7 @@ class Sentinel extends Component
             $this->sentinelUpdatedAt = $this->server->sentinel_updated_at;
             $this->sentinelStatus = $this->server->sentinelStatus();
             $this->sentinelRestartRequestedAt = null;
-            $this->dispatch('success', __('Sentinel has been restarted successfully.'));
+            $this->dispatch('success', __('server.sentinel_has_been_restarted_successfully'));
         }
     }
 
@@ -136,7 +136,7 @@ class Sentinel extends Component
             $customImage = isDev() ? $this->sentinelCustomDockerImage : null;
             $this->server->restartSentinel($customImage);
             auditLog('ui.server.sentinel.restarted', $this->auditContext());
-            $this->dispatch('info', __('Restarting Sentinel.'));
+            $this->dispatch('info', __('server.restarting_sentinel'));
         } catch (\Throwable $e) {
             return handleError($e, $this);
         }
@@ -149,7 +149,7 @@ class Sentinel extends Component
             $this->setSentinelRestarting();
             $this->server->settings->generateSentinelToken();
             auditLog('ui.server.sentinel.token_regenerated', $this->auditContext());
-            $this->dispatch('success', __('Token regenerated. Restarting Sentinel.'));
+            $this->dispatch('success', __('server.token_regenerated_restarting_sentinel'));
         } catch (\Throwable $e) {
             return handleError($e, $this);
         }
@@ -168,7 +168,7 @@ class Sentinel extends Component
             $this->setSentinelRestarting();
             $this->server->restartSentinel();
             auditLog('ui.server.sentinel.defaults_restored', $this->auditContext());
-            $this->dispatch('success', __('Default Sentinel configuration restored. Restarting Sentinel.'));
+            $this->dispatch('success', __('server.default_sentinel_configuration_restored_restarting_sentinel'));
         } catch (\Throwable $e) {
             handleError($e, $this);
         }
@@ -183,7 +183,7 @@ class Sentinel extends Component
             auditLog('ui.server.sentinel.updated', $this->auditContext([
                 'changed_fields' => ['is_metrics_enabled', 'sentinel_token', 'sentinel_custom_url', 'is_sentinel_debug_enabled'],
             ]));
-            $this->dispatch('success', __('Sentinel settings updated. Restarting Sentinel.'));
+            $this->dispatch('success', __('server.sentinel_settings_updated_restarting_sentinel'));
         } catch (\Throwable $e) {
             return handleError($e, $this);
         }
@@ -202,7 +202,7 @@ class Sentinel extends Component
             ]));
             // Saving the setting restarts Sentinel (ServerSetting::booted()).
             $this->setSentinelRestarting();
-            $this->dispatch('info', __('Restarting Sentinel.'));
+            $this->dispatch('info', __('server.restarting_sentinel'));
         } catch (\Throwable $e) {
             return handleError($e, $this);
         }

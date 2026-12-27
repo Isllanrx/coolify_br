@@ -319,7 +319,7 @@ class Email extends Component
         $this->authorize('update', $this->settings);
 
         $this->syncData(true);
-        $this->dispatch('success', __('Email notifications settings updated.'));
+        $this->dispatch('success', __('notification_settings.email_notifications_settings_updated'));
     }
 
     public function instantSaveDeploymentCommitDetails()
@@ -423,7 +423,7 @@ class Email extends Component
             $this->fillSmtpServerSettings();
 
             $this->saveEmailSettings();
-            $this->dispatch('success', __('SMTP settings updated.'));
+            $this->dispatch('success', __('common.smtp_settings_updated'));
         } catch (\Throwable $e) {
             $this->smtpEnabled = false;
 
@@ -448,7 +448,7 @@ class Email extends Component
             $this->settings->resend_from_name = $this->resendFromName;
 
             $this->saveEmailSettings();
-            $this->dispatch('success', __('Resend settings updated.'));
+            $this->dispatch('success', __('common.resend_settings_updated'));
         } catch (\Throwable $e) {
             return handleError($e, $this);
         }
@@ -488,16 +488,16 @@ class Email extends Component
             'smtpTimeout' => 'nullable|numeric',
             'smtpEhloDomain' => ['nullable', 'string', new ValidHostname],
         ], [
-            'smtpFromAddress.required' => __('From Address is required.'),
-            'smtpFromAddress.email' => __('Please enter a valid email address.'),
-            'smtpFromName.required' => __('From Name is required.'),
-            'smtpHost.required' => __('SMTP Host is required.'),
-            'smtpPort.required' => __('SMTP Port is required.'),
-            'smtpPort.numeric' => __('SMTP Port must be a number.'),
+            'smtpFromAddress.required' => __('notification_settings.from_address_is_required'),
+            'smtpFromAddress.email' => __('notification_settings.please_enter_a_valid_email_address'),
+            'smtpFromName.required' => __('notification_settings.from_name_is_required'),
+            'smtpHost.required' => __('notification_settings.smtp_host_is_required'),
+            'smtpPort.required' => __('notification_settings.smtp_port_is_required'),
+            'smtpPort.numeric' => __('notification_settings.smtp_port_must_be_a_number'),
             'smtpUsername.required' => 'This provider needs a username.',
             'smtpPassword.required' => 'This provider needs a password.',
             'smtpPassword.required_with' => 'Enter the password for this username.',
-            'smtpEncryption.required' => __('Encryption type is required.'),
+            'smtpEncryption.required' => __('notification_settings.encryption_type_is_required'),
         ]);
     }
 
@@ -509,7 +509,7 @@ class Email extends Component
             'resendFromAddress' => $this->resendEnabled ? 'required|email' : 'nullable|email',
             'resendFromName' => $this->resendEnabled ? 'required|string' : 'nullable|string',
         ], [
-            'resendApiKey.required' => __('Resend API Key is required.'),
+            'resendApiKey.required' => __('notification_settings.resend_api_key_is_required'),
             'resendFromAddress.required' => 'From Address is required.',
             'resendFromAddress.email' => 'Please enter a valid email address.',
             'resendFromName.required' => 'From Name is required.',
@@ -523,8 +523,8 @@ class Email extends Component
             $this->validate([
                 'testEmailAddress' => 'required|email',
             ], [
-                'testEmailAddress.required' => __('Test email address is required.'),
-                'testEmailAddress.email' => __('Please enter a valid email address.'),
+                'testEmailAddress.required' => __('notification_settings.test_email_address_is_required'),
+                'testEmailAddress.email' => __('notification_settings.please_enter_a_valid_email_address'),
             ]);
 
             $executed = RateLimiter::attempt(
@@ -532,13 +532,13 @@ class Email extends Component
                 $perMinute = 0,
                 function () {
                     $this->team?->notifyNow(new Test($this->testEmailAddress, 'email'));
-                    $this->dispatch('success', __('Test Email sent.'));
+                    $this->dispatch('success', __('common.test_email_sent'));
                 },
                 $decaySeconds = 10,
             );
 
             if (! $executed) {
-                throw new \Exception(__('Too many messages sent!'));
+                throw new \Exception(__('common.too_many_messages_sent'));
             }
         } catch (\Throwable $e) {
             return handleError($e, $this);

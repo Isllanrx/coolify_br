@@ -1,5 +1,5 @@
 <x-emails.layout>
-{{ __('Your trial ended. All automations and integrations are disabled for all of your servers.') }}
+{{ __('emails.your_trial_ended_all_automations_and') }}
 
-{{ __('Please update payment details [here](:url) or in [Coolify Cloud](https://app.coolify.io) to continue using our services.', ['url' => $stripeCustomerPortal]) }}
+{{ __('emails.please_update_payment_details_here_url', ['url' => $stripeCustomerPortal]) }}
 </x-emails.layout>

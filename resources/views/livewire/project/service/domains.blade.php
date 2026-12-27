@@ -8,7 +8,7 @@
         ->filter(fn ($rows) => $rows->contains(fn ($row) => ! ($row['is_suggested'] ?? false)));
     $domainSearchValues = $domainGroups->map(function ($rows, $appId) use ($serviceApps) {
         $app = collect($serviceApps)->firstWhere('id', (int) $appId);
-        $heading = \Illuminate\Support\Str::headline($app['name'] ?? $rows->first()['service_name'] ?? __('Service'));
+        $heading = \Illuminate\Support\Str::headline($app['name'] ?? $rows->first()['service_name'] ?? __('common.service'));
 
         return $heading.' '.$rows->pluck('url')->implode(' ');
     })->values();
@@ -62,8 +62,8 @@
         <div class="hidden" wire:poll.2000ms="pollDnsChecks" aria-hidden="true"></div>
     @endif
     @cannot('update', $service)
-        <x-callout type="danger" :title="__('Insufficient permissions')">
-            {{ __('You don\'t have permission to manage domains. Contact your team administrator for access.') }}
+        <x-callout type="danger" :title="__('common.insufficient_permissions_2')">
+            {{ __('common.you_dont_have_permission_to_manage') }}
         </x-callout>
     @endcannot
 
@@ -73,8 +73,8 @@
             <div class="relative w-full sm:w-64">
                 <x-reicon name="search"
                     class="pointer-events-none absolute top-1/2 left-2.5 z-10 size-3.5 -translate-y-1/2 text-neutral-400 dark:text-fg-faint" />
-                <input type="search" x-model="domainSearch" aria-label="{{ __('Search services or domains') }}"
-                    class="input h-8! w-full pl-8! text-[13px]!" placeholder="{{ __('Search services or domains') }}" />
+                <input type="search" x-model="domainSearch" aria-label="{{ __('common.search_services_or_domains') }}"
+                    class="input h-8! w-full pl-8! text-[13px]!" placeholder="{{ __('common.search_services_or_domains') }}" />
             </div>
         @endif
         <div class="ml-auto flex flex-wrap items-center gap-2">
@@ -83,19 +83,19 @@
                     <div class="relative shrink-0">
                         @include('livewire.project.shared.cloudflare-autoconfigure', ['showCheckAllDns' => $configuredCount > 0])
                     </div>
-                    <x-modal-input :title="__('Add domain')" :closeOutside="false" :wireIgnore="false"
+                    <x-modal-input :title="__('common.add_domain')" :closeOutside="false" :wireIgnore="false"
                         canGate="update" :canResource="$service">
                         <x-slot:content>
                             <button type="button"
                                 class="button button-highlighted">
                                 <x-reicon name="plus" class="size-3.5" />
-                                {{ __('Add domain') }}
+                                {{ __('common.add_domain') }}
                             </button>
                         </x-slot:content>
                         <form wire:submit="addDomain" class="application-settings-form flex flex-col gap-4">
                             {{-- Always show which service receives the domain --}}
-                            <x-forms.listbox canGate="update" :canResource="$service" :label="__('Service application')" id="newServiceApplicationId" required portal
-                                :helper="__('Domain will be assigned to this compose service application.')"
+                            <x-forms.listbox canGate="update" :canResource="$service" :label="__('service.service_application')" id="newServiceApplicationId" required portal
+                                :helper="__('service.domain_will_be_assigned_to_this')"
                                 :options="collect($serviceApps)->map(fn ($app) => [
                                     'value' => $app['id'],
                                     'label' => $app['name'].(filled($app['image'] ?? null) ? ' ('.$app['image'].')' : ''),
@@ -107,12 +107,12 @@
                             <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
                                 <x-forms.button canGate="update" :canResource="$service" type="button"
                                     wire:click="generateDomain">
-                                    {{ __('Generate domain') }}
+                                    {{ __('common.generate_domain') }}
                                 </x-forms.button>
                                 <div class="flex flex-wrap gap-2">
                                     <x-forms.button canGate="update" :canResource="$service" type="submit"
                                         isHighlighted>
-                                        {{ __('Save') }}
+                                        {{ __('common.save') }}
                                     </x-forms.button>
                                 </div>
                             </div>
@@ -125,14 +125,14 @@
 
     @if ($serviceAppCount === 0)
         <div class="application-settings-section-body mt-1 w-full scroll-mt-28">
-            <x-empty size="sm" :title="__('No application services')"
-                :description="__('Only database services are available. Domains can only be assigned to application services.')"
+            <x-empty size="sm" :title="__('service.no_application_services')"
+                :description="__('service.only_database_services_are_available_domains')"
                 icon-name="globe" />
         </div>
     @elseif (! $hasRows)
         <div class="application-settings-section-body mt-1 w-full scroll-mt-28">
-            <x-empty size="sm" :title="__('No domains configured')"
-                :description="__('Add your first domain with the Add domain button above. Choose which service application receives it.')"
+            <x-empty size="sm" :title="__('common.no_domains_configured')"
+                :description="__('service.add_your_first_domain_with_the')"
                 icon-name="globe" />
         </div>
     @else
@@ -140,7 +140,7 @@
             @foreach ($domainGroups as $appId => $rows)
                 @php
                     $app = collect($serviceApps)->firstWhere('id', (int) $appId);
-                    $heading = \Illuminate\Support\Str::headline($app['name'] ?? $rows->first()['service_name'] ?? __('Service'));
+                    $heading = \Illuminate\Support\Str::headline($app['name'] ?? $rows->first()['service_name'] ?? __('common.service'));
                     $hasHttpsDomains = $rows->contains(
                         fn ($row) => ! ($row['is_suggested'] ?? false) && str_starts_with(strtolower($row['url']), 'https://')
                     );
@@ -152,28 +152,28 @@
                         <span class="min-w-0 flex-1 truncate text-sm font-medium text-black dark:text-white">{{ $heading }}</span>
                         @if ($hasHttpsDomains)
                             <div class="flex w-full items-center gap-2 sm:w-auto service-domains-https">
-                                <label for="service-force-https-{{ $appId }}-trigger" class="mb-0! whitespace-nowrap text-[12px]!">{{ __('Redirect HTTP to HTTPS') }}</label>
-                                <x-helper :helper="__('Disable only when Cloudflare Tunnel or another proxy connects to Coolify over HTTP. Keep enabled when Cloudflare uses Full or Full (Strict) SSL.')" />
+                                <label for="service-force-https-{{ $appId }}-trigger" class="mb-0! whitespace-nowrap text-[12px]!">{{ __('common.redirect_http_to_https') }}</label>
+                                <x-helper :helper="__('common.disable_only_when_cloudflare_tunnel_or')" />
                                 <x-forms.listbox canGate="update" :canResource="$service" id="forceHttpsRedirects.{{ $appId }}"
                                     htmlId="service-force-https-{{ $appId }}" preserveValue portal
                                     onChange="updateForceHttps"
                                     :onChangeArgs="[(int) $appId]"
                                     :options="[
-                                        ['value' => true, 'label' => __('Enabled')],
-                                        ['value' => false, 'label' => __('Disabled')],
+                                        ['value' => true, 'label' => __('common.enabled')],
+                                        ['value' => false, 'label' => __('common.disabled')],
                                     ]" :disabled="! auth()->user()->can('update', $service)" />
                             </div>
                         @endif
                         <div class="flex w-full items-center gap-2 sm:w-auto service-domains-https">
-                            <label for="service-permanent-redirect-{{ $appId }}-trigger" class="mb-0! whitespace-nowrap text-[12px]!">{{ __('Redirect type') }}</label>
-                            <x-helper :helper="__('Applies to the HTTP to HTTPS and www redirects. Permanent (301/308) is better for SEO, but browsers cache it. Use Temporary (302/307) while you test a redirect.')" />
+                            <label for="service-permanent-redirect-{{ $appId }}-trigger" class="mb-0! whitespace-nowrap text-[12px]!">{{ __('common.redirect_type') }}</label>
+                            <x-helper :helper="__('common.applies_to_the_http_to_https')" />
                             <x-forms.listbox canGate="update" :canResource="$service" id="permanentRedirects.{{ $appId }}"
                                 htmlId="service-permanent-redirect-{{ $appId }}" preserveValue portal
                                 onChange="updatePermanentRedirect"
                                 :onChangeArgs="[(int) $appId]"
                                 :options="[
-                                    ['value' => false, 'label' => __('Temporary')],
-                                    ['value' => true, 'label' => __('Permanent')],
+                                    ['value' => false, 'label' => __('common.temporary')],
+                                    ['value' => true, 'label' => __('common.permanent_2')],
                                 ]" :disabled="! auth()->user()->can('update', $service)" />
                         </div>
                     </div>
@@ -192,8 +192,8 @@
             <div x-cloak
                 x-show="domainSearch.trim() && !hasDomainSearchResults(@js($domainSearchValues))"
                 class="px-4 py-8">
-                <x-empty size="sm" :title="__('No domains found')"
-                    :description="__('No service or domain matches your search.')" icon-name="search" />
+                <x-empty size="sm" :title="__('common.no_domains_found')"
+                    :description="__('common.no_service_or_domain_matches_your')" icon-name="search" />
             </div>
         </div>
     @endif
@@ -220,9 +220,9 @@
                         class="application-settings-form application-settings-section relative flex max-h-[calc(100dvh-2rem)] w-full flex-col overflow-hidden lg:w-auto lg:min-w-2xl lg:max-w-4xl"
                         style="box-shadow: 0 0 0 1px var(--coollabs-hairline), var(--shadow-modal)">
                         <header class="flex-nowrap!">
-                            <h3 id="{{ $this->getId() }}-domain-settings-title" class="min-w-0 flex-1 truncate">Domain settings</h3>
+                            <h3 id="{{ $this->getId() }}-domain-settings-title" class="min-w-0 flex-1 truncate">{{ __('common.domain_settings') }}</h3>
                             <button type="button" @click="closeEditDomain()" class="icon-button shrink-0"
-                                aria-label="{{ __('Close') }}">
+                                aria-label="{{ __('common.close') }}">
                                 <x-reicon name="x" class="size-4" />
                             </button>
                         </header>
@@ -230,11 +230,11 @@
                             <form wire:submit="updateDomain" class="flex flex-col gap-4">
                                 <div x-show="editingServiceLabel" x-cloak class="w-full">
                                     <div class="mb-1.5 flex h-4 w-full items-center gap-1.5">
-                                        <label for="{{ $this->getId() }}-service-application" class="mb-0! flex items-center gap-1 text-sm font-medium leading-4">Service application</label>
+                                        <label for="{{ $this->getId() }}-service-application" class="mb-0! flex items-center gap-1 text-sm font-medium leading-4">{{ __('service.service_application') }}</label>
                                     </div>
                                     <input id="{{ $this->getId() }}-service-application" type="text" class="input" readonly x-bind:value="editingServiceLabel" />
                                     <p class="mt-1 text-[12px] text-neutral-500 dark:text-fg-dim">
-                                        {{ __('Domains stay on the service they were added to. Remove and re-add to move.') }}
+                                        {{ __('service.domains_stay_on_the_service_they') }}
                                     </p>
                                 </div>
 
@@ -244,24 +244,24 @@
                                     <div
                                         class="mt-4 grid grid-cols-1 gap-4 border-t border-neutral-200 pt-4 sm:grid-cols-2 dark:border-white/10">
                                         <x-forms.listbox id="editingIndexing" htmlId="service-domain-indexing"
-                                            :label="__('Search engine indexing')" portal
+                                            :label="__('common.search_engine_indexing')" portal
                                             :options="[
-                                                ['value' => 'index', 'label' => __('Indexable')],
-                                                ['value' => 'noindex', 'label' => __('Noindex')],
+                                                ['value' => 'index', 'label' => __('common.indexable')],
+                                                ['value' => 'noindex', 'label' => __('common.noindex')],
                                             ]" />
                                         <x-forms.listbox id="editingRedirect" htmlId="service-domain-direction"
-                                            :label="__('www redirect')"
-                                            :helper="__('Applies to all domains for this service application.')"
+                                            :label="__('common.www_redirect')"
+                                            :helper="__('service.applies_to_all_domains_for_this')"
                                             portal
                                             :options="[
-                                                ['value' => 'both', 'label' => __('No redirect')],
-                                                ['value' => 'www', 'label' => __('Redirect to www')],
-                                                ['value' => 'non-www', 'label' => __('Redirect to non-www')],
+                                                ['value' => 'both', 'label' => __('common.no_redirect')],
+                                                ['value' => 'www', 'label' => __('common.redirect_to_www')],
+                                                ['value' => 'non-www', 'label' => __('common.redirect_to_non_www')],
                                             ]" />
                                     </div>
                                     <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-neutral-200 pt-4 dark:border-white/10">
-                                        <x-forms.button type="button" wire:click="regenerateEditingDomain">{{ __('Regenerate hostname') }}</x-forms.button>
-                                        <x-forms.button type="button" wire:click="updateDomain" isHighlighted>{{ __('Save') }}</x-forms.button>
+                                        <x-forms.button type="button" wire:click="regenerateEditingDomain">{{ __('common.regenerate_hostname') }}</x-forms.button>
+                                        <x-forms.button type="button" wire:click="updateDomain" isHighlighted>{{ __('common.save') }}</x-forms.button>
                                     </div>
                             @endcan
 
@@ -287,15 +287,15 @@
                         class="application-settings-form application-settings-section relative w-full lg:min-w-[36rem] lg:max-w-2xl"
                         style="box-shadow: 0 0 0 1px var(--coollabs-hairline), var(--shadow-modal)">
                         <header>
-                            <h3 id="{{ $this->getId() }}-use-a-different-port-title">Use a different port?</h3>
+                            <h3 id="{{ $this->getId() }}-use-a-different-port-title">{{ __('common.use_a_different_port') }}</h3>
                             <button type="button"
                                 @click="modalOpen = false; $wire.call('cancelRemovePort')"
-                                class="icon-button" aria-label="{{ __('Close') }}">
+                                class="icon-button" aria-label="{{ __('common.close') }}">
                                 <x-reicon name="x" class="size-4" />
                             </button>
                         </header>
                         <div class="application-settings-section-body">
-                            <x-callout type="warning" :title="__('Port requirement')" class="mb-4">
+                            <x-callout type="warning" :title="__('service.port_requirement')" class="mb-4">
                                 This service requires port <strong>{{ $requiredPort }}</strong> to function correctly.
                                 One or more of your domains use port <strong>{{ $requestedPort }}</strong>.
                             </x-callout>
@@ -303,12 +303,12 @@
                             <div class="mt-4 flex flex-wrap justify-end gap-2 border-t border-neutral-200 pt-4 dark:border-white/[0.08]">
                                 <x-forms.button type="button" wire:click="confirmRemovePort"
                                     @click="modalOpen = false" isError>
-                                    Use port {{ $requestedPort }} anyway
+                                    {{ __('service.use_port_requested_port_anyway', ['requested_port' => $requestedPort]) }}
                                 </x-forms.button>
                                 <x-forms.button type="button"
                                     wire:click="cancelRemovePort"
                                     @click="modalOpen = false">
-                                    Keep port {{ $requiredPort }}
+                                    {{ __('service.keep_port_required_port', ['required_port' => $requiredPort]) }}
                                 </x-forms.button>
                             </div>
                         </div>

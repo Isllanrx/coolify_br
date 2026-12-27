@@ -1,9 +1,9 @@
 <x-emails.layout>
 You have been invited to "{{ \App\Notifications\ImageScan\NotificationText::mailMarkdown($team) }}" on "{{ config('app.name') }}".
 
-{{ __('Please [click here](:url) to accept the invitation.', ['url' => $invitation_link]) }}
+{{ __('emails.please_click_here_url_to_accept', ['url' => $invitation_link]) }}
 
-{{ __('If you have any questions, please contact the team owner.') }}<br><br>
+{{ __('emails.if_you_have_any_questions_please') }}<br><br>
 
-{{ __('If it was not you who requested this invitation, please ignore this email.') }}
+{{ __('emails.if_it_was_not_you_who') }}
 </x-emails.layout>

@@ -72,9 +72,9 @@ class SettingsDropdown extends Component
 
         try {
             PullChangelog::dispatch();
-            $this->dispatch('success', __('Changelog fetch initiated! Check back in a few moments.'));
+            $this->dispatch('success', __('common.changelog_fetch_initiated_check_back_in'));
         } catch (\Throwable $e) {
-            $this->dispatch('error', __('Failed to fetch changelog: :error', ['error' => $e->getMessage()]));
+            $this->dispatch('error', __('common.failed_to_fetch_changelog_error', ['error' => $e->getMessage()]));
         }
     }
 

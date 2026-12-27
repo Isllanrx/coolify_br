@@ -1,6 +1,6 @@
 <div>
     <x-slot:title>
-        {{ __($title) }} | Coolify
+        {{ $title }} | Coolify
     </x-slot>
 
     <livewire:server.create :selected-type="$type" :selected-token-uuid="$token_uuid" />

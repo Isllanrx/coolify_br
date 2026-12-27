@@ -1,0 +1,28 @@
+<?php
+
+return [
+    'add_a_variable_to_make_it' => '이 스코프의 리소스에서 사용할 수 있도록 변수를 추가하세요.',
+    'built_in_read_only' => '내장 · 읽기 전용',
+    'built_in_variable_managed_by_coolify' => 'Coolify가 관리하는 내장 변수',
+    'count_reference_in_resource_variables_points' => '리소스 변수의 참조 :count개가 존재하지 않는 공유 변수를 가리킵니다. 스코프 캔버스를 열어 찾아보세요.',
+    'count_references_in_resource_variables_point' => '리소스 변수의 참조 :count개가 존재하지 않는 공유 변수를 가리킵니다. 스코프 캔버스를 열어 찾아보세요.',
+    'developer' => '개발자',
+    'directly_above_its_line_without_this' => '을(를) 해당 줄 바로 위에 두세요. 이 줄이 없으면 플래그는 바뀌지 않습니다.',
+    'environment_shared_variables' => '환경 공유 변수',
+    'every_shared_variable_is_in_use' => '모든 공유 변수가 사용 중입니다.',
+    'most_used' => '가장 많이 사용됨',
+    'new_shared_variable' => '새 공유 변수',
+    'no_environments_in_this_project' => '이 프로젝트에 환경이 없습니다.',
+    'no_resource_uses_a_shared_variable' => '아직 공유 변수를 사용하는 리소스가 없습니다.',
+    'no_shared_variables' => '공유 변수 없음',
+    'no_shared_variables_yet' => '아직 공유 변수가 없습니다.',
+    'normal' => '보통',
+    'project_environments' => '프로젝트 환경',
+    'recently_changed' => '최근 변경됨',
+    'reusable_environment_variables_across_resources' => '리소스 간에 재사용 가능한 환경 변수',
+    'search_variables' => '변수 검색',
+    'shared_variables' => '공유 변수',
+    'to_make_a_variable_literal_put' => '변수를 리터럴로 만들려면',
+    'value_comment' => '값 / 주석',
+    'variables' => '변수',
+];

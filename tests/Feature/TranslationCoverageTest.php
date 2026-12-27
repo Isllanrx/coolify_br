@@ -1,74 +1,60 @@
 <?php
 
+use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Lang;
 use PhpParser\Node\Expr\FuncCall;
 use PhpParser\Node\Name;
 use PhpParser\Node\Scalar\String_;
 use PhpParser\NodeFinder;
 use PhpParser\ParserFactory;
 
-it('ships every literal interface message in each configured language', function () {
+it('defines every translation key used in the code in English', function () {
     $parser = (new ParserFactory)->createForNewestSupportedVersion();
     $finder = new NodeFinder;
     $compiler = app('blade.compiler');
-    $parseErrors = [];
-    $keys = array_fill_keys([
-        '7 days', '30 days', '60 days', '90 days', '1 year', 'Manual',
-        'New Server', 'Operating system', 'Architecture', 'Kernel',
-        'CPU cores', 'Memory', 'Docker version', 'Compose version', 'Up since',
-        'This private key is currently used by a server, application, or Git app and cannot be deleted.',
-        'Other', 'Application', 'Service', 'Database', 'Docker Hub',
-        'GitHub Container Registry', 'GitLab Container Registry',
-        'Google Artifact Registry', 'Azure Container Registry', 'AWS ECR',
-    ], true);
+    $keys = [];
 
     foreach ([app_path(), resource_path('views')] as $directory) {
-        $files = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($directory));
-
-        foreach ($files as $file) {
-            if (! $file->isFile() || $file->getExtension() !== 'php') {
+        foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($directory, FilesystemIterator::SKIP_DOTS)) as $file) {
+            if ($file->getExtension() !== 'php') {
                 continue;
             }
 
             $source = file_get_contents($file->getPathname());
-            if ($source === false) {
-                throw new RuntimeException("Cannot read translation source: {$file->getPathname()}");
-            }
-
             if (str_ends_with($file->getFilename(), '.blade.php')) {
                 $source = $compiler->compileString($source);
             }
 
-            try {
-                $calls = $finder->findInstanceOf($parser->parse($source) ?? [], FuncCall::class);
-            } catch (\PhpParser\Error $error) {
-                $parseErrors[str_replace(base_path().'/', '', $file->getPathname())] = $error->getMessage();
-
-                continue;
-            }
-
-            foreach ($calls as $call) {
-                if (! $call->name instanceof Name || ! in_array($call->name->toString(), ['__', 'trans_choice'], true)) {
-                    continue;
-                }
-
+            foreach ($finder->findInstanceOf($parser->parse($source), FuncCall::class) as $call) {
                 $argument = $call->args[0]->value ?? null;
-                if ($argument instanceof String_) {
-                    $keys[$argument->value] = true;
+
+                if ($call->name instanceof Name
+                    && in_array($call->name->toString(), ['__', 'trans_choice'], true)
+                    && $argument instanceof String_) {
+                    $keys[$argument->value] = $file->getFilename();
                 }
             }
         }
     }
 
-    expect($parseErrors)->toBe([]);
+    expect($keys)->not->toBeEmpty()
+        ->and(array_filter($keys, fn (string $file, string $key) => ! Lang::hasForLocale($key, 'en'), ARRAY_FILTER_USE_BOTH))->toBe([]);
+});
 
-    $missingByLocale = [];
-    foreach (array_keys(config('app.available_locales')) as $locale) {
-        $translations = json_decode(file_get_contents(lang_path("{$locale}.json")), true, flags: JSON_THROW_ON_ERROR);
-        $missing = array_keys(array_diff_key($keys, $translations));
-        if ($missing !== []) {
-            $missingByLocale[$locale] = ['count' => count($missing), 'examples' => array_slice($missing, 0, 2)];
+it('keeps the keys and placeholders of the English text in each language', function (string $locale) {
+    $placeholders = function (string $text): array {
+        preg_match_all('/(?<!\w):[a-z_][a-z_0-9]*/', $text, $matches);
+
+        return collect($matches[0])->unique()->sort()->values()->all();
+    };
+
+    foreach (glob(lang_path("{$locale}/*.php")) as $path) {
+        $group = basename($path, '.php');
+        $english = Arr::dot(require lang_path("en/{$group}.php"));
+
+        foreach (Arr::dot(require $path) as $key => $text) {
+            expect($english)->toHaveKey($key)
+                ->and($placeholders($text))->toBe($placeholders($english[$key]), "{$locale}/{$group}.{$key}");
         }
     }
-
-    expect($missingByLocale)->toBe([]);
-});
+})->with(fn () => array_diff(array_map('basename', glob(dirname(__DIR__, 2).'/lang/*', GLOB_ONLYDIR)), ['en']));

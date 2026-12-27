@@ -45,7 +45,7 @@
             <x-image-scan.severity-badge :severity="strtolower($finding->severity)" />
             @if ($finding->kev)
                 <span data-tooltip="Attackers are using this, according to CISA.">
-                    <x-status-badge type="error" label="Known exploited" />
+                    <x-status-badge type="error" :label="__('image_scan.known_exploited')" />
                 </span>
             @endif
         </span>
@@ -75,14 +75,14 @@
             <p class="max-w-3xl">{{ $finding->summary }}</p>
         @endif
         @if ($likelihood !== null)
-            <p class="{{ $muted }}">Exploit likelihood: {{ $likelihood }}</p>
+            <p class="{{ $muted }}">{{ __('image_scan.exploit_likelihood_likelihood', ['likelihood' => $likelihood]) }}</p>
         @endif
         @if (filled($base))
             <p class="{{ $muted }}">Comes from <span class="font-mono">{{ $base }}</span>.</p>
         @endif
         @if ($aliases !== [])
             <p class="{{ $muted }}">
-                Also known as
+                {{ __('common.also_known_as') }}
                 @foreach ($aliases as $alias)
                     @php $aliasUrl = \App\Services\ImageScan\ResourceScans::advisoryUrl($alias); @endphp
                     @if ($aliasUrl !== null)
@@ -94,7 +94,7 @@
             </p>
         @endif
         @if ($ignore !== null)
-            <p class="{{ $muted }}">Reason: {{ $ignore->reason }}</p>
+            <p class="{{ $muted }}">{{ __('common.reason_reason', ['reason' => $ignore->reason]) }}</p>
         @endif
     </div>
     @endif

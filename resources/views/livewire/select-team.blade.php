@@ -1,5 +1,5 @@
-<x-auth.shell :title="__('Select a team')"
-    :description="__('Choose the team you want to work in. Your choice is remembered for next time.')">
+<x-auth.shell :title="__('common.select_a_team')"
+    :description="__('common.choose_the_team_you_want_to')">
     <div class="flex flex-col gap-2">
         @foreach ($teams as $team)
             <button type="button" wire:click="selectTeam({{ $team->id }})"

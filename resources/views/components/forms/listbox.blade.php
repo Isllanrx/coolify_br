@@ -5,8 +5,8 @@
     'helper' => null,
     'required' => false,
     'options' => [], // list of ['value' => ..., 'label' => ..., 'description' => ?string, 'disabled' => bool, 'dot' => ?string, 'state' => ?string]
-    'placeholder' => __('Select…'),
-    'emptyText' => __('No options available.'),
+    'placeholder' => __('common.select'),
+    'emptyText' => __('common.no_options_available'),
     'live' => false,
     'onChange' => null, // optional $wire method to call after a selection
     'onChangeArgs' => null, // optional arguments followed by the selected value
@@ -21,8 +21,8 @@
     'autoDisable' => true,
     'multiple' => false, // true = the bound value is an array of option values
     'searchable' => false, // true = a search field filters the options
-    'searchPlaceholder' => __('Search…'),
-    'searchEmptyText' => __('No matching options'),
+    'searchPlaceholder' => __('common.search_2'),
+    'searchEmptyText' => __('common.no_matching_options'),
     'allowCustom' => false, // true (with searchable) = the search text can be chosen as a custom value
     'countLabel' => null, // with multiple: always show a count such as "3 resources" instead of the selected labels
 ])
@@ -324,7 +324,7 @@
                     <template x-if="customOption">
                         <button type="button" class="listbox-option" role="option" aria-selected="false"
                             @click="choose(customOption)">
-                            <span class="truncate">{{ __('Use') }} <span class="font-mono" x-text="customOption.label"></span></span>
+                            <span class="truncate">{{ __('common.use') }} <span class="font-mono" x-text="customOption.label"></span></span>
                         </button>
                     </template>
                 @endif

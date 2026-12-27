@@ -63,25 +63,25 @@
                     <div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px] leading-4">
                         @if ($vulnerabilitiesUrl)
                             <a href="{{ $vulnerabilitiesUrl }}" {{ wireNavigate() }} class="{{ $linkClasses }}">
-                                Open Security
+                                {{ __('image_scan.open_security') }}
                                 <x-reicon name="arrow-right" class="size-2.5" />
                             </a>
                         @endif
                         @if ($deploymentUrl)
                             <a href="{{ $deploymentUrl }}" {{ wireNavigate() }} class="{{ $linkClasses }}">
-                                Open deployment
+                                {{ __('image_scan.open_deployment') }}
                                 <x-reicon name="arrow-right" class="size-2.5" />
                             </a>
                         @endif
                         @if ($isBlocked && $showDeployAnyway && $canDeployAnyway)
                             <x-forms.button class="normal-case!" wire:click="deployAnyway">
-                                Deploy anyway
+                                {{ __('image_scan.deploy_anyway') }}
                             </x-forms.button>
                         @endif
                     </div>
                     @if ($isBlocked && $showDeployAnyway && ! $canDeployAnyway)
                         <p class="mt-2 text-[11px] leading-4 text-neutral-600 dark:text-fg-dim">
-                            Ask someone with write access to deploy anyway.
+                            {{ __('image_scan.ask_someone_with_write_access_to') }}
                         </p>
                     @endif
                 </div>

@@ -1,6 +1,6 @@
 <div>
     <x-slot:title>
-        {{ __('TLS Certificates') }} | Coolify
+        {{ __('server.tls_certificates') }} | Coolify
     </x-slot>
     <livewire:server.navbar :server="$server" />
     <div
@@ -12,10 +12,10 @@
             </div>
         @else
             <div class="application-settings-form w-full">
-                <x-application.settings-section :title="__('TLS certificates')"
-                    :helper="__('Review certificates stored by Traefik for this server.')">
-                    <x-empty size="sm" :title="$server->isFunctional() ? __('Traefik required') : __('Server validation required')"
-                        :description="$server->isFunctional() ? __('TLS certificate management is available for the Traefik proxy.') : __('Validate this server before viewing its TLS certificates.')"
+                <x-application.settings-section :title="__('server.tls_certificates_2')"
+                    :helper="__('server.review_certificates_stored_by_traefik_for')">
+                    <x-empty size="sm" :title="$server->isFunctional() ? __('server.traefik_required') : __('server.server_validation_required')"
+                        :description="$server->isFunctional() ? __('server.tls_certificate_management_is_available_for') : __('server.validate_this_server_before_viewing_its')"
                         icon-name="servers" />
                 </x-application.settings-section>
             </div>

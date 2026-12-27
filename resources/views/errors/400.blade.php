@@ -5,7 +5,7 @@
         <x-toast />
         <x-error-page
             code="400"
-            :title="__('error.400_title')"
-            :description="$exception->getMessage() ?: __('error.400_desc')" />
+            :title="__('errors.400_title')"
+            :description="$exception->getMessage() ?: __('errors.400_desc')" />
     </body>
 @endsection

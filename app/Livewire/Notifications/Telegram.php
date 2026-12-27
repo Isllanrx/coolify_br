@@ -264,8 +264,8 @@ class Telegram extends Component
                 'telegramToken' => 'required',
                 'telegramChatId' => 'required',
             ], [
-                'telegramToken.required' => __('Telegram Token is required.'),
-                'telegramChatId.required' => __('Telegram Chat ID is required.'),
+                'telegramToken.required' => __('notification_settings.telegram_token_is_required'),
+                'telegramChatId.required' => __('notification_settings.telegram_chat_id_is_required'),
             ]);
             $this->saveModel();
         } catch (\Throwable $e) {
@@ -289,8 +289,8 @@ class Telegram extends Component
                     'telegramToken' => 'required',
                     'telegramChatId' => 'required',
                 ], [
-                    'telegramToken.required' => __('Telegram Token is required.'),
-                    'telegramChatId.required' => __('Telegram Chat ID is required.'),
+                    'telegramToken.required' => __('notification_settings.telegram_token_is_required'),
+                    'telegramChatId.required' => __('notification_settings.telegram_chat_id_is_required'),
                 ]);
                 $this->telegramEnabled = true;
             }
@@ -311,7 +311,7 @@ class Telegram extends Component
 
         $this->syncData(true);
         refreshSession();
-        $this->dispatch('success', __('Settings saved.'));
+        $this->dispatch('success', __('common.settings_saved'));
     }
 
     public function sendTestNotification()
@@ -333,12 +333,12 @@ class Telegram extends Component
                     $reason = in_array($response->status(), [401, 404], true)
                         ? 'The Bot API token is not valid. Copy it again from @BotFather.'
                         : ($response->json('description') ?? "HTTP {$response->status()}");
-                    $this->dispatch('error', __('Telegram rejected the test notification.'), e($reason));
+                    $this->dispatch('error', __('notification_settings.telegram_rejected_the_test_notification'), e($reason));
 
                     return;
                 }
 
-                $this->dispatch('success', __('Test notification sent.'));
+                $this->dispatch('success', __('notification_settings.test_notification_sent'));
             });
         } catch (\Throwable $e) {
             return handleError($e, $this);

@@ -33,7 +33,7 @@ class HostKeyChanged extends CustomEmailNotification
     public function toMail(): MailMessage
     {
         $mail = new MailMessage;
-        $mail->subject("Coolify: The SSH host key of your server ({$this->server->name}) changed.");
+        $mail->subject(__('notifications.coolify_the_ssh_host_key_of', ['name' => $this->server->name]));
         $mail->view('emails.server-host-key-changed', [
             'name' => $this->server->name,
             'text' => $this->text(),
@@ -46,11 +46,11 @@ class HostKeyChanged extends CustomEmailNotification
     public function toDiscord(): DiscordMessage
     {
         $message = new DiscordMessage(
-            title: ':warning: SSH host key changed',
+            title: __('notifications.warning_ssh_host_key_changed'),
             description: $this->text(),
             color: DiscordMessage::errorColor(),
         );
-        $message->addField('Check the new key', '[Link]('.$this->url().')');
+        $message->addField(__('notifications.check_the_new_key'), '[Link]('.$this->url().')');
 
         return $message;
     }
@@ -66,7 +66,7 @@ class HostKeyChanged extends CustomEmailNotification
     public function toPushover(): PushoverMessage
     {
         return new PushoverMessage(
-            title: 'SSH host key changed',
+            title: __('notifications.ssh_host_key_changed'),
             level: 'error',
             message: $this->text(),
             buttons: [['text' => 'Check the new key', 'url' => $this->url()]],
@@ -76,8 +76,8 @@ class HostKeyChanged extends CustomEmailNotification
     public function toSlack(): SlackMessage
     {
         return new SlackMessage(
-            title: 'SSH host key changed',
-            description: $this->text()."\n\nCheck the new key: ".$this->url(),
+            title: __('notifications.ssh_host_key_changed'),
+            description: __('notifications.text_check_the_new_key_url', ['text' => $this->text(), 'url' => $this->url()]),
             color: SlackMessage::errorColor()
         );
     }

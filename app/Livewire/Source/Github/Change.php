@@ -215,14 +215,14 @@ class Change extends Component
 
             if (! empty($missingFields)) {
                 $fieldsList = implode(', ', $missingFields);
-                $this->dispatch('error', __('Cannot fetch permissions. Please set the following required fields first: :fields', ['fields' => $fieldsList]));
+                $this->dispatch('error', __('source.cannot_fetch_permissions_please_set_the', ['fields' => $fieldsList]));
 
                 return;
             }
 
             // Verify the private key exists and is accessible
             if (! $this->github_app->privateKey) {
-                $this->dispatch('error', __('Private Key not found. Please select a valid private key.'));
+                $this->dispatch('error', __('source.private_key_not_found_please_select'));
 
                 return;
             }
@@ -235,13 +235,13 @@ class Change extends Component
             $this->isConnected = $this->github_app->isConnected();
             $this->name = str($this->github_app->name)->kebab();
 
-            $this->dispatch('success', __('Github App permissions updated.'));
+            $this->dispatch('success', __('source.github_app_permissions_updated'));
         } catch (\Throwable $e) {
             // Provide better error message for unsupported key formats
             $errorMessage = $e->getMessage();
             if (str_contains($errorMessage, 'DECODER routines::unsupported') ||
                 str_contains($errorMessage, 'parse your key')) {
-                $this->dispatch('error', __('The selected private key format is not supported for GitHub Apps. <br><br>Please use an RSA private key in PEM format (BEGIN RSA PRIVATE KEY). <br><br>OpenSSH format keys (BEGIN OPENSSH PRIVATE KEY) are not supported.'));
+                $this->dispatch('error', __('source.the_selected_private_key_format_is'));
 
                 return;
             }
@@ -256,13 +256,13 @@ class Change extends Component
             $this->authorize('update', $this->github_app);
 
             if (! $this->github_app->isConnected()) {
-                $this->dispatch('error', __('GitHub App is not fully set up. Please complete installation first.'));
+                $this->dispatch('error', __('source.github_app_is_not_fully_set'));
 
                 return;
             }
 
             if (! $this->github_app->private_key_id || ! $this->github_app->privateKey) {
-                $this->dispatch('error', __('Private Key not found. Please select a valid private key.'));
+                $this->dispatch('error', __('source.private_key_not_found_please_select'));
 
                 return;
             }
@@ -275,8 +275,8 @@ class Change extends Component
 
             if (! $appResponse->successful()) {
                 assertGithubClockInSync($appResponse);
-                $error = data_get($appResponse->json(), 'message', __('Unknown error'));
-                $this->dispatch('error', __('Connection failed: :error', ['error' => $error]));
+                $error = data_get($appResponse->json(), 'message', __('notifications.unknown_error'));
+                $this->dispatch('error', __('source.connection_failed_error', ['error' => $error]));
 
                 return;
             }
@@ -286,12 +286,12 @@ class Change extends Component
 
             $appName = data_get($appResponse->json(), 'name')
                 ?? data_get($appResponse->json(), 'slug', 'unknown');
-            $this->dispatch('success', __('Connection successful! Authenticated as GitHub App: :name', ['name' => $appName]));
+            $this->dispatch('success', __('source.connection_successful_authenticated_as_github_app', ['name' => $appName]));
         } catch (\Throwable $e) {
             $errorMessage = $e->getMessage();
             if (str_contains($errorMessage, 'DECODER routines::unsupported') ||
                 str_contains($errorMessage, 'parse your key')) {
-                $this->dispatch('error', __('The selected private key format is not supported for GitHub Apps. <br><br>Please use an RSA private key in PEM format (BEGIN RSA PRIVATE KEY). <br><br>OpenSSH format keys (BEGIN OPENSSH PRIVATE KEY) are not supported.'));
+                $this->dispatch('error', __('source.the_selected_private_key_format_is'));
 
                 return;
             }
@@ -406,13 +406,13 @@ class Change extends Component
             $this->authorize('update', $this->github_app);
 
             if (! $this->appId) {
-                $this->dispatch('error', __('App ID is required before synchronizing the GitHub App name.'));
+                $this->dispatch('error', __('source.app_id_is_required_before_synchronizing'));
 
                 return;
             }
 
             if (! PrivateKey::where('team_id', $this->github_app->team_id)->find($this->privateKeyId)) {
-                $this->dispatch('error', __('No private key found for this GitHub App.'));
+                $this->dispatch('error', __('source.no_private_key_found_for_this'));
 
                 return;
             }
@@ -426,9 +426,9 @@ class Change extends Component
 
             if ($appSlug) {
                 $this->name = str($appSlug)->kebab();
-                $this->dispatch('success', __('GitHub App name and private key name synchronized successfully.'));
+                $this->dispatch('success', __('source.github_app_name_and_private_key'));
             } else {
-                $this->dispatch('info', __('Could not find App Name (slug) in GitHub response.'));
+                $this->dispatch('info', __('source.could_not_find_app_name_slug'));
             }
         } catch (\Throwable $e) {
             return handleError($e, $this);
@@ -466,7 +466,7 @@ class Change extends Component
             $this->github_app->save();
             $this->isConnected = $this->github_app->isConnected();
             $this->dispatch('name-changed', uuid: $this->github_app->uuid, name: $this->github_app->name);
-            $this->dispatch('success', __('Github App updated.'));
+            $this->dispatch('success', __('source.github_app_updated'));
         } catch (ValidationException $e) {
             throw $e;
         } catch (\Throwable $e) {
@@ -499,7 +499,7 @@ class Change extends Component
             $this->syncData(true);
             $this->github_app->save();
             $this->isConnected = $this->github_app->isConnected();
-            $this->dispatch('success', __('Github App updated.'));
+            $this->dispatch('success', __('source.github_app_updated'));
         } catch (ValidationException $e) {
             throw $e;
         } catch (\Throwable $e) {
@@ -513,7 +513,7 @@ class Change extends Component
             $this->authorize('delete', $this->github_app);
 
             if ($this->github_app->applications->isNotEmpty()) {
-                $this->dispatch('error', __('This source is being used by an application. Please delete all applications first.'));
+                $this->dispatch('error', __('source.this_source_is_being_used_by'));
 
                 return;
             }

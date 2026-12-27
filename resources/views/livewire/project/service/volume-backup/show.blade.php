@@ -1,6 +1,6 @@
 <div>
     <x-slot:title>
-        {{ data_get_str($service, 'name')->limit(10) }} > {{ __('Storage Backups') }} | Coolify
+        {{ data_get_str($service, 'name')->limit(10) }} > {{ __('service.storage_backups') }} | Coolify
     </x-slot>
 
     <livewire:project.service.heading :service="$service" :parameters="$parameters" :query="request()->query()"
@@ -18,13 +18,13 @@
                             {{ wireNavigate() }}
                             href="{{ route('project.service.volume-backups.index', collect($parameters)->except('backup_uuid')->all()) }}">
                             <x-reicon name="arrow-right" class="size-3.5 rotate-180" />
-                            {{ __('Back to backups') }}
+                            {{ __('service.back_to_backups') }}
                         </a>
                         <h1 class="mt-2 text-xl font-semibold text-neutral-950 dark:text-fg">
-                            {{ __(':name backup', ['name' => $backup->targetName()]) }}
+                            {{ __('service.name_backup', ['name' => $backup->targetName()]) }}
                         </h1>
                         <p class="mt-1 text-[13px] text-neutral-500 dark:text-fg-dim">
-                            {{ __(':frequency schedule', ['frequency' => $backup->frequency]) }}
+                            {{ __('service.frequency_schedule', ['frequency' => $backup->frequency]) }}
                         </p>
                     </div>
 

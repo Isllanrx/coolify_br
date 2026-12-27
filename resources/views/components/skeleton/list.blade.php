@@ -1,7 +1,7 @@
 @props([
     'rows' => 4,
     'buttons' => 1,
-    'label' => __('Loading'),
+    'label' => __('common.loading'),
 ])
 
 @php

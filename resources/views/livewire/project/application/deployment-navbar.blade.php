@@ -7,9 +7,9 @@
             || data_get($application_deployment_queue, 'status') === 'in_progress')
         <div class="flex flex-wrap items-center justify-end gap-2">
             @if (data_get($application_deployment_queue, 'status') === 'queued')
-                <x-forms.button class="logs-viewer-deployment-btn" wire:click.prevent="force_start">{{ __('Force start') }}</x-forms.button>
+                <x-forms.button class="logs-viewer-deployment-btn" wire:click.prevent="force_start">{{ __('application.force_start') }}</x-forms.button>
             @endif
-            <x-forms.button isError class="logs-viewer-deployment-btn logs-viewer-cancel-btn" wire:click.prevent="cancel"><span class="sm:hidden">Cancel</span><span class="hidden sm:inline">Cancel deployment</span></x-forms.button>
+            <x-forms.button isError class="logs-viewer-deployment-btn logs-viewer-cancel-btn" wire:click.prevent="cancel"><span class="sm:hidden">{{ __('common.cancel') }}</span><span class="hidden sm:inline">{{ __('application.cancel_deployment') }}</span></x-forms.button>
         </div>
     @endif
 </div>

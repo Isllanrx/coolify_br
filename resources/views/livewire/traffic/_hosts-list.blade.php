@@ -13,7 +13,7 @@
     $maxRequests = max(1, (int) collect($hosts)->max('requests'));
 @endphp
 @if (empty($hosts))
-    <x-empty size="sm" :title="__('No host data')" :description="__('No hostnames were recorded for the selected range.')"
+    <x-empty size="sm" :title="__('common.no_host_data')" :description="__('common.no_hostnames_were_recorded_for_the')"
         icon-name="unordered-list" />
 @else
     {{-- Keyed so the lazy-load morph does not reuse the placeholder skeleton nodes. --}}
@@ -41,10 +41,10 @@
                         <a href="https://{{ $host }}" target="_blank" rel="noopener noreferrer nofollow"
                             class="min-w-0 flex-1 truncate font-mono text-[12px] text-black hover:underline dark:text-fg">{{ $host }}</a>
                     @else
-                        <span class="min-w-0 flex-1 truncate text-[12px] text-neutral-500 dark:text-fg-dim">{{ __('Unknown host') }}</span>
+                        <span class="min-w-0 flex-1 truncate text-[12px] text-neutral-500 dark:text-fg-dim">{{ __('common.unknown_host') }}</span>
                     @endif
                     <div class="hidden h-1 w-16 shrink-0 overflow-hidden rounded-full bg-neutral-100 sm:block dark:bg-white/[0.06]"
-                        title="{{ __('Request volume relative to the busiest row in this list') }}">
+                        title="{{ __('common.request_volume_relative_to_the_busiest') }}">
                         <div class="h-full rounded-full bg-[var(--chart-status-3xx)]" style="width: {{ $width }}%;"></div>
                     </div>
                     <span class="w-16 shrink-0 text-right text-[12px] font-medium tabular-nums text-black dark:text-fg"

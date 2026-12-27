@@ -23,11 +23,11 @@
                 </span>
                 <span class="hidden sm:inline">
                     @if ($i === 1)
-                        {{ __('Server') }}
+                        {{ __('common.server') }}
                     @elseif ($i === 2)
-                        {{ __('Connection') }}
+                        {{ __('common.connection') }}
                     @else
-                        {{ __('Complete') }}
+                        {{ __('onboarding.complete') }}
                     @endif
                 </span>
             </div>

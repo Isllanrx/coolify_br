@@ -2,7 +2,7 @@
 @php
     $idle = 'text-neutral-400 hover:bg-neutral-100 hover:text-black dark:hover:text-white';
     $canvasItem = 'relative flex h-7.5 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md px-2.5 text-[12px] font-medium transition-colors';
-    $views ??= ['table' => [__('Table view'), 'unordered-list'], 'grid' => [__('Grid view'), 'grid']];
+    $views ??= ['table' => [__('common.table_view'), 'unordered-list'], 'grid' => [__('common.grid_view'), 'grid']];
     // One list view (no table / grid choice): nothing to switch to on the list page.
     $singleList = count($views) === 1;
 @endphp
@@ -17,9 +17,9 @@
         {{-- On the canvas only the way back: one labelled link to the list (its first view). --}}
         @php [$label, $icon] = reset($views); @endphp
         <a href="{{ $listUrl }}?view={{ array_key_first($views) }}" {{ wireNavigate() }} class="{{ $canvasItem }} {{ $idle }}"
-            title="{{ __('List view') }}">
+            title="{{ __('common.list_view') }}">
             <x-reicon :name="$icon" class="size-3.5" />
-            {{ __('List view') }}
+            {{ __('common.list_view') }}
         </a>
     @else
         {{-- Only the view that is not current shows, as an icon: the button switches to that view.
@@ -38,12 +38,12 @@
         @if (filled($canvasUrl))
             {{-- A label and a purple "Try it" badge, so people notice the canvas view. --}}
             <a href="{{ $canvasUrl }}" {{ wireNavigate() }}
-                class="{{ $canvasItem }} {{ $idle }}" title="{{ __('Canvas view (beta): see everything and how it connects') }}">
+                class="{{ $canvasItem }} {{ $idle }}" title="{{ __('common.canvas_view_beta_see_everything_and') }}">
                 <x-reicon name="deploy-canvas" class="size-3.5" />
-                {{ __('Canvas') }}
+                {{ __('common.canvas') }}
                 <span
                     class="ml-0.5 inline-flex items-center rounded-full bg-coollabs px-1.5 py-px text-[10px] leading-4 font-semibold text-white">
-                    {{ __('Try it') }}
+                    {{ __('common.try_it') }}
                 </span>
             </a>
         @endif

@@ -21,13 +21,13 @@ class Login extends Component
      * @var array<string, array{label: string, registry: string, username: string, placeholder: string, hint: string, host_pattern?: string}>
      */
     public const PROVIDERS = [
-        'dockerhub' => ['label' => 'Docker Hub', 'registry' => 'docker.io', 'username' => '', 'placeholder' => 'docker.io', 'hint' => 'Use your Docker Hub username and a personal access token.'],
-        'ghcr' => ['label' => 'GitHub Container Registry', 'registry' => 'ghcr.io', 'username' => '', 'placeholder' => 'ghcr.io', 'hint' => 'Use your GitHub username and a personal access token (classic) with the read:packages scope.'],
-        'gitlab' => ['label' => 'GitLab Container Registry', 'registry' => 'registry.gitlab.com', 'username' => '', 'placeholder' => 'registry.gitlab.com', 'hint' => 'Use a deploy token or a personal access token with the read_registry scope.'],
-        'google' => ['label' => 'Google Artifact Registry', 'registry' => '', 'username' => '_json_key', 'placeholder' => 'europe-west1-docker.pkg.dev', 'hint' => 'Paste the JSON key of a service account with the Artifact Registry Reader role.', 'host_pattern' => '/(^|\.)gcr\.io$|-docker\.pkg\.dev$/'],
-        'azure' => ['label' => 'Azure Container Registry', 'registry' => '', 'username' => '', 'placeholder' => 'myregistry.azurecr.io', 'hint' => 'Use a service principal ID and secret, or a repository-scoped token.', 'host_pattern' => '/\.azurecr\.(io|cn|us)$/'],
-        'aws' => ['label' => 'AWS ECR', 'registry' => '', 'username' => 'AWS', 'placeholder' => '123456789012.dkr.ecr.eu-west-1.amazonaws.com', 'hint' => 'Paste the output of aws ecr get-login-password. This token expires after 12 hours.', 'host_pattern' => '/^[0-9]{12}\.dkr\.ecr(-fips)?\.[a-z0-9-]+\.amazonaws\.com(\.cn)?$/'],
-        'custom' => ['label' => 'Other', 'registry' => '', 'username' => '', 'placeholder' => 'registry.example.com', 'hint' => ''],
+        'dockerhub' => ['label' => 'server.docker_hub', 'registry' => 'docker.io', 'username' => '', 'placeholder' => 'docker.io', 'hint' => 'Use your Docker Hub username and a personal access token.'],
+        'ghcr' => ['label' => 'server.github_container_registry', 'registry' => 'ghcr.io', 'username' => '', 'placeholder' => 'ghcr.io', 'hint' => 'Use your GitHub username and a personal access token (classic) with the read:packages scope.'],
+        'gitlab' => ['label' => 'server.gitlab_container_registry', 'registry' => 'registry.gitlab.com', 'username' => '', 'placeholder' => 'registry.gitlab.com', 'hint' => 'Use a deploy token or a personal access token with the read_registry scope.'],
+        'google' => ['label' => 'server.google_artifact_registry', 'registry' => '', 'username' => '_json_key', 'placeholder' => 'europe-west1-docker.pkg.dev', 'hint' => 'Paste the JSON key of a service account with the Artifact Registry Reader role.', 'host_pattern' => '/(^|\.)gcr\.io$|-docker\.pkg\.dev$/'],
+        'azure' => ['label' => 'server.azure_container_registry', 'registry' => '', 'username' => '', 'placeholder' => 'myregistry.azurecr.io', 'hint' => 'Use a service principal ID and secret, or a repository-scoped token.', 'host_pattern' => '/\.azurecr\.(io|cn|us)$/'],
+        'aws' => ['label' => 'server.aws_ecr', 'registry' => '', 'username' => 'AWS', 'placeholder' => '123456789012.dkr.ecr.eu-west-1.amazonaws.com', 'hint' => 'Paste the output of aws ecr get-login-password. This token expires after 12 hours.', 'host_pattern' => '/^[0-9]{12}\.dkr\.ecr(-fips)?\.[a-z0-9-]+\.amazonaws\.com(\.cn)?$/'],
+        'custom' => ['label' => 'common.other', 'registry' => '', 'username' => '', 'placeholder' => 'registry.example.com', 'hint' => ''],
     ];
 
     /** The server of a card. Null on the overview page, where the user picks the servers. */
@@ -98,7 +98,7 @@ class Login extends Component
             return collect([$this->server]);
         }
 
-        $this->validate(['selectedServers' => ['required', 'array', 'min:1']], ['selectedServers.required' => __('Choose at least one server.')]);
+        $this->validate(['selectedServers' => ['required', 'array', 'min:1']], ['selectedServers.required' => __('server.choose_at_least_one_server')]);
         $servers = Server::ownedByCurrentTeam()->whereIn('uuid', $this->selectedServers)->get();
         abort_if($servers->count() !== count(array_unique($this->selectedServers)), 403);
         $servers->each(fn (Server $server) => $this->authorize('update', $server));
@@ -146,9 +146,9 @@ class Login extends Component
             'password' => ['required', 'string', 'max:20000'],
         ], [
             'registry.regex' => $hostRules
-                ? __('Enter a valid :label host, for example :placeholder. Choose Other for a different registry.', ['label' => $preset['label'], 'placeholder' => $preset['placeholder']])
-                : __('Enter a registry host, for example ghcr.io or registry.example.com:5000.'),
-            'username.regex' => __('The username must not contain spaces.'),
+                ? __('server.enter_a_valid_label_host_for', ['label' => $preset['label'], 'placeholder' => $preset['placeholder']])
+                : __('server.enter_a_registry_host_for_example'),
+            'username.regex' => __('server.the_username_must_not_contain_spaces'),
         ]);
 
         $failures = [];
@@ -166,12 +166,12 @@ class Login extends Component
 
         if ($failures !== []) {
             $details = collect($failures)->map(fn (string $error, string $name) => count($servers) > 1 ? e($name).': '.e($error) : e($error))->implode('<br>');
-            $this->dispatch('error', count($failures) === count($servers) ? __('Login failed.') : __('Login failed on some servers.'), $details);
+            $this->dispatch('error', count($failures) === count($servers) ? __('server.login_failed_2') : __('server.login_failed_on_some_servers'), $details);
 
             return;
         }
 
-        $this->dispatch('success', $this->editRegistry ? __('Updated the login for :registry.', ['registry' => $this->registry]) : __('Logged in to :registry.', ['registry' => $this->registry]));
+        $this->dispatch('success', $this->editRegistry ? __('server.updated_the_login_for_registry', ['registry' => $this->registry]) : __('server.logged_in_to_registry', ['registry' => $this->registry]));
         if ($this->editRegistry === null) {
             $this->reset('provider', 'registry', 'username', 'selectedServers');
         }

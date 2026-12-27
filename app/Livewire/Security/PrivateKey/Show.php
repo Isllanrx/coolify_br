@@ -39,7 +39,7 @@ class Show extends Component
 
     public $public_key = 'Loading...';
 
-    public string $deleteDisabledReason = 'This private key is currently used by a server, application, or Git app and cannot be deleted.';
+    public string $deleteDisabledReason = 'security.this_private_key_is_currently_used';
 
     protected function rules(): array
     {
@@ -56,7 +56,7 @@ class Show extends Component
         return array_merge(
             ValidationPatterns::combinedMessages(),
             [
-                'name.required' => __('The Name field is required.'),
+                'name.required' => __('common.the_name_field_is_required'),
                 'newPrivateKey.string' => 'The Private Key must be a valid string.',
             ]
         );
@@ -111,7 +111,7 @@ class Show extends Component
             $this->syncData(false);
             $this->isInUse = $this->private_key->isInUse();
         } catch (AuthorizationException $e) {
-            abort(403, __('You do not have permission to view this private key.'));
+            abort(403, __('security.you_do_not_have_permission_to_view_this_private'));
         } catch (\Throwable) {
             abort(404);
         }
@@ -149,7 +149,7 @@ class Show extends Component
             $this->syncData(true);
             $this->private_key->save();
             $this->syncData(false);
-            $this->dispatch('success', __('Private key updated.'));
+            $this->dispatch('success', __('security.private_key_updated'));
             $this->dispatch('privateKeyUpdated');
         } catch (\Throwable $e) {
             return handleError($e, $this);
@@ -170,7 +170,7 @@ class Show extends Component
 
             $rateLimitKey = 'private-key-reveal:'.auth()->id();
             if (RateLimiter::tooManyAttempts($rateLimitKey, self::REVEAL_ATTEMPTS_PER_MINUTE)) {
-                $this->dispatch('error', 'Too many attempts. Try again in '.RateLimiter::availableIn($rateLimitKey).' seconds.');
+                $this->dispatch('error', __('security.too_many_attempts_try_again_in', ['value' => RateLimiter::availableIn($rateLimitKey)]));
 
                 return null;
             }
@@ -184,7 +184,7 @@ class Show extends Component
 
             if (! verifyPasswordConfirmation($password, $this)) {
                 auditLog('ui.private_key.reveal_failed', $auditContext, 'warning');
-                $this->dispatch('error', 'The provided password is incorrect.');
+                $this->dispatch('error', __('common.the_provided_password_is_incorrect'));
 
                 return null;
             }

@@ -92,8 +92,8 @@ class DockerImage extends Component
 
         // Validate that either tag or sha256 is provided, but not both
         if ($this->imageTag && $this->imageSha256) {
-            $this->addError('imageTag', __('Provide either a tag or SHA256 digest, not both.'));
-            $this->addError('imageSha256', __('Provide either a tag or SHA256 digest, not both.'));
+            $this->addError('imageTag', __('new_resource.provide_either_a_tag_or_sha256'));
+            $this->addError('imageSha256', __('new_resource.provide_either_a_tag_or_sha256'));
 
             return;
         }
@@ -116,7 +116,7 @@ class DockerImage extends Component
         $destination_uuid = $this->query['destination'] ?? null;
         $destination = find_resource_destination_for_current_team($destination_uuid);
         if (! $destination) {
-            throw new \Exception(__('Destination not found.'));
+            throw new \Exception(__('common.destination_not_found'));
         }
         $destination_class = $destination->getMorphClass();
 

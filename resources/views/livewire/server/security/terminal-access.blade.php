@@ -1,23 +1,23 @@
 <div class="application-settings-form w-full">
-    <x-application.settings-section id="server-terminal-access-section" :title="__('Terminal access')"
-        :helper="__('Control dashboard terminal access for this server and its containers.')">
+    <x-application.settings-section id="server-terminal-access-section" :title="__('server.terminal_access')"
+        :helper="__('server.control_dashboard_terminal_access_for_this')">
         <x-slot:badges>
             <x-status-badge :status="$isTerminalEnabled ? 'Enabled' : 'Disabled'" :type="$isTerminalEnabled ? 'success' : 'neutral'" />
         </x-slot:badges>
         <x-slot:actions>
             @can('update', $server)
                 <div wire:key="terminal-access-change-{{ $isTerminalEnabled }}">
-                    <x-modal-confirmation :title="__('Confirm Terminal Access Change?')"
+                    <x-modal-confirmation :title="__('server.confirm_terminal_access_change')"
                         temporaryDisableTwoStepConfirmation
-                        :buttonTitle="$isTerminalEnabled ? __('Disable terminal') : __('Enable terminal')"
+                        :buttonTitle="$isTerminalEnabled ? __('server.disable_terminal_2') : __('server.enable_terminal_2')"
                         submitAction="toggleTerminal" :actions="[
                             $isTerminalEnabled
-                                ? __('Disable terminal access for this server and all of its containers.')
-                                : __('Enable terminal access for this server and all of its containers.'),
-                            __('The change takes effect immediately for every user.'),
+                                ? __('server.disable_terminal_access_for_this_server')
+                                : __('server.enable_terminal_access_for_this_server'),
+                            __('server.the_change_takes_effect_immediately_for'),
                         ]" confirmationText="{{ $server->name }}"
-                        :shortConfirmationLabel="__('Server Name')"
-                        step3ButtonText="{{ $isTerminalEnabled ? __('Disable Terminal') : __('Enable Terminal') }}"
+                        :shortConfirmationLabel="__('common.server_name')"
+                        step3ButtonText="{{ $isTerminalEnabled ? __('server.disable_terminal') : __('server.enable_terminal') }}"
                         :isHighlightedButton="!$isTerminalEnabled" />
                 </div>
             @endcan
@@ -33,8 +33,7 @@
                     {{ $isTerminalEnabled ? 'Dashboard terminal is available' : 'Dashboard terminal is blocked' }}
                 </p>
                 <p class="mt-1 max-w-xl text-xs leading-5 text-neutral-500 dark:text-fg-dim">
-                    This setting applies to every user, including administrators and the team owner.
-                    Only administrators and owners can change it.
+                    {{ __('server.this_setting_applies_to_every_user') }}
                 </p>
             </div>
         </div>

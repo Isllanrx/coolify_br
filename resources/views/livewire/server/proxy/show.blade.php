@@ -1,6 +1,6 @@
 <div>
     <x-slot:title>
-        {{ __('Proxy Configuration') }} | Coolify
+        {{ __('server.proxy_configuration') }} | Coolify
     </x-slot>
     <livewire:server.navbar :server="$server" />
     <div
@@ -12,10 +12,10 @@
             </div>
         @else
             <div class="application-settings-form w-full">
-                <x-application.settings-section :title="__('Proxy')"
-                    :helper="__('Configure the reverse proxy for this server.')">
-                    <x-empty size="sm" :title="__('Server validation required')"
-                        :description="__('Validate this server before configuring its proxy.')"
+                <x-application.settings-section :title="__('common.proxy')"
+                    :helper="__('server.configure_the_reverse_proxy_for_this')">
+                    <x-empty size="sm" :title="__('server.server_validation_required')"
+                        :description="__('server.validate_this_server_before_configuring_its')"
                         icon-name="servers" />
                 </x-application.settings-section>
             </div>

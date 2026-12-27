@@ -1,13 +1,13 @@
 <x-emails.layout>
 @isset($output)
-{{ __('Scheduled task (:name) completed successfully with the following output:', ['name' => $task->name]) }}
+{{ __('emails.scheduled_task_name_completed_successfully_with', ['name' => $task->name]) }}
 
 <pre>
 {{ $output }}
 </pre>
 @else
-Scheduled task ({{ $task->name }}) completed successfully.
+{{ __('emails.scheduled_task_name_completed_successfully', ['name' => $task->name]) }}
 @endisset
 
-{{ __('Click [here](:url) to view the task.', ['url' => $url]) }}
+{{ __('emails.click_here_url_to_view_the', ['url' => $url]) }}
 </x-emails.layout>

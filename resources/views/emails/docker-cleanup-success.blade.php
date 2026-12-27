@@ -1,5 +1,5 @@
 <x-emails.layout>
-{{ __('Docker Cleanup on :name succeeded with the following message:', ['name' => $name]) }}
+{{ __('emails.docker_cleanup_on_name_succeeded_with', ['name' => $name]) }}
 
 
 <pre>

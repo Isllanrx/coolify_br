@@ -1,5 +1,5 @@
 @props([
-    'title' => __('Advanced settings'),
+    'title' => __('common.advanced_settings_2'),
     'contentClass' => '',
 ])
 

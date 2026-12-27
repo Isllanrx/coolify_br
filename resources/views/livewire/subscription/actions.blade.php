@@ -45,42 +45,42 @@
     @keydown.escape.window="if (showModal) { closeAdjust(); }">
     @if (subscriptionProvider() === 'stripe')
         {{-- Plan Overview --}}
-        <x-application.settings-section :title="__('Plan and billing')">
+        <x-application.settings-section :title="__('subscription.plan_and_billing')">
             <div class="flex flex-col gap-4">
                 <div class="space-y-3">
                     <div class="flex flex-wrap items-center gap-3">
                         <h2 class="text-lg! font-semibold!">
                             @if (data_get(currentTeam(), 'subscription')->type() == 'dynamic')
-                                {{ __('Pay-as-you-go') }}
+                                {{ __('subscription.pay_as_you_go_2') }}
                             @else
                                 {{ data_get(currentTeam(), 'subscription')->type() }}
                             @endif
                         </h2>
-                        <span class="text-sm text-neutral-500">{{ $billingInterval === 'yearly' ? __('Yearly billing') : __('Monthly billing') }}</span>
+                        <span class="text-sm text-neutral-500">{{ $billingInterval === 'yearly' ? __('subscription.yearly_billing') : __('subscription.monthly_billing') }}</span>
                         @if (currentTeam()->subscription->stripe_cancel_at_period_end)
-                            <x-status-badge type="warning" :label="__('Cancelling at end of period')" />
+                            <x-status-badge type="warning" :label="__('subscription.cancelling_at_end_of_period')" />
                         @else
-                            <x-status-badge type="success" :label="__('Active')" />
+                            <x-status-badge type="success" :label="__('common.active')" />
                         @endif
                     </div>
                     <div class="text-sm flex items-center gap-2 flex-wrap">
                         <span>
-                            <span class="text-neutral-500">{{ __('Active servers:') }}</span>
+                            <span class="text-neutral-500">{{ __('subscription.active_servers') }}</span>
                             <span class="font-medium {{ currentTeam()->serverOverflow() ? 'text-red-500' : 'dark:text-white' }}">{{ currentTeam()->servers->count() }}</span>
                             <span class="text-neutral-500">/</span>
                             <span class="font-medium dark:text-white" x-text="current"></span>
-                            <span class="text-neutral-500">{{ __('paid') }}</span>
+                            <span class="text-neutral-500">{{ __('subscription.paid') }}</span>
                         </span>
                         @if ($refundCheckLoading)
                             <span class="text-neutral-500">&middot;</span>
-                            <x-loading compact :text="__('Loading...')" />
+                            <x-loading compact :text="__('common.loading_2')" />
                         @elseif ($nextBillingDate)
                             <span class="text-neutral-500">&middot;</span>
                             <span class="text-neutral-500">
                                 @if (currentTeam()->subscription->stripe_cancel_at_period_end)
-                                    {{ __('Cancels on') }} <span class="dark:text-white font-medium">{{ $nextBillingDate }}</span>
+                                    {{ __('subscription.cancels_on') }} <span class="dark:text-white font-medium">{{ $nextBillingDate }}</span>
                                 @else
-                                    {{ __('Next billing') }} <span class="dark:text-white font-medium">{{ $nextBillingDate }}</span>
+                                    {{ __('subscription.next_billing') }} <span class="dark:text-white font-medium">{{ $nextBillingDate }}</span>
                                 @endif
                             </span>
                         @endif
@@ -88,16 +88,16 @@
                 </div>
 
                 @if (currentTeam()->serverOverflow())
-                    <x-callout type="danger" :title="__('Server limit exceeded')" class="mt-4">
-                        {{ __('You must delete :count servers or upgrade your subscription. Excess servers will be deactivated.', ['count' => currentTeam()->servers->count() - $server_limits]) }}
+                    <x-callout type="danger" :title="__('subscription.server_limit_exceeded')" class="mt-4">
+                        {{ __('subscription.you_must_delete_count_servers_or', ['count' => currentTeam()->servers->count() - $server_limits]) }}
                     </x-callout>
                 @endif
 
                 <div class="flex flex-wrap items-center gap-2">
-                    <x-forms.button isHighlighted @click="openAdjust()">{{ __('Adjust server limit') }}</x-forms.button>
+                    <x-forms.button isHighlighted @click="openAdjust()">{{ __('subscription.adjust_server_limit') }}</x-forms.button>
                     <x-forms.button class="gap-2" wire:click="stripeCustomerPortal">
                         <x-reicon name="subscription" class="size-3.5" />
-                        {{ __('Open billing portal') }}
+                        {{ __('subscription.open_billing_portal') }}
                     </x-forms.button>
                 </div>
 
@@ -117,7 +117,7 @@
                             x-transition:leave-end="opacity-0 -translate-y-2 sm:scale-95"
                             class="application-settings-section application-settings-form relative flex max-h-[calc(100vh-2rem)] w-full max-w-xl flex-col shadow-modal">
                             <div class="flex min-h-11 shrink-0 items-center justify-between px-4">
-                                <h3 id="{{ $this->getId() }}-adjust-server-limit-title" class="text-[13px]! font-semibold!">Adjust server limit</h3>
+                                <h3 id="{{ $this->getId() }}-adjust-server-limit-title" class="text-[13px]! font-semibold!">{{ __('subscription.adjust_server_limit') }}</h3>
                                 <button type="button" @click="closeAdjust()"
                                     class="flex size-7 items-center justify-center rounded-md text-neutral-400 transition-colors hover:bg-neutral-100 hover:text-black dark:text-fg-faint dark:hover:bg-white/[0.06] dark:hover:text-fg">
                                     <x-reicon name="x" class="size-3.5" />
@@ -126,7 +126,7 @@
                             <div class="application-settings-section-body relative w-auto space-y-4 overflow-y-auto p-4">
                                 {{-- Server count input --}}
                                 <div>
-                                    <label for="{{ $this->getId() }}-paid-servers" class="mb-1.5 block">Paid servers</label>
+                                    <label for="{{ $this->getId() }}-paid-servers" class="mb-1.5 block">{{ __('subscription.paid_servers') }}</label>
                                     <div class="flex items-center gap-3">
                                         <input id="{{ $this->getId() }}-paid-servers" type="number" min="{{ $minServerLimit }}" max="{{ $maxServerLimit }}" step="1"
                                             x-model.number="qty"
@@ -137,35 +137,35 @@
                                             isHighlighted
                                             x-bind:disabled="!hasChanged || loading"
                                             @click="fetchPreview()">
-                                            {{ __('Calculate Price') }}
+                                            {{ __('subscription.calculate_price') }}
                                         </x-forms.button>
                                     </div>
                                 </div>
 
                                 {{-- Loading --}}
                                 <div x-show="loading" x-cloak>
-                                    <x-loading :text="__('Loading price preview...')" />
+                                    <x-loading :text="__('subscription.loading_price_preview')" />
                                 </div>
 
                                 {{-- Error --}}
                                 <p x-show="!loading && previewError" x-cloak role="alert" class="text-sm text-error">
                                     <span x-text="previewError"></span>
-                                    If this happens again, please <a href="{{ config('constants.urls.contact') }}" target="_blank" class="underline">contact us</a>.
+                                    If this happens again, please <a href="{{ config('constants.urls.contact') }}" target="_blank" class="underline">{{ __('subscription.contact_us') }}</a>.
                                 </p>
 
                                 {{-- Price Preview --}}
                                 <div class="space-y-4" x-show="!loading && hasPreview" x-cloak>
                                     <div>
-                                        <div class="text-xs font-bold text-neutral-500 uppercase tracking-wide pb-1.5">{{ __('Due now') }}</div>
+                                        <div class="text-xs font-bold text-neutral-500 uppercase tracking-wide pb-1.5">{{ __('subscription.due_now') }}</div>
                                         <div class="flex justify-between gap-6 text-sm font-bold">
-                                            <span class="dark:text-white">{{ __('Prorated charge') }}</span>
+                                            <span class="dark:text-white">{{ __('subscription.prorated_charge') }}</span>
                                             <span class="dark:text-warning" x-text="fmt(preview?.due_now)"></span>
                                         </div>
-                                        <p class="text-xs text-neutral-500 pt-1">{{ __('Charged immediately to your payment method.') }}</p>
+                                        <p class="text-xs text-neutral-500 pt-1">{{ __('subscription.charged_immediately_to_your_payment_method') }}</p>
                                     </div>
                                     <div>
                                         <div class="text-xs font-bold text-neutral-500 uppercase tracking-wide pb-1.5">
-                                            {{ __('Next billing cycle') }}
+                                            {{ __('subscription.next_billing_cycle') }}
                                             @if ($nextBillingDate)
                                                 <span class="normal-case font-normal">&middot; {{ $nextBillingDate }}</span>
                                             @endif
@@ -180,7 +180,7 @@
                                                 <span class="dark:text-white" x-text="fmt(preview?.recurring_tax)"></span>
                                             </div>
                                             <div class="flex justify-between gap-6 text-sm font-bold pt-1.5 border-t dark:border-coolgray-400 border-neutral-200">
-                                                <span class="dark:text-white">{{ __('Total /') }} <span x-text="preview?.billing_interval === 'year' ? @js(__('year')) : @js(__('month'))">{{ __('month') }}</span></span>
+                                                <span class="dark:text-white">{{ __('subscription.total') }} <span x-text="preview?.billing_interval === 'year' ? @js(__('subscription.year')) : @js(__('subscription.month'))">{{ __('subscription.month') }}</span></span>
                                                 <span class="dark:text-white" x-text="fmt(preview?.recurring_total)"></span>
                                             </div>
                                         </div>
@@ -188,20 +188,20 @@
 
                                     {{-- Update Button with Confirmation --}}
                                     <x-modal-confirmation
-                                        :title="__('Confirm Server Limit Update')"
-                                        :buttonTitle="__('Update Server Limit')"
+                                        :title="__('subscription.confirm_server_limit_update')"
+                                        :buttonTitle="__('subscription.update_server_limit')"
                                         submitAction="updateQuantity"
                                         :confirmWithText="false"
                                         :confirmWithPassword="false"
                                         :actions="[
-                                            __('Your server limit will be updated immediately.'),
-                                            __('The prorated amount will be invoiced and charged now.'),
+                                            __('subscription.your_server_limit_will_be_updated'),
+                                            __('subscription.the_prorated_amount_will_be_invoiced'),
                                         ]"
-                                        :warningMessage="__('This will update your subscription and charge the prorated amount to your payment method.')"
-                                        :step2ButtonText="__('Confirm & Pay')">
+                                        :warningMessage="__('subscription.this_will_update_your_subscription_and')"
+                                        :step2ButtonText="__('subscription.confirm_pay')">
                                         <x-slot:content>
                                             <x-forms.button class="w-full" @click="$wire.set('quantity', qty)">
-                                                {{ __('Update Server Limit') }}
+                                                {{ __('subscription.update_server_limit') }}
                                             </x-forms.button>
                                         </x-slot:content>
                                     </x-modal-confirmation>
@@ -209,8 +209,8 @@
 
                                 {{-- Reduction Warning --}}
                                 <div x-show="isReduction" x-cloak>
-                                    <x-callout type="danger" :title="__('Warning')">
-                                        {{ __('Reducing below your active server count will deactivate excess servers.') }}
+                                    <x-callout type="danger" :title="__('common.warning')">
+                                        {{ __('subscription.reducing_below_your_active_server_count') }}
                                     </x-callout>
                                 </div>
                             </div>
@@ -220,26 +220,26 @@
             </div>
         </x-application.settings-section>
 
-        <x-application.settings-section :title="__('Manage subscription')">
+        <x-application.settings-section :title="__('subscription.manage_subscription')">
             {{-- Cancel Subscription --}}
             <section aria-labelledby="subscription-cancellation" class="flex flex-col gap-3">
                 <div class="space-y-1">
-                    <h3 id="subscription-cancellation" class="text-sm! font-medium!">{{ __('Cancel subscription') }}</h3>
-                    <p class="text-sm text-neutral-500">{{ __('Keep access until the end of your billing period, or cancel immediately.') }}</p>
+                    <h3 id="subscription-cancellation" class="text-sm! font-medium!">{{ __('subscription.cancel_subscription') }}</h3>
+                    <p class="text-sm text-neutral-500">{{ __('subscription.keep_access_until_the_end_of') }}</p>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
                     @if (currentTeam()->subscription->stripe_cancel_at_period_end)
-                        <x-forms.button wire:click="resumeSubscription">{{ __('Resume Subscription') }}</x-forms.button>
+                        <x-forms.button wire:click="resumeSubscription">{{ __('subscription.resume_subscription') }}</x-forms.button>
                     @else
-                        <x-modal-confirmation :title="__('Cancel at End of Billing Period?')"
-                            :buttonTitle="__('Cancel at Period End')" submitAction="cancelAtPeriodEnd"
+                        <x-modal-confirmation :title="__('subscription.cancel_at_end_of_billing_period')"
+                            :buttonTitle="__('subscription.cancel_at_period_end')" submitAction="cancelAtPeriodEnd"
                             :actions="[
-                                __('Your subscription will remain active until the end of the current billing period.'),
-                                __('No further charges will be made after the current period.'),
-                                __('You can resubscribe at any time.'),
+                                __('subscription.your_subscription_will_remain_active_until'),
+                                __('subscription.no_further_charges_will_be_made'),
+                                __('subscription.you_can_resubscribe_at_any_time'),
                             ]" confirmationText="{{ currentTeam()->name }}"
-                            :confirmationLabel="__('Enter your team name to confirm')"
-                            :shortConfirmationLabel="__('Team Name')" :step2ButtonText="__('Confirm Cancellation')" />
+                            :confirmationLabel="__('subscription.enter_your_team_name_to_confirm')"
+                            :shortConfirmationLabel="__('common.team_name')" :step2ButtonText="__('subscription.confirm_cancellation')" />
                         @php
                             $deleteAccountCheckbox = [
                                 'id' => 'deleteAccount',
@@ -249,71 +249,71 @@
                         @endphp
                         @if ($isRefundEligible)
                             <div wire:key="cancel-immediately-refundable">
-                                <x-modal-confirmation :title="__('Cancel Immediately?')" :buttonTitle="__('Cancel Immediately')"
+                                <x-modal-confirmation :title="__('subscription.cancel_immediately_2')" :buttonTitle="__('subscription.cancel_immediately')"
                                     isErrorButton submitAction="cancelImmediately"
                                     :checkboxes="[
                                         [
                                             'id' => 'refundLatestPayment',
-                                            'label' => __('Refund my latest payment (eligible for :days more days).', ['days' => $refundDaysRemaining]),
-                                            'default_warning' => __('No refund will be issued for the remaining period.'),
+                                            'label' => __('subscription.refund_my_latest_payment_eligible_for', ['days' => $refundDaysRemaining]),
+                                            'default_warning' => __('subscription.no_refund_will_be_issued_for'),
                                         ],
                                         ...($canDeleteAccount ? [$deleteAccountCheckbox] : []),
                                     ]"
                                     :actions="[
-                                        __('Your subscription will be cancelled immediately.'),
-                                        __('All servers will be deactivated.'),
+                                        __('subscription.your_subscription_will_be_cancelled_immediately'),
+                                        __('subscription.all_servers_will_be_deactivated'),
                                     ]" confirmationText="{{ currentTeam()->name }}"
-                                    :confirmationLabel="__('Enter your team name to confirm')"
-                                    :shortConfirmationLabel="__('Team Name')" :step2ButtonText="__('Permanently Cancel')" />
+                                    :confirmationLabel="__('subscription.enter_your_team_name_to_confirm')"
+                                    :shortConfirmationLabel="__('common.team_name')" :step2ButtonText="__('subscription.permanently_cancel')" />
                             </div>
                         @else
                             <div wire:key="cancel-immediately-standard">
-                                <x-modal-confirmation :title="__('Cancel Immediately?')" :buttonTitle="__('Cancel Immediately')"
+                                <x-modal-confirmation :title="__('subscription.cancel_immediately_2')" :buttonTitle="__('subscription.cancel_immediately')"
                                     isErrorButton submitAction="cancelImmediately"
                                     :checkboxes="$canDeleteAccount ? [$deleteAccountCheckbox] : []"
                                     :actions="[
-                                        __('Your subscription will be cancelled immediately.'),
-                                        __('All servers will be deactivated.'),
-                                        __('No refund will be issued for the remaining period.'),
+                                        __('subscription.your_subscription_will_be_cancelled_immediately'),
+                                        __('subscription.all_servers_will_be_deactivated'),
+                                        __('subscription.no_refund_will_be_issued_for'),
                                     ]" confirmationText="{{ currentTeam()->name }}"
-                                    :confirmationLabel="__('Enter your team name to confirm')"
-                                    :shortConfirmationLabel="__('Team Name')" :step2ButtonText="__('Permanently Cancel')" />
+                                    :confirmationLabel="__('subscription.enter_your_team_name_to_confirm')"
+                                    :shortConfirmationLabel="__('common.team_name')" :step2ButtonText="__('subscription.permanently_cancel')" />
                             </div>
                         @endif
                     @endif
                 </div>
                 @if (currentTeam()->subscription->stripe_cancel_at_period_end)
-                    <p class="text-sm text-neutral-500">{{ __('Your subscription is set to cancel at the end of the billing period.') }}</p>
+                    <p class="text-sm text-neutral-500">{{ __('subscription.your_subscription_is_set_to_cancel') }}</p>
                 @elseif (isCloud() && $deleteAccountBlockers)
-                    <p class="text-sm text-neutral-500">To also delete your account, first: {{ implode(' ', $deleteAccountBlockers) }}</p>
+                    <p class="text-sm text-neutral-500">{{ __('subscription.to_also_delete_your_account_first', ['delete_account_blockers' => implode(' ', $deleteAccountBlockers)]) }}</p>
                 @endif
             </section>
 
             {{-- Refund --}}
             <section aria-labelledby="subscription-refund" class="mt-5 flex flex-col gap-3 border-t border-neutral-200 pt-5 dark:border-white/[0.08]">
-                <h3 id="subscription-refund" class="text-sm! font-medium!">{{ __('Refund') }}</h3>
+                <h3 id="subscription-refund" class="text-sm! font-medium!">{{ __('subscription.refund') }}</h3>
                 @if (! $refundCheckLoading && $isRefundEligible)
                     <div class="flex flex-wrap items-center gap-2">
-                        <x-modal-confirmation :title="__('Request Full Refund?')" :buttonTitle="__('Request Full Refund')"
+                        <x-modal-confirmation :title="__('subscription.request_full_refund_2')" :buttonTitle="__('subscription.request_full_refund')"
                             isErrorButton submitAction="refundSubscription"
                             :actions="[
-                                __('Your latest payment will be fully refunded.'),
-                                __('Your subscription will be cancelled immediately.'),
-                                __('All servers will be deactivated.'),
+                                __('subscription.your_latest_payment_will_be_fully'),
+                                __('subscription.your_subscription_will_be_cancelled_immediately'),
+                                __('subscription.all_servers_will_be_deactivated'),
                             ]" confirmationText="{{ currentTeam()->name }}"
-                            :confirmationLabel="__('Enter your team name to confirm')" :shortConfirmationLabel="__('Team Name')"
-                            :step2ButtonText="__('Confirm Refund & Cancel')" />
+                            :confirmationLabel="__('subscription.enter_your_team_name_to_confirm')" :shortConfirmationLabel="__('common.team_name')"
+                            :step2ButtonText="__('subscription.confirm_refund_cancel')" />
                     </div>
                 @endif
                 <div class="text-sm text-neutral-500">
                     @if ($refundCheckLoading)
-                        <x-loading compact :text="__('Checking refund eligibility...')" />
+                        <x-loading compact :text="__('subscription.checking_refund_eligibility')" />
                     @elseif ($isRefundEligible)
-                        {!! __('Eligible for a full refund &mdash; :days days remaining.', ['days' => '<strong class="dark:text-warning">'.e($refundDaysRemaining).'</strong>']) !!}
+                        {!! __('subscription.eligible_for_a_full_refund_mdash', ['days' => '<strong class="dark:text-warning">'.e($refundDaysRemaining).'</strong>']) !!}
                     @elseif ($refundAlreadyUsed)
-                        {{ __('Refund already processed. Each team is eligible for one refund only.') }}
+                        {{ __('subscription.refund_already_processed_each_team_is') }}
                     @else
-                        {{ __('Not eligible for a refund.') }}
+                        {{ __('subscription.not_eligible_for_a_refund') }}
                     @endif
                 </div>
             </section>
@@ -321,7 +321,7 @@
         </x-application.settings-section>
 
         <div class="text-sm text-neutral-500">
-            {{ __('Need help?') }} <a class="underline dark:text-white" href="{{ config('constants.urls.contact') }}" target="_blank">{{ __('Contact us.') }}</a>
+            {{ __('subscription.need_help') }} <a class="underline dark:text-white" href="{{ config('constants.urls.contact') }}" target="_blank">{{ __('subscription.contact_us_2') }}</a>
         </div>
     @endif
 </div>

@@ -5,7 +5,7 @@
         <x-toast />
         <x-error-page
             code="402"
-            :title="__('error.402_title')"
-            :description="__('error.402_desc')" />
+            :title="__('errors.402_title')"
+            :description="__('errors.402_desc')" />
     </body>
 @endsection

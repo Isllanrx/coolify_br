@@ -11,54 +11,54 @@
     @endphp
 
     <div class="flex flex-col gap-6">
-        <x-application.settings-section id="advanced-build-section" :title="__('Build & deploy')"
-            :helper="__('How images are built, how deployments start, and how the repository is cloned.')">
+        <x-application.settings-section id="advanced-build-section" :title="__('common.build_deploy')"
+            :helper="__('application.how_images_are_built_how_deployments')">
             <div class="grid w-full gap-4 sm:grid-cols-2">
-                <x-forms.listbox id="disableBuildCache" :label="__('Build cache')" onChange="instantSave"
-                    :helper="__('Disabling the cache forces a completely fresh Docker build on every deployment.')"
+                <x-forms.listbox id="disableBuildCache" :label="__('application.build_cache')" onChange="instantSave"
+                    :helper="__('application.disabling_the_cache_forces_a_completely')"
                     :options="[
-                        ['value' => false, 'label' => __('Use Docker build cache')],
-                        ['value' => true, 'label' => __('Rebuild from scratch every time')],
+                        ['value' => false, 'label' => __('application.use_docker_build_cache')],
+                        ['value' => true, 'label' => __('application.rebuild_from_scratch_every_time')],
                     ]" :disabled="! $canUpdate" />
-                <x-forms.listbox id="injectBuildArgsToDockerfile" :label="__('Build arguments')" onChange="instantSave"
-                    :helper="__('When injected automatically, Coolify adds ARG statements to your Dockerfile for build-time variables. Manage them manually to preserve Docker build cache.')"
+                <x-forms.listbox id="injectBuildArgsToDockerfile" :label="__('application.build_arguments')" onChange="instantSave"
+                    :helper="__('application.when_injected_automatically_coolify_adds_arg')"
                     :options="[
-                        ['value' => true, 'label' => __('Inject build args automatically')],
-                        ['value' => false, 'label' => __('Managed manually in Dockerfile')],
+                        ['value' => true, 'label' => __('application.inject_build_args_automatically')],
+                        ['value' => false, 'label' => __('application.managed_manually_in_dockerfile')],
                     ]" :disabled="! $canUpdate" />
-                <x-forms.listbox id="includeSourceCommitInBuild" :label="__('Source commit availability')" onChange="instantSave"
-                    :helper="__('SOURCE_COMMIT (git commit hash) is always available at runtime. Making it available during build invalidates the cache on every commit.')"
+                <x-forms.listbox id="includeSourceCommitInBuild" :label="__('application.source_commit_availability')" onChange="instantSave"
+                    :helper="__('application.source_commit_git_commit_hash_is')"
                     :options="[
-                        ['value' => false, 'label' => __('Runtime only (preserves cache)')],
-                        ['value' => true, 'label' => __('Available during build')],
+                        ['value' => false, 'label' => __('application.runtime_only_preserves_cache')],
+                        ['value' => true, 'label' => __('common.available_during_build')],
                     ]" :disabled="! $canUpdate" />
-                <x-forms.listbox id="includeNetworkHostsInBuild" label="Network hosts during build" onChange="instantSave"
-                    helper="When added, the build can reach the containers on the destination network by name. Each time a resource on the network is added or removed, the Docker build cache is invalidated. Preview deployments are never added, and no hosts are added on a build server."
+                <x-forms.listbox id="includeNetworkHostsInBuild" :label="__('application.network_hosts_during_build')" onChange="instantSave"
+                    :helper="__('application.when_added_the_build_can_reach')"
                     :options="[
                         ['value' => true, 'label' => 'Add network containers as hosts'],
                         ['value' => false, 'label' => 'Do not add (preserves cache)'],
                     ]" :disabled="! $canUpdate" />
             </div>
             @if ($application->git_based())
-                <x-application.settings-subsection id="advanced-deployment-section" :title="__('Deployment')"
-                    :helper="__('Automatic deployments from Git webhooks.')">
+                <x-application.settings-subsection id="advanced-deployment-section" :title="__('common.deployment')"
+                    :helper="__('application.automatic_deployments_from_git_webhooks')">
                     <div class="grid w-full gap-4 sm:grid-cols-2">
-                        <x-forms.listbox id="isAutoDeployEnabled" :label="__('Auto deploy')" onChange="instantSave"
-                            :helper="__('Automatically deploy new commits based on Git webhooks.')"
+                        <x-forms.listbox id="isAutoDeployEnabled" :label="__('application.auto_deploy')" onChange="instantSave"
+                            :helper="__('application.automatically_deploy_new_commits_based_on')"
                             :options="[
-                                ['value' => true, 'label' => __('Deploy on push (webhooks)')],
-                                ['value' => false, 'label' => __('Manual deployments only')],
+                                ['value' => true, 'label' => __('application.deploy_on_push_webhooks')],
+                                ['value' => false, 'label' => __('application.manual_deployments_only')],
                             ]" :disabled="! $canUpdate" />
-                        <x-forms.listbox id="isAutoCancelQueuedDeploymentsEnabled" label="Queued webhook deployments"
+                        <x-forms.listbox id="isAutoCancelQueuedDeploymentsEnabled" :label="__('application.queued_webhook_deployments')"
                             onChange="instantSave"
-                            helper="When a newer push arrives, cancel the older webhook deployments that still wait in the queue, so only the latest commit is built. Manual, API, restart, and rollback deployments are never cancelled."
+                            :helper="__('application.when_a_newer_push_arrives_cancel')"
                             :options="[
                                 ['value' => true, 'label' => 'Cancel when a newer push arrives'],
                                 ['value' => false, 'label' => 'Deploy every push'],
                             ]" :disabled="! $canUpdate || $isAutoCancelBuildingDeploymentsEnabled" />
-                        <x-forms.listbox id="isAutoCancelBuildingDeploymentsEnabled" label="Building webhook deployments"
+                        <x-forms.listbox id="isAutoCancelBuildingDeploymentsEnabled" :label="__('application.building_webhook_deployments')"
                             onChange="instantSave"
-                            helper="When a newer push arrives, also stop the older webhook deployment that is still building. A deployment that already started to replace containers always finishes. This also cancels queued webhook deployments."
+                            :helper="__('application.when_a_newer_push_arrives_also')"
                             :options="[
                                 ['value' => false, 'label' => 'Let the build finish'],
                                 ['value' => true, 'label' => 'Stop the build when a newer push arrives'],
@@ -66,130 +66,130 @@
                     </div>
                 </x-application.settings-subsection>
 
-                <x-application.settings-subsection id="advanced-git-section" :title="__('Git')"
-                    :helper="__('Options applied while cloning the repository during builds.')">
+                <x-application.settings-subsection id="advanced-git-section" :title="__('application.git')"
+                    :helper="__('application.options_applied_while_cloning_the_repository')">
                     <div class="grid w-full gap-4 sm:grid-cols-2">
-                        <x-forms.listbox id="isGitSubmodulesEnabled" :label="__('Submodules')" onChange="instantSave"
-                            :helper="__('Allow Git submodules during the build process.')"
+                        <x-forms.listbox id="isGitSubmodulesEnabled" :label="__('application.submodules')" onChange="instantSave"
+                            :helper="__('application.allow_git_submodules_during_the_build')"
                             :options="[
-                                ['value' => true, 'label' => __('Clone submodules')],
-                                ['value' => false, 'label' => __('Skip submodules')],
+                                ['value' => true, 'label' => __('application.clone_submodules')],
+                                ['value' => false, 'label' => __('application.skip_submodules')],
                             ]" :disabled="! $canUpdate" />
-                        <x-forms.listbox id="isGitLfsEnabled" :label="__('Git LFS')" onChange="instantSave"
-                            :helper="__('Allow Git LFS during the build process.')"
+                        <x-forms.listbox id="isGitLfsEnabled" :label="__('application.git_lfs')" onChange="instantSave"
+                            :helper="__('application.allow_git_lfs_during_the_build')"
                             :options="[
-                                ['value' => true, 'label' => __('Enabled')],
-                                ['value' => false, 'label' => __('Disabled')],
+                                ['value' => true, 'label' => __('common.enabled')],
+                                ['value' => false, 'label' => __('common.disabled')],
                             ]" :disabled="! $canUpdate" />
-                        <x-forms.listbox id="isGitShallowCloneEnabled" :label="__('Clone depth')" onChange="instantSave"
-                            :helper="__('Shallow cloning (--depth=1) speeds up deployments by only fetching the latest commit, useful for large repositories.')"
+                        <x-forms.listbox id="isGitShallowCloneEnabled" :label="__('application.clone_depth')" onChange="instantSave"
+                            :helper="__('application.shallow_cloning_depth_1_speeds_up')"
                             :options="[
-                                ['value' => false, 'label' => __('Full history')],
-                                ['value' => true, 'label' => __('Shallow clone (latest commit only)')],
+                                ['value' => false, 'label' => __('application.full_history')],
+                                ['value' => true, 'label' => __('application.shallow_clone_latest_commit_only')],
                             ]" :disabled="! $canUpdate" />
                     </div>
                 </x-application.settings-subsection>
             @endif
             @if ($application->build_pack === 'dockercompose')
-                <x-application.settings-subsection id="advanced-compose-section" :title="__('Docker compose')"
-                    :helper="__('Advanced behavior for compose-based deployments.')">
+                <x-application.settings-subsection id="advanced-compose-section" :title="__('application.docker_compose')"
+                    :helper="__('application.advanced_behavior_for_compose_based_deployments')">
                     <div class="grid w-full gap-4 sm:grid-cols-2">
-                        <x-forms.listbox id="isRawComposeDeploymentEnabled" :label="__('Compose deployment')" onChange="instantSave"
-                            :helper="__('WARNING: Advanced use cases only. In raw mode your compose file is deployed as-is. Nothing is modified by Coolify and you need to configure the proxy parts. More info in the <a class=\'underline dark:text-white\' href=\'https://coolify.io/docs/knowledge-base/docker/compose#raw-docker-compose-deployment\'>documentation</a>.')"
+                        <x-forms.listbox id="isRawComposeDeploymentEnabled" :label="__('application.compose_deployment')" onChange="instantSave"
+                            :helper="__('application.warning_advanced_use_cases_only_in')"
                             :options="[
-                                ['value' => false, 'label' => __('Managed by Coolify')],
-                                ['value' => true, 'label' => __('Raw (deploy file as-is)')],
+                                ['value' => false, 'label' => __('application.managed_by_coolify')],
+                                ['value' => true, 'label' => __('application.raw_deploy_file_as_is')],
                             ]" :disabled="! $canUpdate" />
-                        <x-forms.listbox id="isConnectToDockerNetworkEnabled" :label="__('Predefined network')" onChange="instantSave"
+                        <x-forms.listbox id="isConnectToDockerNetworkEnabled" :label="__('common.predefined_network')" onChange="instantSave"
                             helper="By default a compose resource only gets its own internal network. Connecting to a Coolify predefined network may require different internal DNS names.<br><br>Production and its preview deployments share this network: a service name such as <b>db</b> resolves to the production container, also from a preview. Use <b>${SERVICE_NAME_DB}</b> as the hostname to reach the service of the same deployment. More info <a class='underline dark:text-white' target='_blank' href='https://coolify.io/docs/applications/deployments/preview-deployments#docker-compose-preview-names'>here</a>."
                             :options="[
-                                ['value' => false, 'label' => __('Use the stack network only')],
-                                ['value' => true, 'label' => __('Connect to the predefined Coolify network')],
+                                ['value' => false, 'label' => __('common.use_the_stack_network_only')],
+                                ['value' => true, 'label' => __('common.connect_to_the_predefined_coolify_network')],
                             ]" :disabled="! $canUpdate" />
                     </div>
                 </x-application.settings-subsection>
             @endif
         </x-application.settings-section>
 
-        <x-application.settings-section id="advanced-container-section" :title="__('Container')"
-            :helper="__('Naming, shutdown, logs, and GPU access for the deployed container.')">
+        <x-application.settings-section id="advanced-container-section" :title="__('common.container')"
+            :helper="__('application.naming_shutdown_logs_and_gpu_access')">
             <div class="grid w-full gap-4 sm:grid-cols-2">
-                <x-forms.listbox id="isConsistentContainerNameEnabled" :label="__('Container naming')" onChange="instantSave"
-                    :helper="__('With a consistent name the container is always called :uuid. <span class=\'font-bold dark:text-warning\'>You will lose the rolling update feature!</span>', ['uuid' => $application->uuid])"
+                <x-forms.listbox id="isConsistentContainerNameEnabled" :label="__('application.container_naming')" onChange="instantSave"
+                    :helper="__('application.with_a_consistent_name_the_container', ['uuid' => $application->uuid])"
                     :options="[
-                        ['value' => false, 'label' => __('Generated name (rolling updates)')],
-                        ['value' => true, 'label' => __('Consistent name (no rolling updates)')],
+                        ['value' => false, 'label' => __('application.generated_name_rolling_updates')],
+                        ['value' => true, 'label' => __('application.consistent_name_no_rolling_updates')],
                     ]" :disabled="! $canUpdate" />
                 @if ($isConsistentContainerNameEnabled === true)
                     <form wire:submit="saveCustomName" class="w-full">
                         <x-unsaved-bar action="saveCustomName" targets="customInternalName" />
                         <x-forms.input
-                            :helper="__('You can add a custom name for your container.<br><br>The name is converted to slug format when saved. <span class=\'font-bold dark:text-warning\'>You will lose the rolling update feature!</span>')"
-                            id="customInternalName" :label="__('Custom container name')" canGate="update"
+                            :helper="__('application.you_can_add_a_custom_name')"
+                            id="customInternalName" :label="__('application.custom_container_name')" canGate="update"
                             :canResource="$application" />
                     </form>
                 @else
                     <form wire:submit="saveCustomNamePrefix" class="w-full">
                         <x-unsaved-bar action="saveCustomNamePrefix" targets="customContainerNamePrefix" />
                         <x-forms.input
-                            :helper="__('Optional prefix for generated container names. Containers are named <span class=\'font-bold\'>prefix-timestamp</span>, for example <span class=\'font-bold\'>shop-api-20260908T141530</span>, instead of starting with <span class=\'font-bold\'>:uuid</span>.<br><br>The prefix is converted to slug format when saved, can be up to :length characters and must be unique on this server. Rolling updates keep working.', ['uuid' => $application->uuid, 'length' => \App\Models\ApplicationSetting::MAX_CONTAINER_NAME_PREFIX_LENGTH])"
-                            id="customContainerNamePrefix" :label="__('Container name prefix')" :placeholder="__('e.g. my-api')"
+                            :helper="__('application.optional_prefix_for_generated_container_names', ['uuid' => $application->uuid, 'length' => \App\Models\ApplicationSetting::MAX_CONTAINER_NAME_PREFIX_LENGTH])"
+                            id="customContainerNamePrefix" :label="__('application.container_name_prefix')" :placeholder="__('application.e_g_my_api')"
                             canGate="update" :canResource="$application" />
                     </form>
                 @endif
             </div>
-            <x-application.settings-subsection id="advanced-operations-section" :title="__('Operations')"
-                :helper="__('Shutdown and restart behavior for this application\'s containers.')">
+            <x-application.settings-subsection id="advanced-operations-section" :title="__('common.operations')"
+                :helper="__('application.shutdown_and_restart_behavior_for_this')">
                 <div class="grid w-full gap-4 lg:grid-cols-2">
-                    <x-forms.input type="number" id="stopGracePeriod" :label="__('Stop grace period (seconds)')"
+                    <x-forms.input type="number" id="stopGracePeriod" :label="__('application.stop_grace_period_seconds')"
                         placeholder="{{ DEFAULT_STOP_GRACE_PERIOD_SECONDS }}" wire:change="saveStopGracePeriod"
-                        :helper="__('How long to wait for graceful shutdown during rolling updates, manual stops, and restarts. Applies to all containers for this application. Saved automatically. Default: :default seconds. Range: :min-:max seconds (1 hour).', ['default' => DEFAULT_STOP_GRACE_PERIOD_SECONDS, 'min' => MIN_STOP_GRACE_PERIOD_SECONDS, 'max' => MAX_STOP_GRACE_PERIOD_SECONDS])"
+                        :helper="__('application.how_long_to_wait_for_graceful', ['default' => DEFAULT_STOP_GRACE_PERIOD_SECONDS, 'min' => MIN_STOP_GRACE_PERIOD_SECONDS, 'max' => MAX_STOP_GRACE_PERIOD_SECONDS])"
                         min="{{ MIN_STOP_GRACE_PERIOD_SECONDS }}" max="{{ MAX_STOP_GRACE_PERIOD_SECONDS }}"
                         canGate="update" :canResource="$application" />
                     @if ($application->build_pack !== 'dockercompose')
                         <x-forms.input type="number" min="0" max="{{ MAX_ROLLING_UPDATE_DRAIN_SECONDS }}"
-                            id="rollingUpdateDrainSeconds" :label="__('Rolling update drain time (seconds)')"
+                            id="rollingUpdateDrainSeconds" :label="__('application.rolling_update_drain_time_seconds')"
                             wire:change="saveRollingUpdateDrainSeconds"
-                            :helper="__('How long to wait after the new container is healthy before the old containers stop during a rolling update. The proxy needs this time to send traffic to the new container. Saved automatically. Default: :default seconds. Range: 0-:max seconds. Set to 0 to turn off the wait.', ['default' => DEFAULT_ROLLING_UPDATE_DRAIN_SECONDS, 'max' => MAX_ROLLING_UPDATE_DRAIN_SECONDS])"
+                            :helper="__('application.how_long_to_wait_after_the', ['default' => DEFAULT_ROLLING_UPDATE_DRAIN_SECONDS, 'max' => MAX_ROLLING_UPDATE_DRAIN_SECONDS])"
                             canGate="update" :canResource="$application" />
                     @endif
-                    <x-forms.input type="number" min="0" id="maxRestartCount" :label="__('Max restart count')"
+                    <x-forms.input type="number" min="0" id="maxRestartCount" :label="__('common.max_restart_count')"
                         wire:change="saveMaxRestartCount"
-                        :helper="__('Maximum number of restarts before Coolify automatically stops the application and sends a notification. Saved automatically. Set to 0 to disable the limit.')"
+                        :helper="__('application.maximum_number_of_restarts_before_coolify')"
                         canGate="update" :canResource="$application" />
                 </div>
             </x-application.settings-subsection>
-            <x-application.settings-subsection id="advanced-logs-section" :title="__('Logs')"
-                :helper="__('Forward container logs to an external endpoint.')">
+            <x-application.settings-subsection id="advanced-logs-section" :title="__('common.logs')"
+                :helper="__('application.forward_container_logs_to_an_external')">
                 <div class="grid w-full gap-4 sm:grid-cols-2">
-                    <x-forms.listbox id="isLogDrainEnabled" :label="__('Log drain')" onChange="instantSave"
-                        :helper="__('Drain logs to the log drain endpoint configured in your Server settings.')"
+                    <x-forms.listbox id="isLogDrainEnabled" :label="__('common.log_drain')" onChange="instantSave"
+                        :helper="__('application.drain_logs_to_the_log_drain')"
                         :options="[
-                            ['value' => false, 'label' => __('Disabled')],
-                            ['value' => true, 'label' => __('Send logs to the log drain endpoint')],
+                            ['value' => false, 'label' => __('common.disabled')],
+                            ['value' => true, 'label' => __('application.send_logs_to_the_log_drain')],
                         ]" :disabled="! $canUpdate" />
                 </div>
             </x-application.settings-subsection>
             @if ($application->build_pack !== 'dockercompose')
-                <x-application.settings-subsection id="advanced-gpu-section" title="GPU"
-                    :helper="__('Give this application access to the host\'s GPUs. More info <a href=\'https://docs.docker.com/compose/gpu-support/\' class=\'underline dark:text-white\' target=\'_blank\'>here</a>.')">
+                <x-application.settings-subsection id="advanced-gpu-section" :title="__('application.gpu')"
+                    :helper="__('application.give_this_application_access_to_the')">
                     <x-slot:actions>
                         @php($canRefreshGpus = $gpuServers->contains(fn ($gpuServer) => $gpuServer->isFunctional()))
                         <x-forms.button type="button" wire:click="refreshGpus" canGate="update"
                             :canResource="$gpuServers->first()" :disabled="! $canRefreshGpus"
-                            :tooltip="$canRefreshGpus ? null : __('Validate the server connection first.')">
+                            :tooltip="$canRefreshGpus ? null : __('common.validate_the_server_connection_first')">
                             <x-reicon name="refresh" class="size-3.5" />
-                            {{ __('Refresh GPUs') }}
+                            {{ __('application.refresh_gpus') }}
                         </x-forms.button>
                     </x-slot:actions>
-                    <x-callout type="info" :title="__('Detected GPUs')" class="mb-5">
+                    <x-callout type="info" :title="__('application.detected_gpus')" class="mb-5">
                         @foreach ($gpuServers as $gpuServer)
                             <div wire:key="gpu-server-{{ $gpuServer->id }}" @class(['mt-2' => ! $loop->first])>
                                 <p class="font-medium text-neutral-700 dark:text-fg">
                                     <a href="{{ route('server.show', ['server_uuid' => $gpuServer->uuid]) }}"
                                         class="underline">{{ $gpuServer->name }}</a>
                                     @if (data_get($gpuServer->server_metadata, 'collected_at'))
-                                        <span class="font-normal text-neutral-500 dark:text-fg-dim">{{ __('· checked') }}
+                                        <span class="font-normal text-neutral-500 dark:text-fg-dim">{{ __('application.checked') }}
                                             {{ \Illuminate\Support\Carbon::parse(data_get($gpuServer->server_metadata, 'collected_at'))->diffForHumans() }}</span>
                                     @endif
                                 </p>
@@ -198,10 +198,10 @@
                         @endforeach
                     </x-callout>
                     <div class="grid w-full gap-4 sm:grid-cols-2">
-                        <x-forms.listbox id="isGpuEnabled" :label="__('GPU access')" onChange="instantSave"
+                        <x-forms.listbox id="isGpuEnabled" :label="__('application.gpu_access')" onChange="instantSave"
                             :options="[
-                                ['value' => false, 'label' => __('Disabled')],
-                                ['value' => true, 'label' => __('Enabled')],
+                                ['value' => false, 'label' => __('common.disabled')],
+                                ['value' => true, 'label' => __('common.enabled')],
                             ]" :disabled="! $canUpdate" />
                     </div>
                     @if ($isGpuEnabled)
@@ -211,15 +211,15 @@
                             <x-unsaved-bar action="submit"
                                 targets="gpuDriver,gpuCount,gpuDeviceIds,gpuOptions" />
                             <div class="grid gap-4 sm:grid-cols-2">
-                                <x-forms.input :label="__('GPU driver')" id="gpuDriver" canGate="update" :canResource="$application" />
-                                <x-forms.input :label="__('GPU count')" :placeholder="__('Empty means use all GPUs')" :helper="__('A number, or all.')" id="gpuCount"
+                                <x-forms.input :label="__('application.gpu_driver')" id="gpuDriver" canGate="update" :canResource="$application" />
+                                <x-forms.input :label="__('application.gpu_count')" :placeholder="__('application.empty_means_use_all_gpus')" :helper="__('application.a_number_or_all')" id="gpuCount"
                                     canGate="update" :canResource="$application" />
                             </div>
-                            <x-forms.input :label="__('GPU device ids')" placeholder="0,2"
-                                :helper="__('Comma separated list of device ids. More info <a href=\'https://docs.docker.com/compose/gpu-support/#access-specific-devices\' class=\'underline dark:text-white\' target=\'_blank\'>here</a>.')"
+                            <x-forms.input :label="__('application.gpu_device_ids')" placeholder="0,2"
+                                :helper="__('application.comma_separated_list_of_device_ids')"
                                 id="gpuDeviceIds" canGate="update" :canResource="$application" />
-                            <x-forms.textarea rows="6" :label="__('GPU options')" id="gpuOptions" placeholder="key=value"
-                                :helper="__('Driver options. Use one key=value pair per line, or a YAML mapping.')" canGate="update"
+                            <x-forms.textarea rows="6" :label="__('application.gpu_options')" id="gpuOptions" :placeholder="__('application.key_value')"
+                                :helper="__('application.driver_options_use_one_key_value')" canGate="update"
                                 :canResource="$application" />
                         </form>
                     @endif
@@ -227,51 +227,51 @@
             @endif
         </x-application.settings-section>
 
-        <x-application.settings-section id="advanced-proxy-section" :title="__('Proxy')"
-            :helper="__('How the proxy serves traffic for this application.')">
+        <x-application.settings-section id="advanced-proxy-section" :title="__('common.proxy')"
+            :helper="__('application.how_the_proxy_serves_traffic_for')">
             @if ($labelsManagedByCoolify)
                 <div class="grid w-full gap-4 sm:grid-cols-2">
-                    <x-forms.listbox id="isGzipEnabled" :label="__('Gzip compression')" onChange="instantSave"
-                        :helper="__('Some services compress data by default. In that case you do not need this.')"
+                    <x-forms.listbox id="isGzipEnabled" :label="__('common.gzip_compression')" onChange="instantSave"
+                        :helper="__('application.some_services_compress_data_by_default')"
                         :options="[
-                            ['value' => true, 'label' => __('Enabled')],
-                            ['value' => false, 'label' => __('Disabled')],
+                            ['value' => true, 'label' => __('common.enabled')],
+                            ['value' => false, 'label' => __('common.disabled')],
                         ]" :disabled="! $canUpdate" />
-                    <x-forms.listbox id="isStripprefixEnabled" :label="__('Path prefixes')" onChange="instantSave"
-                        :helper="__('Strip Prefix removes prefixes from paths, like /api/ to /.')"
+                    <x-forms.listbox id="isStripprefixEnabled" :label="__('common.path_prefixes')" onChange="instantSave"
+                        :helper="__('application.strip_prefix_removes_prefixes_from_paths')"
                         :options="[
-                            ['value' => true, 'label' => __('Strip prefixes')],
-                            ['value' => false, 'label' => __('Keep paths as-is')],
+                            ['value' => true, 'label' => __('common.strip_prefixes')],
+                            ['value' => false, 'label' => __('application.keep_paths_as_is')],
                         ]" :disabled="! $canUpdate" />
                     @if ($isTraefikProxy)
-                        <x-forms.listbox id="certificateResolverMode" :label="__('Certificate resolver')"
+                        <x-forms.listbox id="certificateResolverMode" :label="__('common.certificate_resolver')"
                             onChange="saveCertificateResolverMode"
-                            :helper="__('Traefik certificate resolver for this application\'s HTTPS routes. Choose <span class=\'font-bold\'>None</span> for domains that use certificates from Traefik\'s dynamic configuration (for example Cloudflare Origin CA certificates). Redeploy the application to apply the change.')"
+                            :helper="__('application.traefik_certificate_resolver_for_this_applications')"
                             :options="[
-                                ['value' => 'server', 'label' => __('Server setting (:resolver)', ['resolver' => $serverCertificateResolver])],
-                                ['value' => 'none', 'label' => __('None (use your own certificates)')],
-                                ['value' => 'custom', 'label' => __('Custom resolver')],
+                                ['value' => 'server', 'label' => __('common.server_setting_resolver', ['resolver' => $serverCertificateResolver])],
+                                ['value' => 'none', 'label' => __('common.none_use_your_own_certificates')],
+                                ['value' => 'custom', 'label' => __('common.custom_resolver')],
                             ]" :disabled="! $canUpdate" />
                         @if ($certificateResolverMode === 'custom')
                             <form wire:submit="saveCertificateResolver" class="w-full">
                                 <x-unsaved-bar action="saveCertificateResolver" targets="certificateResolverName" />
-                                <x-forms.input id="certificateResolverName" :label="__('Resolver name')" placeholder="cloudflare"
+                                <x-forms.input id="certificateResolverName" :label="__('application.resolver_name')" placeholder="cloudflare"
                                     required
-                                    :helper="__('Name of a certificate resolver defined in your Traefik configuration. Letters, numbers, hyphens, and underscores only.')"
+                                    :helper="__('application.name_of_a_certificate_resolver_defined')"
                                     canGate="update" :canResource="$application" />
                             </form>
                         @endif
                     @endif
                 </div>
             @else
-                <x-empty size="sm" :title="__('Proxy behavior is managed through labels')"
-                    :description="__('Container labels are managed manually for this application. Switch label management back to Coolify to configure the proxy here.')"
+                <x-empty size="sm" :title="__('application.proxy_behavior_is_managed_through_labels')"
+                    :description="__('application.container_labels_are_managed_manually_for')"
                     icon-name="globe">
                     <x-slot:contents>
                         <a class="button"
                             href="{{ route('project.application.configuration', $generalRouteParameters) }}#container-labels-section"
                             {{ wireNavigate() }}>
-                            {{ __('Go to Container labels') }}
+                            {{ __('application.go_to_container_labels') }}
                         </a>
                     </x-slot:contents>
                 </x-empty>

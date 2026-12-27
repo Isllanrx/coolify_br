@@ -133,7 +133,7 @@ class ExecutionHistory extends Component
             }
             $execution->delete();
         } catch (\Throwable $e) {
-            $this->dispatch('error', 'Failed to delete backup: '.$e->getMessage());
+            $this->dispatch('error', __('common.failed_to_delete_backup_error', ['error' => $e->getMessage()]));
 
             return false;
         } finally {
@@ -143,7 +143,7 @@ class ExecutionHistory extends Component
         if ($this->selectedExecution && $this->selectedExecution['uuid'] === $executionUuid) {
             $this->closeExecutionModal();
         }
-        $this->dispatch('success', 'Backup deleted.');
+        $this->dispatch('success', __('common.backup_deleted'));
 
         return true;
     }
@@ -152,7 +152,7 @@ class ExecutionHistory extends Component
     {
         $this->authorize('delete', $this->database);
         $this->executionsOfDatabase()->where('status', 'failed')->delete();
-        $this->dispatch('success', 'Failed backups cleaned up.');
+        $this->dispatch('success', __('database.failed_backups_cleaned_up'));
     }
 
     public function cleanupDeleted(): void
@@ -160,11 +160,11 @@ class ExecutionHistory extends Component
         $this->authorize('delete', $this->database);
         $deletedCount = $this->executionsOfDatabase()->where('local_storage_deleted', true)->withoutLiveS3Copies()->delete();
         if ($deletedCount === 0) {
-            $this->dispatch('info', 'No backup entries found that are deleted from local storage.');
+            $this->dispatch('info', __('database.no_backup_entries_found_that_are'));
 
             return;
         }
-        $this->dispatch('success', "Cleaned up {$deletedCount} backup entries deleted from local storage.");
+        $this->dispatch('success', __('database.cleaned_up_deleted_count_backup_entries', ['deleted_count' => $deletedCount]));
     }
 
     public function closeExecutionModal(): void

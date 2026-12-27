@@ -1,6 +1,6 @@
 <div>
     <x-slot:title>
-        {{ __('Proxy Dynamic Configuration') }} | Coolify
+        {{ __('server.proxy_dynamic_configuration') }} | Coolify
     </x-slot>
 
     <livewire:server.navbar :server="$server" />
@@ -15,10 +15,10 @@
                     <div class="flex items-center gap-2">
                         <x-forms.button wire:click="loadDynamicConfigurations">
                             <x-reicon name="refresh" class="size-3.5" />
-                            {{ __('Reload') }}
+                            {{ __('common.reload') }}
                         </x-forms.button>
                         @can('update', $server)
-                            <x-modal-input :buttonTitle="__('+ Add')" :title="__('New Dynamic Configuration')">
+                            <x-modal-input :buttonTitle="__('common.add')" :title="__('server.new_dynamic_configuration')">
                                 <livewire:server.proxy.new-dynamic-configuration :server_id="$server->id" />
                             </x-modal-input>
                         @endcan
@@ -27,7 +27,7 @@
 
                 <div x-init="$wire.initLoadDynamicConfigurations" class="contents">
                     <x-skeleton.settings-sections wire:loading.flex wire:target="initLoadDynamicConfigurations"
-                        :label="__('Loading dynamic configurations')" />
+                        :label="__('server.loading_dynamic_configurations')" />
                     {{-- Add and delete reload the list through an event, which Livewire sends as __dispatch. --}}
                     <x-loading wire:loading.flex wire:target="loadDynamicConfigurations, __dispatch" compact
                         text="Reloading dynamic configurations..." class="justify-start! px-1" />
@@ -48,7 +48,7 @@
                                 wire:key="proxy-dynamic-configuration-{{ $fileName }}">
                                 <x-slot:actions>
                                     @if ($isManagedConfiguration)
-                                        <x-status-badge :status="__('Managed')" type="neutral" />
+                                        <x-status-badge :status="__('common.managed')" type="neutral" />
                                     @else
                                         <livewire:server.proxy.dynamic-configuration-navbar
                                             :server_id="$server->id" :server="$server" :fileName="$fileName"
@@ -61,24 +61,24 @@
                                         rows="8" />
                                 @else
                                     <p class="text-xs text-neutral-500 dark:text-fg-dim">
-                                        {{ __('You do not have permission to view the contents of this configuration.') }}
+                                        {{ __('server.you_do_not_have_permission_to_view') }}
                                     </p>
                                 @endcan
                             </x-application.settings-section>
                         @endforeach
                     @else
-                        <x-application.settings-section wire:loading.remove :title="__('Dynamic configurations')">
-                            <x-empty size="sm" :title="__('No dynamic configurations')"
-                                :description="__('Add a configuration file to extend the proxy at runtime.')"
+                        <x-application.settings-section wire:loading.remove :title="__('server.dynamic_configurations_2')">
+                            <x-empty size="sm" :title="__('server.no_dynamic_configurations')"
+                                :description="__('server.add_a_configuration_file_to_extend')"
                                 icon-name="file-content" />
                         </x-application.settings-section>
                     @endif
                 </div>
             @else
-                <x-application.settings-section :title="__('Dynamic configurations')"
-                    :helper="__('Manage additional runtime proxy configuration.')">
-                    <x-empty size="sm" :title="__('Server validation required')"
-                        :description="__('Validate this server before loading proxy configuration.')"
+                <x-application.settings-section :title="__('server.dynamic_configurations_2')"
+                    :helper="__('server.manage_additional_runtime_proxy_configuration')">
+                    <x-empty size="sm" :title="__('server.server_validation_required')"
+                        :description="__('server.validate_this_server_before_loading_proxy')"
                         icon-name="file-content" />
                 </x-application.settings-section>
             @endif

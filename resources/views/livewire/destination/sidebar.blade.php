@@ -2,19 +2,19 @@
     $destinationRouteParameters = ['destination_uuid' => $destination->uuid];
     $destinationMenuItems = collect([
         [
-            'label' => __('General'),
+            'label' => __('common.general'),
             'route' => 'destination.show',
             'active' => request()->routeIs('destination.show'),
             'icon' => 'settings',
         ],
         $destination->getMorphClass() === 'App\\Models\\StandaloneDocker' ? [
-            'label' => __('Resources'),
+            'label' => __('common.resources'),
             'route' => 'destination.resources',
             'active' => request()->routeIs('destination.resources'),
             'icon' => 'grid',
         ] : null,
         [
-            'label' => __('Danger Zone'),
+            'label' => __('common.danger_zone'),
             'route' => 'destination.danger',
             'active' => request()->routeIs('destination.danger'),
             'icon' => 'danger',
@@ -23,8 +23,8 @@
 @endphp
 
 <x-main-nav-menu back-label="Destinations" back-title="Back to Integrations" :name="$destination->name"
-    data-settings-search-items="{{ json_encode(settingsSearchItems([__('Destination') => $destinationMenuItems], $destinationRouteParameters)) }}">
-    <nav aria-label="{{ __('Destination settings') }}"
+    data-settings-search-items="{{ json_encode(settingsSearchItems([__('common.destination') => $destinationMenuItems], $destinationRouteParameters)) }}">
+    <nav aria-label="{{ __('destination.destination_settings') }}"
         class="grid grid-cols-1 gap-0.5">
         @foreach ($destinationMenuItems as $menuItem)
             @if ($menuItem['route'] === 'destination.danger')

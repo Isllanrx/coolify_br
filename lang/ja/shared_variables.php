@@ -1,0 +1,28 @@
+<?php
+
+return [
+    'add_a_variable_to_make_it' => 'このスコープ内のリソースで使用できるようにするには、変数を追加してください。',
+    'built_in_read_only' => '組み込み · 読み取り専用',
+    'built_in_variable_managed_by_coolify' => '組み込み変数（Coolify が管理）',
+    'count_reference_in_resource_variables_points' => 'リソース変数内の :count 件の参照が、存在しない共有変数を指しています。スコープキャンバスを開いて確認してください。',
+    'count_references_in_resource_variables_point' => 'リソース変数内の :count 件の参照が、存在しない共有変数を指しています。スコープキャンバスを開いて確認してください。',
+    'developer' => '開発者',
+    'directly_above_its_line_without_this' => 'をその行のすぐ上に置きます。この行がない場合、フラグは変わりません。',
+    'environment_shared_variables' => '環境の共有変数',
+    'every_shared_variable_is_in_use' => 'すべての共有変数が使用中です。',
+    'most_used' => '最もよく使われる',
+    'new_shared_variable' => '新しい共有変数',
+    'no_environments_in_this_project' => 'このプロジェクトには環境がありません。',
+    'no_resource_uses_a_shared_variable' => '共有変数を使用しているリソースはまだありません。',
+    'no_shared_variables' => '共有変数がありません',
+    'no_shared_variables_yet' => '共有変数はまだありません。',
+    'normal' => '通常',
+    'project_environments' => 'プロジェクトの環境',
+    'recently_changed' => '最近変更された',
+    'reusable_environment_variables_across_resources' => 'リソース間で再利用可能な環境変数',
+    'search_variables' => '変数を検索',
+    'shared_variables' => '共有変数',
+    'to_make_a_variable_literal_put' => '変数をリテラルにするには、',
+    'value_comment' => '値 / コメント',
+    'variables' => '変数',
+];

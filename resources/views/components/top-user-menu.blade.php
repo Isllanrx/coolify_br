@@ -4,7 +4,7 @@
 
 @php
     $user = auth()->user();
-    $userName = $user?->name ?? __('Account');
+    $userName = $user?->name ?? __('common.account');
     $userEmail = $user?->email ?? '';
     $userInitial = strtoupper(mb_substr($user?->name ?: ($user?->email ?: 'A'), 0, 1));
 @endphp
@@ -27,7 +27,7 @@
 }" @avatar-updated.window="avatarUrl = $event.detail.url" @keydown.escape.window="closePanel()" @resize.window="open && fitPanel()"
     @click.outside="closePanel()">
     <button type="button" x-ref="userMenuButton" @click="open ? closePanel() : openPanel()"
-        title="{{ $userName }}" aria-label="{{ __('Account menu for :name', ['name' => $userName]) }}"
+        title="{{ $userName }}" aria-label="{{ __('common.account_menu_for_name', ['name' => $userName]) }}"
         @if ($sidebar) :class="collapsed ? 'w-8 px-0' : 'w-full'" @endif
         @class([
             'button rounded-lg px-2 normal-case',
@@ -91,7 +91,7 @@
                 {{ __('common.documentation') }}
             </span>
         </a>
-        <x-modal-input :title="__('How can we help?')">
+        <x-modal-input :title="__('common.how_can_we_help')">
             <x-slot:content>
                 <div class="listbox-option cursor-pointer" @click="closePanel()">
                     <span class="flex items-center gap-2">
@@ -107,7 +107,7 @@
                 class="listbox-option">
                 <span class="flex items-center gap-2">
                     <x-reicon name="sponsor" class="size-4 text-pink-500" />
-                    {{ __('Sponsor us') }}
+                    {{ __('common.sponsor_us') }}
                 </span>
             </a>
         @endif
@@ -119,7 +119,7 @@
             <button type="submit" class="listbox-option w-full text-left text-error dark:text-error">
                 <span class="flex items-center gap-2">
                     <x-reicon name="logout" class="size-4 opacity-90" />
-                    {{ __('auth.log_out') }}
+                    {{ __('sign_in.log_out') }}
                 </span>
             </button>
         </form>

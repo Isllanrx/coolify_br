@@ -190,29 +190,29 @@ class Show extends Component
         return array_merge(
             ValidationPatterns::combinedMessages(),
             [
-                'ip.required' => __('The IP Address field is required.'),
-                'user.required' => __('The User field is required.'),
+                'ip.required' => __('server.the_ip_address_field_is_required'),
+                'user.required' => __('server.the_user_field_is_required'),
                 ...ValidationPatterns::serverUsernameMessages(),
-                'port.required' => __('The Port field is required.'),
-                'connectionTimeout.required' => __('The SSH Connection Timeout field is required.'),
-                'connectionTimeout.integer' => __('The SSH Connection Timeout must be an integer.'),
-                'connectionTimeout.min' => __('The SSH Connection Timeout must be at least 1 second.'),
-                'connectionTimeout.max' => __('The SSH Connection Timeout must not exceed 300 seconds.'),
-                'wildcardDomain.url' => __('The Wildcard Domain must be a valid URL.'),
+                'port.required' => __('server.the_port_field_is_required'),
+                'connectionTimeout.required' => __('server.the_ssh_connection_timeout_field_is'),
+                'connectionTimeout.integer' => __('server.the_ssh_connection_timeout_must_be'),
+                'connectionTimeout.min' => __('server.the_ssh_connection_timeout_must_be_at'),
+                'connectionTimeout.max' => __('server.the_ssh_connection_timeout_must_not'),
+                'wildcardDomain.url' => __('server.the_wildcard_domain_must_be_a'),
                 'publicIpv4.ipv4' => 'The Public IPv4 must be a valid IPv4 address.',
                 'publicIpv6.ipv6' => 'The Public IPv6 must be a valid IPv6 address.',
-                'sentinelToken.required' => __('The Sentinel Token field is required.'),
-                'sentinelMetricsRefreshRateSeconds.required' => __('The Metrics Refresh Rate field is required.'),
-                'sentinelMetricsRefreshRateSeconds.integer' => __('The Metrics Refresh Rate must be an integer.'),
-                'sentinelMetricsRefreshRateSeconds.min' => __('The Metrics Refresh Rate must be at least 1 second.'),
-                'sentinelMetricsHistoryDays.required' => __('The Metrics History Days field is required.'),
-                'sentinelMetricsHistoryDays.integer' => __('The Metrics History Days must be an integer.'),
-                'sentinelMetricsHistoryDays.min' => __('The Metrics History Days must be at least 1 day.'),
-                'sentinelPushIntervalSeconds.required' => __('The Push Interval field is required.'),
-                'sentinelPushIntervalSeconds.integer' => __('The Push Interval must be an integer.'),
-                'sentinelPushIntervalSeconds.min' => __('The Push Interval must be at least 10 seconds.'),
-                'sentinelCustomUrl.url' => __('The Custom Sentinel URL must be a valid URL.'),
-                'serverTimezone.required' => __('The Server Timezone field is required.'),
+                'sentinelToken.required' => __('server.the_sentinel_token_field_is_required'),
+                'sentinelMetricsRefreshRateSeconds.required' => __('server.the_metrics_refresh_rate_field_is'),
+                'sentinelMetricsRefreshRateSeconds.integer' => __('server.the_metrics_refresh_rate_must_be'),
+                'sentinelMetricsRefreshRateSeconds.min' => __('server.the_metrics_refresh_rate_must_be_at'),
+                'sentinelMetricsHistoryDays.required' => __('server.the_metrics_history_days_field_is'),
+                'sentinelMetricsHistoryDays.integer' => __('server.the_metrics_history_days_must_be'),
+                'sentinelMetricsHistoryDays.min' => __('server.the_metrics_history_days_must_be_at'),
+                'sentinelPushIntervalSeconds.required' => __('server.the_push_interval_field_is_required'),
+                'sentinelPushIntervalSeconds.integer' => __('server.the_push_interval_must_be_an'),
+                'sentinelPushIntervalSeconds.min' => __('server.the_push_interval_must_be_at'),
+                'sentinelCustomUrl.url' => __('server.the_custom_sentinel_url_must_be'),
+                'serverTimezone.required' => __('server.the_server_timezone_field_is_required'),
             ]
         );
     }
@@ -258,7 +258,7 @@ class Show extends Component
                 $this->ip = $this->server->ip;
                 $this->user = $this->server->user;
                 $this->port = $this->server->port;
-                throw new \Exception(__('The IP address, SSH user, and SSH port of a transferred server cannot be changed.'));
+                throw new \Exception(__('server.the_ip_address_ssh_user_and'));
             }
             // Check only a changed IP or port, so that an old duplicate does not block saving other fields.
             $endpointChanged = $this->ip !== Server::normalizeIp($this->server->getRawOriginal('ip'))
@@ -295,7 +295,7 @@ class Show extends Component
 
             if (! validate_timezone($this->serverTimezone)) {
                 $this->serverTimezone = config('app.timezone');
-                throw new \Exception(__('Invalid timezone.'));
+                throw new \Exception(__('settings.invalid_timezone'));
             } else {
                 $this->server->settings->server_timezone = $this->serverTimezone;
             }
@@ -375,7 +375,7 @@ class Show extends Component
             // Only refresh display-only state; never re-sync text-input properties
             // (would clobber any unsaved typing — see coolify#6062 / #6354 / #9695).
             $this->sentinelUpdatedAt = $this->server->sentinel_updated_at;
-            $this->dispatch('success', __('Sentinel has been restarted successfully.'));
+            $this->dispatch('success', __('server.sentinel_has_been_restarted_successfully'));
         }
     }
 
@@ -386,8 +386,8 @@ class Show extends Component
             if (! $this->server->canBeValidated()) {
                 $this->dispatch(
                     'error',
-                    __('Cannot revalidate'),
-                    __('This server was transferred to another Coolify instance. Manage it from the target instance instead.')
+                    __('server.cannot_revalidate'),
+                    __('server.this_server_was_transferred_to_another')
                 );
 
                 return;
@@ -400,8 +400,8 @@ class Show extends Component
 
                 if (in_array($status, ['stopped', 'suspended', 'deleted'], true)) {
                     $message = $status === 'deleted'
-                        ? __('Vultr instance is deleted or no longer accessible. Relink this server before validating.')
-                        : __('Vultr instance is :status. Power it on before validating.', ['status' => $status ?? 'not running']);
+                        ? __('server.vultr_instance_is_deleted_or_no')
+                        : __('server.vultr_instance_is_status_power_it', ['status' => $status ?? 'not running']);
                     $this->dispatch('error', $message);
 
                     return;
@@ -429,7 +429,7 @@ class Show extends Component
 
         // The archive does not use a server slot, so taking it back needs a free slot.
         if (Team::serverLimitReached($this->server->team)) {
-            $this->dispatch('error', __('Your team is over its server limit. Upgrade your subscription or remove a server first.'));
+            $this->dispatch('error', __('server.your_team_is_over_its_server'));
 
             return;
         }
@@ -458,7 +458,7 @@ class Show extends Component
             'server_name' => $this->server->name,
         ]);
 
-        $this->dispatch('success', __('This Coolify instance now manages the server.'));
+        $this->dispatch('success', __('server.this_coolify_instance_now_manages_the'));
     }
 
     public function checkLocalhostConnection()
@@ -469,7 +469,7 @@ class Show extends Component
             Server::throttleValidation($this->server->team_id, $this->server->ip);
             ['uptime' => $uptime, 'error' => $error] = $this->server->validateConnection();
             if ($uptime) {
-                $this->dispatch('success', __('Server is reachable.'));
+                $this->dispatch('success', __('server.server_is_reachable_2'));
                 $this->server->settings->is_reachable = $this->isReachable = true;
                 $this->server->settings->is_usable = $this->isUsable = true;
                 $this->server->settings->save();
@@ -480,7 +480,7 @@ class Show extends Component
             } else {
                 $this->isReachable = $this->server->settings->is_reachable;
                 $this->dispatch('refreshServerShow')->to(Navbar::class);
-                $this->dispatch('error', __('Server is not reachable.'), 'Please validate your configuration and connection.<br><br>Check this <a target="_blank" class="underline" href="https://coolify.io/docs/knowledge-base/server/openssh">documentation</a> for further help. <br><br>Error: '.$error);
+                $this->dispatch('error', __('server.server_is_not_reachable'), __('server.please_validate_your_configuration_and_connection', ['error' => $error]));
 
                 return;
             }
@@ -495,7 +495,7 @@ class Show extends Component
             $this->authorize('manageSentinel', $this->server);
             $customImage = isDev() ? $this->sentinelCustomDockerImage : null;
             $this->server->restartSentinel($customImage);
-            $this->dispatch('info', __('Restarting Sentinel.'));
+            $this->dispatch('info', __('server.restarting_sentinel'));
         } catch (\Throwable $e) {
             return handleError($e, $this);
         }
@@ -531,14 +531,14 @@ class Show extends Component
 
             if ($newRole === ServerRole::DEPLOYMENT && $this->server->hasEnabledGithubRunners()) {
                 $this->serverRole = $currentRole->value;
-                $this->dispatch('error', __('Disable the GitHub runners before you set this server to deployments only.'));
+                $this->dispatch('error', __('server.disable_the_github_runners_before_you'));
 
                 return;
             }
 
             if ($newRole === ServerRole::BUILD && ! $this->server->isEmpty()) {
                 $this->serverRole = $currentRole->value;
-                $this->dispatch('error', __('Move or remove the existing resources before you set this server to build only.'));
+                $this->dispatch('error', __('server.move_or_remove_the_existing_resources'));
 
                 return;
             }
@@ -582,7 +582,7 @@ class Show extends Component
             $this->isSentinelDebugEnabled = false;
         }
         if ($disablesSentinel) {
-            $this->dispatch('info', __('Sentinel has been disabled as build servers cannot run Sentinel.'));
+            $this->dispatch('info', __('server.sentinel_has_been_disabled_as_build'));
         }
         $this->submit();
         $this->dispatch('refreshServerShow');
@@ -598,7 +598,7 @@ class Show extends Component
                 'server_uuid' => $this->server->uuid,
                 'server_name' => $this->server->name,
             ]);
-            $this->dispatch('success', __('Token regenerated. Restarting Sentinel.'));
+            $this->dispatch('success', __('server.token_regenerated_restarting_sentinel'));
         } catch (\Throwable $e) {
             return handleError($e, $this);
         }
@@ -622,7 +622,7 @@ class Show extends Component
                 return;
             }
             if (! $this->server->hetzner_server_id || ! $this->server->cloudProviderToken) {
-                $this->dispatch('error', __('This server is not associated with a Hetzner Cloud server or token.'));
+                $this->dispatch('error', __('server.this_server_is_not_associated_with_a'));
 
                 return;
             }
@@ -643,20 +643,20 @@ class Show extends Component
                 $this->ip = $this->server->ip;
             }
             if ($manual) {
-                $this->dispatch('success', __('Server status refreshed: :status', ['status' => ucfirst($this->hetznerServerStatus ?? 'unknown')]));
+                $this->dispatch('success', __('server.server_status_refreshed_status', ['status' => ucfirst($this->hetznerServerStatus ?? 'unknown')]));
             }
 
             // If Hetzner server is off but Coolify thinks it's still reachable, update Coolify's state
             if ($this->hetznerServerStatus === 'off' && $this->server->settings->is_reachable) {
                 ['uptime' => $uptime, 'error' => $error] = $this->server->validateConnection();
                 if ($uptime) {
-                    $this->dispatch('success', __('Server is reachable.'));
+                    $this->dispatch('success', __('server.server_is_reachable_2'));
                     $this->server->settings->is_reachable = $this->isReachable = true;
                     $this->server->settings->is_usable = $this->isUsable = true;
                     $this->server->settings->save();
                     ServerReachabilityChanged::dispatch($this->server);
                 } else {
-                    $this->dispatch('error', __('Server is not reachable.'), 'Please validate your configuration and connection.<br><br>Check this <a target="_blank" class="underline" href="https://coolify.io/docs/knowledge-base/server/openssh">documentation</a> for further help. <br><br>Error: '.$error);
+                    $this->dispatch('error', __('server.server_is_not_reachable'), __('server.please_validate_your_configuration_and_connection', ['error' => $error]));
 
                     return;
                 }
@@ -674,7 +674,7 @@ class Show extends Component
                 return;
             }
             if (! $this->server->vultr_instance_id || ! $this->server->cloudProviderToken) {
-                $this->dispatch('error', __('This server is not associated with a Vultr instance or token.'));
+                $this->dispatch('error', __('server.this_server_is_not_associated_with_a_vultr'));
 
                 return;
             }
@@ -684,7 +684,7 @@ class Show extends Component
             $this->ip = $this->server->ip;
 
             if ($manual) {
-                $this->dispatch('success', __('Instance status refreshed: :status', ['status' => ucfirst($this->vultrInstanceStatus ?? 'unknown')]));
+                $this->dispatch('success', __('server.instance_status_refreshed_status', ['status' => ucfirst($this->vultrInstanceStatus ?? 'unknown')]));
             }
         } catch (\Throwable $e) {
             return handleError($e, $this);
@@ -699,7 +699,7 @@ class Show extends Component
                 return;
             }
             if (! $this->server->digitalocean_droplet_id || ! $this->server->cloudProviderToken) {
-                $this->dispatch('error', __('This server is not associated with a DigitalOcean droplet or token.'));
+                $this->dispatch('error', __('server.this_server_is_not_associated_with'));
 
                 return;
             }
@@ -709,7 +709,7 @@ class Show extends Component
             $this->ip = $this->server->ip;
 
             if ($manual) {
-                $this->dispatch('success', __('Droplet status refreshed: :status', ['status' => ucfirst($this->digitalOceanDropletStatus ?? 'unknown')]));
+                $this->dispatch('success', __('server.droplet_status_refreshed_status', ['status' => ucfirst($this->digitalOceanDropletStatus ?? 'unknown')]));
             }
         } catch (\Throwable $e) {
             return handleError($e, $this);
@@ -724,7 +724,7 @@ class Show extends Component
                 return null;
             }
             if (! $this->server->hostinger_virtual_machine_id || ! $this->server->cloudProviderToken) {
-                $this->dispatch('error', __('This server is not associated with a Hostinger VPS or token.'));
+                $this->dispatch('error', __('server.this_server_is_not_associated_with_a_hostinger'));
 
                 return null;
             }
@@ -734,7 +734,7 @@ class Show extends Component
             $this->ip = $this->server->ip;
 
             if ($manual) {
-                $this->dispatch('success', __('VPS status refreshed: :status', ['status' => ucfirst($this->hostingerVirtualMachineStatus ?? 'unknown')]));
+                $this->dispatch('success', __('server.vps_status_refreshed_status', ['status' => ucfirst($this->hostingerVirtualMachineStatus ?? 'unknown')]));
             }
 
             return null;
@@ -781,7 +781,7 @@ class Show extends Component
             $this->authorize('update', $this->server);
             $this->server->assertNotTransferredAway();
             if (! $this->server->hetzner_server_id || ! $this->server->cloudProviderToken) {
-                $this->dispatch('error', __('This server is not associated with a Hetzner Cloud server or token.'));
+                $this->dispatch('error', __('server.this_server_is_not_associated_with_a'));
 
                 return;
             }
@@ -791,7 +791,7 @@ class Show extends Component
 
             $this->hetznerServerStatus = 'starting';
             $this->server->update(['hetzner_server_status' => 'starting']);
-            $this->dispatch('success', __('Hetzner server is starting...'));
+            $this->dispatch('success', __('server.hetzner_server_is_starting'));
         } catch (\Throwable $e) {
             return handleError($e, $this);
         }
@@ -803,7 +803,7 @@ class Show extends Component
             $this->authorize('update', $this->server);
             $this->server->assertNotTransferredAway();
             if (! $this->server->vultr_instance_id || ! $this->server->cloudProviderToken) {
-                $this->dispatch('error', __('This server is not associated with a Vultr instance or token.'));
+                $this->dispatch('error', __('server.this_server_is_not_associated_with_a_vultr'));
 
                 return;
             }
@@ -813,7 +813,7 @@ class Show extends Component
 
             $this->vultrInstanceStatus = 'starting';
             $this->server->update(['vultr_instance_status' => 'starting']);
-            $this->dispatch('success', __('Vultr instance is starting...'));
+            $this->dispatch('success', __('server.vultr_instance_is_starting'));
         } catch (\Throwable $e) {
             return handleError($e, $this);
         }
@@ -825,7 +825,7 @@ class Show extends Component
             $this->authorize('update', $this->server);
             $this->server->assertNotTransferredAway();
             if (! $this->server->digitalocean_droplet_id || ! $this->server->cloudProviderToken) {
-                $this->dispatch('error', __('This server is not associated with a DigitalOcean droplet or token.'));
+                $this->dispatch('error', __('server.this_server_is_not_associated_with'));
 
                 return;
             }
@@ -835,7 +835,7 @@ class Show extends Component
 
             $this->digitalOceanDropletStatus = 'new';
             $this->server->update(['digitalocean_droplet_status' => 'new']);
-            $this->dispatch('success', __('DigitalOcean droplet is starting...'));
+            $this->dispatch('success', __('server.digitalocean_droplet_is_starting'));
         } catch (\Throwable $e) {
             return handleError($e, $this);
         }
@@ -847,7 +847,7 @@ class Show extends Component
             $this->authorize('update', $this->server);
             $this->server->assertNotTransferredAway();
             if (! $this->server->hostinger_virtual_machine_id || ! $this->server->cloudProviderToken) {
-                $this->dispatch('error', __('This server is not associated with a Hostinger VPS or token.'));
+                $this->dispatch('error', __('server.this_server_is_not_associated_with_a_hostinger'));
 
                 return null;
             }
@@ -857,7 +857,7 @@ class Show extends Component
 
             $this->hostingerVirtualMachineStatus = 'starting';
             $this->server->update(['hostinger_virtual_machine_status' => 'starting']);
-            $this->dispatch('success', __('Hostinger VPS is starting...'));
+            $this->dispatch('success', __('server.hostinger_vps_is_starting'));
 
             return null;
         } catch (\Throwable $e) {
@@ -872,8 +872,8 @@ class Show extends Component
             $providerRefreshed = $this->refreshProviderStatus();
             if (! $this->server->isFunctional()) {
                 $providerRefreshed
-                    ? $this->dispatch('info', 'Provider status refreshed. Validate the server connection to fetch server details.')
-                    : $this->dispatch('error', 'Validate the server connection before fetching details.');
+                    ? $this->dispatch('info', __('server.provider_status_refreshed_validate_the_server'))
+                    : $this->dispatch('error', __('server.validate_the_server_connection_before_fetching'));
 
                 return;
             }
@@ -881,9 +881,9 @@ class Show extends Component
             $result = $this->server->gatherServerMetadata();
             if ($result) {
                 $this->server->refresh()->load('settings');
-                $this->dispatch('success', __('Server details refreshed.'));
+                $this->dispatch('success', __('server.server_details_refreshed'));
             } else {
-                $this->dispatch('error', __('Could not collect server details. Check the application logs for the remote command output.'));
+                $this->dispatch('error', __('server.could_not_collect_server_details_check'));
             }
         } catch (\Throwable $e) {
             handleError($e, $this);
@@ -919,7 +919,7 @@ class Show extends Component
         try {
             $this->authorize('update', $this->server);
             $this->syncData(true);
-            $this->dispatch('success', __('Server settings updated.'));
+            $this->dispatch('success', __('server.server_settings_updated'));
         } catch (\Throwable $e) {
             return handleError($e, $this);
         }
@@ -974,7 +974,7 @@ class Show extends Component
         $this->matchedHetznerServer = null;
 
         if (! $this->selectedHetznerTokenId) {
-            $this->hetznerSearchError = __('Please select a Hetzner token.');
+            $this->hetznerSearchError = __('server.please_select_a_hetzner_token');
 
             return;
         }
@@ -985,7 +985,7 @@ class Show extends Component
 
             $token = $this->availableHetznerTokens->firstWhere('id', $this->selectedHetznerTokenId);
             if (! $token) {
-                $this->hetznerSearchError = __('Invalid token selected.');
+                $this->hetznerSearchError = __('server.invalid_token_selected');
 
                 return;
             }
@@ -999,7 +999,7 @@ class Show extends Component
                 $this->hetznerNoMatchFound = true;
             }
         } catch (\Throwable $e) {
-            $this->hetznerSearchError = __('Failed to search Hetzner servers: :error', ['error' => $e->getMessage()]);
+            $this->hetznerSearchError = __('server.failed_to_search_hetzner_servers_error', ['error' => $e->getMessage()]);
         }
     }
 
@@ -1010,13 +1010,13 @@ class Show extends Component
         $this->matchedHetznerServer = null;
 
         if (! $this->selectedHetznerTokenId) {
-            $this->hetznerSearchError = __('Please select a Hetzner token first.');
+            $this->hetznerSearchError = __('server.please_select_a_hetzner_token_first');
 
             return;
         }
 
         if (! $this->manualHetznerServerId) {
-            $this->hetznerSearchError = __('Please enter a Hetzner Server ID.');
+            $this->hetznerSearchError = __('server.please_enter_a_hetzner_server_id');
 
             return;
         }
@@ -1027,7 +1027,7 @@ class Show extends Component
 
             $token = $this->availableHetznerTokens->firstWhere('id', $this->selectedHetznerTokenId);
             if (! $token) {
-                $this->hetznerSearchError = __('Invalid token selected.');
+                $this->hetznerSearchError = __('server.invalid_token_selected');
 
                 return;
             }
@@ -1041,14 +1041,14 @@ class Show extends Component
                 $this->hetznerNoMatchFound = true;
             }
         } catch (\Throwable $e) {
-            $this->hetznerSearchError = __('Failed to fetch Hetzner server: :error', ['error' => $e->getMessage()]);
+            $this->hetznerSearchError = __('server.failed_to_fetch_hetzner_server_error', ['error' => $e->getMessage()]);
         }
     }
 
     public function linkToHetzner()
     {
         if (! $this->matchedHetznerServer) {
-            $this->dispatch('error', __('No Hetzner server selected.'));
+            $this->dispatch('error', __('server.no_hetzner_server_selected'));
 
             return;
         }
@@ -1059,7 +1059,7 @@ class Show extends Component
 
             $token = $this->availableHetznerTokens->firstWhere('id', $this->selectedHetznerTokenId);
             if (! $token) {
-                $this->dispatch('error', __('Invalid token selected.'));
+                $this->dispatch('error', __('server.invalid_token_selected'));
 
                 return;
             }
@@ -1069,7 +1069,7 @@ class Show extends Component
             $serverData = $hetznerService->getServer($this->matchedHetznerServer['id']);
 
             if (empty($serverData)) {
-                $this->dispatch('error', __('Could not find Hetzner server with ID: :id', ['id' => $this->matchedHetznerServer['id']]));
+                $this->dispatch('error', __('server.could_not_find_hetzner_server_with', ['id' => $this->matchedHetznerServer['id']]));
 
                 return;
             }
@@ -1090,7 +1090,7 @@ class Show extends Component
             $this->hetznerNoMatchFound = false;
             $this->hetznerSearchError = null;
 
-            $this->dispatch('success', __('Server successfully linked to Hetzner Cloud!'));
+            $this->dispatch('success', __('server.server_successfully_linked_to_hetzner_cloud'));
             $this->dispatch('close-modal');
             $this->dispatch('refreshServerShow');
         } catch (\Throwable $e) {
@@ -1105,7 +1105,7 @@ class Show extends Component
         $this->matchedDigitalOceanDroplet = null;
 
         if (! $this->selectedDigitalOceanTokenId) {
-            $this->digitalOceanSearchError = __('Please select a DigitalOcean token.');
+            $this->digitalOceanSearchError = __('server.please_select_a_digitalocean_token');
 
             return;
         }
@@ -1116,7 +1116,7 @@ class Show extends Component
 
             $token = $this->availableDigitalOceanTokens->firstWhere('id', $this->selectedDigitalOceanTokenId);
             if (! $token) {
-                $this->digitalOceanSearchError = __('Invalid token selected.');
+                $this->digitalOceanSearchError = __('server.invalid_token_selected');
 
                 return;
             }
@@ -1130,7 +1130,7 @@ class Show extends Component
                 $this->digitalOceanNoMatchFound = true;
             }
         } catch (\Throwable $e) {
-            $this->digitalOceanSearchError = __('Failed to search DigitalOcean droplets: :error', ['error' => $e->getMessage()]);
+            $this->digitalOceanSearchError = __('server.failed_to_search_digitalocean_droplets_error', ['error' => $e->getMessage()]);
         }
     }
 
@@ -1141,13 +1141,13 @@ class Show extends Component
         $this->matchedDigitalOceanDroplet = null;
 
         if (! $this->selectedDigitalOceanTokenId) {
-            $this->digitalOceanSearchError = __('Please select a DigitalOcean token first.');
+            $this->digitalOceanSearchError = __('server.please_select_a_digitalocean_token_first');
 
             return;
         }
 
         if (! $this->manualDigitalOceanDropletId) {
-            $this->digitalOceanSearchError = __('Please enter a DigitalOcean Droplet ID.');
+            $this->digitalOceanSearchError = __('server.please_enter_a_digitalocean_droplet_id');
 
             return;
         }
@@ -1158,7 +1158,7 @@ class Show extends Component
 
             $token = $this->availableDigitalOceanTokens->firstWhere('id', $this->selectedDigitalOceanTokenId);
             if (! $token) {
-                $this->digitalOceanSearchError = __('Invalid token selected.');
+                $this->digitalOceanSearchError = __('server.invalid_token_selected');
 
                 return;
             }
@@ -1172,14 +1172,14 @@ class Show extends Component
                 $this->digitalOceanNoMatchFound = true;
             }
         } catch (\Throwable $e) {
-            $this->digitalOceanSearchError = __('Failed to fetch DigitalOcean droplet: :error', ['error' => $e->getMessage()]);
+            $this->digitalOceanSearchError = __('server.failed_to_fetch_digitalocean_droplet_error', ['error' => $e->getMessage()]);
         }
     }
 
     public function linkToDigitalOcean()
     {
         if (! $this->matchedDigitalOceanDroplet) {
-            $this->dispatch('error', __('No DigitalOcean droplet selected.'));
+            $this->dispatch('error', __('server.no_digitalocean_droplet_selected'));
 
             return;
         }
@@ -1190,7 +1190,7 @@ class Show extends Component
 
             $token = $this->availableDigitalOceanTokens->firstWhere('id', $this->selectedDigitalOceanTokenId);
             if (! $token) {
-                $this->dispatch('error', __('Invalid token selected.'));
+                $this->dispatch('error', __('server.invalid_token_selected'));
 
                 return;
             }
@@ -1199,7 +1199,7 @@ class Show extends Component
             $dropletData = $digitalOceanService->getDroplet((int) $this->matchedDigitalOceanDroplet['id']);
 
             if (empty($dropletData)) {
-                $this->dispatch('error', __('Could not find DigitalOcean droplet with ID: :id', ['id' => $this->matchedDigitalOceanDroplet['id']]));
+                $this->dispatch('error', __('server.could_not_find_digitalocean_droplet_with', ['id' => $this->matchedDigitalOceanDroplet['id']]));
 
                 return;
             }
@@ -1224,7 +1224,7 @@ class Show extends Component
             $this->digitalOceanNoMatchFound = false;
             $this->digitalOceanSearchError = null;
 
-            $this->dispatch('success', __('Server successfully linked to DigitalOcean!'));
+            $this->dispatch('success', __('server.server_successfully_linked_to_digitalocean'));
             $this->dispatch('close-modal');
             $this->dispatch('refreshServerShow');
         } catch (\Throwable $e) {
@@ -1239,7 +1239,7 @@ class Show extends Component
         $this->matchedHostingerVirtualMachine = null;
 
         if (! $this->selectedHostingerTokenId) {
-            $this->hostingerSearchError = __('Please select a Hostinger token.');
+            $this->hostingerSearchError = __('server.please_select_a_hostinger_token');
 
             return;
         }
@@ -1250,7 +1250,7 @@ class Show extends Component
             $token = $this->availableHostingerTokens->firstWhere('id', $this->selectedHostingerTokenId);
 
             if (! $token) {
-                $this->hostingerSearchError = __('Invalid token selected.');
+                $this->hostingerSearchError = __('server.invalid_token_selected');
 
                 return;
             }
@@ -1263,7 +1263,7 @@ class Show extends Component
                 $this->hostingerNoMatchFound = true;
             }
         } catch (\Throwable $e) {
-            $this->hostingerSearchError = __('Failed to search Hostinger virtual machines: :error', ['error' => $e->getMessage()]);
+            $this->hostingerSearchError = __('server.failed_to_search_hostinger_virtual_machines', ['error' => $e->getMessage()]);
         }
     }
 
@@ -1274,13 +1274,13 @@ class Show extends Component
         $this->matchedHostingerVirtualMachine = null;
 
         if (! $this->selectedHostingerTokenId) {
-            $this->hostingerSearchError = __('Please select a Hostinger token first.');
+            $this->hostingerSearchError = __('server.please_select_a_hostinger_token_first');
 
             return;
         }
 
         if (! $this->manualHostingerVirtualMachineId) {
-            $this->hostingerSearchError = __('Please enter a Hostinger Virtual Machine ID.');
+            $this->hostingerSearchError = __('server.please_enter_a_hostinger_virtual_machine');
 
             return;
         }
@@ -1291,7 +1291,7 @@ class Show extends Component
             $token = $this->availableHostingerTokens->firstWhere('id', $this->selectedHostingerTokenId);
 
             if (! $token) {
-                $this->hostingerSearchError = __('Invalid token selected.');
+                $this->hostingerSearchError = __('server.invalid_token_selected');
 
                 return;
             }
@@ -1305,14 +1305,14 @@ class Show extends Component
                 $this->hostingerNoMatchFound = true;
             }
         } catch (\Throwable $e) {
-            $this->hostingerSearchError = __('Failed to fetch Hostinger virtual machine: :error', ['error' => $e->getMessage()]);
+            $this->hostingerSearchError = __('server.failed_to_fetch_hostinger_virtual_machine', ['error' => $e->getMessage()]);
         }
     }
 
     public function linkToHostinger(): mixed
     {
         if (! $this->matchedHostingerVirtualMachine) {
-            $this->dispatch('error', __('No Hostinger virtual machine selected.'));
+            $this->dispatch('error', __('server.no_hostinger_virtual_machine_selected'));
 
             return null;
         }
@@ -1323,7 +1323,7 @@ class Show extends Component
             $token = $this->availableHostingerTokens->firstWhere('id', $this->selectedHostingerTokenId);
 
             if (! $token) {
-                $this->dispatch('error', __('Invalid token selected.'));
+                $this->dispatch('error', __('server.invalid_token_selected'));
 
                 return null;
             }
@@ -1332,7 +1332,7 @@ class Show extends Component
             $virtualMachine = $hostingerService->getVirtualMachine((int) $this->matchedHostingerVirtualMachine['id']);
 
             if (! $virtualMachine) {
-                $this->dispatch('error', __('Could not find Hostinger virtual machine with ID: :id', ['id' => $this->matchedHostingerVirtualMachine['id']]));
+                $this->dispatch('error', __('server.could_not_find_hostinger_virtual_machine', ['id' => $this->matchedHostingerVirtualMachine['id']]));
 
                 return null;
             }
@@ -1355,7 +1355,7 @@ class Show extends Component
             $this->hostingerNoMatchFound = false;
             $this->hostingerSearchError = null;
 
-            $this->dispatch('success', __('Server successfully linked to Hostinger!'));
+            $this->dispatch('success', __('server.server_successfully_linked_to_hostinger'));
             $this->dispatch('close-modal');
             $this->dispatch('refreshServerShow');
 
@@ -1372,7 +1372,7 @@ class Show extends Component
         $this->matchedVultrInstance = null;
 
         if (! $this->selectedVultrTokenId) {
-            $this->vultrSearchError = __('Please select a Vultr token.');
+            $this->vultrSearchError = __('server.please_select_a_vultr_token');
 
             return;
         }
@@ -1383,7 +1383,7 @@ class Show extends Component
 
             $token = $this->availableVultrTokens->firstWhere('id', $this->selectedVultrTokenId);
             if (! $token) {
-                $this->vultrSearchError = __('Invalid token selected.');
+                $this->vultrSearchError = __('server.invalid_token_selected');
 
                 return;
             }
@@ -1397,7 +1397,7 @@ class Show extends Component
                 $this->vultrNoMatchFound = true;
             }
         } catch (\Throwable $e) {
-            $this->vultrSearchError = __('Failed to search Vultr instances: :error', ['error' => $e->getMessage()]);
+            $this->vultrSearchError = __('server.failed_to_search_vultr_instances_error', ['error' => $e->getMessage()]);
         }
     }
 
@@ -1408,13 +1408,13 @@ class Show extends Component
         $this->matchedVultrInstance = null;
 
         if (! $this->selectedVultrTokenId) {
-            $this->vultrSearchError = __('Please select a Vultr token first.');
+            $this->vultrSearchError = __('server.please_select_a_vultr_token_first');
 
             return;
         }
 
         if (! $this->manualVultrInstanceId) {
-            $this->vultrSearchError = __('Please enter a Vultr Instance ID.');
+            $this->vultrSearchError = __('server.please_enter_a_vultr_instance_id');
 
             return;
         }
@@ -1425,7 +1425,7 @@ class Show extends Component
 
             $token = $this->availableVultrTokens->firstWhere('id', $this->selectedVultrTokenId);
             if (! $token) {
-                $this->vultrSearchError = __('Invalid token selected.');
+                $this->vultrSearchError = __('server.invalid_token_selected');
 
                 return;
             }
@@ -1439,14 +1439,14 @@ class Show extends Component
                 $this->vultrNoMatchFound = true;
             }
         } catch (\Throwable $e) {
-            $this->vultrSearchError = __('Failed to fetch Vultr instance: :error', ['error' => $e->getMessage()]);
+            $this->vultrSearchError = __('server.failed_to_fetch_vultr_instance_error', ['error' => $e->getMessage()]);
         }
     }
 
     public function linkToVultr()
     {
         if (! $this->matchedVultrInstance) {
-            $this->dispatch('error', __('No Vultr instance selected.'));
+            $this->dispatch('error', __('server.no_vultr_instance_selected'));
 
             return;
         }
@@ -1457,7 +1457,7 @@ class Show extends Component
 
             $token = $this->availableVultrTokens->firstWhere('id', $this->selectedVultrTokenId);
             if (! $token) {
-                $this->dispatch('error', __('Invalid token selected.'));
+                $this->dispatch('error', __('server.invalid_token_selected'));
 
                 return;
             }
@@ -1466,7 +1466,7 @@ class Show extends Component
             $instanceData = $vultrService->getInstance($this->matchedVultrInstance['id']);
 
             if (empty($instanceData)) {
-                $this->dispatch('error', __('Could not find Vultr instance with ID: :id', ['id' => $this->matchedVultrInstance['id']]));
+                $this->dispatch('error', __('server.could_not_find_vultr_instance_with', ['id' => $this->matchedVultrInstance['id']]));
 
                 return;
             }
@@ -1485,7 +1485,7 @@ class Show extends Component
             $this->vultrNoMatchFound = false;
             $this->vultrSearchError = null;
 
-            $this->dispatch('success', __('Server successfully linked to Vultr!'));
+            $this->dispatch('success', __('server.server_successfully_linked_to_vultr'));
             $this->dispatch('close-modal');
             $this->dispatch('refreshServerShow');
         } catch (\Throwable $e) {

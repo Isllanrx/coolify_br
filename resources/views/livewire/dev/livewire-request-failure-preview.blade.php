@@ -1,9 +1,9 @@
 <div class="mx-auto flex min-h-screen w-full max-w-3xl flex-col gap-6 px-6 py-12">
     <div class="flex flex-col gap-2">
-        <p class="text-xs font-semibold uppercase tracking-wider text-coollabs">{{ __('Development tool') }}</p>
-        <h1 class="text-2xl font-semibold text-neutral-950 dark:text-white">{{ __('Livewire request failure preview') }}</h1>
+        <p class="text-xs font-semibold uppercase tracking-wider text-coollabs">{{ __('common.development_tool') }}</p>
+        <h1 class="text-2xl font-semibold text-neutral-950 dark:text-white">{{ __('common.livewire_request_failure_preview') }}</h1>
         <p class="text-sm leading-6 text-neutral-600 dark:text-fg-dim">
-            {{ __('Each button returns proxy-style HTML from a failed Livewire request. The page should remain visible and Coolify should show a toast instead of Livewire\'s raw response modal.') }}
+            {{ __('common.each_button_returns_proxy_style_html') }}
         </p>
     </div>
 
@@ -17,6 +17,6 @@
     </div>
 
     <p class="text-xs text-neutral-500 dark:text-fg-faint">
-        {{ __('This route is registered only when') }} <code class="font-mono">APP_ENV</code> {{ __('is local or testing.') }}
+        {{ __('common.this_route_is_registered_only_when') }} <code class="font-mono">APP_ENV</code> {{ __('common.is_local_or_testing') }}
     </p>
 </div>

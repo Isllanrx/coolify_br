@@ -9,17 +9,17 @@
         @endphp
         <x-popup-small :compact-after="5000" compact-storage-key="required-environment-variables:{{ $resource->uuid }}">
             <x-slot:title>
-                {{ $missingRequiredEnvironmentVariableCount === 1 ? __('Required environment variable missing') : __('Required environment variables missing') }}
+                {{ $missingRequiredEnvironmentVariableCount === 1 ? __('project.required_environment_variable_missing') : __('common.required_environment_variables_missing') }}
             </x-slot:title>
             <x-slot:icon>
                 <x-reicon name="alert-triangle" class="size-4" />
             </x-slot:icon>
             <x-slot:description>
                 <span>
-                    {{ implode(', ', $missingRequiredEnvironmentVariableNames) }} {{ __('must be set before this service can be deployed.') }}
+                    {{ implode(', ', $missingRequiredEnvironmentVariableNames) }} {{ __('project.must_be_set_before_this_service') }}
                     <a href="{{ $environmentVariablesUrl }}" {{ wireNavigate() }}
                         class="ml-0.5 inline-flex items-center gap-0.5 font-semibold text-coollabs transition-colors hover:text-coollabs-100 dark:text-brand-light dark:hover:text-brand-light/80">
-                        {{ __('Open environment variables') }}
+                        {{ __('project.open_environment_variables') }}
                         <x-reicon name="arrow-right" class="size-2.5" />
                     </a>
                 </span>
@@ -71,7 +71,7 @@
                                 <div class="flex items-center gap-1.5">
                                     <x-reicon name="alert-triangle"
                                         class="size-3.5 text-amber-600 dark:text-warning" />
-                                    <h3 id="{{ $this->getId() }}-configuration-changes-title">Configuration changes</h3>
+                                    <h3 id="{{ $this->getId() }}-configuration-changes-title">{{ __('project.configuration_changes') }}</h3>
                                 </div>
                                 <button type="button" @click="configurationDiffModalOpen = false"
                                     class="flex size-6 items-center justify-center rounded-md text-neutral-500 transition-colors hover:bg-black/5 hover:text-neutral-800 dark:text-fg-faint dark:hover:bg-white/[0.06] dark:hover:text-fg">
@@ -91,10 +91,10 @@
                                             </p>
                                             @if (data_get($configurationDiff, 'requires_build') && $buildReasons->isNotEmpty())
                                                 <p class="mt-0.5 text-[11px] text-neutral-600 dark:text-fg-dim">
-                                                    A rebuild is necessary because the changes marked
-                                                    <span class="font-semibold">Rebuild</span> change the image:
+                                                    {{ __('project.a_rebuild_is_necessary_because_the') }}
+                                                    <span class="font-semibold">{{ __('common.rebuild') }}</span> change the image:
                                                     {{ $buildReasons->take(3)->implode(', ') }}{{ $buildReasons->count() > 3 ? ' and ' . ($buildReasons->count() - 3) . ' more' : '' }}.
-                                                    Changes marked <span class="font-semibold">Restart</span> need only a new container.
+                                                    Changes marked <span class="font-semibold">{{ __('common.restart') }}</span> need only a new container.
                                                 </p>
                                             @endif
                                         </div>

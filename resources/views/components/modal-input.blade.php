@@ -1,7 +1,7 @@
 @props([
-    'title' => __('Are you sure?'),
+    'title' => __('common.are_you_sure'),
     'subtitle' => null,
-    'buttonTitle' => __('Open Modal'),
+    'buttonTitle' => __('common.open_modal'),
     'isErrorButton' => false,
     'isHighlightedButton' => false,
     'disabled' => false,
@@ -85,7 +85,7 @@
                                 {{ $headerActions }}
                             </div>
                         @endisset
-                        <button type="button" @click="modalOpen=false" aria-label="Close"
+                        <button type="button" @click="modalOpen=false" aria-label="{{ __('common.close') }}"
                             class="order-2 sm:order-none flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-md text-neutral-500 outline-0 transition-colors hover:bg-neutral-100 hover:text-black focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent dark:text-fg-faint dark:hover:bg-white/[0.06] dark:hover:text-fg">
                             <x-reicon name="x" class="size-4" />
                         </button>

@@ -30,7 +30,7 @@ class ForceDisabled extends CustomEmailNotification
     public function toMail(): MailMessage
     {
         $mail = new MailMessage;
-        $mail->subject(__('Coolify: Server (:name) disabled because it is not paid!', ['name' => $this->server->name]));
+        $mail->subject(__('notifications.coolify_server_name_disabled_because_it', ['name' => $this->server->name]));
         $mail->view('emails.server-force-disabled', [
             'name' => $this->server->name,
         ]);
@@ -41,12 +41,12 @@ class ForceDisabled extends CustomEmailNotification
     public function toDiscord(): DiscordMessage
     {
         $message = new DiscordMessage(
-            title: ':cross_mark: '.__('Server disabled'),
-            description: __('Server (:name) disabled because it is not paid!', ['name' => $this->server->name]),
+            title: ':cross_mark: '.__('common.server_disabled'),
+            description: __('notifications.server_name_disabled_because_it_is', ['name' => $this->server->name]),
             color: DiscordMessage::errorColor(),
         );
 
-        $message->addField(__('Please update your subscription to enable the server again!'), '['.__('Link').'](https://app.coolify.io/subscription)');
+        $message->addField(__('notifications.please_update_your_subscription_to_enable_the'), '['.__('common.link').'](https://app.coolify.io/subscription)');
 
         return $message;
     }
@@ -54,25 +54,25 @@ class ForceDisabled extends CustomEmailNotification
     public function toTelegram(): array
     {
         return [
-            'message' => __('Coolify: Server (:name) disabled because it is not paid!', ['name' => $this->server->name])."\n ".__('All automations and integrations are stopped.')."\n".__('Please update your subscription to enable the server again').' ['.__('here').'](https://app.coolify.io/subscription).',
+            'message' => __('notifications.coolify_server_name_disabled_because_it', ['name' => $this->server->name])."\n ".__('notifications.all_automations_and_integrations_are_stopped')."\n".__('notifications.please_update_your_subscription_to_enable').' ['.__('common.here').'](https://app.coolify.io/subscription).',
         ];
     }
 
     public function toPushover(): PushoverMessage
     {
         return new PushoverMessage(
-            title: __('Server disabled'),
+            title: __('common.server_disabled'),
             level: 'error',
-            message: __('Server (:name) disabled because it is not paid!', ['name' => $this->server->name])."\n ".__('All automations and integrations are stopped.').'<br/>'.__('Please update your subscription to enable the server again').' ['.__('here').'](https://app.coolify.io/subscription).',
+            message: __('notifications.server_name_disabled_because_it_is', ['name' => $this->server->name])."\n ".__('notifications.all_automations_and_integrations_are_stopped').'<br/>'.__('notifications.please_update_your_subscription_to_enable').' ['.__('common.here').'](https://app.coolify.io/subscription).',
         );
     }
 
     public function toSlack(): SlackMessage
     {
-        $title = __('Server disabled');
-        $description = __('Server (:name) disabled because it is not paid!', ['name' => $this->server->name])."\n";
-        $description .= __('All automations and integrations are stopped.')."\n\n";
-        $description .= __('Please update your subscription to enable the server again:').' https://app.coolify.io/subscription';
+        $title = __('common.server_disabled');
+        $description = __('notifications.server_name_disabled_because_it_is', ['name' => $this->server->name])."\n";
+        $description .= __('notifications.all_automations_and_integrations_are_stopped')."\n\n";
+        $description .= __('notifications.please_update_your_subscription_to_enable_the_server').' https://app.coolify.io/subscription';
 
         return new SlackMessage(
             title: $title,

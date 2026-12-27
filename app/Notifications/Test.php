@@ -60,7 +60,7 @@ class Test extends Notification implements ShouldQueue
     public function toMail(): MailMessage
     {
         $mail = new MailMessage;
-        $mail->subject(__('Coolify: Test Email'));
+        $mail->subject(__('notifications.coolify_test_email'));
         $mail->view('emails.test');
 
         return $mail;
@@ -69,13 +69,13 @@ class Test extends Notification implements ShouldQueue
     public function toDiscord(): DiscordMessage
     {
         $message = new DiscordMessage(
-            title: ':white_check_mark: '.__('Test Success'),
-            description: __('This is a test Discord notification from Coolify.').' :cross_mark: :warning: :information_source:',
+            title: ':white_check_mark: '.__('notifications.test_success'),
+            description: __('notifications.this_is_a_test_discord_notification').' :cross_mark: :warning: :information_source:',
             color: DiscordMessage::successColor(),
             isCritical: $this->ping,
         );
 
-        $message->addField(name: __('Dashboard'), value: '['.__('Link').']('.base_url().')', inline: true);
+        $message->addField(name: __('common.dashboard'), value: '['.__('common.link').']('.base_url().')', inline: true);
 
         return $message;
     }
@@ -83,10 +83,10 @@ class Test extends Notification implements ShouldQueue
     public function toTelegram(): array
     {
         return [
-            'message' => __('Coolify: This is a test Telegram notification from Coolify.'),
+            'message' => __('notifications.coolify_this_is_a_test_telegram'),
             'buttons' => [
                 [
-                    'text' => __('Go to your dashboard'),
+                    'text' => __('notifications.go_to_your_dashboard'),
                     'url' => isDev() ? 'https://staging-but-dev.coolify.io' : base_url(),
                 ],
             ],
@@ -96,11 +96,11 @@ class Test extends Notification implements ShouldQueue
     public function toPushover(): PushoverMessage
     {
         return new PushoverMessage(
-            title: __('Test Pushover Notification'),
-            message: __('This is a test Pushover notification from Coolify.'),
+            title: __('notifications.test_pushover_notification'),
+            message: __('notifications.this_is_a_test_pushover_notification'),
             buttons: [
                 [
-                    'text' => __('Go to your dashboard'),
+                    'text' => __('notifications.go_to_your_dashboard'),
                     'url' => base_url(),
                 ],
             ],
@@ -110,8 +110,8 @@ class Test extends Notification implements ShouldQueue
     public function toSlack(): SlackMessage
     {
         return new SlackMessage(
-            title: __('Test Slack Notification'),
-            description: __('This is a test Slack notification from Coolify.')
+            title: __('notifications.test_slack_notification'),
+            description: __('notifications.this_is_a_test_slack_notification')
         );
     }
 

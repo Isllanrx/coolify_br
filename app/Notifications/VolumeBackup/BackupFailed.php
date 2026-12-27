@@ -63,7 +63,7 @@ class BackupFailed extends CustomEmailNotification implements ThrottledNotificat
 
     public function summary(): string
     {
-        return __('Storage backup of :target (:resource) has FAILED.', ['target' => $this->target, 'resource' => $this->resourceName]);
+        return __('notifications.storage_backup_of_target_resource_has', ['target' => $this->target, 'resource' => $this->resourceName]);
     }
 
     public function toMail(): MailMessage
@@ -79,7 +79,7 @@ class BackupFailed extends CustomEmailNotification implements ThrottledNotificat
     private function mail(?string $output): MailMessage
     {
         $mail = new MailMessage;
-        $mail->subject(__('Coolify: [ACTION REQUIRED] Storage backup FAILED for :name', ['name' => $this->resourceName]));
+        $mail->subject(__('notifications.coolify_action_required_storage_backup_failed', ['name' => $this->resourceName]));
         $mail->view('emails.volume-backup-result', [
             'summary' => $this->summary(),
             'frequency' => $this->frequency,
@@ -94,16 +94,16 @@ class BackupFailed extends CustomEmailNotification implements ThrottledNotificat
     public function toDiscord(): DiscordMessage
     {
         $message = new DiscordMessage(
-            title: ':cross_mark: '.__('Storage backup failed'),
+            title: ':cross_mark: '.__('notifications.storage_backup_failed'),
             description: $this->summary(),
             color: DiscordMessage::errorColor(),
             isCritical: true,
         );
 
-        $message->addField(__('Frequency'), $this->frequency, true);
-        $message->addField(__('Output'), $this->output);
+        $message->addField(__('common.frequency'), $this->frequency, true);
+        $message->addField(__('common.output'), $this->output);
         if ($this->url) {
-            $message->addField(__('Resource'), '['.__('Link').']('.$this->url.')');
+            $message->addField(__('common.resource'), '['.__('common.link').']('.$this->url.')');
         }
 
         return $message;
@@ -111,10 +111,10 @@ class BackupFailed extends CustomEmailNotification implements ThrottledNotificat
 
     public function toTelegram(): array
     {
-        $data = ['message' => __('Coolify: :summary', ['summary' => $this->summary()])."\n\n".__('Frequency:')." {$this->frequency}\n\n".__('Reason:')."\n{$this->output}"];
+        $data = ['message' => __('notifications.coolify_summary', ['summary' => $this->summary()])."\n\n".__('notifications.frequency')." {$this->frequency}\n\n".__('notifications.reason')."\n{$this->output}"];
 
         if ($this->url) {
-            $data['buttons'] = [['text' => __('Open resource in Coolify'), 'url' => $this->url]];
+            $data['buttons'] = [['text' => __('notifications.open_resource_in_coolify_2'), 'url' => $this->url]];
         }
 
         return $data;
@@ -123,18 +123,18 @@ class BackupFailed extends CustomEmailNotification implements ThrottledNotificat
     public function toPushover(): PushoverMessage
     {
         return new PushoverMessage(
-            title: __('Storage backup failed'),
+            title: __('notifications.storage_backup_failed'),
             level: 'error',
-            message: $this->summary().'<br/><br/><b>'.__('Frequency:').'</b> '.$this->frequency.'.<br/><b>'.__('Reason:').'</b> '.$this->output,
-            buttons: $this->url ? [['text' => __('Open resource in Coolify'), 'url' => $this->url]] : [],
+            message: $this->summary().'<br/><br/><b>'.__('notifications.frequency').'</b> '.$this->frequency.'.<br/><b>'.__('notifications.reason').'</b> '.$this->output,
+            buttons: $this->url ? [['text' => __('notifications.open_resource_in_coolify_2'), 'url' => $this->url]] : [],
         );
     }
 
     public function toSlack(): SlackMessage
     {
         return new SlackMessage(
-            title: __('Storage backup failed'),
-            description: $this->summary()."\n\n*".__('Frequency:')."* {$this->frequency}\n\n*".__('Error Output:')."* {$this->output}".($this->url ? "\n\n<{$this->url}|".__('Open resource in Coolify').'>' : ''),
+            title: __('notifications.storage_backup_failed'),
+            description: $this->summary()."\n\n*".__('notifications.frequency')."* {$this->frequency}\n\n*".__('notifications.error_output')."* {$this->output}".($this->url ? "\n\n<{$this->url}|".__('notifications.open_resource_in_coolify_2').'>' : ''),
             color: SlackMessage::errorColor(),
         );
     }

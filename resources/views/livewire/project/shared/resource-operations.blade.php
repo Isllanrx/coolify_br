@@ -152,152 +152,152 @@
     $watch('selectedMoveProject', () => selectedMoveEnvironment = null);
 " class="flex flex-col gap-6">
     @can('update', $resource)
-        <x-application.settings-section id="clone-resource-section" :title="__('Clone resource')"
-            :helper="__('Create a copy of this resource. Choose where it runs and where it belongs. The current values are selected by default.')">
-            <x-callout type="info" :title="__('What is copied')">
-                {{ __('Cloning copies settings, environment variables, and resource configuration. Stored files, database records, and other persistent data are copied only when you select Clone volume data.') }}
+        <x-application.settings-section id="clone-resource-section" :title="__('common.clone_resource')"
+            :helper="__('project.create_a_copy_of_this_resource')">
+            <x-callout type="info" :title="__('project.what_is_copied')">
+                {{ __('project.cloning_copies_settings_environment_variables_and') }}
             </x-callout>
 
             <div class="mt-4 grid gap-4 md:grid-cols-2">
-                <x-forms.listbox id="clone-resource-server" :label="__('Server')" :wire="false"
+                <x-forms.listbox id="clone-resource-server" :label="__('common.server')" :wire="false"
                     x-model="selectedCloneServer" x-effect="options = cloneServerOptions"
-                    :placeholder="__('Choose a server…')" />
+                    :placeholder="__('project.choose_a_server')" />
 
-                <x-forms.listbox id="clone-resource-destination" :label="__('Network destination')" :wire="false"
+                <x-forms.listbox id="clone-resource-destination" :label="__('project.network_destination')" :wire="false"
                     x-model="selectedCloneDestination" x-effect="options = cloneDestinationOptions"
                     x-bind:disabled="selectedCloneServer === null || selectedCloneServer === ''"
-                    :placeholder="__('Choose a destination…')"
-                    :emptyText="__('No network destinations are available on this server.')" />
+                    :placeholder="__('project.choose_a_destination')"
+                    :emptyText="__('project.no_network_destinations_are_available_on')" />
 
-                <x-forms.listbox id="clone-resource-project" :label="__('Project')" :wire="false"
+                <x-forms.listbox id="clone-resource-project" :label="__('common.project')" :wire="false"
                     x-model="selectedCloneProject" x-effect="options = cloneProjectOptions"
-                    :placeholder="__('Choose a project…')" />
+                    :placeholder="__('project.choose_a_project')" />
 
-                <x-forms.listbox id="clone-resource-environment" :label="__('Environment')" :wire="false"
+                <x-forms.listbox id="clone-resource-environment" :label="__('common.environment')" :wire="false"
                     x-model="selectedCloneEnvironment" x-effect="options = cloneEnvironmentOptions"
                     x-bind:disabled="!selectedCloneProject || availableCloneEnvironments.length === 0"
-                    :placeholder="__('Choose an environment…')" />
+                    :placeholder="__('project.choose_an_environment')" />
             </div>
 
             <div class="mt-4 flex">
-                <x-forms.checkbox id="cloneVolumeData" live :label="__('Clone volume data')"
-                    :helper="__('Copies the data of the persistent volumes to the clone. A running source resource is stopped while the data is copied and started again afterwards.')" />
+                <x-forms.checkbox id="cloneVolumeData" live :label="__('project.clone_volume_data')"
+                    :helper="__('project.copies_the_data_of_the_persistent')" />
             </div>
 
             <div
                 class="mt-4 flex flex-col gap-3 border-t border-neutral-200 pt-4 sm:flex-row sm:items-center sm:justify-between dark:border-white/[0.07]">
                 @if ($cloneVolumeData)
                     <p class="text-[13px] text-neutral-500 dark:text-fg-dim">
-                        {{ __('A running resource is stopped while its volume data is copied.') }}
+                        {{ __('project.a_running_resource_is_stopped_while') }}
                     </p>
-                    <x-modal-confirmation :title="__('Clone this resource with its volume data?')" submitAction="clone-resource-confirmed"
+                    <x-modal-confirmation :title="__('project.clone_this_resource_with_its_volume')" submitAction="clone-resource-confirmed"
                         dispatchAction :confirmWithText="false" :confirmWithPassword="false"
-                        :step2ButtonText="__('Clone resource')"
-                        :warningMessage="__('A running resource is unavailable while its volume data is copied.')"
+                        :step2ButtonText="__('common.clone_resource')"
+                        :warningMessage="__('project.a_running_resource_is_unavailable_while')"
                         :actions="[
-                            __('If the resource is running, it is stopped while its volume data is copied.'),
-                            __('The resource is started again after the copy, also when the copy fails.'),
+                            __('project.if_the_resource_is_running_it'),
+                            __('project.the_resource_is_started_again_after'),
                         ]">
                         <x-slot:trigger>
                             <x-forms.button x-bind:disabled="!selectedCloneDestination || !selectedCloneEnvironment">
-                                {{ __('Clone resource') }}
+                                {{ __('common.clone_resource') }}
                             </x-forms.button>
                         </x-slot:trigger>
                     </x-modal-confirmation>
                 @else
                     <p class="text-[13px] text-neutral-500 dark:text-fg-dim">
-                        {{ __('The running resource will not be changed.') }}
+                        {{ __('project.the_running_resource_will_not_be') }}
                     </p>
                     <x-forms.button wire:key="clone-resource-without-volume-data"
                         x-bind:disabled="!selectedCloneDestination || !selectedCloneEnvironment"
                         @click="$wire.cloneTo(selectedCloneDestination, selectedCloneEnvironment)">
-                        {{ __('Clone resource') }}
+                        {{ __('common.clone_resource') }}
                     </x-forms.button>
                 @endif
             </div>
         </x-application.settings-section>
 
         @if (isDev())
-            <x-application.settings-section id="migrate-destination-section" :title="__('Migrate to another server')"
-                :helper="__('Move this resource to a different validated and reachable server. The resource is stopped and persistent volumes can be transferred.')">
+            <x-application.settings-section id="migrate-destination-section" :title="__('project.migrate_to_another_server')"
+                :helper="__('project.move_this_resource_to_a_different')">
                 <x-slot:actions>
                     <x-status-badge status="Dev" type="warning" />
                 </x-slot:actions>
-                <x-callout type="warning" :title="__('Downtime')">
-                    {{ __('Migration stops the resource on the source server. After volume transfer finishes, redeploy on the target server. Source volumes are left in place for safety — clean them up manually when you confirm the migration succeeded. Only other servers that are validated and reachable are listed.') }}
+                <x-callout type="warning" :title="__('project.downtime')">
+                    {{ __('project.migration_stops_the_resource_on_the') }}
                 </x-callout>
 
                 <div class="mt-4 grid gap-4 md:grid-cols-2">
-                    <x-forms.listbox id="migrate-resource-server" :label="__('Target server')" :wire="false"
+                    <x-forms.listbox id="migrate-resource-server" :label="__('project.target_server')" :wire="false"
                         x-model="selectedMigrateServer" x-effect="options = migrateServerOptions"
-                        :placeholder="__('Choose a server…')"
-                        :emptyText="__('No other validated and reachable servers are available.')" />
+                        :placeholder="__('project.choose_a_server')"
+                        :emptyText="__('project.no_other_validated_and_reachable_servers')" />
 
-                    <x-forms.listbox id="migrate-resource-destination" :label="__('Network destination')" :wire="false"
+                    <x-forms.listbox id="migrate-resource-destination" :label="__('project.network_destination')" :wire="false"
                         x-model="selectedMigrateDestination" x-effect="options = migrateDestinationOptions"
                         x-bind:disabled="selectedMigrateServer === null || selectedMigrateServer === ''"
-                        :placeholder="__('Choose a destination…')"
-                        :emptyText="__('No network destinations are available on this server.')" />
+                        :placeholder="__('project.choose_a_destination')"
+                        :emptyText="__('project.no_network_destinations_are_available_on')" />
                 </div>
 
                 <div x-show="selectedMigrateDestination" x-cloak class="mt-4 flex">
-                    <x-forms.checkbox id="migrateVolumeData" live :label="__('Migrate persistent volume data')"
-                        :helper="__('Named Docker volumes and bind-mount host paths are transferred when both servers are managed by Coolify.')" />
+                    <x-forms.checkbox id="migrateVolumeData" live :label="__('project.migrate_persistent_volume_data')"
+                        :helper="__('project.named_docker_volumes_and_bind_mount')" />
                 </div>
 
                 <div x-show="selectedMigrateDestination" x-cloak
                     class="mt-4 flex flex-col gap-3 border-t border-neutral-200 pt-4 sm:flex-row sm:items-center sm:justify-between dark:border-white/[0.07]">
                     <p class="text-[13px] text-neutral-500 dark:text-fg-dim">
-                        {{ __('The resource keeps the same UUID and configuration. Only the hosting server and network destination change.') }}
+                        {{ __('project.the_resource_keeps_the_same_uuid') }}
                     </p>
-                    <x-modal-confirmation :title="__('Migrate this resource?')" submitAction="migrate-resource-confirmed"
+                    <x-modal-confirmation :title="__('project.migrate_this_resource')" submitAction="migrate-resource-confirmed"
                         dispatchAction :confirmWithText="false" :confirmWithPassword="false"
                         step2ButtonText="Migrate resource"
                         :actions="[
-                            __('The resource will be stopped on the source server.'),
-                            __('Redeploy the resource after the migration completes.'),
+                            __('project.the_resource_will_be_stopped_on'),
+                            __('project.redeploy_the_resource_after_the_migration'),
                         ]">
                         <x-slot:trigger>
-                            <x-forms.button>{{ __('Migrate resource') }}</x-forms.button>
+                            <x-forms.button>{{ __('project.migrate_resource') }}</x-forms.button>
                         </x-slot:trigger>
                     </x-modal-confirmation>
                 </div>
             </x-application.settings-section>
         @endif
 
-        <x-application.settings-section id="move-resource-section" :title="__('Move resource')"
-            :helper="__('Transfer this resource to another project environment without changing the running deployment.')">
+        <x-application.settings-section id="move-resource-section" :title="__('common.move_resource')"
+            :helper="__('project.transfer_this_resource_to_another_project')">
             @if ($projects->count() > 0)
                 <div class="grid gap-4 md:grid-cols-2">
-                    <x-forms.listbox id="move-resource-project" :label="__('Project')" :wire="false"
+                    <x-forms.listbox id="move-resource-project" :label="__('common.project')" :wire="false"
                         x-model="selectedMoveProject" x-effect="options = moveProjectOptions"
-                        :placeholder="__('Choose a project…')" />
+                        :placeholder="__('project.choose_a_project')" />
 
-                    <x-forms.listbox id="move-resource-environment" :label="__('Environment')"
-                        :helper="__('The current environment is excluded.')" :wire="false"
+                    <x-forms.listbox id="move-resource-environment" :label="__('common.environment')"
+                        :helper="__('project.the_current_environment_is_excluded')" :wire="false"
                         x-model="selectedMoveEnvironment" x-effect="options = moveEnvironmentOptions"
                         x-bind:disabled="!selectedMoveProject || availableEnvironments.length === 0"
-                        :placeholder="__('Choose an environment…')" />
+                        :placeholder="__('project.choose_an_environment')" />
                 </div>
 
                 <div x-show="selectedMoveEnvironment" x-cloak
                     class="mt-4 flex flex-col gap-3 border-t border-neutral-200 pt-4 sm:flex-row sm:items-center sm:justify-between dark:border-white/[0.07]">
                     <p class="text-[13px] text-neutral-500 dark:text-fg-dim">
-                        {{ __('All configuration will move with the resource.') }}
+                        {{ __('project.all_configuration_will_move_with_the') }}
                     </p>
                     <x-forms.button @click="$wire.moveTo(selectedMoveEnvironment)">
-                        {{ __('Move resource') }}
+                        {{ __('common.move_resource') }}
                     </x-forms.button>
                 </div>
             @else
-                <x-empty size="sm" :title="__('No destination environments')"
-                    :description="__('Create another project or environment before moving this resource.')"
+                <x-empty size="sm" :title="__('project.no_destination_environments')"
+                    :description="__('project.create_another_project_or_environment_before')"
                     icon-name="projects" />
             @endif
         </x-application.settings-section>
     @else
-        <x-callout type="danger" :title="__('Insufficient permissions')">
-            {{ __('You do not have permission to clone or move this resource. Contact a team administrator for access.') }}
+        <x-callout type="danger" :title="__('common.insufficient_permissions_2')">
+            {{ __('project.you_do_not_have_permission_to') }}
         </x-callout>
     @endcan
 </div>

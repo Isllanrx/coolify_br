@@ -11,27 +11,27 @@
     @if (data_get($resource, 'build_pack') === 'dockercompose')
         <div
             class="border-b border-neutral-200 px-4 py-3 text-[13px] leading-5 text-amber-800 dark:border-white/[0.08] dark:text-amber-300/90">
-            {{ __('Docker Compose volume mounts are read-only here. Edit the compose file and reload it to change volumes.') }}
+            {{ __('project.docker_compose_volume_mounts_are_read') }}
         </div>
     @endif
 
     @if ($resource->persistentStorages->isNotEmpty())
         <div class="data-table w-full">
             <div class="data-table-header {{ $gridClass }} {{ $hasSourcePaths ? 'has-source' : '' }}">
-                <span>{{ __('Storage Name') }}</span>
+                <span>{{ __('common.storage_name') }}</span>
                 @if ($hasSourcePaths)
-                    <span>{{ __('Source Path') }}</span>
+                    <span>{{ __('common.source_path') }}</span>
                 @endif
-                <span>{{ __('Destination Path') }}</span>
+                <span>{{ __('common.destination_path') }}</span>
                 @if ($supportsPreviewSuffix)
                     <div class="volumes-col-pr flex items-center gap-1.5">
-                        <span>{{ __('PR suffix') }}</span>
-                        <x-helper :helper="__('Adds -pr-N to the storage name or path so each preview uses isolated data. Disabling it shares production data with previews.')" />
+                        <span>{{ __('common.pr_suffix') }}</span>
+                        <x-helper :helper="__('project.adds_pr_n_to_the_storage')" />
                     </div>
                 @endif
-                <span class="volumes-col-backup text-center">{{ __('Backup') }}</span>
+                <span class="volumes-col-backup text-center">{{ __('common.backup') }}</span>
                 @if ($showActionsColumn)
-                    <span class="volumes-col-actions text-right">{{ __('Actions') }}</span>
+                    <span class="volumes-col-actions text-right">{{ __('common.actions') }}</span>
                 @endif
             </div>
 
@@ -53,7 +53,7 @@
                     <div class="env-table-item" wire:key="storage-row-{{ $id }}">
                         <div class="data-table-row {{ $gridClass }} {{ $hasSourcePaths ? 'has-source' : '' }} text-[13px] text-neutral-700 dark:text-fg-dim">
                             <div class="volumes-cell-name min-w-0">
-                                <span class="volumes-mobile-label volumes-field-label">{{ __('Storage Name') }}</span>
+                                <span class="volumes-mobile-label volumes-field-label">{{ __('common.storage_name') }}</span>
                                 <div class="flex min-w-0 items-center gap-2">
                                     <span
                                         class="min-w-0 truncate text-[13px] font-medium text-neutral-950 dark:text-fg"
@@ -61,26 +61,26 @@
                                 </div>
                                 @if ($form['replacedExternalVolume'])
                                     <span class="block text-xs text-amber-800 dark:text-amber-300/90">
-                                        {{ __('Replaces the external volume \'') }}{{ $form['replacedExternalVolume'] }}{{ __('\'. Copy the data into the external volume, then delete this entry to use it.') }}
+                                        {{ __('project.replaces_the_external_volume_volume_copy', ['volume' => $form['replacedExternalVolume']]) }}
                                     </span>
                                 @endif
                                 @if ($form['replacedHostPath'])
                                     <span class="block text-xs text-amber-800 dark:text-amber-300/90">
-                                        Stays in use, so its data does not move. The variable in the Compose file gives the host path '{{ $form['replacedHostPath'] }}'. Copy the data to that path, then delete this entry to use it.
+                                        {{ __('project.stays_in_use_so_its_data', ['form' => $form['replacedHostPath']]) }}
                                     </span>
                                 @endif
                                 @if ($form['ignoresDriverOptions'])
                                     <span class="block text-xs text-amber-800 dark:text-amber-300/90">
-                                        {{ __('Coolify does not apply the driver options of this volume because it was created before they were supported. To apply them: stop the resource, back up any data you need, delete this entry together with the Docker volume, then redeploy.') }}
+                                        {{ __('project.coolify_does_not_apply_the_driver') }}
                                     </span>
                                 @endif
                             </div>
 
                             @if ($hasSourcePaths)
                                 <div class="volumes-cell-source min-w-0">
-                                    <span class="volumes-mobile-label volumes-field-label">{{ __('Source Path') }}</span>
+                                    <span class="volumes-mobile-label volumes-field-label">{{ __('common.source_path') }}</span>
                                     @if (filled($storage->host_path))
-                                        <x-forms.input :aria-label="__('Source Path')" :value="$storage->host_path" readonly />
+                                        <x-forms.input :aria-label="__('common.source_path')" :value="$storage->host_path" readonly />
                                     @else
                                         <span class="data-table-cell-dash">-</span>
                                     @endif
@@ -88,7 +88,7 @@
                             @endif
 
                             <div class="volumes-cell-dest min-w-0">
-                                <span class="volumes-mobile-label volumes-field-label">{{ __('Destination Path') }}</span>
+                                <span class="volumes-mobile-label volumes-field-label">{{ __('common.destination_path') }}</span>
                                 <span
                                     class="block min-w-0 truncate text-[13px] text-neutral-950 dark:text-fg"
                                     title="{{ $form['mountPath'] }}">{{ $form['mountPath'] }}</span>
@@ -97,30 +97,30 @@
                             @if ($supportsPreviewSuffix)
                                 <div class="volumes-col-pr min-w-0">
                                     <div class="volumes-mobile-label volumes-field-label flex items-center gap-1.5">
-                                        <span>{{ __('PR suffix') }}</span>
-                                        <x-helper :helper="__('Adds -pr-N to the storage name or path so each preview uses isolated data. Disabling it shares production data with previews.')" />
+                                        <span>{{ __('common.pr_suffix') }}</span>
+                                        <x-helper :helper="__('project.adds_pr_n_to_the_storage')" />
                                     </div>
-                                    <span>{{ $form['isPreviewSuffixEnabled'] ? __('Add suffix') : __('Share volume') }}</span>
+                                    <span>{{ $form['isPreviewSuffixEnabled'] ? __('project.add_suffix') : __('project.share_volume') }}</span>
                                 </div>
                             @endif
 
                             <div class="volumes-col-backup flex items-center justify-center gap-1.5">
-                                <span class="volumes-mobile-label volumes-field-label">{{ __('Backup') }}</span>
+                                <span class="volumes-mobile-label volumes-field-label">{{ __('common.backup') }}</span>
                                 @if ($hasEnabledBackup)
                                     @if ($backupUrl)
                                         <a href="{{ $backupUrl }}" @class([
                                             'table-badge underline-offset-2 hover:underline',
                                             'table-badge-success' => $hasS3Backup,
                                         ])
-                                            title="{{ __('Volume backup is enabled') }}"
-                                            aria-label="{{ $hasS3Backup ? __('Backups are saved to S3') : __('Backups are stored locally only') }}">
-                                            {{ $hasS3Backup ? 'S3' : __('Local') }}
+                                            title="{{ __('project.volume_backup_is_enabled') }}"
+                                            aria-label="{{ $hasS3Backup ? __('project.backups_are_saved_to_s3') : __('project.backups_are_stored_locally_only') }}">
+                                            {{ $hasS3Backup ? 'S3' : __('project.local') }}
                                         </a>
                                     @else
                                         <span @class(['table-badge', 'table-badge-success' => $hasS3Backup])
-                                            title="{{ __('Volume backup is enabled') }}"
-                                            aria-label="{{ $hasS3Backup ? __('Backups are saved to S3') : __('Backups are stored locally only') }}">
-                                            {{ $hasS3Backup ? 'S3' : __('Local') }}
+                                            title="{{ __('project.volume_backup_is_enabled') }}"
+                                            aria-label="{{ $hasS3Backup ? __('project.backups_are_saved_to_s3') : __('project.backups_are_stored_locally_only') }}">
+                                            {{ $hasS3Backup ? 'S3' : __('project.local') }}
                                         </span>
                                     @endif
                                 @else
@@ -132,9 +132,9 @@
                                 <div
                                     class="volumes-col-actions volumes-cell-actions flex flex-nowrap items-center justify-end gap-1.5">
                                     @if ($canUpdate && ! $isComposeOrService && ! $form['canDeleteStale'] && ! $form['canDeleteToApplyDriverOptions'])
-                                        <x-modal-input :title="__('Configure Volume Backup')" :wireIgnore="false">
+                                        <x-modal-input :title="__('project.configure_volume_backup')" :wireIgnore="false">
                                             <x-slot:content>
-                                                <button type="button" class="icon-button shrink-0" title="Configure volume backup"
+                                                <button type="button" class="icon-button shrink-0" title="{{ __('project.configure_volume_backup_2') }}"
                                                     aria-label="Configure backup for {{ $form['name'] }}">
                                                     <x-reicon name="database" class="size-3.5" />
                                                 </button>
@@ -150,11 +150,11 @@
                                             @endif
                                         </x-modal-input>
                                     @elseif ($canUpdate || $form['canDeleteStale'] || $form['canDeleteToApplyDriverOptions'])
-                                        <x-table.row-actions label="Storage actions">
+                                        <x-table.row-actions :label="__('common.storage_actions')">
                                             @if ($canUpdate)
-                                                <x-modal-input title="Configure Volume Backup" :wireIgnore="false">
+                                                <x-modal-input :title="__('project.configure_volume_backup')" :wireIgnore="false">
                                                     <x-slot:content>
-                                                        <x-table.row-action>Backup</x-table.row-action>
+                                                        <x-table.row-action>{{ __('common.backup') }}</x-table.row-action>
                                                     </x-slot:content>
                                                     @if ($resource instanceof \App\Models\Application)
                                                         <livewire:project.application.backup.create :application="$resource"
@@ -170,7 +170,7 @@
                                             @if ($form['canDeleteStale'] || $form['canDeleteToApplyDriverOptions'] || ($canUpdate && $isComposeOrService))
                                                 <x-slot:danger>
                                                     @if ($form['canDeleteStale'])
-                                                        <x-modal-confirmation title="Remove stale volume entry?" buttonFullWidth
+                                                        <x-modal-confirmation :title="__('project.remove_stale_volume_entry')" buttonFullWidth
                                                             submitAction="delete({{ $id }})"
                                                             :checkboxes="[[
                                                                 'id' => 'deleteDockerVolume',
@@ -190,14 +190,14 @@
                                                                 ? e('This volume is still in use by: '.implode(', ', $form['usedByContainers']).'. After you delete this entry, the next deployment starts the resource without the data in this volume. Back up the data first if you need it.')
                                                                 : null" confirmationText="{{ $form['name'] }}"
                                                             confirmationLabel="Please confirm by entering the Storage Name below"
-                                                            shortConfirmationLabel="Storage Name">
+                                                            :shortConfirmationLabel="__('common.storage_name')">
                                                             <x-slot:trigger>
-                                                                <x-table.row-action>Delete stale entry</x-table.row-action>
+                                                                <x-table.row-action>{{ __('project.delete_stale_entry') }}</x-table.row-action>
                                                             </x-slot:trigger>
                                                         </x-modal-confirmation>
                                                     @endif
                                                     @if ($form['canDeleteToApplyDriverOptions'])
-                                                        <x-modal-confirmation title="Delete volume entry to apply driver options?" buttonFullWidth
+                                                        <x-modal-confirmation :title="__('project.delete_volume_entry_to_apply_driver')" buttonFullWidth
                                                             submitAction="delete({{ $id }})"
                                                             :checkboxes="[[
                                                                 'id' => 'deleteDockerVolume',
@@ -209,16 +209,16 @@
                                                             ]"
                                                             warningMessage="Stop the resource first: Docker cannot delete a volume that a running container uses. If the volume contains data you need, use Backup before you delete it." confirmationText="{{ $form['name'] }}"
                                                             confirmationLabel="Please confirm by entering the Storage Name below"
-                                                            shortConfirmationLabel="Storage Name">
+                                                            :shortConfirmationLabel="__('common.storage_name')">
                                                             <x-slot:trigger>
-                                                                <x-table.row-action>Delete</x-table.row-action>
+                                                                <x-table.row-action>{{ __('common.delete') }}</x-table.row-action>
                                                             </x-slot:trigger>
                                                         </x-modal-confirmation>
                                                     @endif
                                                     @if (! $form['canDeleteStale'] && ! $form['canDeleteToApplyDriverOptions'])
                                                         <x-table.row-action aria-disabled="true" class="listbox-option-disabled"
                                                             data-tooltip="Remove this volume from the Docker Compose file first, then delete it here."
-                                                            data-tooltip-wrap>Delete</x-table.row-action>
+                                                            data-tooltip-wrap>{{ __('common.delete') }}</x-table.row-action>
                                                     @endif
                                                 </x-slot:danger>
                                             @endif
@@ -234,7 +234,7 @@
                     <form wire:submit="submit({{ $id }})" class="env-table-item" wire:key="storage-row-{{ $id }}">
                         <div class="data-table-row {{ $gridClass }} {{ $hasSourcePaths ? 'has-source' : '' }}">
                             <div class="volumes-cell-name min-w-0">
-                                <span class="volumes-mobile-label volumes-field-label">{{ __('Storage Name') }}</span>
+                                <span class="volumes-mobile-label volumes-field-label">{{ __('common.storage_name') }}</span>
                                 <div class="flex min-w-0 items-center gap-2">
                                     <div class="min-w-0 flex-1">
                                         <x-forms.input id="forms.{{ $id }}.name" required :readonly="$form['isShared']" />
@@ -242,15 +242,15 @@
                                 </div>
                                 @if ($storage->standaloneSqlite)
                                     <a href="{{ $storage->standaloneSqlite->link() }}"
-                                        class="block text-xs text-neutral-500 underline underline-offset-2 hover:text-black dark:text-fg-dim dark:hover:text-fg">{{ __('SQLite database') }} {{ $storage->standaloneSqlite->name }}</a>
+                                        class="block text-xs text-neutral-500 underline underline-offset-2 hover:text-black dark:text-fg-dim dark:hover:text-fg">{{ __('project.sqlite_database') }} {{ $storage->standaloneSqlite->name }}</a>
                                 @endif
                             </div>
 
                             @if ($hasSourcePaths)
                                 <div class="volumes-cell-source min-w-0">
-                                    <span class="volumes-mobile-label volumes-field-label">{{ __('Source Path') }}</span>
+                                    <span class="volumes-mobile-label volumes-field-label">{{ __('common.source_path') }}</span>
                                     @if (filled($storage->host_path))
-                                        <x-forms.input :aria-label="__('Source Path')" :value="$storage->host_path" readonly />
+                                        <x-forms.input :aria-label="__('common.source_path')" :value="$storage->host_path" readonly />
                                     @else
                                         <span class="data-table-cell-dash">-</span>
                                     @endif
@@ -258,7 +258,7 @@
                             @endif
 
                             <div class="volumes-cell-dest min-w-0">
-                                <span class="volumes-mobile-label volumes-field-label">{{ __('Destination Path') }}</span>
+                                <span class="volumes-mobile-label volumes-field-label">{{ __('common.destination_path') }}</span>
                                 <x-forms.input id="forms.{{ $id }}.mountPath" required
                                     placeholder="/path/in/container" />
                             </div>
@@ -266,33 +266,33 @@
                             @if ($supportsPreviewSuffix)
                                 <div class="volumes-col-pr min-w-0">
                                     <div class="volumes-mobile-label volumes-field-label flex items-center gap-1.5">
-                                        <span>{{ __('PR suffix') }}</span>
-                                        <x-helper :helper="__('Adds -pr-N to the storage name or path so each preview uses isolated data. Disabling it shares production data with previews.')" />
+                                        <span>{{ __('common.pr_suffix') }}</span>
+                                        <x-helper :helper="__('project.adds_pr_n_to_the_storage')" />
                                     </div>
                                     <x-forms.listbox id="forms.{{ $id }}.isPreviewSuffixEnabled" portal :options="[
-                                        ['value' => true, 'label' => __('Add suffix')],
-                                        ['value' => false, 'label' => __('Share volume')],
+                                        ['value' => true, 'label' => __('project.add_suffix')],
+                                        ['value' => false, 'label' => __('project.share_volume')],
                                     ]" canGate="update" :canResource="$resource" />
                                 </div>
                             @endif
 
                             <div class="volumes-col-backup flex items-center justify-center gap-1.5">
-                                <span class="volumes-mobile-label volumes-field-label">{{ __('Backup') }}</span>
+                                <span class="volumes-mobile-label volumes-field-label">{{ __('common.backup') }}</span>
                                 @if ($hasEnabledBackup)
                                     @if ($backupUrl)
                                         <a href="{{ $backupUrl }}" @class([
                                             'table-badge underline-offset-2 hover:underline',
                                             'table-badge-success' => $hasS3Backup,
                                         ])
-                                            title="{{ __('Volume backup is enabled') }}"
-                                            aria-label="{{ $hasS3Backup ? __('Backups are saved to S3') : __('Backups are stored locally only') }}">
-                                            {{ $hasS3Backup ? 'S3' : __('Local') }}
+                                            title="{{ __('project.volume_backup_is_enabled') }}"
+                                            aria-label="{{ $hasS3Backup ? __('project.backups_are_saved_to_s3') : __('project.backups_are_stored_locally_only') }}">
+                                            {{ $hasS3Backup ? 'S3' : __('project.local') }}
                                         </a>
                                     @else
                                         <span @class(['table-badge', 'table-badge-success' => $hasS3Backup])
-                                            title="{{ __('Volume backup is enabled') }}"
-                                            aria-label="{{ $hasS3Backup ? __('Backups are saved to S3') : __('Backups are stored locally only') }}">
-                                            {{ $hasS3Backup ? 'S3' : __('Local') }}
+                                            title="{{ __('project.volume_backup_is_enabled') }}"
+                                            aria-label="{{ $hasS3Backup ? __('project.backups_are_saved_to_s3') : __('project.backups_are_stored_locally_only') }}">
+                                            {{ $hasS3Backup ? 'S3' : __('project.local') }}
                                         </span>
                                     @endif
                                 @else
@@ -302,7 +302,7 @@
 
                             <div
                                 class="volumes-col-actions volumes-cell-actions flex flex-nowrap items-center justify-end gap-1.5">
-                                <button type="submit" class="sr-only" tabindex="-1" aria-hidden="true">Update</button>
+                                <button type="submit" class="sr-only" tabindex="-1" aria-hidden="true">{{ __('common.update') }}</button>
                                 @php
                                     $hasBackupAction = auth()->user()?->can('update', $resource)
                                         && (($showBackupAction && ! $form['isShared'])
@@ -310,17 +310,17 @@
                                 @endphp
                                 @if ($form['isShared'] && ! $hasBackupAction)
                                     <button type="button" wire:click="submit({{ $id }})" class="icon-button shrink-0"
-                                        title="Update storage" aria-label="Update {{ $form['name'] }}">
+                                        title="{{ __('project.update_storage') }}" aria-label="Update {{ $form['name'] }}">
                                         <x-reicon name="check" class="size-3.5" />
                                     </button>
                                 @else
-                                    <x-table.row-actions label="Storage actions">
-                                        <x-table.row-action wire:click="submit({{ $id }})">Update</x-table.row-action>
+                                    <x-table.row-actions :label="__('common.storage_actions')">
+                                        <x-table.row-action wire:click="submit({{ $id }})">{{ __('common.update') }}</x-table.row-action>
                                         @can('update', $resource)
                                             @if ($showBackupAction && ! $form['isShared'])
-                                                <x-modal-input :title="__('Configure Volume Backup')" :wireIgnore="false">
+                                                <x-modal-input :title="__('project.configure_volume_backup')" :wireIgnore="false">
                                                     <x-slot:content>
-                                                        <x-table.row-action>Backup</x-table.row-action>
+                                                        <x-table.row-action>{{ __('common.backup') }}</x-table.row-action>
                                                     </x-slot:content>
                                                     @if ($resource instanceof \App\Models\Application)
                                                         <livewire:project.application.backup.create :application="$resource"
@@ -333,9 +333,9 @@
                                                     @endif
                                                 </x-modal-input>
                                             @elseif (method_exists($resource, 'isBackupSolutionAvailable') && $resource->isBackupSolutionAvailable())
-                                                <x-modal-input :title="__('New Scheduled Backup')" :wireIgnore="false">
+                                                <x-modal-input :title="__('common.new_scheduled_backup')" :wireIgnore="false">
                                                     <x-slot:content>
-                                                        <x-table.row-action>Backup</x-table.row-action>
+                                                        <x-table.row-action>{{ __('common.backup') }}</x-table.row-action>
                                                     </x-slot:content>
                                                     <livewire:project.database.create-scheduled-backup :database="$resource"
                                                         wire:key="configure-database-backup-{{ $id }}" />
@@ -344,15 +344,15 @@
                                         @endcan
                                         @unless ($form['isShared'])
                                             <x-slot:danger>
-                                                <x-modal-confirmation title="Confirm persistent storage deletion?" buttonFullWidth
+                                                <x-modal-confirmation :title="__('project.confirm_persistent_storage_deletion')" buttonFullWidth
                                                     submitAction="delete({{ $id }})" :actions="[
-                                                        __('The selected persistent storage/volume will be permanently deleted.'),
-                                                        __('If the persistent storage/volume is actvily used by a resource data will be lost.'),
+                                                        __('project.the_selected_persistent_storage_volume_will'),
+                                                        __('project.if_the_persistent_storage_volume_is'),
                                                     ]" confirmationText="{{ $form['name'] }}"
-                                                    :confirmationLabel="__('Please confirm the execution of the actions by entering the Storage Name below')"
-                                                    shortConfirmationLabel="Storage Name">
+                                                    :confirmationLabel="__('common.please_confirm_the_execution_of_the_actions')"
+                                                    :shortConfirmationLabel="__('common.storage_name')">
                                                     <x-slot:trigger>
-                                                        <x-table.row-action>Delete</x-table.row-action>
+                                                        <x-table.row-action>{{ __('common.delete') }}</x-table.row-action>
                                                     </x-slot:trigger>
                                                 </x-modal-confirmation>
                                             </x-slot:danger>
@@ -382,31 +382,31 @@
                         class="application-settings-form application-settings-section relative w-full lg:min-w-[36rem] lg:max-w-2xl"
                         style="box-shadow: 0 0 0 1px var(--coollabs-hairline), var(--shadow-modal)">
                         <header>
-                            <h3>Change the volume name?</h3>
-                            <button type="button" aria-label="Close"
+                            <h3>{{ __('project.change_the_volume_name') }}</h3>
+                            <button type="button" aria-label="{{ __('common.close') }}"
                                 @click="modalOpen = false; $wire.cancelRename({{ $pendingRename['storageId'] }})"
                                 class="flex size-7 items-center justify-center rounded-md text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-black dark:text-fg-faint dark:hover:bg-white/[0.06] dark:hover:text-fg">
                                 <x-reicon name="x" class="size-4" />
                             </button>
                         </header>
                         <div class="application-settings-section-body">
-                            <x-callout type="warning" title="The data does not move to the new volume" class="mb-4">
+                            <x-callout type="warning" :title="__('project.the_data_does_not_move_to')" class="mb-4">
                                 <ul class="mt-2 ml-4 list-disc">
-                                    <li>Changing the name does not rename or move the Docker volume.</li>
+                                    <li>{{ __('project.changing_the_name_does_not_rename') }}</li>
                                     <li>After the next restart or deployment, the resource uses the Docker volume <strong>{{ $pendingRename['to'] }}</strong>. If that volume does not exist, Docker creates it empty.</li>
                                     <li>Your data stays in <strong>{{ $pendingRename['from'] }}</strong>. Coolify does not copy it, and does not delete it when you delete this resource.</li>
-                                    <li>To keep your data, stop the resource and copy the data into the new volume before you start it again.</li>
+                                    <li>{{ __('project.to_keep_your_data_stop_the') }}</li>
                                 </ul>
                             </x-callout>
 
                             <div class="mt-4 flex flex-wrap justify-end gap-2 border-t border-neutral-200 pt-4 dark:border-white/[0.08]">
                                 <x-forms.button
                                     @click="modalOpen = false; $wire.cancelRename({{ $pendingRename['storageId'] }})">
-                                    Cancel
+                                    {{ __('common.cancel') }}
                                 </x-forms.button>
                                 <x-forms.button wire:click="submit({{ $pendingRename['storageId'] }}, true)"
                                     @click="modalOpen = false" isError>
-                                    Change Volume Name
+                                    {{ __('project.change_volume_name') }}
                                 </x-forms.button>
                             </div>
                         </div>

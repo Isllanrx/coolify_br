@@ -49,14 +49,14 @@
                     class="input scrollbar" placeholder="Why this does not affect the app"></textarea>
             </div>
             <div class="grid gap-4 sm:grid-cols-2">
-                <x-forms.listbox id="image-scan-ignore-scope" label="Scope" :wire="false" x-model="scope" value="resource"
+                <x-forms.listbox id="image-scan-ignore-scope" :label="__('common.scope_2')" :wire="false" x-model="scope" value="resource"
                     :options="array_values(array_filter([
                         ['value' => 'resource', 'label' => 'This resource'],
                         $canIgnoreForTeam ? ['value' => 'team', 'label' => 'All team resources'] : null,
                     ]))" />
                 {{-- Ignores of problems that attackers are using or are likely to use always expire (spec 15.2). --}}
                 <template x-if="neverAllowed">
-                    <x-forms.listbox id="image-scan-ignore-expires" label="Expires" :wire="false" x-model="expires" value="90"
+                    <x-forms.listbox id="image-scan-ignore-expires" :label="__('common.expires')" :wire="false" x-model="expires" value="90"
                         :options="[
                             ['value' => '30', 'label' => '30 days'],
                             ['value' => '90', 'label' => '90 days'],
@@ -64,8 +64,8 @@
                         ]" />
                 </template>
                 <template x-if="!neverAllowed">
-                    <x-forms.listbox id="image-scan-ignore-expires" label="Expires" :wire="false" x-model="expires" value="90"
-                        helper="Attackers are using or are likely to use this problem, so its ignore expires."
+                    <x-forms.listbox id="image-scan-ignore-expires" :label="__('common.expires')" :wire="false" x-model="expires" value="90"
+                        :helper="__('image_scan.attackers_are_using_or_are_likely')"
                         :options="[
                             ['value' => '30', 'label' => '30 days'],
                             ['value' => '90', 'label' => '90 days'],
@@ -74,9 +74,9 @@
             </div>
         </form>
         <x-slot:footer>
-            <x-forms.button class="normal-case!" type="button" x-on:click="$dispatch('close-modal')">Cancel</x-forms.button>
+            <x-forms.button class="normal-case!" type="button" x-on:click="$dispatch('close-modal')">{{ __('common.cancel') }}</x-forms.button>
             <x-forms.button class="normal-case!" type="button" isHighlighted x-on:click="submit()"
-                x-bind:disabled="saving || reason.trim() === ''">Ignore</x-forms.button>
+                x-bind:disabled="saving || reason.trim() === ''">{{ __('image_scan.ignore') }}</x-forms.button>
         </x-slot:footer>
     </x-modal-input>
 </div>

@@ -61,9 +61,9 @@ class Invitations extends Component
                 'invitation_email' => $invitationEmail,
             ]);
             $this->refreshInvitations();
-            $this->dispatch('success', __('Invitation revoked.'));
+            $this->dispatch('success', __('team.invitation_revoked'));
         } catch (\Exception) {
-            return $this->dispatch('error', __('Invitation not found.'));
+            return $this->dispatch('error', __('team.invitation_not_found'));
         }
     }
 

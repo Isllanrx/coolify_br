@@ -123,7 +123,7 @@ class Patches extends Component
             $this->authorize('update', $this->server);
             $packages = array_values(array_intersect($this->savedPackages(), $this->selectedPackages));
             if ($packages === []) {
-                $this->dispatch('error', message: 'Select the packages to update.');
+                $this->dispatch('error', message: __('server.select_the_packages_to_update'));
 
                 return;
             }
@@ -171,7 +171,7 @@ class Patches extends Component
         try {
             $this->authorize('update', $this->server);
             if (! in_array($package, $this->savedPackages(), true)) {
-                $this->dispatch('error', message: __('This package has no update in the last check.'));
+                $this->dispatch('error', message: __('server.this_package_has_no_update_in'));
 
                 return;
             }
@@ -189,11 +189,11 @@ class Patches extends Component
 
             $frequency = trim($this->patchCheckFrequency);
             if ($frequency !== '' && ! self::isValidPatchCheckFrequency($frequency)) {
-                throw new \Exception(__('Invalid check frequency. Use a cron expression or a preset (daily, weekly, monthly) that runs at most once per hour.'));
+                throw new \Exception(__('server.invalid_check_frequency_use_a_cron'));
             }
             $time = trim($this->autoSecurityUpdatesTime);
             if (preg_match(ConfigureAutomaticSecurityUpdates::TIME_PATTERN, $time) !== 1) {
-                throw new \Exception(__('Invalid time. Use the 24-hour format HH:MM, for example 03:00.'));
+                throw new \Exception(__('server.invalid_time_use_the_24_hour'));
             }
 
             if ($settings->is_auto_security_updates_enabled && $time !== $settings->auto_security_updates_time) {
@@ -208,7 +208,7 @@ class Patches extends Component
                 $this->auditPatchAction('patch_settings_updated', ['changed_fields' => $changedFields]);
             }
             $this->syncSettings();
-            $this->dispatch('success', __('Patch settings saved.'));
+            $this->dispatch('success', __('server.patch_settings_saved'));
         } catch (\Throwable $e) {
             $this->server->settings->refresh();
             $this->syncSettings();
@@ -228,7 +228,7 @@ class Patches extends Component
             $enabled = ! $settings->is_auto_security_updates_enabled;
             $time = trim($this->autoSecurityUpdatesTime);
             if (preg_match(ConfigureAutomaticSecurityUpdates::TIME_PATTERN, $time) !== 1) {
-                throw new \Exception(__('Invalid time. Use the 24-hour format HH:MM, for example 03:00.'));
+                throw new \Exception(__('server.invalid_time_use_the_24_hour'));
             }
 
             $this->applyAutomaticSecurityUpdates($enabled, $time);
@@ -236,7 +236,7 @@ class Patches extends Component
             $settings->auto_security_updates_time = $time;
             $settings->save();
             $this->syncSettings();
-            $this->dispatch('success', $enabled ? __('Automatic security updates turned on.') : __('Automatic security updates turned off.'));
+            $this->dispatch('success', $enabled ? __('server.automatic_security_updates_turned_on') : __('server.automatic_security_updates_turned_off'));
         } catch (\Throwable $e) {
             $this->server->settings->refresh();
             $this->syncSettings();
@@ -250,7 +250,7 @@ class Patches extends Component
         $this->ensureManagedHere();
         $packageManager = data_get($this->server->settings->patch_check_result, 'package_manager');
         if (! ConfigureAutomaticSecurityUpdates::supportFor($packageManager)) {
-            throw new \Exception(__('Automatic security updates are supported only on Debian, Ubuntu, and RHEL-family servers. Run "Check for updates" first, so Coolify knows the package manager.'));
+            throw new \Exception(__('server.automatic_security_updates_are_supported_only'));
         }
 
         $auditContext = ['enabled' => $enabled, 'time' => $time, 'package_manager' => $packageManager];
@@ -285,7 +285,7 @@ class Patches extends Component
     public function sendTestEmail()
     {
         if (! isDev()) {
-            $this->dispatch('error', message: __('Test email functionality is only available in development mode.'));
+            $this->dispatch('error', message: __('server.test_email_functionality_is_only_available'));
 
             return;
         }
@@ -293,9 +293,9 @@ class Patches extends Component
         try {
             $this->server->team->notify(new ServerPatchCheck($this->server, $this->createTestPatchData()));
 
-            $this->dispatch('success', __('Test email sent successfully! Check your email inbox.'));
+            $this->dispatch('success', __('server.test_email_sent_successfully_check_your'));
         } catch (\Exception $e) {
-            $this->dispatch('error', message: __('Failed to send test email: :error', ['error' => $e->getMessage()]));
+            $this->dispatch('error', message: __('server.failed_to_send_test_email_error', ['error' => $e->getMessage()]));
         }
     }
 

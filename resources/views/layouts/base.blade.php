@@ -197,7 +197,7 @@
                 return `<div class="apexcharts-tooltip-custom-title">${format()}</div>`;
             }
             const localTimeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-            return `<div class="apexcharts-tooltip-custom-title">${@js(__('Your time:'))} ${format(localTimeZone)}</div>
+            return `<div class="apexcharts-tooltip-custom-title">${@js(__('common.your_time_2'))} ${format(localTimeZone)}</div>
                 <div class="apexcharts-tooltip-custom-title">UTC: ${format('UTC')}</div>`;
         };
         // Shows the tooltip at the same time on every chart of a group while one of them is hovered.
@@ -615,14 +615,14 @@
             })
             window.Livewire.on('info', (message) => {
                 if (typeof message === 'string') {
-                    window.toast(@js(__('Info')), {
+                    window.toast(@js(__('common.info')), {
                         type: 'info',
                         description: message,
                     })
                     return;
                 }
                 if (message.length == 1) {
-                    window.toast(@js(__('Info')), {
+                    window.toast(@js(__('common.info')), {
                         type: 'info',
                         description: message[0],
                     })
@@ -635,14 +635,14 @@
             })
             window.Livewire.on('error', (message) => {
                 if (typeof message === 'string') {
-                    window.toast(@js(__('Error')), {
+                    window.toast(@js(__('common.error')), {
                         type: 'danger',
                         description: message,
                     })
                     return;
                 }
                 if (message.length == 1) {
-                    window.toast(@js(__('Error')), {
+                    window.toast(@js(__('common.error')), {
                         type: 'danger',
                         description: message[0],
                     })
@@ -655,14 +655,14 @@
             })
             window.Livewire.on('warning', (message) => {
                 if (typeof message === 'string') {
-                    window.toast(@js(__('Warning')), {
+                    window.toast(@js(__('common.warning')), {
                         type: 'warning',
                         description: message,
                     })
                     return;
                 }
                 if (message.length == 1) {
-                    window.toast(@js(__('Warning')), {
+                    window.toast(@js(__('common.warning')), {
                         type: 'warning',
                         description: message[0],
                     })
@@ -675,14 +675,14 @@
             })
             window.Livewire.on('success', (message) => {
                 if (typeof message === 'string') {
-                    window.toast(@js(__('Success')), {
+                    window.toast(@js(__('common.success')), {
                         type: 'success',
                         description: message,
                     })
                     return;
                 }
                 if (message.length == 1) {
-                    window.toast(@js(__('Success')), {
+                    window.toast(@js(__('common.success')), {
                         type: 'success',
                         description: message[0],
                     })

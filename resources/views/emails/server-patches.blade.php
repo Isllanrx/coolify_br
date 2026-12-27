@@ -1,58 +1,57 @@
 <x-emails.layout>
-{{ __(':count package updates are available for your server :name.', ['count' => $total_updates, 'name' => $name]) }}
+{{ __('emails.count_package_updates_are_available_for', ['count' => $total_updates, 'name' => $name]) }}
 
-## {{ __('Summary') }}
+## {{ __('emails.summary') }}
 
-- {{ __('Operating System: :value', ['value' => ucfirst($osId)]) }}
-- {{ __('Package Manager: :value', ['value' => $package_manager]) }}
-- {{ __('Total Updates: :value', ['value' => $total_updates]) }}
+- {{ __('emails.operating_system_value', ['value' => ucfirst($osId)]) }}
+- {{ __('emails.package_manager_value', ['value' => $package_manager]) }}
+- {{ __('emails.total_updates_value', ['value' => $total_updates]) }}
 @if (isset($security_updates))
-- Security Updates: {{ $security_updates }}
-- Other Updates: {{ max(0, $total_updates - $security_updates) }}
+{{ __('emails.security_updates_security_updates_other_updates', ['security_updates' => $security_updates, 'security_updates_2' => max(0, $total_updates - $security_updates)]) }}
 @endif
 @if (isset($security_updates, $automatic_security_updates_time))
-- Automatic security updates are configured to install security updates every day at {{ $automatic_security_updates_time }} (server time). Other updates are not installed automatically.
+{{ __('emails.automatic_security_updates_are_configured_to', ['automatic_security_updates_time' => $automatic_security_updates_time]) }}
 @endif
 @if ($reboot_required ?? false)
-- {{ __('A reboot is required to apply installed updates.') }}
+- {{ __('emails.a_reboot_is_required_to_apply_installed') }}
 @endif
 
-## {{ __('Available Updates') }}
+## {{ __('emails.available_updates') }}
 
 @if ($total_updates > 0)
 @foreach ($updates as $update)
 
-{{ __('Package: :package (:architecture), from version :current to :new at repository :repository', ['package' => $update['package'].(($update['security'] ?? false) ? ' [security]' : ''), 'architecture' => $update['architecture'] ?? 'unknown', 'current' => $update['current_version'], 'new' => $update['new_version'], 'repository' => $update['repository'] ?? 'Unknown']) }}
+{{ __('emails.package_package_architecture_from_version_current', ['package' => $update['package'].(($update['security'] ?? false) ? ' [security]' : ''), 'architecture' => $update['architecture'] ?? 'unknown', 'current' => $update['current_version'], 'new' => $update['new_version'], 'repository' => $update['repository'] ?? 'Unknown']) }}
 @endforeach
 
-## {{ __('Security Considerations') }}
+## {{ __('emails.security_considerations') }}
 
-{{ __('Some of these updates may include important security patches. We recommend reviewing and applying these updates promptly.') }}
+{{ __('emails.some_of_these_updates_may_include') }}
 
-### {{ __('Critical packages that may require container/server/service restarts:') }}
+### {{ __('emails.critical_packages_that_may_require_container') }}
 @php
 $criticalPackages = collect($updates)->filter(fn ($update) => filled($update['risk'] ?? null));
 @endphp
 
 @if ($criticalPackages->count() > 0)
 @foreach ($criticalPackages as $package)
-- {{ __(':package: :current → :new', ['package' => $package['package'], 'current' => $package['current_version'], 'new' => $package['new_version']]) }}
+- {{ __('emails.package_current_new', ['package' => $package['package'], 'current' => $package['current_version'], 'new' => $package['new_version']]) }}
 @endforeach
 @else
-{{ __('No critical packages requiring container restarts detected.') }}
+{{ __('emails.no_critical_packages_requiring_container_restarts') }}
 @endif
 
-## {{ __('Next Steps') }}
+## {{ __('emails.next_steps') }}
 
-1. {{ __('Review the available updates') }}
-2. {{ __('Plan maintenance window if critical packages are involved') }}
-3. {{ __('Apply updates through the Coolify dashboard') }}
-4. {{ __('Monitor services after updates are applied') }}
+1. {{ __('emails.review_the_available_updates') }}
+2. {{ __('emails.plan_maintenance_window_if_critical_packages') }}
+3. {{ __('emails.apply_updates_through_the_coolify_dashboard') }}
+4. {{ __('emails.monitor_services_after_updates_are_applied') }}
 @else
-{{ __('Your server is up to date! No packages require updating at this time.') }}
+{{ __('emails.your_server_is_up_to_date') }}
 @endif
 
 ---
 
-{{ __('You can manage server patches in your [Coolify Dashboard](:url).', ['url' => $server_url]) }}
+{{ __('emails.you_can_manage_server_patches_in', ['url' => $server_url]) }}
 </x-emails.layout>

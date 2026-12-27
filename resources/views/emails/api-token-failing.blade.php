@@ -1,9 +1,3 @@
 <x-emails.layout>
-{{ $summary }}
-
-Last failed request: {{ $lastRequest }}
-
-{{ $action }}
-
-Manage your API tokens [here]({{ $manageUrl }}).
+{{ __('emails.summary_last_failed_request_last_request', ['summary' => $summary, 'last_request' => $lastRequest, 'action' => $action, 'manage_url' => $manageUrl]) }}
 </x-emails.layout>

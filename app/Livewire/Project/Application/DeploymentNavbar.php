@@ -61,7 +61,7 @@ class DeploymentNavbar extends Component
             $this->application_deployment_queue->refresh();
 
             if (! $started) {
-                $this->dispatch('info', __('This deployment is no longer queued, so it was not started again.'));
+                $this->dispatch('info', __('application.this_deployment_is_no_longer_queued'));
             }
         } catch (\Throwable $e) {
             return handleError($e, $this);
@@ -91,7 +91,7 @@ class DeploymentNavbar extends Component
         });
         $this->application_deployment_queue->refresh();
         if (! $cancelled) {
-            $this->dispatch('info', 'This deployment already ended, so it was not cancelled.');
+            $this->dispatch('info', __('application.this_deployment_already_ended_so_it'));
 
             return;
         }

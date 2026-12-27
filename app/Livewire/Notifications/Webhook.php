@@ -145,7 +145,7 @@ class Webhook extends Component
             $this->validate([
                 'webhookUrl' => 'required',
             ], [
-                'webhookUrl.required' => __('Webhook URL is required.'),
+                'webhookUrl.required' => __('notification_settings.webhook_url_is_required'),
             ]);
             $this->saveModel();
         } catch (\Throwable $e) {
@@ -166,7 +166,7 @@ class Webhook extends Component
                 $this->validate([
                     'webhookUrl' => 'required',
                 ], [
-                    'webhookUrl.required' => __('Webhook URL is required.'),
+                    'webhookUrl.required' => __('notification_settings.webhook_url_is_required'),
                 ]);
                 $this->webhookEnabled = true;
             }
@@ -208,7 +208,7 @@ class Webhook extends Component
         $this->syncData(true);
         refreshSession();
 
-        $this->dispatch('success', __('Settings saved.'));
+        $this->dispatch('success', __('common.settings_saved'));
     }
 
     public function sendTestNotification()
@@ -218,7 +218,7 @@ class Webhook extends Component
 
             $this->throttleTestNotification('webhook', function () {
                 $this->team->notify(new Test(channel: 'webhook'));
-                $this->dispatch('success', __('Test notification sent.'));
+                $this->dispatch('success', __('notification_settings.test_notification_sent'));
             });
         } catch (\Throwable $e) {
             return handleError($e, $this);

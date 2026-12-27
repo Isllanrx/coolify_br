@@ -164,30 +164,30 @@ class Select extends Component
         $gitBasedApplications = [
             [
                 'id' => 'public',
-                'name' => __('Public Git Repository'),
-                'description' => __('Deploy any public Git repository. Coolify builds it from source, no credentials required.'),
+                'name' => __('common.public_git_repository'),
+                'description' => __('new_resource.deploy_any_public_git_repository_coolify'),
                 'documentation' => 'https://coolify.io/docs/applications/ci-cd',
                 'logo' => resource_logo_url('public-repo'),
             ],
             [
                 'id' => 'private-deploy-key',
-                'name' => __('Private Git Repository (with Deploy Key)'),
-                'description' => __('Deploy a private repository over SSH with a repository-scoped deploy key. Set the URL and branch manually, no automatic deploys.'),
+                'name' => __('new_resource.private_git_repository_with_deploy_key'),
+                'description' => __('new_resource.deploy_a_private_repository_over_ssh'),
                 'documentation' => 'https://coolify.io/docs/applications/ci-cd/github/deploy-key',
                 'logo' => resource_logo_url('deploy-key'),
             ],
             [
                 'id' => 'private-gh-app',
-                'name' => __('Git Repository (with GitHub App)'),
-                'description' => __('Deploy public or private GitHub repositories through a GitHub App, with automatic webhooks and pull request previews.'),
+                'name' => __('new_resource.git_repository_with_github_app'),
+                'description' => __('new_resource.deploy_public_or_private_github_repositories'),
                 'documentation' => 'https://coolify.io/docs/applications/ci-cd/github/setup-app',
                 'logo' => resource_logo_url('github-app'),
                 'logoDark' => resource_logo_url('github-app-dark'),
             ],
             [
                 'id' => 'private-gitlab-app',
-                'name' => __('Git Repository (with GitLab App)'),
-                'description' => __('Deploy public or private GitLab projects through a GitLab App, with automatic webhooks and merge request previews.'),
+                'name' => __('new_resource.git_repository_with_gitlab_app'),
+                'description' => __('new_resource.deploy_public_or_private_gitlab_projects'),
                 'logo' => resource_logo_url('gitlab-app'),
             ],
             [
@@ -201,21 +201,21 @@ class Select extends Component
             [
                 'id' => 'dockerfile',
                 'name' => 'Dockerfile',
-                'description' => __('Deploy an application using a Dockerfile, without a Git repository.'),
+                'description' => __('new_resource.deploy_an_application_using_a_dockerfile'),
                 'documentation' => 'https://coolify.io/docs/applications/build-packs/dockerfile',
                 'logo' => resource_logo_url('dockerfile'),
             ],
             [
                 'id' => 'docker-compose-empty',
                 'name' => 'Docker Compose',
-                'description' => __('Deploy a multi-container application using a Docker Compose file, without a Git repository.'),
+                'description' => __('new_resource.deploy_a_multi_container_application_using'),
                 'documentation' => 'https://coolify.io/docs/applications/build-packs/docker-compose',
                 'logo' => resource_logo_url('docker-compose'),
             ],
             [
                 'id' => 'docker-image',
-                'name' => __('Docker Image'),
-                'description' => __('Deploy an application using a prebuilt image from any Docker registry, without a Git repository.'),
+                'name' => __('common.docker_image'),
+                'description' => __('new_resource.deploy_an_application_using_a_prebuilt'),
                 'documentation' => 'https://coolify.io/docs/applications',
                 'logo' => resource_logo_url('docker-image'),
             ],
@@ -230,14 +230,14 @@ class Select extends Component
             [
                 'id' => 'mysql',
                 'name' => 'MySQL',
-                'description' => __('A relational database for web and general-purpose applications.'),
+                'description' => __('new_resource.a_relational_database_for_web_and'),
                 'logo' => resource_logo_url('mysql'),
 
             ],
             [
                 'id' => 'mariadb',
                 'name' => 'MariaDB',
-                'description' => __('A relational database and drop-in replacement for MySQL.'),
+                'description' => __('new_resource.a_relational_database_and_drop_in'),
                 'logo' => resource_logo_url('mariadb'),
             ],
             [
@@ -250,14 +250,14 @@ class Select extends Component
             [
                 'id' => 'keydb',
                 'name' => 'KeyDB',
-                'description' => __('A multithreaded, Redis-compatible in-memory store.'),
+                'description' => __('new_resource.a_multithreaded_redis_compatible_in_memory'),
                 'logo' => resource_logo_url('keydb'),
                 'logoDark' => resource_logo_url('keydb-dark'),
             ],
             [
                 'id' => 'dragonfly',
                 'name' => 'Dragonfly',
-                'description' => __('An in-memory datastore compatible with Redis and Memcached.'),
+                'description' => __('new_resource.an_in_memory_datastore_compatible_with'),
                 'logo' => resource_logo_url('dragonfly'),
                 'logoDark' => resource_logo_url('dragonfly-dark'),
             ],
@@ -276,7 +276,7 @@ class Select extends Component
             [
                 'id' => 'sqlite',
                 'name' => 'SQLite',
-                'description' => __('A lightweight relational database stored in a single file.'),
+                'description' => __('new_resource.a_lightweight_relational_database_stored_in'),
                 'logo' => resource_logo_url('sqlite'),
                 'experimental' => true,
             ],

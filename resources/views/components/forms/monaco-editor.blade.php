@@ -116,7 +116,7 @@
                         lineNumbersMinChars: 3,
                         automaticLayout: true,
                         language: '{{ $language }}',
-                        placeholder: @js(__('Start typing here')),
+                        placeholder: @js(__('common.start_typing_here')),
                         domReadOnly: '{{ $readonly ?? false }}',
                         contextmenu: '!{{ $readonly ?? false }}',
                         renderLineHighlight: 'none',

@@ -336,7 +336,7 @@ class General extends Component
         try {
             $this->parsedServices = $this->application->parse();
             if (is_null($this->parsedServices) || empty($this->parsedServices)) {
-                $this->dispatch('error', __('Failed to parse your docker-compose file. Please check the syntax and try again.'));
+                $this->dispatch('error', __('application.failed_to_parse_your_docker_compose'));
                 // Still sync data even if parse fails, so form fields are populated
                 $this->syncData();
 
@@ -416,7 +416,7 @@ class General extends Component
             $this->validate();
             $this->validateChangedDockerComposeRaw();
             if ($this->httpBasicAuthHashAlgorithm === HttpBasicAuthHashAlgorithm::ARGON2ID->value && ! $this->application->destination->server->caddySupportsArgon2idBasicAuth()) {
-                throw new Exception(__('Argon2id needs a server that runs the Caddy proxy, version 2.11 or newer.'));
+                throw new Exception(__('application.argon2id_needs_a_server_that_runs'));
             }
             // Check before any assignment, so a denied request leaves no unsaved change that a later call could save.
             if ($this->isBuildServerEnabled && ! $this->application->settings->is_build_server_enabled) {
@@ -590,7 +590,7 @@ class General extends Component
                 $this->application->save();
             }
 
-            $this->dispatch('success', __('Settings saved.'));
+            $this->dispatch('success', __('common.settings_saved'));
             $this->application->refresh();
 
             $this->syncData();
@@ -633,13 +633,13 @@ class General extends Component
 
             ['parsedServices' => $this->parsedServices, 'initialDockerComposeLocation' => $this->initialDockerComposeLocation] = $this->application->loadComposeFile($isInit, $restoreBaseDirectory, $restoreDockerComposeLocation);
             if (is_null($this->parsedServices)) {
-                $showToast && $this->dispatch('error', __('Failed to parse your docker-compose file. Please check the syntax and try again.'));
+                $showToast && $this->dispatch('error', __('application.failed_to_parse_your_docker_compose'));
 
                 return;
             }
             $this->showLoadedComposeFile();
 
-            $showToast && $this->dispatch('success', __('Docker compose file loaded.'));
+            $showToast && $this->dispatch('success', __('application.docker_compose_file_loaded'));
             $this->dispatch('compose_loaded');
             $this->dispatch('storageCountsChanged')->to(Storage::class);
             $this->dispatch('refreshEnvs')->to(All::class);
@@ -751,7 +751,7 @@ class General extends Component
                 $this->application->refresh();
                 $this->syncData();
                 $this->resetDefaultLabels();
-                $this->dispatch('success', __('Wildcard domain generated.'));
+                $this->dispatch('success', __('application.wildcard_domain_generated'));
             }
         } catch (\Throwable $e) {
             return handleError($e, $this);
@@ -768,7 +768,7 @@ class General extends Component
             $this->application->save();
             $this->application->refresh();
             $this->syncData();
-            $this->dispatch('success', __('Nginx configuration generated.'));
+            $this->dispatch('success', __('application.nginx_configuration_generated'));
         } catch (\Throwable $e) {
             return handleError($e, $this);
         }
@@ -852,7 +852,7 @@ class General extends Component
                         $server = $this->application->destination->server;
                         $target = serverDnsTargetIp($server) ?? $server->ip;
                         $guidance = dnsMismatchGuidanceMessage($target, $target);
-                        $showToaster && $this->dispatch('error', __('Validating DNS failed.'), "{$guidance}<br><br>Check this <a target='_blank' class='underline dark:text-white' href='https://coolify.io/docs/knowledge-base/dns-configuration'>documentation</a> for further help.");
+                        $showToaster && $this->dispatch('error', __('application.validating_dns_failed'), __('application.guidance_check_this_documentation_for_further', ['guidance' => $guidance]));
                     }
                 }
             }
@@ -897,13 +897,13 @@ class General extends Component
                 $server = $this->application->destination?->server;
                 $target = $server ? (serverDnsTargetIp($server) ?? $server->ip) : null;
                 $dnsHint = dnsMismatchGuidanceMessage($target, $target);
-                $this->dispatch('error', __('You want to redirect to www, but you do not have a www domain set.<br><br>Please add www to your domain list (:hint).', ['hint' => $dnsHint]));
+                $this->dispatch('error', __('application.you_want_to_redirect_to_www', ['hint' => $dnsHint]));
 
                 return;
             }
             $this->application->save();
             $this->resetDefaultLabels();
-            $this->dispatch('success', __('Redirect updated.'));
+            $this->dispatch('success', __('application.redirect_updated'));
         } catch (\Throwable $e) {
             return handleError($e, $this);
         }
@@ -1039,7 +1039,7 @@ class General extends Component
                                 $server = $this->application->destination->server;
                                 $target = serverDnsTargetIp($server) ?? $server->ip;
                                 $guidance = dnsMismatchGuidanceMessage($target, $target);
-                                $showToaster && $this->dispatch('error', __('Validating DNS failed.'), "{$guidance}<br><br>Check this <a target='_blank' class='underline dark:text-white' href='https://coolify.io/docs/knowledge-base/dns-configuration'>documentation</a> for further help.");
+                                $showToaster && $this->dispatch('error', __('application.validating_dns_failed'), __('application.guidance_check_this_documentation_for_further', ['guidance' => $guidance]));
                             }
                         }
                     }
@@ -1072,7 +1072,7 @@ class General extends Component
                 $this->dispatch('applicationNetworkingUpdated')->to(InternalAccess::class);
             }
             $this->networkingModalOpen = false;
-            $showToaster && ! $warning && $this->dispatch('success', __('Application settings updated!'));
+            $showToaster && ! $warning && $this->dispatch('success', __('common.application_settings_updated'));
         } catch (\Throwable $e) {
             $this->application->refresh();
             $this->syncData();

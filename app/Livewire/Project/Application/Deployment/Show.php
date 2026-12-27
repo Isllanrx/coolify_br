@@ -139,7 +139,7 @@ class Show extends Component
                 ->firstOrFail();
 
             if (! $deployment->isImageScanBlocked()) {
-                $this->dispatch('error', 'This deployment was not blocked.');
+                $this->dispatch('error', __('application.this_deployment_was_not_blocked'));
 
                 return;
             }
@@ -150,7 +150,7 @@ class Show extends Component
                 ->where('status', '!=', ApplicationDeploymentStatus::SKIPPED->value)
                 ->max('id');
             if ((int) $latestDeploymentId !== (int) $deployment->id) {
-                $this->dispatch('error', 'A newer deployment exists.');
+                $this->dispatch('error', __('application.a_newer_deployment_exists'));
 
                 return;
             }
@@ -179,12 +179,12 @@ class Show extends Component
                 scan_gate_pinned_image: $this->application->build_pack === 'dockerimage' && is_string($pinnedImage) ? $pinnedImage : null,
             );
             if ($result['status'] !== 'queued') {
-                $this->dispatch('error', 'Deploy did not start.', $result['message']);
+                $this->dispatch('error', __('application.deploy_did_not_start'), $result['message']);
 
                 return;
             }
 
-            $this->dispatch('success', 'Deploy started.');
+            $this->dispatch('success', __('application.deploy_started'));
 
             return redirectRoute($this, 'project.application.deployment.show', [
                 'project_uuid' => $this->application->environment->project->uuid,

@@ -47,14 +47,14 @@ class Help extends Component
                     $response = null;
                 }
                 if (! $response?->successful()) {
-                    $this->dispatch('error', __('Feedback could not be sent.'), __('Please try again later or contact us on Discord.'));
+                    $this->dispatch('error', __('common.feedback_could_not_be_sent'), __('common.please_try_again_later_or_contact'));
 
                     return;
                 }
             } else {
                 send_user_an_email($mail, auth()->user()?->email, 'feedback@coollabs.io');
             }
-            $this->dispatch('success', __('Feedback sent.'), __('We will get in touch with you as soon as possible.'));
+            $this->dispatch('success', __('common.feedback_sent'), __('common.we_will_get_in_touch_with'));
             $this->reset('description', 'subject');
         } catch (\Throwable $e) {
             return handleError($e, $this);

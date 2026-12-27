@@ -1,7 +1,7 @@
 <x-emails.layout>
-{{ __(':count server(s) are running outdated Traefik proxy. Update recommended for security and features.', ['count' => $count]) }}
+{{ __('emails.count_server_s_are_running_outdated', ['count' => $count]) }}
 
-## {{ __('Affected Servers') }}
+## {{ __('emails.affected_servers') }}
 
 @foreach ($servers as $server)
 @php
@@ -37,30 +37,30 @@
     }
 @endphp
 @if ($isPatch && $hasNewerBranch)
-- {{ __('[**:name**](:url): :current → :target (patch update available) | Also available: :branch (latest patch: :branchLatest) - new minor version', ['name' => $serverName, 'url' => $serverUrl, 'current' => $current, 'target' => $upgradeTarget, 'branch' => $newerBranchTarget, 'branchLatest' => $newerBranchLatest]) }}
+- {{ __('emails.also_available_branch_latest_patch_branchlatest', ['name' => $serverName, 'url' => $serverUrl, 'current' => $current, 'target' => $upgradeTarget, 'branch' => $newerBranchTarget, 'branchLatest' => $newerBranchLatest]) }}
 @elseif ($isPatch)
-- {{ __('[**:name**](:url): :current → :target (patch update available)', ['name' => $serverName, 'url' => $serverUrl, 'current' => $current, 'target' => $upgradeTarget]) }}
+- {{ __('emails.url_current_target_patch_update_available', ['name' => $serverName, 'url' => $serverUrl, 'current' => $current, 'target' => $upgradeTarget]) }}
 @else
-- {{ __('[**:name**](:url): :current (latest patch: :latest) → :target (new minor version available)', ['name' => $serverName, 'url' => $serverUrl, 'current' => $current, 'latest' => $latest, 'target' => $upgradeTarget]) }}
+- {{ __('emails.url_current_latest_patch_latest_target', ['name' => $serverName, 'url' => $serverUrl, 'current' => $current, 'latest' => $latest, 'target' => $upgradeTarget]) }}
 @endif
 @endforeach
 
-## {{ __('Recommendation') }}
+## {{ __('emails.recommendation') }}
 
-{{ __('It is recommended to test the new Traefik version before switching it in production environments. You can update your proxy configuration by clicking on any server name above.') }}
+{{ __('emails.it_is_recommended_to_test_the') }}
 
 @if ($hasUpgrades ?? false)
-{{ __('**Important for minor version upgrades:** Before upgrading to a new minor version, please read the [Traefik changelog](https://github.com/traefik/traefik/releases) to understand breaking changes and new features.') }}
+{{ __('emails.important_for_minor_version_upgrades_before') }}
 @endif
 
-## {{ __('Next Steps') }}
+## {{ __('emails.next_steps') }}
 
-1. {{ __('Review the [Traefik release notes](https://github.com/traefik/traefik/releases) for changes') }}
-2. {{ __('Test the new version in a non-production environment') }}
-3. {{ __('Update your proxy configuration when ready ([how to update Traefik](https://coolify.io/docs/core/networking/proxy/traefik/update))') }}
-4. {{ __('Monitor services after the update') }}
+1. {{ __('emails.review_the_traefik_release_notes_https') }}
+2. {{ __('emails.test_the_new_version_in_a') }}
+3. {{ __('emails.update_your_proxy_configuration_when_ready') }}
+4. {{ __('emails.monitor_services_after_the_update') }}
 
 ---
 
-{{ __('Click on any server name above to manage its proxy settings.') }}
+{{ __('emails.click_on_any_server_name_above') }}
 </x-emails.layout>

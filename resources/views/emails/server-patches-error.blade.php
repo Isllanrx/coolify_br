@@ -1,13 +1,13 @@
 <x-emails.layout>
-{{ __('Failed to check for package updates on your server :name.', ['name' => $name]) }}
+{{ __('emails.failed_to_check_for_package_updates', ['name' => $name]) }}
 
-## {{ __('Error Details') }}
+## {{ __('emails.error_details') }}
 
-- {{ __('Operating System: :value', ['value' => ucfirst($osId)]) }}
-- {{ __('Package Manager: :value', ['value' => $package_manager]) }}
-- {{ __('Error: :value', ['value' => $error]) }}
+- {{ __('emails.operating_system_value', ['value' => ucfirst($osId)]) }}
+- {{ __('emails.package_manager_value', ['value' => $package_manager]) }}
+- {{ __('emails.error_value', ['value' => $error]) }}
 
 ---
 
-{{ __('You can manage your server and view more details in your [Coolify Dashboard](:url).', ['url' => $server_url]) }}
+{{ __('emails.you_can_manage_your_server_and', ['url' => $server_url]) }}
 </x-emails.layout>

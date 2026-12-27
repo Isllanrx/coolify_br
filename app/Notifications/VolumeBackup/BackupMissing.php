@@ -41,13 +41,13 @@ class BackupMissing extends CustomEmailNotification
 
     public function summary(): string
     {
-        return __('The enabled storage backup schedule for :target (:resource) has produced no executions in the last :days day(s).', ['target' => $this->target, 'resource' => $this->resourceName, 'days' => $this->backup->missing_backup_notification_days]);
+        return __('notifications.the_enabled_storage_backup_schedule_for', ['target' => $this->target, 'resource' => $this->resourceName, 'days' => $this->backup->missing_backup_notification_days]);
     }
 
     public function toMail(): MailMessage
     {
         return (new MailMessage)
-            ->subject(__('Coolify: [ACTION REQUIRED] No recent storage backup for :name', ['name' => $this->resourceName]))
+            ->subject(__('notifications.coolify_action_required_no_recent_storage', ['name' => $this->resourceName]))
             ->view('emails.volume-backup-missing', [
                 'summary' => $this->summary(),
                 'last_execution_at' => $this->lastExecutionAt?->toDateTimeString(),
@@ -58,14 +58,14 @@ class BackupMissing extends CustomEmailNotification
     public function toDiscord(): DiscordMessage
     {
         $message = new DiscordMessage(
-            title: ':warning: '.__('Scheduled storage backup missing'),
+            title: ':warning: '.__('notifications.scheduled_storage_backup_missing'),
             description: $this->summary(),
             color: DiscordMessage::errorColor(),
             isCritical: true,
         );
 
         if ($this->url) {
-            $message->addField(__('Resource'), '['.__('Link').']('.$this->url.')');
+            $message->addField(__('common.resource'), '['.__('common.link').']('.$this->url.')');
         }
 
         return $message;
@@ -73,10 +73,10 @@ class BackupMissing extends CustomEmailNotification
 
     public function toTelegram(): array
     {
-        $data = ['message' => __('Coolify: :summary', ['summary' => $this->summary()])];
+        $data = ['message' => __('notifications.coolify_summary', ['summary' => $this->summary()])];
 
         if ($this->url) {
-            $data['buttons'] = [['text' => __('Open resource in Coolify'), 'url' => $this->url]];
+            $data['buttons'] = [['text' => __('notifications.open_resource_in_coolify_2'), 'url' => $this->url]];
         }
 
         return $data;
@@ -85,18 +85,18 @@ class BackupMissing extends CustomEmailNotification
     public function toPushover(): PushoverMessage
     {
         return new PushoverMessage(
-            title: __('Scheduled storage backup missing'),
+            title: __('notifications.scheduled_storage_backup_missing'),
             level: 'error',
             message: $this->summary(),
-            buttons: $this->url ? [['text' => __('Open resource in Coolify'), 'url' => $this->url]] : [],
+            buttons: $this->url ? [['text' => __('notifications.open_resource_in_coolify_2'), 'url' => $this->url]] : [],
         );
     }
 
     public function toSlack(): SlackMessage
     {
         return new SlackMessage(
-            title: __('Scheduled storage backup missing'),
-            description: $this->summary().($this->url ? "\n\n<{$this->url}|".__('Open resource in Coolify').'>' : ''),
+            title: __('notifications.scheduled_storage_backup_missing'),
+            description: $this->summary().($this->url ? "\n\n<{$this->url}|".__('notifications.open_resource_in_coolify_2').'>' : ''),
             color: SlackMessage::errorColor(),
         );
     }

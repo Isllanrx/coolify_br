@@ -109,7 +109,7 @@ class CloneMe extends Component
                 throw new AuthorizationException('You are not allowed to create projects in this team.');
             }
             if (! $this->environment || (int) $this->environment->project_id !== (int) $this->project->id) {
-                throw new \Exception(__('Environment not found.'));
+                throw new \Exception(__('project.environment_not_found'));
             }
             if ($this->cloneVolumeData) {
                 foreach ([...$this->environment->applications, ...$this->environment->databases(), ...$this->environment->services] as $source) {
@@ -118,7 +118,7 @@ class CloneMe extends Component
             }
             $selectedDestination = $this->findProjectTeamDestination($this->selectedDestination);
             if (! $selectedDestination) {
-                throw new \Exception(__('Destination not found.'));
+                throw new \Exception(__('common.destination_not_found'));
             }
             $this->authorize('placeResource', $selectedDestination->server);
             auditLog('ui.project.clone_started', [
@@ -150,7 +150,7 @@ class CloneMe extends Component
         if ($type === 'project') {
             $foundProject = Project::query()->where('team_id', $teamId)->where('name', $this->newName)->first();
             if ($foundProject) {
-                throw new \Exception(__('Project with the same name already exists.'));
+                throw new \Exception(__('project.project_with_the_same_name_already'));
             }
             $project = Project::create([
                 'name' => $this->newName,
@@ -167,7 +167,7 @@ class CloneMe extends Component
         } else {
             $foundEnv = $this->project->environments()->where('name', $this->newName)->first();
             if ($foundEnv) {
-                throw new \Exception(__('Environment with the same name already exists.'));
+                throw new \Exception(__('project.environment_with_the_same_name_already'));
             }
             $project = $this->project;
             $environment = $this->project->environments()->create([

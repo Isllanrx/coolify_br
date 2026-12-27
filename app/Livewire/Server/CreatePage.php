@@ -46,8 +46,8 @@ class CreatePage extends Component
             'vultr' => 'Vultr',
             'digital-ocean' => 'DigitalOcean',
             'hostinger' => 'Hostinger',
-            'manual' => 'Manual',
-            default => 'New Server',
+            'manual' => __('common.manual'),
+            default => __('server.new_server'),
         };
     }
 

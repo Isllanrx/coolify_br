@@ -41,7 +41,7 @@ class DeleteProject extends Component
                 return redirectRoute($this, 'project.index');
             }
 
-            return $this->dispatch('error', __('<strong>Project :name</strong> has resources defined, please delete them first.', ['name' => $project->name]));
+            return $this->dispatch('error', __('project.project_name_has_resources_defined_please', ['name' => $project->name]));
         } catch (\Throwable $e) {
             return handleError($e, $this);
         }

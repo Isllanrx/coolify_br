@@ -48,7 +48,7 @@ class IntegrationTokens extends Component
             'provider' => $provider,
         ]);
         $this->loadTokens();
-        $this->dispatch('success', __('Integration token deleted successfully.'));
+        $this->dispatch('success', __('security.integration_token_deleted_successfully'));
     }
 
     public function render()

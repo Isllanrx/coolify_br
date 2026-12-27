@@ -74,7 +74,7 @@ class Create extends Component
                 'use_for_pull_request_previews' => 'required|bool',
                 'use_for_github_runners' => 'required|bool',
             ], [
-                'organization.required' => __('GitHub Actions runners are registered at organization level. Enter the organization.'),
+                'organization.required' => __('source.github_actions_runners_are_registered_at'),
             ]);
             $payload = [
                 'name' => $this->name,

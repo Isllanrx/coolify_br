@@ -1,7 +1,7 @@
 <x-emails.layout>
-{{ __(':name has been automatically stopped after :count restarts (limit: :max).', ['name' => $name, 'count' => $restart_count, 'max' => $max_restart_count]) }}
+{{ __('emails.name_has_been_automatically_stopped_after', ['name' => $name, 'count' => $restart_count, 'max' => $max_restart_count]) }}
 
-{{ __('The application appears to be in a restart loop. Please investigate the issue and redeploy when ready.') }}
+{{ __('emails.the_application_appears_to_be_in') }}
 
-{{ __('[Check what is going on](:url).', ['url' => $resource_url]) }}
+{{ __('emails.url', ['url' => $resource_url]) }}
 </x-emails.layout>

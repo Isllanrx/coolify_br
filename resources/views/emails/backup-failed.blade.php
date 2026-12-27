@@ -1,16 +1,16 @@
 <x-emails.layout>
 @if($database_name)
-{{ __('Database backup for :name (db::database) with frequency of :frequency was FAILED.', ['name' => $name, 'database' => $database_name, 'frequency' => $frequency]) }}
+{{ __('emails.database_backup_for_name_db_database', ['name' => $name, 'database' => $database_name, 'frequency' => $frequency]) }}
 @else
-{{ __('Database backup for :name with frequency of :frequency was FAILED.', ['name' => $name, 'frequency' => $frequency]) }}
+{{ __('emails.database_backup_for_name_with_frequency', ['name' => $name, 'frequency' => $frequency]) }}
 @endif
 
 @isset($trigger)
-Trigger: {{ $trigger }}
+{{ __('emails.trigger_trigger', ['trigger' => $trigger]) }}
 @endisset
 
 @isset($output)
-### {{ __('Reason') }}
+### {{ __('common.reason') }}
 
 {{ $output }}
 @endisset

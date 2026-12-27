@@ -1,6 +1,6 @@
 <div>
     @unless ($embedded)
-        <x-slot:title>{{ data_get_str($application, 'name')->limit(10) }} > {{ __('Deployments') }} | Coolify</x-slot>
+        <x-slot:title>{{ data_get_str($application, 'name')->limit(10) }} > {{ __('common.deployments') }} | Coolify</x-slot>
         <livewire:project.shared.configuration-checker :resource="$application" />
         <livewire:project.application.heading :application="$application" wire:key="application-heading-deployment-index" />
     @endunless
@@ -46,19 +46,19 @@
                 new ResizeObserver(() => { clearTimeout(timer); timer = setTimeout(() => fit(), 100); }).observe($el);
                 $wire.$hook('commit', ({ succeed }) => succeed(() => $nextTick(() => fit())))"
         @endif>
-        <x-application.settings-section :title="__('Deployment history')"
-            :helper="__('Search, filter, and open a deployment to inspect its build logs.')" flush>
+        <x-application.settings-section :title="__('application.deployment_history')"
+            :helper="__('application.search_filter_and_open_a_deployment')" flush>
             <x-table.toolbar class="border-b border-neutral-200 p-3 dark:border-white/[0.08]">
                 <x-slot:search>
-                    <x-table.search :placeholder="__('Search deployments')" loading-target="search"
+                    <x-table.search :placeholder="__('common.search_deployments')" loading-target="search"
                         wire:model.live.debounce.300ms="search" />
                 </x-slot:search>
                 <x-table.filter :active-count="count($deploymentFilters) + (filled($pull_request_id) ? 1 : 0)"
-                    :active-text="filled($pull_request_id) ? __('Pull request #:id', ['id' => $pull_request_id]) : null"
+                    :active-text="filled($pull_request_id) ? __('application.pull_request_id', ['id' => $pull_request_id]) : null"
                     reset-action="clearFilter">
                             @if (count($statusFilterOptions) > 0)
                                 <span
-                                    class="px-2 pb-1 pt-2 text-[10px] font-medium uppercase tracking-wider text-neutral-400 dark:text-fg-faint">{{ __('Status') }}</span>
+                                    class="px-2 pb-1 pt-2 text-[10px] font-medium uppercase tracking-wider text-neutral-400 dark:text-fg-faint">{{ __('common.status') }}</span>
                                 @foreach ($statusFilterOptions as $option)
                                     <button type="button" class="listbox-option" role="option"
                                         aria-selected="{{ in_array($option['value'], $deploymentFilters, true) ? 'true' : 'false' }}"
@@ -85,7 +85,7 @@
 
                             @if (count($sourceFilterOptions) > 0)
                                 <span
-                                    class="px-2 pb-1 pt-2 text-[10px] font-medium uppercase tracking-wider text-neutral-400 dark:text-fg-faint">{{ __('Source') }}</span>
+                                    class="px-2 pb-1 pt-2 text-[10px] font-medium uppercase tracking-wider text-neutral-400 dark:text-fg-faint">{{ __('common.source') }}</span>
                                 @foreach ($sourceFilterOptions as $option)
                                     <button type="button" class="listbox-option" role="option"
                                         aria-selected="{{ in_array($option['value'], $deploymentFilters, true) ? 'true' : 'false' }}"
@@ -112,7 +112,7 @@
 
                             @if (count($serverFilterOptions) > 0)
                                 <span
-                                    class="px-2 pb-1 pt-2 text-[10px] font-medium uppercase tracking-wider text-neutral-400 dark:text-fg-faint">{{ __('Server') }}</span>
+                                    class="px-2 pb-1 pt-2 text-[10px] font-medium uppercase tracking-wider text-neutral-400 dark:text-fg-faint">{{ __('common.server') }}</span>
                                 @foreach ($serverFilterOptions as $option)
                                     <button type="button" class="listbox-option" role="option"
                                         aria-selected="{{ in_array($option['value'], $deploymentFilters, true) ? 'true' : 'false' }}"
@@ -139,7 +139,7 @@
 
                             @if (count($pullRequestOptions) > 1)
                                 <span
-                                    class="px-2 pb-1 pt-2 text-[10px] font-medium uppercase tracking-wider text-neutral-400 dark:text-fg-faint">{{ __('Pull request') }}</span>
+                                    class="px-2 pb-1 pt-2 text-[10px] font-medium uppercase tracking-wider text-neutral-400 dark:text-fg-faint">{{ __('application.pull_request') }}</span>
                                 @foreach (array_slice($pullRequestOptions, 1) as $option)
                                     <button type="button" class="listbox-option" role="option"
                                         aria-selected="{{ $pull_request_id === $option['value'] ? 'true' : 'false' }}"
@@ -162,8 +162,8 @@
                 @if ($embedded)
                     <x-table.sort>
                                 @foreach ([
-                                    'newest' => __('Newest first'),
-                                    'oldest' => __('Oldest first'),
+                                    'newest' => __('application.newest_first'),
+                                    'oldest' => __('application.oldest_first'),
                                 ] as $sortValue => $sortLabel)
                                     <button type="button" class="listbox-option" role="option"
                                         aria-selected="{{ $deploymentSort === $sortValue ? 'true' : 'false' }}"
@@ -189,7 +189,7 @@
                     wire:target="goToPage,previousPage,nextPage,toggleDeploymentFilter,clearFilter,setPullRequestFilter,setDeploymentSort">
                     <x-table.loading id="deployment-table-filter-loading"
                         target="toggleDeploymentFilter,clearFilter,setPullRequestFilter"
-                        :text="__('Filtering deployments...')" class="rounded-lg" />
+                        :text="__('application.filtering_deployments')" class="rounded-lg" />
                     <div @class(['deployment-table-scroll', 'deployment-table-embedded' => $embedded])
                         @if ($embedded)
                             @click="const link = $event.target.closest('a[data-select-deployment]');
@@ -200,18 +200,18 @@
                         @endif>
                         <div class="data-table-header deployment-table-grid rounded-none!">
                             @unless ($embedded)
-                                <span>{{ __('Status') }}</span>
+                                <span>{{ __('common.status') }}</span>
                             @endunless
-                            <span>{{ __('Source') }}</span>
-                            <span>{{ __('Commit') }}</span>
+                            <span>{{ __('common.source') }}</span>
+                            <span>{{ __('common.commit') }}</span>
                             @unless ($embedded)
-                                <x-table.sort-header label="Started" asc="oldest" desc="newest" first="desc"
+                                <x-table.sort-header :label="__('common.started')" asc="oldest" desc="newest" first="desc"
                                     action="setDeploymentSort" :current="$deploymentSort" />
                             @endunless
-                            <span>{{ __('Duration') }}</span>
-                            <span>{{ __('Server') }}</span>
+                            <span>{{ __('application.duration') }}</span>
+                            <span>{{ __('common.server') }}</span>
                             @if ($embedded)
-                                <span class="text-right">{{ __('Status') }}</span>
+                                <span class="text-right">{{ __('common.status') }}</span>
                             @endif
                         </div>
 
@@ -219,10 +219,10 @@
                         @php
                             $deploymentStatus = data_get($deployment, 'status');
                             $statusLabel = match ($deploymentStatus) {
-                                'finished' => __('Success'),
-                                'in_progress' => __('In progress'),
-                                'cancelled-by-user' => __('Cancelled'),
-                                'queued' => __('Queued'),
+                                'finished' => __('common.success'),
+                                'in_progress' => __('common.in_progress'),
+                                'cancelled-by-user' => __('application.cancelled'),
+                                'queued' => __('common.queued'),
                                 default => str($deploymentStatus)->headline()->toString(),
                             };
                             $statusType = match ($deploymentStatus) {
@@ -237,13 +237,13 @@
                             }
                             $pullRequestId = (int) data_get($deployment, 'pull_request_id', 0);
                             $sourceLabel = match (true) {
-                                (bool) data_get($deployment, 'is_webhook') && $pullRequestId > 0 => __('Webhook · PR #:id', ['id' => $pullRequestId]),
-                                (bool) data_get($deployment, 'is_webhook') => __('Webhook'),
-                                $pullRequestId > 0 => __('Pull request #:id', ['id' => $pullRequestId]),
-                                (bool) data_get($deployment, 'rollback') => __('Rollback'),
+                                (bool) data_get($deployment, 'is_webhook') && $pullRequestId > 0 => __('application.webhook_pr_id', ['id' => $pullRequestId]),
+                                (bool) data_get($deployment, 'is_webhook') => __('common.webhook'),
+                                $pullRequestId > 0 => __('application.pull_request_id', ['id' => $pullRequestId]),
+                                (bool) data_get($deployment, 'rollback') => __('common.rollback'),
                                 (bool) data_get($deployment, 'is_mcp') => 'MCP',
                                 (bool) data_get($deployment, 'is_api') => 'API',
-                                default => __('Manual'),
+                                default => __('common.manual'),
                             };
                             $sourceKey = match (true) {
                                 $pullRequestId > 0 => 'pull-request',
@@ -256,7 +256,7 @@
                             $serverId = data_get($deployment, 'server_id');
                             $serverName = data_get($deployment, 'server_name') ?: data_get($application, 'destination.server.name', '-');
                             $duration = match ($deploymentStatus) {
-                                'queued' => __('Waiting'),
+                                'queued' => __('common.waiting'),
                                 'in_progress' => calculateDuration(data_get($deployment, 'created_at'), now()),
                                 default => data_get($deployment, 'finished_at')
                                     ? calculateDuration(data_get($deployment, 'created_at'), data_get($deployment, 'finished_at'))
@@ -348,10 +348,10 @@
                                     title="{{ $statusLabel }} · {{ formatDateInServerTimezone(data_get($deployment, 'created_at'), data_get($application, 'destination.server')) }}">
                                     <span>{{ \Carbon\Carbon::parse(data_get($deployment, 'created_at'))->diffForHumans(syntax: \Carbon\CarbonInterface::DIFF_ABSOLUTE, short: true) }}</span>
                                     <x-loading compact x-cloak x-show="selecting === '{{ data_get($deployment, 'deployment_uuid') }}'"
-                                        :aria-label="__('Loading deployment logs...')" />
+                                        :aria-label="__('application.loading_deployment_logs')" />
                                     @if ($deploymentStatus === 'in_progress')
                                         <x-loading compact x-show="selecting !== '{{ data_get($deployment, 'deployment_uuid') }}'"
-                                            aria-label="Deployment in progress" />
+                                            :aria-label="__('application.deployment_in_progress')" />
                                     @else
                                     <span x-show="selecting !== '{{ data_get($deployment, 'deployment_uuid') }}'" @class([
                                         'size-2 shrink-0 rounded-full',
@@ -370,7 +370,7 @@
 
                         @if ($embedded)
                             <div wire:loading.flex wire:target="defaultTake" class="hidden justify-center py-6">
-                                <x-loading :aria-label="__('Loading deployments...')" class="[&_.loading-indicator]:size-5" />
+                                <x-loading :aria-label="__('application.loading_deployments')" class="[&_.loading-indicator]:size-5" />
                             </div>
                         @endif
                     </div>
@@ -388,10 +388,10 @@
                     </x-table-pagination>
                 </div>
             @else
-                <x-empty size="sm" :title="__('No deployments found')"
+                <x-empty size="sm" :title="__('common.no_deployments_found')"
                     :description="$hasActiveQuery
-                        ? __('No deployments match the current search and filters.')
-                        : __('Deploy the application to create its first deployment record.')"
+                        ? __('application.no_deployments_match_the_current_search')
+                        : __('application.deploy_the_application_to_create_its')"
                     icon-name="layers" />
             @endif
         </x-application.settings-section>

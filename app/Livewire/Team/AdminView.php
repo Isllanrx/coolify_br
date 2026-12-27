@@ -68,16 +68,16 @@ class AdminView extends Component
         }
 
         if (! verifyPasswordConfirmation($password, $this)) {
-            return __('The provided password is incorrect.');
+            return __('common.the_provided_password_is_incorrect');
         }
 
         if (! auth()->user()->isInstanceAdmin()) {
-            return $this->dispatch('error', __('You are not authorized to delete users'));
+            return $this->dispatch('error', __('team.you_are_not_authorized_to_delete'));
         }
 
         $user = User::find($id);
         if (! $user) {
-            return $this->dispatch('error', __('User not found'));
+            return $this->dispatch('error', __('team.user_not_found'));
         }
 
         if ($error = $this->deletionError(auth()->user(), $user)) {
@@ -107,18 +107,18 @@ class AdminView extends Component
     private function deletionError(User $actor, User $target): ?string
     {
         if ($target->id === 0) {
-            return __('The root user cannot be deleted.');
+            return __('team.the_root_user_cannot_be_deleted');
         }
 
         if ($target->id === $actor->id) {
-            return __('Delete your own account from your profile.');
+            return __('team.delete_your_own_account_from_your');
         }
 
         $actorRole = $this->rootTeamRole($actor);
         $targetRole = $this->rootTeamRole($target);
 
         if (! $actorRole || ($targetRole && $targetRole->gt($actorRole))) {
-            return __('You cannot delete a user with a higher role in the root team.');
+            return __('team.you_cannot_delete_a_user_with');
         }
 
         return null;

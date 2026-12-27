@@ -27,12 +27,12 @@
                 .then(() => { enabled = Boolean($wire.$get(enabledProperty)); })
                 .catch(() => { enabled = !next; });
         ">
-        <span x-text="enabled ? @js(__('Disable')) : @js(__('Enable'))">{{ $enabled ? __('Disable') : __('Enable') }}</span>
+        <span x-text="enabled ? @js(__('common.disable')) : @js(__('common.enable'))">{{ $enabled ? __('common.disable') : __('common.enable') }}</span>
     </x-forms.button>
     <x-forms.button type="button" :disabled="!$enabled" :canGate="$canResource ? 'sendTest' : null"
         :canResource="$canResource"
         x-on:click="if ($el.closest('form').reportValidity()) $wire.$call(testMethod)">
         <x-reicon name="notifications" class="size-3.5" />
-        {{ __('Send test') }}
+        {{ __('common.send_test') }}
     </x-forms.button>
 </div>

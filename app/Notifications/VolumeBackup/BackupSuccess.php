@@ -138,9 +138,9 @@ class BackupSuccess extends CustomEmailNotification implements ThrottledNotifica
             },
         );
 
-        $message->addField(__('Frequency'), $this->frequency, true);
+        $message->addField(__('common.frequency'), $this->frequency, true);
         if ($this->url) {
-            $message->addField(__('Resource'), '['.__('Link').']('.$this->url.')');
+            $message->addField(__('common.resource'), '['.__('common.link').']('.$this->url.')');
         }
 
         return $message;
@@ -148,10 +148,10 @@ class BackupSuccess extends CustomEmailNotification implements ThrottledNotifica
 
     public function toTelegram(): array
     {
-        $data = ['message' => __('Coolify: :summary', ['summary' => $this->summary()])."\n\n".__('Frequency:')." {$this->frequency}"];
+        $data = ['message' => __('notifications.coolify_summary', ['summary' => $this->summary()])."\n\n".__('notifications.frequency')." {$this->frequency}"];
 
         if ($this->url) {
-            $data['buttons'] = [['text' => __('Open resource in Coolify'), 'url' => $this->url]];
+            $data['buttons'] = [['text' => __('notifications.open_resource_in_coolify_2'), 'url' => $this->url]];
         }
 
         return $data;
@@ -162,8 +162,8 @@ class BackupSuccess extends CustomEmailNotification implements ThrottledNotifica
         return new PushoverMessage(
             title: $this->title(),
             level: $this->level(),
-            message: $this->summary().'<br/><br/><b>'.__('Frequency:').'</b> '.$this->frequency.'.',
-            buttons: $this->url ? [['text' => __('Open resource in Coolify'), 'url' => $this->url]] : [],
+            message: $this->summary().'<br/><br/><b>'.__('notifications.frequency').'</b> '.$this->frequency.'.',
+            buttons: $this->url ? [['text' => __('notifications.open_resource_in_coolify_2'), 'url' => $this->url]] : [],
         );
     }
 
@@ -171,7 +171,7 @@ class BackupSuccess extends CustomEmailNotification implements ThrottledNotifica
     {
         return new SlackMessage(
             title: $this->title(),
-            description: $this->summary()."\n\n*".__('Frequency:')."* {$this->frequency}".($this->url ? "\n\n<{$this->url}|".__('Open resource in Coolify').'>' : ''),
+            description: $this->summary()."\n\n*".__('notifications.frequency')."* {$this->frequency}".($this->url ? "\n\n<{$this->url}|".__('notifications.open_resource_in_coolify_2').'>' : ''),
             color: match ($this->level()) {
                 'error' => SlackMessage::errorColor(),
                 'warning' => SlackMessage::warningColor(),

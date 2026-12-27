@@ -33,38 +33,38 @@
     @endif
     <div class="flex flex-wrap items-center gap-2">
         <p class="min-w-0 flex-1 truncate text-[13px] text-neutral-500 dark:text-fg-dim">
-            {{ count($domainRows) === 1 ? __(':count domain', ['count' => 1]) : __(':count domains', ['count' => count($domainRows)]) }}
+            {{ count($domainRows) === 1 ? __('application.count_domain', ['count' => 1]) : __('application.count_domains', ['count' => count($domainRows)]) }}
         </p>
         @if (count($domainRows) > 0)
-            <input type="search" x-model="domainSearch" aria-label="{{ __('Search preview domains') }}"
-                class="input h-8! w-full sm:w-64!" placeholder="{{ __('Search services or domains') }}" />
+            <input type="search" x-model="domainSearch" aria-label="{{ __('application.search_preview_domains') }}"
+                class="input h-8! w-full sm:w-64!" placeholder="{{ __('common.search_services_or_domains') }}" />
         @endif
         @can('update', $preview->application)
             @if (count($domainRows) > 0)
                 <x-forms.button wire:click="checkAllDns" :showLoadingIndicator="false" wire:loading.attr="disabled" wire:target="checkAllDns,checkDomainDns">
                     <x-reicon name="refresh" class="size-3.5" />
-                    {{ __('Check all DNS') }}
+                    {{ __('common.check_all_dns') }}
                 </x-forms.button>
             @endif
-            <x-modal-input :title="__('Add domain')" :closeOutside="false" :wireIgnore="false"
+            <x-modal-input :title="__('common.add_domain')" :closeOutside="false" :wireIgnore="false"
                 canGate="update" :canResource="$preview->application"
                 @close-preview-domain-add.window="if ($event.detail.previewId === {{ $preview->id }}) modalOpen = false">
                 <x-slot:content>
                     <button type="button" class="button button-highlighted">
                         <x-reicon name="plus" class="size-3.5" />
-                        {{ __('Add domain') }}
+                        {{ __('common.add_domain') }}
                     </button>
                 </x-slot:content>
                 <form wire:submit="addDomain" class="application-settings-form flex flex-col gap-4">
                     @if ($isCompose && count($composeServices) > 0)
-                        <x-forms.listbox id="newDomainService" htmlId="{{ $this->getId() }}-newDomainService" label="Service" required
+                        <x-forms.listbox id="newDomainService" htmlId="{{ $this->getId() }}-newDomainService" :label="__('common.service')" required
                             :options="collect($composeServices)->map(fn ($service) => ['value' => $service, 'label' => $service])->all()" />
                     @endif
                     <x-forms.domain-input id="newDomainParts" />
 
                     <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
-                        <x-forms.button type="button" wire:click="generateDomain">{{ __('Generate domain') }}</x-forms.button>
-                        <x-forms.button type="submit" isHighlighted>{{ __('Save') }}</x-forms.button>
+                        <x-forms.button type="button" wire:click="generateDomain">{{ __('common.generate_domain') }}</x-forms.button>
+                        <x-forms.button type="submit" isHighlighted>{{ __('common.save') }}</x-forms.button>
                     </div>
                 </form>
             </x-modal-input>
@@ -73,19 +73,19 @@
 
     @if (count($domainRows) === 0)
         <div class="application-settings-section-body">
-            <x-empty size="sm" :title="__('No domains configured')"
-                :description="__('Add a domain or generate one with the server wildcard domain.')" icon-name="globe" />
+            <x-empty size="sm" :title="__('common.no_domains_configured')"
+                :description="__('application.add_a_domain_or_generate_one')" icon-name="globe" />
         </div>
     @else
         <div class="application-settings-section-body is-flush overflow-visible">
             <div class="data-table-header service-domains-overview-grid">
-                <span>{{ __('Domain') }}</span>
-                <span>{{ __('Protocol redirect') }}</span>
-                <span>{{ __('Domain redirect') }}</span>
-                <span>{{ __('Internal port') }}</span>
-                <span>{{ __('Search indexing') }}</span>
-                <span>{{ __('DNS status') }}</span>
-                <span class="text-right">{{ __('Actions') }}</span>
+                <span>{{ __('common.domain') }}</span>
+                <span>{{ __('common.protocol_redirect') }}</span>
+                <span>{{ __('common.domain_redirect') }}</span>
+                <span>{{ __('common.internal_port') }}</span>
+                <span>{{ __('common.search_indexing') }}</span>
+                <span>{{ __('common.dns_status') }}</span>
+                <span class="text-right">{{ __('common.actions') }}</span>
             </div>
             @foreach (collect($domainRows)->groupBy(fn ($row) => $row['service'] ?? '', preserveKeys: true) as $serviceName => $rows)
                 @if ($isCompose)
@@ -102,12 +102,12 @@
                             default => 'neutral',
                         };
                         $dnsLabel = match ($row['dns_status']) {
-                            'ok' => __('DNS matches'),
-                            'failed' => __('DNS mismatch'),
-                            'skipped' => __('DNS skipped'),
-                            'checking' => __('Checking DNS...'),
-                            'pending' => __('Not checked'),
-                            default => __('DNS unknown'),
+                            'ok' => __('common.dns_matches'),
+                            'failed' => __('common.dns_mismatch'),
+                            'skipped' => __('common.dns_skipped'),
+                            'checking' => __('common.checking_dns_2'),
+                            'pending' => __('common.not_checked'),
+                            default => __('common.dns_unknown'),
                         };
                         $domainKey = hash('sha256', $row['url'].'|'.($row['service'] ?? ''));
                         $editingParts = \App\Support\DomainUrlParts::split($row['url']);
@@ -125,51 +125,51 @@
                                         title="{{ getFqdnWithoutPort($row['url']) }}">{{ getFqdnWithoutPort($row['url']) }}</a>
                                 </div>
                             </div>
-                            <div class="service-domain-detail" title="{{ __('Protocol redirect') }}">
-                                <span class="service-domain-detail-label">{{ __('Protocol redirect') }}</span>
-                                <span>{{ str_starts_with($row['url'], 'https://') && $preview->application->isForceHttpsEnabled() ? __('HTTP → HTTPS') : __('Disabled') }}</span>
+                            <div class="service-domain-detail" title="{{ __('common.protocol_redirect') }}">
+                                <span class="service-domain-detail-label">{{ __('common.protocol_redirect') }}</span>
+                                <span>{{ str_starts_with($row['url'], 'https://') && $preview->application->isForceHttpsEnabled() ? __('common.http_https') : __('common.disabled') }}</span>
                             </div>
-                            <div class="service-domain-detail" title="{{ __('Domain redirect') }}">
-                                <span class="service-domain-detail-label">{{ __('Domain redirect') }}</span>
-                                <span>{{ match (($row['redirect'] ?? 'both')) { 'www' => __('non-www → www'), 'non-www' => __('www → non-www'), default => __('Disabled') } }}</span>
+                            <div class="service-domain-detail" title="{{ __('common.domain_redirect') }}">
+                                <span class="service-domain-detail-label">{{ __('common.domain_redirect') }}</span>
+                                <span>{{ match (($row['redirect'] ?? 'both')) { 'www' => __('common.non_www_www'), 'non-www' => __('common.www_non_www'), default => __('common.disabled') } }}</span>
                             </div>
                             <div class="service-domain-detail"
-                                title="{{ ($row['has_port_override'] ?? false) ? __('Custom internal port for this domain') : __('Inherited from the application or Compose service port') }}">
-                                <span class="service-domain-detail-label">{{ __('Internal port') }}</span>
+                                title="{{ ($row['has_port_override'] ?? false) ? __('common.custom_internal_port_for_this_domain') : __('application.inherited_from_the_application_or_compose') }}">
+                                <span class="service-domain-detail-label">{{ __('common.internal_port') }}</span>
                                 @if (filled($row['internal_port'] ?? null))
-                                    <span aria-label="{{ __('Internal port :internal_port', ['internal_port' => $row['internal_port']]) }}">{{ $row['internal_port'] }}</span>
+                                    <span aria-label="{{ __('common.internal_port_internal_port', ['internal_port' => $row['internal_port']]) }}">{{ $row['internal_port'] }}</span>
                                 @else
-                                    <span role="img" aria-label="{{ __('No internal port') }}" title="{{ __('No internal port. Set Ports Exposes or a per-domain internal port so the proxy can route this domain.') }}" class="text-red-500 dark:text-red-400">
+                                    <span role="img" aria-label="{{ __('application.no_internal_port') }}" title="{{ __('application.no_internal_port_set_ports_exposes') }}" class="text-red-500 dark:text-red-400">
                                         <x-reicon name="alert-triangle" class="size-4" />
                                     </span>
                                 @endif
                             </div>
                             <div class="service-domain-detail">
-                                <span class="service-domain-detail-label">{{ __('Search indexing') }}</span>
-                                <span role="img" aria-label="{{ __('Search indexing blocked') }}"
-                                    title="{{ __('Search indexing blocked') }}">
+                                <span class="service-domain-detail-label">{{ __('common.search_indexing') }}</span>
+                                <span role="img" aria-label="{{ __('common.search_indexing_blocked') }}"
+                                    title="{{ __('common.search_indexing_blocked') }}">
                                     <x-reicon name="x" class="size-4" />
                                 </span>
                             </div>
 
-                            <div class="service-domain-mobile-summary" aria-label="{{ __('Domain routing summary') }}">
+                            <div class="service-domain-mobile-summary" aria-label="{{ __('common.domain_routing_summary') }}">
                                 @if (str_starts_with($row['url'], 'https://') && $preview->application->isForceHttpsEnabled())
-                                    <span>{{ __('HTTP → HTTPS') }}</span>
+                                    <span>{{ __('common.http_https') }}</span>
                                 @endif
                                 @if (in_array($row['redirect'] ?? 'both', ['www', 'non-www'], true))
-                                    <span>{{ ($row['redirect'] ?? 'both') === 'www' ? __('non-www → www') : __('www → non-www') }}</span>
+                                    <span>{{ ($row['redirect'] ?? 'both') === 'www' ? __('common.non_www_www') : __('common.www_non_www') }}</span>
                                 @elseif (! str_starts_with($row['url'], 'https://') || ! $preview->application->isForceHttpsEnabled())
-                                    <span>{{ __('No redirects') }}</span>
+                                    <span>{{ __('common.no_redirects') }}</span>
                                 @endif
-                                <span>{{ __('Port') }} {{ $row['internal_port'] ?? __('missing') }}</span>
-                                <span>{{ __('Noindex') }}</span>
+                                <span>{{ __('common.port') }} {{ $row['internal_port'] ?? __('common.missing') }}</span>
+                                <span>{{ __('common.noindex') }}</span>
                             </div>
 
                             <div class="service-domain-dns flex min-w-0 items-center">
                                 @if ($row['dns_status'] === 'checking')
                                     <x-status-badge dynamic :title="$row['dns_message']">
-                                        <x-loading compact :aria-label="__('Checking DNS')" />
-                                        <span class="truncate">{{ __('Checking DNS...') }}</span>
+                                        <x-loading compact :aria-label="__('common.checking_dns')" />
+                                        <span class="truncate">{{ __('common.checking_dns_2') }}</span>
                                     </x-status-badge>
                                 @else
                                     <x-status-badge :status="$dnsLabel" :type="$dnsType" :title="$row['dns_message']" />
@@ -177,29 +177,29 @@
                             </div>
                             <div class="service-domain-actions flex items-center justify-end gap-1">
                                 @can('update', $preview->application)
-                                    <x-table.row-actions label="Domain actions">
+                                    <x-table.row-actions :label="__('common.domain_actions')">
                                         <x-table.row-action wire:click="checkDomainDns({{ $index }})"
                                             wire:loading.attr="disabled"
                                             wire:target="checkDomainDns({{ $index }}),checkAllDns">
-                                            Check DNS
+                                            {{ __('common.check_dns') }}
                                         </x-table.row-action>
                                         <x-table.row-action
                                             x-on:click="openEditDomain({{ \Illuminate\Support\Js::from($index) }}, {{ \Illuminate\Support\Js::from($row['url']) }}, {{ \Illuminate\Support\Js::from($editingParts) }}, {{ \Illuminate\Support\Js::from($row['service']) }})"
                                             aria-label="Edit {{ getFqdnWithoutPort($row['url']) }}">
-                                            Edit
+                                            {{ __('common.edit') }}
                                         </x-table.row-action>
                                         <x-slot:danger>
-                                            <x-modal-confirmation buttonFullWidth title="Remove domain?"
-                                                :buttonTitle="__('Remove')" isErrorButton
+                                            <x-modal-confirmation buttonFullWidth :title="__('common.remove_domain')"
+                                                :buttonTitle="__('common.remove')" isErrorButton
                                                 submitAction="removeDomainByKey({{ $domainKey }})"
                                                 :actions="[
-                                                    __('This domain will be removed from the preview deployment.'),
-                                                    __('Redeploy the preview to apply proxy changes.'),
+                                                    __('application.this_domain_will_be_removed_from'),
+                                                    __('application.redeploy_the_preview_to_apply_proxy'),
                                                 ]"
                                                 :confirmWithPassword="false" :confirmWithText="false"
                                                 step2ButtonText="Remove domain">
                                                 <x-slot:trigger>
-                                                    <x-table.row-action>Delete</x-table.row-action>
+                                                    <x-table.row-action>{{ __('common.delete') }}</x-table.row-action>
                                                 </x-slot:trigger>
                                             </x-modal-confirmation>
                                         </x-slot:danger>
@@ -211,7 +211,7 @@
                 @endforeach
             @endforeach
             <div x-cloak x-show="domainSearch.trim() && !@js(collect($domainRows)->map(fn ($row) => ($row['service'] ?? '').' '.$row['url'])->values()).some(value => matchesDomainSearch(value))" class="px-4 py-8">
-                <x-empty size="sm" :title="__('No domains found')" :description="__('No service or domain matches your search.')" icon-name="search" />
+                <x-empty size="sm" :title="__('common.no_domains_found')" :description="__('common.no_service_or_domain_matches_your')" icon-name="search" />
             </div>
         </div>
     @endif
@@ -223,8 +223,8 @@
                 <div x-show="editOpen" x-trap.inert.noscroll="editOpen" role="dialog" aria-modal="true" aria-labelledby="{{ $this->getId() }}-domain-settings-title"
                     data-preview-domain-dialog class="application-settings-form application-settings-section relative w-full max-w-3xl">
                     <header>
-                        <h3 id="{{ $this->getId() }}-domain-settings-title">Domain settings</h3>
-                        <button type="button" @click="closeEditDomain()" class="icon-button" aria-label="{{ __('Close') }}">
+                        <h3 id="{{ $this->getId() }}-domain-settings-title">{{ __('common.domain_settings') }}</h3>
+                        <button type="button" @click="closeEditDomain()" class="icon-button" aria-label="{{ __('common.close') }}">
                             <x-reicon name="x" class="size-4" />
                         </button>
                     </header>
@@ -232,28 +232,28 @@
                         <form x-ref="editForm" wire:submit="updateDomain" class="flex flex-col gap-4">
                             <div x-show="editingServiceLabel" x-cloak>
                                 <div class="mb-1.5 flex h-4 items-center">
-                                    <label for="{{ $this->getId() }}-service" class="mb-0! leading-4">Service</label>
+                                    <label for="{{ $this->getId() }}-service" class="mb-0! leading-4">{{ __('common.service') }}</label>
                                 </div>
                                 <input id="{{ $this->getId() }}-service" type="text" class="input" readonly x-bind:value="editingServiceLabel" />
                             </div>
                             <x-forms.domain-input id="editingDomainParts" />
                             <div class="grid grid-cols-1 gap-4 border-t border-neutral-200 pt-4 sm:grid-cols-2 dark:border-white/10">
-                                <x-forms.listbox id="preview-domain-indexing-{{ $preview->id }}" :label="__('Search engine indexing')"
+                                <x-forms.listbox id="preview-domain-indexing-{{ $preview->id }}" :label="__('common.search_engine_indexing')"
                                     :wire="false" value="noindex" disabled
-                                    :helper="__('Preview deployments are always excluded from search indexing.')"
-                                    :options="[['value' => 'noindex', 'label' => __('Noindex')]]" />
-                                <x-forms.listbox id="preview-domain-direction-{{ $preview->id }}" :label="__('www redirect')"
+                                    :helper="__('application.preview_deployments_are_always_excluded_from')"
+                                    :options="[['value' => 'noindex', 'label' => __('common.noindex')]]" />
+                                <x-forms.listbox id="preview-domain-direction-{{ $preview->id }}" :label="__('common.www_redirect')"
                                     :wire="false" :value="$editingIndex !== null ? ($domainRows[$editingIndex]['redirect'] ?? 'both') : 'both'" disabled
-                                    :helper="__('Read-only preview routing configuration.')"
+                                    :helper="__('application.read_only_preview_routing_configuration')"
                                     :options="[
-                                        ['value' => 'both', 'label' => __('No redirect')],
-                                        ['value' => 'www', 'label' => __('Redirect to www')],
-                                        ['value' => 'non-www', 'label' => __('Redirect to non-www')],
+                                        ['value' => 'both', 'label' => __('common.no_redirect')],
+                                        ['value' => 'www', 'label' => __('common.redirect_to_www')],
+                                        ['value' => 'non-www', 'label' => __('common.redirect_to_non_www')],
                                     ]" />
                             </div>
                             <div class="flex flex-wrap items-center justify-between gap-2 border-t border-neutral-200 pt-4 dark:border-white/10">
-                                <x-forms.button type="button" wire:click="regenerateEditingDomain">{{ __('Regenerate hostname') }}</x-forms.button>
-                                <x-forms.button type="submit" isHighlighted>{{ __('Save') }}</x-forms.button>
+                                <x-forms.button type="button" wire:click="regenerateEditingDomain">{{ __('common.regenerate_hostname') }}</x-forms.button>
+                                <x-forms.button type="submit" isHighlighted>{{ __('common.save') }}</x-forms.button>
                             </div>
                         </form>
                     </div>
@@ -274,27 +274,27 @@
                         class="application-settings-form application-settings-section relative w-full lg:min-w-[36rem] lg:max-w-2xl"
                         style="box-shadow: 0 0 0 1px var(--coollabs-hairline), var(--shadow-modal)">
                         <header>
-                            <h3 id="{{ $this->getId() }}-use-a-different-port-title">Use a different port?</h3>
+                            <h3 id="{{ $this->getId() }}-use-a-different-port-title">{{ __('common.use_a_different_port') }}</h3>
                             <button type="button"
                                 @click="modalOpen = false; $wire.call('cancelUseUnknownPort')"
-                                class="icon-button" aria-label="{{ __('Close') }}">
+                                class="icon-button" aria-label="{{ __('common.close') }}">
                                 <x-reicon name="x" class="size-4" />
                             </button>
                         </header>
                         <div class="application-settings-section-body">
-                            <x-callout type="warning" :title="__('Unrecognized internal port')" class="mb-4">
-                                {{ __('Port') }} <strong>{{ $unrecognizedPort }}</strong> {{ __('is not listed in Ports Exposes and is not used by any application domain. The proxy will still route to it, but the container may not be listening there.') }}
+                            <x-callout type="warning" :title="__('application.unrecognized_internal_port')" class="mb-4">
+                                {{ __('common.port') }} <strong>{{ $unrecognizedPort }}</strong> {{ __('application.is_not_listed_in_ports_exposes') }}
                             </x-callout>
 
                             <div class="mt-4 flex flex-wrap justify-end gap-2 border-t border-neutral-200 pt-4 dark:border-white/[0.08]">
                                 <x-forms.button type="button" canGate="update" :canResource="$preview->application"
                                     @click="modalOpen = false; $wire.call('cancelUseUnknownPort')">
-                                    {{ __('Cancel') }}
+                                    {{ __('common.cancel') }}
                                 </x-forms.button>
                                 <x-forms.button type="button" wire:click="confirmUseUnknownPort" canGate="update"
                                     :canResource="$preview->application"
                                     @click="modalOpen = false" isError>
-                                    {{ __('Use this port anyway') }}
+                                    {{ __('application.use_this_port_anyway') }}
                                 </x-forms.button>
                             </div>
                         </div>

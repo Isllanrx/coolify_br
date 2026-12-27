@@ -285,7 +285,7 @@ class Change extends Component
 
             $this->syncData(true);
             $this->gitea_app->save();
-            $this->dispatch('success', 'Gitea / Forgejo App updated.');
+            $this->dispatch('success', __('source.gitea_forgejo_app_updated'));
             $this->dispatch('name-changed', uuid: $this->gitea_app->uuid, name: $this->gitea_app->name);
         } catch (\Throwable $e) {
             return handleError($e, $this);
@@ -306,7 +306,7 @@ class Change extends Component
             $this->authorize('update', $this->gitea_app);
 
             if (! $this->gitea_app->isConnected()) {
-                $this->dispatch('error', 'Gitea / Forgejo App is not connected. Please complete the OAuth flow first.');
+                $this->dispatch('error', __('source.gitea_forgejo_app_is_not_connected'));
 
                 return;
             }
@@ -320,10 +320,10 @@ class Change extends Component
 
             if ($response->successful()) {
                 $login = data_get($response->json(), 'login', 'unknown');
-                $this->dispatch('success', __('Connection successful! Authenticated as: :name', ['name' => $login]));
+                $this->dispatch('success', __('source.connection_successful_authenticated_as_name', ['name' => $login]));
             } else {
-                $error = data_get($response->json(), 'message', __('Unknown error'));
-                $this->dispatch('error', __('Connection failed: :error', ['error' => $error]));
+                $error = data_get($response->json(), 'message', __('notifications.unknown_error'));
+                $this->dispatch('error', __('source.connection_failed_error', ['error' => $error]));
             }
         } catch (\Throwable $e) {
             return handleError($e, $this);
@@ -336,7 +336,7 @@ class Change extends Component
             $this->authorize('delete', $this->gitea_app);
 
             if ($this->gitea_app->applications->isNotEmpty()) {
-                $this->dispatch('error', __('This source is being used by an application. Please delete all applications first.'));
+                $this->dispatch('error', __('source.this_source_is_being_used_by'));
 
                 return;
             }

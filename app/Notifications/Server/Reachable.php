@@ -39,7 +39,7 @@ class Reachable extends CustomEmailNotification
     public function toMail(): MailMessage
     {
         $mail = new MailMessage;
-        $mail->subject(__('Coolify: Server (:name) revived.', ['name' => $this->server->name]));
+        $mail->subject(__('notifications.coolify_server_name_revived', ['name' => $this->server->name]));
         $mail->view('emails.server-revived', [
             'name' => $this->server->name,
         ]);
@@ -50,8 +50,8 @@ class Reachable extends CustomEmailNotification
     public function toDiscord(): DiscordMessage
     {
         return new DiscordMessage(
-            title: ':white_check_mark: '.__("Server ':name' revived", ['name' => $this->server->name]),
-            description: __('All automations & integrations are turned on again!'),
+            title: ':white_check_mark: '.__('notifications.server_name_revived', ['name' => $this->server->name]),
+            description: __('notifications.all_automations_integrations_are_turned_on'),
             color: DiscordMessage::successColor(),
         );
     }
@@ -59,8 +59,8 @@ class Reachable extends CustomEmailNotification
     public function toPushover(): PushoverMessage
     {
         return new PushoverMessage(
-            title: __('Server revived'),
-            message: __("Server ':name' revived. All automations & integrations are turned on again!", ['name' => $this->server->name]),
+            title: __('notifications.server_revived'),
+            message: __('notifications.server_name_revived_all_automations_integrations', ['name' => $this->server->name]),
             level: 'success',
         );
     }
@@ -68,15 +68,15 @@ class Reachable extends CustomEmailNotification
     public function toTelegram(): array
     {
         return [
-            'message' => __("Coolify: Server ':name' revived. All automations & integrations are turned on again!", ['name' => $this->server->name]),
+            'message' => __('notifications.coolify_server_name_revived_all_automations', ['name' => $this->server->name]),
         ];
     }
 
     public function toSlack(): SlackMessage
     {
         return new SlackMessage(
-            title: __('Server revived'),
-            description: __("Server ':name' revived.", ['name' => $this->server->name])."\n".__('All automations & integrations are turned on again!'),
+            title: __('notifications.server_revived'),
+            description: __('notifications.server_name_revived_2', ['name' => $this->server->name])."\n".__('notifications.all_automations_integrations_are_turned_on'),
             color: SlackMessage::successColor()
         );
     }

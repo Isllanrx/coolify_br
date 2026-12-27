@@ -3,12 +3,12 @@
         <livewire:star-toggle :resource="$server" :wire:key="'star-mobile-'.$server->getMorphClass().'-'.$server->uuid" />
     @endteleport
     <x-process-dialog @startproxy.window="processDialogOpen = true" closeWithX>
-        <x-slot:title>{{ __('Proxy Startup Logs') }}</x-slot:title>
+        <x-slot:title>{{ __('server.proxy_startup_logs') }}</x-slot:title>
         <x-slot:content>
             <div class="flex h-full min-h-0 flex-col gap-3">
                 @if ($server->id === 0)
                     <div class="shrink-0 rounded-lg border border-warning/30 bg-warning/10 p-3 text-sm text-warning">
-                        <span class="font-semibold">{{ __('Note:') }}</span> {{ __('This is the localhost server where Coolify runs. During proxy restart, the connection may be temporarily lost. If logs stop updating, please refresh the browser after a few minutes.') }}
+                        <span class="font-semibold">{{ __('server.note') }}</span> {{ __('server.this_is_the_localhost_server_where') }}
                     </div>
                 @endif
                 <div class="flex min-h-0 flex-1 flex-col">
@@ -22,7 +22,7 @@
         $serverRouteParameters = ['server_uuid' => $server->uuid];
         $serverMenuItems = [
             [
-                'label' => __('Configuration'),
+                'label' => __('common.configuration'),
                 'route' => 'server.show',
                 'active' => request()->routeIs(
                     'server.show',
@@ -40,7 +40,7 @@
                 ),
             ],
             [
-                'label' => __('Proxy'),
+                'label' => __('common.proxy'),
                 'route' => 'server.proxy',
                 'active' => request()->routeIs('server.proxy', 'server.proxy.*'),
                 'visible' => $server->isFunctional() && ! $server->isSwarmWorker() && $server->canHostResources(),
@@ -57,20 +57,20 @@
                 'warning' => $sentinelWarningOverride ?? ($server->isSentinelEnabled() && $server->sentinelStatus() === 'out_of_sync'),
             ],
             [
-                'label' => __('Resources'),
+                'label' => __('common.resources'),
                 'route' => 'server.resources',
                 'active' => request()->routeIs('server.resources'),
                 'visible' => $server->isFunctional(),
             ],
             [
-                'label' => __('Terminal'),
+                'label' => __('common.terminal'),
                 'route' => 'server.command',
                 'active' => $currentRoute === 'server.command',
                 'navigate' => false,
                 'visible' => $server->isFunctional() && auth()->user()?->can('canAccessTerminal'),
             ],
             [
-                'label' => __('Security'),
+                'label' => __('common.security'),
                 'route' => 'server.security',
                 'active' => request()->routeIs('server.security*'),
                 // Also for a server that is not functional: a changed host key stops the connection, and the page to trust the new key is here.
@@ -117,14 +117,14 @@
                 x-data="{ open: false, search: '', servers: @js($serverSwitcherOptions) }"
                 @click.outside="open = false" @keydown.escape.window="open = false">
                 <div class="flex h-8 max-w-56 min-w-0 items-center rounded-md transition-colors hover:bg-neutral-100 xl:max-w-72 dark:hover:bg-white/[0.05]">
-                    <a href="{{ route('server.show', ['server_uuid' => $server->uuid]) }}" {{ wireNavigate() }} title="Go to server"
+                    <a href="{{ route('server.show', ['server_uuid' => $server->uuid]) }}" {{ wireNavigate() }} title="{{ __('server.go_to_server') }}"
                         class="flex h-8 min-w-0 items-center pr-1 pl-2">
                         <span class="min-w-0 truncate font-semibold text-black dark:text-fg">
                             {{ $server->name }}
                         </span>
                     </a>
                     <button type="button" class="flex h-8 shrink-0 items-center px-0.5"
-                        @click="open = !open" :aria-expanded="open" aria-label="{{ __('Switch server') }}">
+                        @click="open = !open" :aria-expanded="open" aria-label="{{ __('server.switch_server') }}">
                         <svg class="size-4 shrink-0 text-neutral-400 dark:text-fg-faint" viewBox="0 0 24 24"
                             fill="none" aria-hidden="true">
                             <path d="M8 9l4-4 4 4M8 15l4 4 4-4" stroke="currentColor" stroke-width="1.6"
@@ -138,7 +138,7 @@
                         <div class="relative">
                             <x-reicon name="search"
                                 class="pointer-events-none absolute top-1/2 left-2 size-3 -translate-y-1/2 text-neutral-400 dark:text-fg-faint" />
-                            <input type="search" x-model.debounce.100ms="search" placeholder="{{ __('Filter servers…') }}"
+                            <input type="search" x-model.debounce.100ms="search" placeholder="{{ __('server.filter_servers') }}"
                                 class="input h-7! w-full rounded-md! border-neutral-200! bg-white! py-0! pr-2! pl-7! text-[11px]! text-black! placeholder:text-neutral-400! dark:border-white/[0.1]! dark:bg-coolgray-100! dark:text-white! dark:placeholder:text-fg-faint!">
                         </div>
                     </div>
@@ -177,10 +177,10 @@
                         <x-server.status-summary :server="$server" :proxy-status="$proxyStatus"
                             :show-sentinel-status="$showSentinelStatus" />
                         @if ($showProxyActions && $traefikDashboardAvailable)
-                            <a target="_blank" href="http://{{ formatHostForUrl((string) $serverIp) }}:8080" title="{{ __('Open Traefik dashboard') }}"
+                            <a target="_blank" href="http://{{ formatHostForUrl((string) $serverIp) }}:8080" title="{{ __('server.open_traefik_dashboard') }}"
                                 class="inline-flex h-6 shrink-0 items-center gap-1.5 rounded-full border border-neutral-200 bg-neutral-100 px-2 text-xs font-medium leading-none text-neutral-700 dark:border-white/[0.12] dark:bg-white/[0.07] dark:text-white">
                                 <x-reicon name="external-link" class="size-3" />
-                                Traefik
+                                {{ __('server.traefik') }}
                             </a>
                         @endif
                     </div>
@@ -197,24 +197,24 @@
                                 <x-slot:main wire:loading.attr="disabled" wire:target="checkProxy,startProxy"
                                     @click="document.getElementById('server-mobile-restart-proxy-trigger')?.click()">
                                     <x-reicon name="restart" class="size-3.5" />
-                                    {{ __('Restart Proxy') }}
+                                    {{ __('server.restart_proxy') }}
                                 </x-slot:main>
                                 <button type="button" class="listbox-option justify-start! gap-2.5!"
                                     @click="open = false; document.getElementById('server-mobile-stop-proxy-trigger')?.click()"
                                     role="menuitem">
                                     <x-reicon name="stop-circle" class="size-3.5 text-error" />
-                                    {{ __('Stop Proxy') }}
+                                    {{ __('server.stop_proxy') }}
                                 </button>
                             @else
                                 <x-slot:main wire:loading.attr="disabled" wire:target="checkProxy,startProxy" @click="$wire.dispatch('checkProxyEvent')">
                                     <x-reicon name="play-circle" class="size-3.5" />
-                                    {{ __('Start Proxy') }}
+                                    {{ __('server.start_proxy') }}
                                 </x-slot:main>
                             @endif
                             <button type="button" class="listbox-option justify-start! gap-2.5!" wire:click="checkProxyStatus"
                                 wire:loading.attr="disabled" @click="open = false" role="menuitem">
                                 <x-reicon name="refresh" class="size-3.5 opacity-70" />
-                                {{ __('Refresh Proxy Status') }}
+                                {{ __('server.refresh_proxy_status') }}
                             </button>
                         </x-split-action>
                         @endif
@@ -222,27 +222,27 @@
                         {{-- Programmatic open only (proxy actions menu and the pending-changes warning).
                              Keep fully display:none so the modal shells never reserve a layout row. --}}
                         <div class="hidden" aria-hidden="true">
-                            <x-modal-confirmation :title="__('Confirm Proxy Restart?')" :buttonTitle="__('Restart Proxy')"
+                            <x-modal-confirmation :title="__('server.confirm_proxy_restart')" :buttonTitle="__('server.restart_proxy')"
                                 submitAction="restart" :actions="[
-                                    __('This proxy will be stopped and started again.'),
-                                    __('All resources hosted on Coolify will be unavailable during the restart.'),
-                                ]" :confirmWithText="false" :confirmWithPassword="false" :step2ButtonText="__('Restart Proxy')"
+                                    __('server.this_proxy_will_be_stopped_and'),
+                                    __('server.all_resources_hosted_on_coolify_will'),
+                                ]" :confirmWithText="false" :confirmWithPassword="false" :step2ButtonText="__('server.restart_proxy')"
                                 :dispatchEvent="true" dispatchEventType="restartEvent">
                                 <x-slot:trigger>
                                     <button id="server-mobile-restart-proxy-trigger" type="button">
-                                        {{ __('Restart Proxy') }}
+                                        {{ __('server.restart_proxy') }}
                                     </button>
                                 </x-slot:trigger>
                             </x-modal-confirmation>
-                            <x-modal-confirmation :title="__('Confirm Proxy Stopping?')" :buttonTitle="__('Stop Proxy')"
+                            <x-modal-confirmation :title="__('server.confirm_proxy_stopping')" :buttonTitle="__('server.stop_proxy')"
                                 submitAction="stop(true)" :actions="[
-                                    __('The Coolify proxy will be stopped.'),
-                                    __('All resources hosted on Coolify will be unavailable.'),
-                                ]" :confirmWithText="false" :confirmWithPassword="false" :step2ButtonText="__('Stop Proxy')"
+                                    __('server.the_coolify_proxy_will_be_stopped'),
+                                    __('server.all_resources_hosted_on_coolify_will_be'),
+                                ]" :confirmWithText="false" :confirmWithPassword="false" :step2ButtonText="__('server.stop_proxy')"
                                 :dispatchEvent="true" dispatchEventType="stopEvent">
                                 <x-slot:trigger>
                                     <button id="server-mobile-stop-proxy-trigger" type="button">
-                                        {{ __('Stop Proxy') }}
+                                        {{ __('server.stop_proxy') }}
                                     </button>
                                 </x-slot:trigger>
                             </x-modal-confirmation>
@@ -279,10 +279,10 @@
                 class="resource-heading-navbar application-heading-actions flex w-auto min-w-0 items-center justify-end gap-1 overflow-visible">
                 @if ($traefikDashboardAvailable)
                     <div class="resource-heading-menus shrink-0">
-                        <a class="app-tab shrink-0 gap-1" target="_blank" title="{{ __('Open Traefik dashboard') }}"
+                        <a class="app-tab shrink-0 gap-1" target="_blank" title="{{ __('server.open_traefik_dashboard') }}"
                             href="http://{{ formatHostForUrl((string) $serverIp) }}:8080">
                             <x-reicon name="external-link" class="size-3.5 shrink-0 opacity-70" />
-                            {{ __('Traefik Dashboard') }}
+                            {{ __('server.traefik_dashboard') }}
                         </a>
                     </div>
                 @endif
@@ -292,24 +292,24 @@
                             <x-slot:main wire:loading.attr="disabled" wire:target="checkProxy,startProxy"
                                 @click="document.getElementById('server-mobile-restart-proxy-trigger')?.click()">
                                 <x-reicon name="restart" class="size-3.5" />
-                                {{ __('Restart Proxy') }}
+                                {{ __('server.restart_proxy') }}
                             </x-slot:main>
                             <button type="button" class="listbox-option justify-start! gap-2.5!"
                                 @click="open = false; document.getElementById('server-mobile-stop-proxy-trigger')?.click()"
                                 role="menuitem">
                                 <x-reicon name="stop-circle" class="size-3.5 text-error" />
-                                {{ __('Stop Proxy') }}
+                                {{ __('server.stop_proxy') }}
                             </button>
                         @else
                             <x-slot:main wire:loading.attr="disabled" wire:target="checkProxy,startProxy" @click="$wire.dispatch('checkProxyEvent')">
                                 <x-reicon name="play-circle" class="size-3.5" />
-                                {{ __('Start Proxy') }}
+                                {{ __('server.start_proxy') }}
                             </x-slot:main>
                         @endif
                         <button type="button" class="listbox-option justify-start! gap-2.5!" wire:click="checkProxyStatus"
                             wire:loading.attr="disabled" @click="open = false" role="menuitem">
                             <x-reicon name="refresh" class="size-3.5 opacity-70" />
-                            {{ __('Refresh Proxy Status') }}
+                            {{ __('server.refresh_proxy_status') }}
                         </button>
                     </x-split-action>
                 @endif
@@ -326,7 +326,7 @@
                     $wire.$call('checkProxy');
                 } catch (error) {
                     console.error(error);
-                    $wire.$dispatch('error', @js(__('Failed to check proxy status. Please try again.')));
+                    $wire.$dispatch('error', @js(__('server.failed_to_check_proxy_status_please')));
                 }
             });
             $wire.$on('restartEvent', () => {

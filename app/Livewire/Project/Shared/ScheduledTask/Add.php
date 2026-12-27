@@ -78,7 +78,7 @@ class Add extends Component
                 $this->resource = StandalonePostgresql::ownedByCurrentTeam()->findOrFail($this->id);
                 break;
             default:
-                throw new \Exception(__('Invalid resource type'));
+                throw new \Exception(__('project.invalid_resource_type'));
         }
 
         $this->serverTimezone = getServerTimezone($this->resource->destination?->server);
@@ -95,7 +95,7 @@ class Add extends Component
             $this->validate();
             $isValid = validate_cron_expression($this->frequency);
             if (! $isValid) {
-                $this->dispatch('error', __('Invalid Cron / Human expression.'));
+                $this->dispatch('error', __('common.invalid_cron_human_expression'));
 
                 return;
             }
@@ -144,7 +144,7 @@ class Add extends Component
                 'resource_name' => $this->resource->name,
             ]);
             $this->dispatch('refreshTasks');
-            $this->dispatch('success', __('Scheduled task added.'));
+            $this->dispatch('success', __('project.scheduled_task_added'));
         } catch (\Throwable $e) {
             handleError($e, $this);
         }

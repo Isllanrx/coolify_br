@@ -1,7 +1,7 @@
-{{ __('The enabled backup schedule for :name has produced no executions in the last :days day(s).', ['name' => $database_name, 'days' => $days]) }}
+{{ __('common.the_enabled_backup_schedule_for_name', ['name' => $database_name, 'days' => $days]) }}
 
 @if ($last_execution_at)
-{{ __('The last execution was at :time.', ['time' => $last_execution_at]) }}
+{{ __('emails.the_last_execution_was_at_time', ['time' => $last_execution_at]) }}
 @else
-{{ __('This schedule has never produced an execution.') }}
+{{ __('emails.this_schedule_has_never_produced_an') }}
 @endif

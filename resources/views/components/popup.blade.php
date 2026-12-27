@@ -1,4 +1,4 @@
-@props(['title' => __('Default title'), 'description' => __('Default Description'), 'buttonText' => __('Default Button Text')])
+@props(['title' => __('common.default_title'), 'description' => __('common.default_description'), 'buttonText' => __('common.default_button_text')])
 <div x-data="{
     bannerVisible: false,
     bannerVisibleAfter: 300

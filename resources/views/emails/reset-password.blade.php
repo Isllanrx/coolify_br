@@ -1,7 +1,7 @@
 <x-emails.layout>
-{{ __('A password reset has been requested for this email address.') }}
+{{ __('emails.a_password_reset_has_been_requested') }}
 
-{{ __('Click [here](:url) to reset your password.', ['url' => $url]) }}
+{{ __('emails.click_here_url_to_reset_your', ['url' => $url]) }}
 
-{{ __('This link will expire in :count minutes.', ['count' => $count]) }}
+{{ __('emails.this_link_will_expire_in_count', ['count' => $count]) }}
 </x-emails.layout>

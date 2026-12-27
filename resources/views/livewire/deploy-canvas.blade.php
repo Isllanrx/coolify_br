@@ -1,6 +1,6 @@
 <div class="h-full">
     <x-slot:title>
-        {{ __('Deploy canvas') }} | Coolify
+        {{ __('common.deploy_canvas') }} | Coolify
     </x-slot>
     {{-- The app's icons, cloned by resources/js/canvas/deploy/Icon.svelte. --}}
     <template data-deploy-canvas-icons>
@@ -19,10 +19,10 @@
          Out of the page flow: its empty trigger line under the full-height canvas
          made the page scroll, which moved the canvas panels up. --}}
     <div class="absolute">
-        <x-modal-confirmation :title="__('Reset the canvas?')" submitAction="deploy-canvas-reset" dispatchAction
-            :confirmWithText="false" :confirmWithPassword="false" :step2ButtonText="__('Reset')"
-            :warningMessage="__('Your steps and their settings are removed from the canvas. Resources that you already deployed stay in Coolify.')"
-            :actions="[__('Remove every step from the canvas.')]">
+        <x-modal-confirmation :title="__('common.reset_the_canvas')" submitAction="deploy-canvas-reset" dispatchAction
+            :confirmWithText="false" :confirmWithPassword="false" :step2ButtonText="__('common.reset_2')"
+            :warningMessage="__('common.your_steps_and_their_settings_are')"
+            :actions="[__('common.remove_every_step_from_the_canvas')]">
             <x-slot:trigger>
                 <button id="deploy-canvas-reset-trigger" type="button" class="hidden" aria-hidden="true"></button>
             </x-slot:trigger>

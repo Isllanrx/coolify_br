@@ -1,10 +1,10 @@
 <div>
-    <x-slot:title>{{ data_get_str($project, 'name')->limit(10) }} > {{ __('Clone') }} | Coolify</x-slot>
+    <x-slot:title>{{ data_get_str($project, 'name')->limit(10) }} > {{ __('project.clone') }} | Coolify</x-slot>
     <div class="w-full max-w-none">
         <header class="mb-5">
             <h1 class="truncate text-[24px]! leading-7! font-semibold! tracking-tight!">{{ $environment->name }}</h1>
             <p class="mt-1 text-[13px] text-neutral-500 dark:text-fg-dim">
-                {{ __('Clone this environment inside') }} {{ $project->name }}
+                {{ __('project.clone_this_environment_inside') }} {{ $project->name }}
             </p>
         </header>
 
@@ -12,17 +12,17 @@
         <section class="application-settings-section">
             <div class="application-settings-section-header">
                 <div>
-                    <h2>{{ __('Clone environment') }}</h2>
-                    <p>{{ __('Copy every resource from') }} {{ $environment->name }} {{ __('to a new project or environment.') }}</p>
+                    <h2>{{ __('project.clone_environment') }}</h2>
+                    <p>{{ __('project.copy_every_resource_from') }} {{ $environment->name }} {{ __('project.to_a_new_project_or_environment') }}</p>
                 </div>
             </div>
             <div class="application-settings-section-body">
                 <div class="max-w-md">
-                    <x-forms.input required id="newName" :label="__('New name')" />
+                    <x-forms.input required id="newName" :label="__('project.new_name')" />
                 </div>
                 <div class="mt-4 max-w-md">
-                    <x-forms.checkbox id="cloneVolumeData" live :label="__('Clone volume data')"
-                        :helper="__('Copies the data of the persistent volumes to the clones. Running source resources are stopped while the data is copied and started again afterwards.')" />
+                    <x-forms.checkbox id="cloneVolumeData" live :label="__('project.clone_volume_data')"
+                        :helper="__('project.copies_the_data_of_the_persistent_volumes')" />
                 </div>
             </div>
         </section>
@@ -30,8 +30,8 @@
         <section class="application-settings-section">
             <div class="application-settings-section-header">
                 <div>
-                    <h2>{{ __('Destination') }}</h2>
-                    <p>{{ __('Choose the server and Docker network that will receive the cloned resources.') }}</p>
+                    <h2>{{ __('common.destination') }}</h2>
+                    <p>{{ __('project.choose_the_server_and_docker_network') }}</p>
                 </div>
             </div>
             <div class="application-settings-section-body p-0!">
@@ -42,9 +42,9 @@
                 @endphp
                 <div class="data-table">
                     <div class="data-table-header clone-destinations-table-grid">
-                        <span><span class="sr-only">{{ __('Selected') }}</span></span>
-                        <span>{{ __('Server') }}</span>
-                        <span>{{ __('Network') }}</span>
+                        <span><span class="sr-only">{{ __('common.selected') }}</span></span>
+                        <span>{{ __('common.server') }}</span>
+                        <span>{{ __('common.network') }}</span>
                     </div>
                     @foreach ($servers->sortBy('id') as $server)
                         @foreach ($server->destinations() as $destination)
@@ -88,16 +88,16 @@
             @endphp
             <div class="application-settings-section-header">
                 <div>
-                    <h2>{{ __('Resources') }}</h2>
-                    <p>{{ $resourceCount }} {{ Str::plural('resource', $resourceCount) }} {{ __('will be cloned.') }}</p>
+                    <h2>{{ __('common.resources') }}</h2>
+                    <p>{{ $resourceCount }} {{ Str::plural('resource', $resourceCount) }} {{ __('project.will_be_cloned') }}</p>
                 </div>
             </div>
             <div class="application-settings-section-body p-0!">
                 <div class="data-table">
                     <div class="data-table-header clone-resources-table-grid">
-                        <span>{{ __('Name') }}</span>
-                        <span>{{ __('Type') }}</span>
-                        <span>{{ __('Description') }}</span>
+                        <span>{{ __('common.name') }}</span>
+                        <span>{{ __('common.type') }}</span>
+                        <span>{{ __('common.description') }}</span>
                     </div>
                     @foreach ($environment->applications->sortBy('name') as $application)
                         <div
@@ -143,15 +143,15 @@
                 <div
                     class="flex flex-col gap-2 border-t border-neutral-200 p-4 sm:flex-row sm:justify-end dark:border-white/[0.06]">
                     @if ($cloneVolumeData)
-                        @foreach (['environment' => __('Clone to environment'), 'project' => __('Clone to project')] as $cloneType => $cloneLabel)
+                        @foreach (['environment' => __('project.clone_to_environment'), 'project' => __('project.clone_to_project')] as $cloneType => $cloneLabel)
                             <div wire:key="clone-with-volume-data-{{ $cloneType }}">
-                                <x-modal-confirmation :title="__('Clone with volume data?')" submitAction="clone('{{ $cloneType }}')"
+                                <x-modal-confirmation :title="__('project.clone_with_volume_data')" submitAction="clone('{{ $cloneType }}')"
                                     :ignoreWire="false" :confirmWithText="false" :confirmWithPassword="false"
                                     :step2ButtonText="$cloneLabel"
-                                    :warningMessage="__('Running source resources are unavailable while their volume data is copied.')"
+                                    :warningMessage="__('project.running_source_resources_are_unavailable_while')"
                                     :actions="[
-                                        __('Running source resources are stopped while their volume data is copied.'),
-                                        __('They are started again after the copy, also when the copy fails.'),
+                                        __('project.running_source_resources_are_stopped_while'),
+                                        __('project.they_are_started_again_after_the'),
                                     ]">
                                     <x-slot:trigger>
                                         <x-forms.button isHighlighted :disabled="! filled($selectedDestination)">
@@ -164,11 +164,11 @@
                     @else
                         <x-forms.button isHighlighted wire:click="clone('environment')"
                             :disabled="! filled($selectedDestination)">
-                            {{ __('Clone to environment') }}
+                            {{ __('project.clone_to_environment') }}
                         </x-forms.button>
                         <x-forms.button isHighlighted wire:click="clone('project')"
                             :disabled="! filled($selectedDestination)">
-                            {{ __('Clone to project') }}
+                            {{ __('project.clone_to_project') }}
                         </x-forms.button>
                     @endif
                 </div>

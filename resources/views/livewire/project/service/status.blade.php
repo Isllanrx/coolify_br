@@ -1,7 +1,7 @@
 <div wire:poll.10000ms="refreshStatus" class="flex items-center gap-1">
     @php($displayStatus = $selectedResource?->status ?? $service->status)
-    <x-status-summary :status="$displayStatus" :title="$selectedResource ? __('Resource status') : __('Service status')"
-        :container-name="$selectedResource ? __('Container') : __('Containers')" />
+    <x-status-summary :status="$displayStatus" :title="$selectedResource ? __('service.resource_status') : __('service.service_status')"
+        :container-name="$selectedResource ? __('common.container') : __('common.containers')" />
     @if ($selectedResource)
         <x-application.restart-limit-warning :application="$selectedResource" />
     @endif

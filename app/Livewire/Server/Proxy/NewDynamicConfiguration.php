@@ -62,7 +62,7 @@ class NewDynamicConfiguration extends Component
                     $this->fileName = "{$this->fileName}.yaml";
                 }
                 if ($this->fileName === 'coolify.yaml') {
-                    $this->dispatch('error', __('File name is reserved.'));
+                    $this->dispatch('error', __('server.file_name_is_reserved'));
 
                     return;
                 }
@@ -78,7 +78,7 @@ class NewDynamicConfiguration extends Component
             if ($this->newFile) {
                 $exists = instant_remote_process(["test -f {$escapedFile} && echo 1 || echo 0"], $this->server);
                 if ($exists == 1) {
-                    $this->dispatch('error', __('File already exists'));
+                    $this->dispatch('error', __('server.file_already_exists'));
 
                     return;
                 }
@@ -98,7 +98,7 @@ class NewDynamicConfiguration extends Component
             $this->dispatch('close-modal');
             $this->dispatch('loadDynamicConfigurations');
             $this->dispatch('dynamic-configuration-added');
-            $this->dispatch('success', __('Dynamic configuration saved.'));
+            $this->dispatch('success', __('server.dynamic_configuration_saved'));
         } catch (\Throwable $e) {
             return handleError($e, $this);
         }

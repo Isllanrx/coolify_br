@@ -1,9 +1,7 @@
 <x-emails.layout>
-{{ $title }}
-
-The last run succeeded after failed runs.
+{{ __('emails.title_the_last_run_succeeded_after', ['title' => $title]) }}
 
 @if ($url)
-Click [here]({{ $url }}) to open it in Coolify.
+{{ __('emails.click_here_url_to_open_it', ['url' => $url]) }}
 @endif
 </x-emails.layout>

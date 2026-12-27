@@ -1,16 +1,16 @@
 <div x-data="{ search: '' }" class="application-settings-form">
-    <x-application.settings-section :title="__('Backup schedules')"
-        :description="__('Schedules currently writing backup data to this storage.')" flush>
+    <x-application.settings-section :title="__('storage.backup_schedules')"
+        :description="__('storage.schedules_currently_writing_backup_data_to')" flush>
         @if ($groupedBackups->count() === 0 && $volumeBackups->count() === 0)
-            <x-empty :title="__('No backup schedules use this storage')"
-                :description="__('Select this storage from a database or volume backup schedule to see it here.')"
+            <x-empty :title="__('storage.no_backup_schedules_use_this_storage')"
+                :description="__('storage.select_this_storage_from_a_database')"
                 icon-name="storages" size="sm" />
         @else
             <div class="border-b border-neutral-200 p-3 dark:border-white/[0.08]">
                 <div class="relative w-full max-w-sm">
                     <x-reicon name="search"
                         class="pointer-events-none absolute top-1/2 left-2.5 z-10 size-3.5 -translate-y-1/2 text-neutral-400 dark:text-fg-faint" />
-                    <input x-model.debounce.150ms="search" type="search" placeholder="{{ __('Search backup schedules') }}"
+                    <input x-model.debounce.150ms="search" type="search" placeholder="{{ __('storage.search_backup_schedules') }}"
                         class="h-8! w-full rounded-lg! border-neutral-200! bg-white! py-0! pr-3! pl-8! text-[12px]! shadow-none! placeholder:text-neutral-400 focus:border-accent! focus:ring-0! dark:border-white/[0.08]! dark:bg-white/[0.035]! dark:text-fg! dark:placeholder:text-fg-faint">
                 </div>
             </div>
@@ -18,17 +18,17 @@
             <div class="overflow-x-auto">
                 <div
                     class="grid min-w-[780px] grid-cols-[minmax(12rem,1fr)_9rem_7rem_minmax(12rem,1.2fr)_4.5rem] border-b border-neutral-200 bg-neutral-50 px-4 py-2.5 text-[11px] font-medium text-neutral-500 dark:border-white/[0.08] dark:bg-white/[0.05] dark:text-fg-faint">
-                    <div>{{ __('Backup target') }}</div>
-                    <div>{{ __('Frequency') }}</div>
-                    <div>{{ __('Status') }}</div>
-                    <div>{{ __('Storage') }}</div>
-                    <div class="text-right">Actions</div>
+                    <div>{{ __('common.backup_target') }}</div>
+                    <div>{{ __('common.frequency') }}</div>
+                    <div>{{ __('common.status') }}</div>
+                    <div>{{ __('common.storage') }}</div>
+                    <div class="text-right">{{ __('common.actions') }}</div>
                 </div>
                 @foreach ($groupedBackups as $backups)
                     @php
                         $firstBackup = $backups->first();
                         $database = $firstBackup->database;
-                        $databaseName = $database?->name ?? __('Deleted database');
+                        $databaseName = $database?->name ?? __('storage.deleted_database');
                         $resourceLink = null;
                         $backupParams = null;
                         if ($database && $database instanceof \App\Models\ServiceDatabase) {
@@ -97,24 +97,24 @@
                                 @endif
                             </div>
                             <div class="flex items-center">
-                                <x-status-badge :status="$backup->enabled ? __('Enabled') : __('Disabled')"
+                                <x-status-badge :status="$backup->enabled ? __('common.enabled') : __('common.disabled')"
                                     :type="$backup->enabled ? 'success' : 'warning'" />
                             </div>
                             <div class="flex items-end gap-2">
                                 <x-forms.listbox id="selectedStorages.{{ $backup->id }}" :options="$storageOptions"
                                     portal />
                                 <button type="button" class="button shrink-0"
-                                    wire:click="moveBackup({{ $backup->id }})">{{ __('Move') }}</button>
+                                    wire:click="moveBackup({{ $backup->id }})">{{ __('storage.move') }}</button>
                             </div>
                             <div class="flex justify-end" wire:key="disableS3-{{ $backup->id }}">
-                                <x-modal-confirmation :title="__('Remove this storage from the backup schedule?')"
+                                <x-modal-confirmation :title="__('storage.remove_this_storage_from_the_backup_schedule')"
                                     submitAction="disableS3({{ $backup->id }})" :confirmWithText="false"
-                                    :confirmWithPassword="false" :step2ButtonText="__('Remove storage')"
-                                    :actions="[__('Backups from this schedule will no longer be uploaded to this storage. S3 backup turns off when no other storage remains.')]">
+                                    :confirmWithPassword="false" :step2ButtonText="__('storage.remove_storage')"
+                                    :actions="[__('storage.backups_from_this_schedule_will_no')]">
                                     <x-slot:trigger>
                                         <button type="button"
                                             class="icon-button shrink-0 text-red-500 hover:text-red-600 dark:text-red-400 dark:hover:text-red-300"
-                                            title="Disable storage" aria-label="Remove this storage from the backup schedule">
+                                            title="{{ __('storage.disable_storage') }}" aria-label="{{ __('storage.remove_this_storage_from_the_backup') }}">
                                             <x-reicon name="trash" class="size-3.5" />
                                         </button>
                                     </x-slot:trigger>
@@ -146,24 +146,24 @@
                         </div>
                         <div class="text-neutral-500 dark:text-fg-dim">{{ $backup->frequency }}</div>
                         <div class="flex items-center">
-                            <x-status-badge :status="$backup->enabled ? __('Enabled') : __('Disabled')"
+                            <x-status-badge :status="$backup->enabled ? __('common.enabled') : __('common.disabled')"
                                 :type="$backup->enabled ? 'success' : 'warning'" />
                         </div>
                         <div class="flex items-end gap-2">
                             <x-forms.listbox id="selectedVolumeStorages.{{ $backup->id }}" :options="$storageOptions"
                                 portal />
                             <button type="button" class="button shrink-0"
-                                wire:click="moveVolumeBackup({{ $backup->id }})">{{ __('Move') }}</button>
+                                wire:click="moveVolumeBackup({{ $backup->id }})">{{ __('storage.move') }}</button>
                         </div>
                         <div class="flex justify-end" wire:key="disableVolumeS3-{{ $backup->id }}">
-                            <x-modal-confirmation :title="__('Remove this storage from the backup schedule?')"
+                            <x-modal-confirmation :title="__('storage.remove_this_storage_from_the_backup_schedule')"
                                 submitAction="disableVolumeS3({{ $backup->id }})" :confirmWithText="false"
-                                :confirmWithPassword="false" :step2ButtonText="__('Remove storage')"
-                                :actions="[__('Backups from this schedule will no longer be uploaded to this storage. S3 backup turns off when no other storage remains.')]">
+                                :confirmWithPassword="false" :step2ButtonText="__('storage.remove_storage')"
+                                :actions="[__('storage.backups_from_this_schedule_will_no')]">
                                 <x-slot:trigger>
                                     <button type="button"
                                         class="icon-button shrink-0 text-red-500 hover:text-red-600 dark:text-red-400 dark:hover:text-red-300"
-                                        title="Disable storage" aria-label="Remove this storage from the backup schedule">
+                                        title="{{ __('storage.disable_storage') }}" aria-label="{{ __('storage.remove_this_storage_from_the_backup') }}">
                                         <x-reicon name="trash" class="size-3.5" />
                                     </button>
                                 </x-slot:trigger>

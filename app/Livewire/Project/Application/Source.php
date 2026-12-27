@@ -197,7 +197,7 @@ class Source extends Component
             );
             $this->application->update(['git_ssh_known_hosts' => implode("\n", $lines) ?: null]);
             $this->syncKnownHostsFromModel();
-            $this->dispatch('success', 'Host key removed.');
+            $this->dispatch('success', __('common.host_key_removed'));
         } catch (\Throwable $e) {
             handleError($e, $this);
         }
@@ -219,14 +219,14 @@ class Source extends Component
             $sshHost = $this->application->gitSshHost();
             $hosts = $this->application->gitSshHostsToScan();
             if ($sshHost === null && $hosts === []) {
-                $this->dispatch('error', 'The repository does not use SSH.');
+                $this->dispatch('error', __('application.the_repository_does_not_use_ssh'));
 
                 return;
             }
             $providerHosts = $sshHost === null ? null : gitProviderHostKeySource($sshHost['host']);
             if ($providerHosts !== null) {
                 $count = count(fetchGitProviderHostKeys($providerHosts));
-                $this->dispatch('success', "Deployments now use the {$count} host keys that {$sshHost['host']} publishes.");
+                $this->dispatch('success', __('application.deployments_now_use_the_count_host', ['count' => $count, 'value' => $sshHost['host']]));
             }
             if ($hosts === []) {
                 return;
@@ -241,9 +241,9 @@ class Source extends Component
             $this->fetchedHostKeys = array_values(array_diff($fetchedHostKeys, $builtInHostKeys));
             if ($fetchedHostKeys === []) {
                 $names = implode(', ', array_map(fn (array $host) => "{$host['host']} (port {$host['port']})", $hosts));
-                $this->dispatch('error', "Could not read the host keys of {$names}. To add a key, click Edit manually and paste it.");
+                $this->dispatch('error', __('application.could_not_read_the_host_keys', ['names' => $names]));
             } elseif ($this->fetchedHostKeys === []) {
-                $this->dispatch('success', 'The host sends the built-in published keys. Nothing to accept.');
+                $this->dispatch('success', __('application.the_host_sends_the_built_in'));
             }
         } catch (\Throwable $e) {
             handleError($e, $this);
@@ -261,7 +261,7 @@ class Source extends Component
             $this->application->update(['git_ssh_known_hosts' => implode("\n", $lines) ?: null]);
             $this->fetchedHostKeys = [];
             $this->syncKnownHostsFromModel();
-            $this->dispatch('success', 'Host keys saved. Later deployments accept only these keys.');
+            $this->dispatch('success', __('application.host_keys_saved_later_deployments_accept'));
         } catch (\Throwable $e) {
             handleError($e, $this);
         }
@@ -331,7 +331,7 @@ class Source extends Component
             $this->getPrivateKeys();
             $this->application->refresh();
             $this->privateKeyName = $this->application->private_key->name;
-            $this->dispatch('success', __('Private key updated!'));
+            $this->dispatch('success', __('application.private_key_updated'));
             $this->dispatch('configurationChanged');
         } catch (\Throwable $e) {
             return handleError($e, $this);
@@ -360,7 +360,7 @@ class Source extends Component
                 throw ValidationException::withMessages(['gitSshKnownHosts' => 'Coolify always uses the published host keys of '.implode(', ', gitHostsWithPublishedKeys()).'. Remove the lines of these hosts.']);
             }
             $this->syncData(true);
-            $this->dispatch('success', __('Application source updated!'));
+            $this->dispatch('success', __('application.application_source_updated'));
             $this->dispatch('configurationChanged');
         } catch (ValidationException $e) {
             if (array_key_exists('gitSshKnownHosts', $e->errors())) {
@@ -386,7 +386,7 @@ class Source extends Component
                 'git_https_password' => null,
             ])->save();
             $this->syncData();
-            $this->dispatch('success', 'HTTPS credentials removed.');
+            $this->dispatch('success', __('application.https_credentials_removed'));
             $this->dispatch('configurationChanged');
         } catch (\Throwable $e) {
             return handleError($e, $this);
@@ -417,7 +417,7 @@ class Source extends Component
             $repository = resolveGitSourceRepository($source, $this->application->git_repository);
             $this->application->update(['repository_project_id' => $repository['repository_project_id']]);
 
-            $this->dispatch('success', __('Source updated!'));
+            $this->dispatch('success', __('application.source_updated'));
         } catch (\Throwable $e) {
             return handleError($e, $this);
         }

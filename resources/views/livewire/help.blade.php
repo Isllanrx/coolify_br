@@ -6,23 +6,23 @@
             <x-reicon name="feedback" class="size-4" />
         </div>
         <div class="min-w-0">
-            <p class="font-medium text-black dark:text-fg">{{ __('Tell us what you need') }}</p>
-            <p class="mt-0.5 text-xs leading-5">{{ __('Share a problem, question, or idea. Include enough context for us to understand what happened.') }}</p>
+            <p class="font-medium text-black dark:text-fg">{{ __('common.tell_us_what_you_need') }}</p>
+            <p class="mt-0.5 text-xs leading-5">{{ __('common.share_a_problem_question_or_idea') }}</p>
         </div>
     </div>
 
     <form wire:submit="submit" class="flex flex-col gap-4">
-        <x-forms.input minlength="3" required id="subject" :label="__('Subject')"
-            :placeholder="__('A short summary of your feedback')" autofocus />
-        <x-forms.textarea minlength="10" maxlength="1000" required rows="8" id="description" :label="__('Details')"
+        <x-forms.input minlength="3" required id="subject" :label="__('common.subject')"
+            :placeholder="__('common.a_short_summary_of_your_feedback')" autofocus />
+        <x-forms.textarea minlength="10" maxlength="1000" required rows="8" id="description" :label="__('common.details')"
             class="font-sans" spellcheck
-            :placeholder="__('What were you trying to do, what happened, and what would you like to see instead?')" />
+            :placeholder="__('common.what_were_you_trying_to_do')" />
 
         <div
             class="flex flex-col-reverse items-stretch justify-between gap-3 border-t border-neutral-200 pt-4 sm:flex-row sm:items-center dark:border-white/[0.06]">
-            <p class="text-xs text-neutral-500 dark:text-fg-faint">{{ __('Replies are sent to your account email.') }}</p>
+            <p class="text-xs text-neutral-500 dark:text-fg-faint">{{ __('common.replies_are_sent_to_your_account') }}</p>
             <x-forms.button class="justify-center sm:min-w-28" type="submit" isHighlighted>
-                {{ __('Send feedback') }}
+                {{ __('common.send_feedback') }}
             </x-forms.button>
         </div>
     </form>

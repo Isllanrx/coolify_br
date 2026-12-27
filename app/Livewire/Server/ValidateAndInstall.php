@@ -67,7 +67,7 @@ class ValidateAndInstall extends Component
             ]);
             $this->dispatch(
                 'error',
-                __('Cannot revalidate'),
+                __('server.cannot_revalidate'),
                 $this->error
             );
 
@@ -316,7 +316,7 @@ class ValidateAndInstall extends Component
         if ($this->server->isSwarm()) {
             $swarmInstalled = $this->server->validateDockerSwarm();
             if ($swarmInstalled) {
-                $this->dispatch('success', __('Docker Swarm is initiated.'));
+                $this->dispatch('success', __('server.docker_swarm_is_initiated'));
             }
         } else {
             $this->docker_version = $this->server->validateDockerEngineVersion();
@@ -334,14 +334,14 @@ class ValidateAndInstall extends Component
                     CheckAndStartSentinelJob::dispatch($this->server);
                 }
                 if (! $this->server->isProxyShouldRun()) {
-                    $this->dispatch('success', __('Server validated.'));
+                    $this->dispatch('success', __('server.server_validated'));
 
                     return;
                 }
                 try {
                     $proxyShouldRun = CheckProxy::run($this->server, true);
                     if (! $proxyShouldRun) {
-                        $this->dispatch('success', __('Server validated.'));
+                        $this->dispatch('success', __('server.server_validated'));
 
                         return;
                     }
@@ -349,7 +349,7 @@ class ValidateAndInstall extends Component
                     // This prevents race condition where proxy tries to start before networks are created
                     instant_remote_process(ensureProxyNetworksExist($this->server)->toArray(), $this->server, false);
                     StartProxy::dispatch($this->server);
-                    $this->dispatch('success', __('Server validated, proxy is starting in a moment.'));
+                    $this->dispatch('success', __('server.server_validated_proxy_is_starting_in'));
                 } catch (\Throwable $e) {
                     return handleError($e, $this, 'Server validated, but the proxy cannot start.<br>');
                 }

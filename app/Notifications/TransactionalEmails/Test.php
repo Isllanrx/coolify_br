@@ -26,7 +26,7 @@ class Test extends CustomEmailNotification
     public function toMail(): MailMessage
     {
         $mail = new MailMessage;
-        $mail->subject(__('Coolify: Test Email'));
+        $mail->subject(__('notifications.coolify_test_email'));
         $mail->view('emails.test');
 
         return $mail;

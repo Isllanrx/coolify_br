@@ -129,7 +129,7 @@ class DockerCleanup extends Component
         try {
             $this->authorize('update', $this->server);
             $this->syncData(true);
-            $this->dispatch('success', __('Server updated.'));
+            $this->dispatch('success', __('server.server_updated'));
         } catch (\Throwable $e) {
             return handleError($e, $this);
         }
@@ -147,7 +147,7 @@ class DockerCleanup extends Component
                 'delete_unused_volumes' => $this->deleteUnusedVolumes,
                 'delete_unused_networks' => $this->deleteUnusedNetworks,
             ]);
-            $this->dispatch('success', __('Manual cleanup job started. Depending on the amount of data, this might take a while.'));
+            $this->dispatch('success', __('server.manual_cleanup_job_started_depending_on'));
         } catch (\Throwable $e) {
             return handleError($e, $this);
         }
@@ -158,7 +158,7 @@ class DockerCleanup extends Component
         try {
             $this->authorize('update', $this->server);
             $this->syncData(true);
-            $this->dispatch('success', __('Server updated.'));
+            $this->dispatch('success', __('server.server_updated'));
         } catch (\Throwable $e) {
             return handleError($e, $this);
         }

@@ -10,27 +10,27 @@
         <x-unsaved-bar action="submit"
             targets="name,description,buildPack,staticImage,baseDirectory,dockerComposeLocation,dockerComposeCustomBuildCommand,dockerComposeCustomStartCommand,watchPaths,dockerfileLocation,dockerfileTargetBuild,publishDirectory,installCommand,buildCommand,startCommand,customNginxConfiguration,dockerfile,dockerRegistryImageName,dockerRegistryImageTag,portsExposes,portsMappings,customNetworkAliases,customDockerRunOptions,httpBasicAuthUsername,httpBasicAuthPassword,preDeploymentCommand,preDeploymentCommandContainer,postDeploymentCommand,postDeploymentCommandContainer,isContainerLabelReadonlyEnabled,isContainerLabelEscapeEnabled,customLabels" />
         <div class="application-settings-grid flex flex-col gap-6">
-            <x-application.settings-section id="application-details-section" :title="__('Application details')" :helper="__('Name the application and choose the build strategy Coolify should use to deploy it.')" class="application-details-card">
+            <x-application.settings-section id="application-details-section" :title="__('common.application_details')" :helper="__('application.name_the_application_and_choose_the')" class="application-details-card">
             @if ($buildPack === 'dockercompose' && filled($dockerComposeRaw))
                 <x-slot:actions>
                     <x-forms.button canGate="update" :canResource="$application" wire:target='initLoadingCompose'
                         x-on:click="$wire.dispatch('loadCompose', false)">
-                        {{ __('Reload compose') }}
+                        {{ __('application.reload_compose') }}
                     </x-forms.button>
                 </x-slot:actions>
             @endif
             <div class="grid gap-4">
-                <x-forms.input x-bind:disabled="shouldDisable()" id="name" :label="__('Name')" required />
-                <x-forms.input x-bind:disabled="shouldDisable()" id="description" :label="__('Description')" />
+                <x-forms.input x-bind:disabled="shouldDisable()" id="name" :label="__('common.name')" required />
+                <x-forms.input x-bind:disabled="shouldDisable()" id="description" :label="__('common.description')" />
             </div>
 
             </x-application.settings-section>
 
-            <x-application.settings-section id="access-section" :title="__('Access')" :helper="__('Manage how this application is reached publicly, who can access it, and how it is reached from the Docker network.')">
+            <x-application.settings-section id="access-section" :title="__('common.access')" :helper="__('application.manage_how_this_application_is_reached')">
             <section id="public-access-section" @class([
                 'border-b border-neutral-200 pb-5 dark:border-white/[0.07]' => $buildPack !== 'dockercompose',
             ])>
-            <h3 class="mb-3 text-sm font-semibold text-black dark:text-fg">{{ __('Public access') }}</h3>
+            <h3 class="mb-3 text-sm font-semibold text-black dark:text-fg">{{ __('common.public_access') }}</h3>
             @php
                 $domainCount = 0;
                 $primaryDomain = null;
@@ -66,7 +66,7 @@
             @endphp
             <div class="group relative flex items-center gap-3 rounded-lg border border-neutral-200 bg-neutral-50/60 px-4 py-3 transition-colors hover:bg-neutral-100 focus-within:ring-2 focus-within:ring-coollabs/40 dark:border-white/[0.07] dark:bg-white/[0.05] dark:hover:bg-white/[0.08] dark:focus-within:ring-brand-light/40">
                 <a class="flex min-w-0 flex-1 items-center gap-3 after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
-                    aria-label="{{ $domainCount > 0 ? __('Manage application domains') : __('Add an application domain') }}"
+                    aria-label="{{ $domainCount > 0 ? __('application.manage_application_domains') : __('application.add_an_application_domain') }}"
                     href="{{ $applicationDomainsUrl }}" {{ wireNavigate() }}>
                     <div class="flex size-9 shrink-0 items-center justify-center rounded-md bg-neutral-200/70 text-neutral-600 dark:bg-white/[0.07] dark:text-fg-dim">
                         <x-reicon name="globe" class="size-4" />
@@ -76,53 +76,53 @@
                             @if ($primaryDomain)
                                 <span class="block truncate">{{ $primaryDomain }}</span>
                             @else
-                                {{ __('No public domain configured') }}
+                                {{ __('application.no_public_domain_configured') }}
                             @endif
                         </p>
                         <p class="text-xs text-neutral-500 dark:text-fg-dim">
                             @if ($additionalDomainCount > 0)
-                                {{ $additionalDomainCount === 1 ? __('+:count more domain', ['count' => $additionalDomainCount]) : __('+:count more domains', ['count' => $additionalDomainCount]) }}
+                                {{ $additionalDomainCount === 1 ? __('application.count_more_domain', ['count' => $additionalDomainCount]) : __('application.count_more_domains', ['count' => $additionalDomainCount]) }}
                             @elseif ($domainCount === 0)
-                                {{ __('Make this application available from a URL') }}
+                                {{ __('application.make_this_application_available_from_a') }}
                             @else
-                                {{ __('Manage DNS checks and redirect settings') }}
+                                {{ __('application.manage_dns_checks_and_redirect_settings') }}
                             @endif
                         </p>
                     </div>
                 </a>
-                <a class="button relative z-10 ml-auto shrink-0" aria-label="{{ $domainCount > 0 ? __('Manage application domains') : __('Add an application domain') }}"
+                <a class="button relative z-10 ml-auto shrink-0" aria-label="{{ $domainCount > 0 ? __('application.manage_application_domains') : __('application.add_an_application_domain') }}"
                     href="{{ $applicationDomainsUrl }}" {{ wireNavigate() }}>
-                    {{ $domainCount > 0 ? __('Manage domains') : __('Add domain') }}
+                    {{ $domainCount > 0 ? __('common.manage_domains') : __('common.add_domain') }}
                     <x-reicon name="arrow-right" class="size-4" />
                 </a>
             </div>
             </section>
 
             @if ($buildPack !== 'dockercompose')
-                <x-application.settings-subsection id="security-section" :title="__('Authentication')" first class="border-b border-neutral-200 py-5 dark:border-white/[0.07]">
+                <x-application.settings-subsection id="security-section" :title="__('common.authentication')" first class="border-b border-neutral-200 py-5 dark:border-white/[0.07]">
                     @if ($application->settings->is_container_label_readonly_enabled == false)
-                    <x-empty size="sm" :title="__('Authentication is managed through labels')"
-                        :description="__('Authentication is managed via manual proxy labels. Switch label management back to Coolify to configure it here.')"
+                    <x-empty size="sm" :title="__('application.authentication_is_managed_through_labels')"
+                        :description="__('application.authentication_is_managed_via_manual_proxy')"
                         icon-name="admin">
                         <x-slot:contents>
                             <button type="button" class="button"
                                 @click="window.scrollToSettingsSection?.('container-labels-section')">
-                                {{ __('Go to Container labels') }}
+                                {{ __('application.go_to_container_labels') }}
                             </button>
                         </x-slot:contents>
                     </x-empty>
                     @else
-                    <x-forms.listbox id="isHttpBasicAuthEnabled" :label="__('Method')" onChange="instantSave"
-                        :helper="__('HTTP Basic Authentication adds the required authentication labels to the proxy. Coolify currently supports a single username and password.')"
+                    <x-forms.listbox id="isHttpBasicAuthEnabled" :label="__('common.method')" onChange="instantSave"
+                        :helper="__('application.http_basic_authentication_adds_the_required')"
                         :options="[
-                            ['value' => false, 'label' => __('None')],
-                            ['value' => true, 'label' => __('HTTP Basic Authentication')],
+                            ['value' => false, 'label' => __('common.none')],
+                            ['value' => true, 'label' => __('application.http_basic_authentication')],
                         ]" x-bind:disabled="!canUpdate" />
                     @if ($isHttpBasicAuthEnabled)
                         <div class="mt-5 grid w-full gap-4 border-t border-neutral-200 pt-5 sm:grid-cols-2 dark:border-white/[0.07]">
-                            <x-forms.input id="httpBasicAuthUsername" :label="__('Username')" required
+                            <x-forms.input id="httpBasicAuthUsername" :label="__('common.username')" required
                                 x-bind:disabled="!canUpdate" />
-                            <x-forms.input id="httpBasicAuthPassword" type="password" :label="__('Password')" required
+                            <x-forms.input id="httpBasicAuthPassword" type="password" :label="__('common.password')" required
                                 x-bind:disabled="!canUpdate" />
                         </div>
                         @php
@@ -131,33 +131,33 @@
                             $usesArgon2id = $httpBasicAuthHashAlgorithm === HttpBasicAuthHashAlgorithm::ARGON2ID->value;
                         @endphp
                         <div class="mt-5 border-t border-neutral-200 pt-5 dark:border-white/[0.07]">
-                            <h3 class="mb-3 text-sm font-semibold text-black dark:text-fg">{{ __('Password hashing') }}</h3>
+                            <h3 class="mb-3 text-sm font-semibold text-black dark:text-fg">{{ __('application.password_hashing') }}</h3>
                             <div class="grid w-full gap-4 {{ $usesArgon2id ? 'sm:grid-cols-3' : 'sm:grid-cols-2' }}">
-                                <x-forms.listbox id="httpBasicAuthHashAlgorithm" :label="__('Algorithm')" onChange="instantSave"
-                                    :helper="__('Algorithm that hashes the password for the proxy labels.<br><br>Traefik supports only bcrypt. Argon2id needs the Caddy proxy, version 2.11 or newer. With Argon2id, labels generated for Traefik use bcrypt.')"
+                                <x-forms.listbox id="httpBasicAuthHashAlgorithm" :label="__('application.algorithm')" onChange="instantSave"
+                                    :helper="__('application.algorithm_that_hashes_the_password_for')"
                                     :options="[
-                                        ['value' => HttpBasicAuthHashAlgorithm::BCRYPT->value, 'label' => 'bcrypt', 'description' => __('Works with every proxy')],
+                                        ['value' => HttpBasicAuthHashAlgorithm::BCRYPT->value, 'label' => 'bcrypt', 'description' => __('application.works_with_every_proxy')],
                                         ['value' => HttpBasicAuthHashAlgorithm::ARGON2ID->value, 'label' => 'Argon2id', 'disabled' => ! $supportsArgon2id, 'description' => match (true) {
-                                            $supportsArgon2id => __('Memory-hard, more resistant to cracking'),
-                                            $server->proxyType() === ProxyTypes::CADDY->value => __('Needs Caddy 2.11 or newer on this server'),
-                                            default => __('Only supported by the Caddy proxy'),
+                                            $supportsArgon2id => __('application.memory_hard_more_resistant_to_cracking'),
+                                            $server->proxyType() === ProxyTypes::CADDY->value => __('application.needs_caddy_2_11_or_newer'),
+                                            default => __('application.only_supported_by_the_caddy_proxy'),
                                         }],
                                     ]" x-bind:disabled="!canUpdate" />
                                 @if ($usesArgon2id)
                                     <div wire:key="http-basic-auth-argon2id-memory-cost" class="min-w-0">
-                                        <x-forms.listbox id="httpBasicAuthArgon2idMemoryCost" :label="__('Memory')" onChange="instantSave"
-                                            :helper="__('Memory that the proxy needs to check a password. More memory makes the hash harder to crack, but every login attempt that the proxy has not seen before uses this much memory on the server.')"
+                                        <x-forms.listbox id="httpBasicAuthArgon2idMemoryCost" :label="__('common.memory')" onChange="instantSave"
+                                            :helper="__('application.memory_that_the_proxy_needs_to')"
                                             :options="collect([8, 16, 32, 64, 128, 256])->map(fn (int $mebibytes) => ['value' => $mebibytes * 1024, 'label' => $mebibytes.' MiB'])->all()" x-bind:disabled="!canUpdate" />
                                     </div>
                                     <div wire:key="http-basic-auth-argon2id-time-cost" class="min-w-0">
-                                        <x-forms.listbox id="httpBasicAuthArgon2idTimeCost" :label="__('Iterations')" onChange="instantSave"
-                                            :helper="__('Number of passes over the memory. More iterations make the hash harder to crack and a password check slower.')"
+                                        <x-forms.listbox id="httpBasicAuthArgon2idTimeCost" :label="__('application.iterations')" onChange="instantSave"
+                                            :helper="__('application.number_of_passes_over_the_memory')"
                                             :options="collect(range(1, 12))->map(fn (int $iterations) => ['value' => $iterations, 'label' => (string) $iterations])->all()" x-bind:disabled="!canUpdate" />
                                     </div>
                                 @else
                                     <div wire:key="http-basic-auth-bcrypt-cost" class="min-w-0">
-                                        <x-forms.listbox id="httpBasicAuthBcryptCost" :label="__('Cost factor')" onChange="instantSave"
-                                            :helper="__('Each step doubles the work to check or crack the password. Traefik checks the password on every request, so a higher cost makes every request slower.')"
+                                        <x-forms.listbox id="httpBasicAuthBcryptCost" :label="__('application.cost_factor')" onChange="instantSave"
+                                            :helper="__('application.each_step_doubles_the_work_to')"
                                             :options="collect(range(4, 14))->map(fn (int $cost) => ['value' => $cost, 'label' => (string) $cost])->all()" x-bind:disabled="!canUpdate" />
                                     </div>
                                 @endif
@@ -174,19 +174,19 @@
             @endif
             </x-application.settings-section>
 
-            <x-application.settings-section id="build-pipeline-section" :title="__('Build & deploy')" :helper="__('How Coolify builds the application, where it pushes the image, and the commands it runs around each deployment.')">
+            <x-application.settings-section id="build-pipeline-section" :title="__('common.build_deploy')" :helper="__('application.how_coolify_builds_the_application_where')">
             @if (!$application->dockerfile && $application->build_pack !== 'dockerimage')
                 <div class="application-build-pack-options mb-5 border-b border-neutral-200 pb-5 dark:border-white/[0.07]">
                     <div class="grid gap-4 sm:grid-cols-2">
-                        <x-forms.listbox id="buildPack" :label="__('Build strategy')" live :options="[
+                        <x-forms.listbox id="buildPack" :label="__('application.build_strategy')" live :options="[
                             ['value' => 'railpack', 'label' => 'Railpack'],
-                            ['value' => 'nixpacks', 'label' => __('Nixpacks (deprecated)')],
-                            ['value' => 'static', 'label' => __('Static')],
+                            ['value' => 'nixpacks', 'label' => __('common.nixpacks_deprecated')],
+                            ['value' => 'static', 'label' => __('common.static')],
                             ['value' => 'dockerfile', 'label' => 'Dockerfile'],
                             ['value' => 'dockercompose', 'label' => 'Compose'],
                         ]" x-bind:disabled="shouldDisable()" />
                         @if ($isStatic || $buildPack === 'static')
-                            <x-forms.listbox id="staticImage" :label="__('Web server')" required :options="[
+                            <x-forms.listbox id="staticImage" :label="__('application.web_server')" required :options="[
                                 ['value' => 'nginx:alpine', 'label' => 'nginx:alpine'],
                                 ['value' => 'apache:alpine', 'label' => 'apache:alpine', 'disabled' => true],
                             ]" x-bind:disabled="!canUpdate" />
@@ -197,19 +197,19 @@
             @if ($application->could_set_build_commands() || ($isStatic && $buildPack !== 'static'))
                 <div class="mb-5 w-full border-b border-neutral-200 pb-5 dark:border-white/[0.07]">
                     <div class="grid gap-4 sm:grid-cols-2">
-                        <x-forms.listbox id="siteType" :label="__('Site type')" onChange="setSiteType" :options="[
-                            ['value' => 'dynamic', 'label' => __('Dynamic')],
-                            ['value' => 'static', 'label' => __('Static')],
-                            ['value' => 'spa', 'label' => __('SPA (single-page application)')],
+                        <x-forms.listbox id="siteType" :label="__('application.site_type')" onChange="setSiteType" :options="[
+                            ['value' => 'dynamic', 'label' => __('application.dynamic')],
+                            ['value' => 'static', 'label' => __('common.static')],
+                            ['value' => 'spa', 'label' => __('application.spa_single_page_application')],
                         ]"
-                            :helper="__('Static: the final build assets are served as a static site. SPA: a static site with single-page-app routing.')"
+                            :helper="__('application.static_the_final_build_assets_are')"
                             x-bind:disabled="!canUpdate" />
                     </div>
                 </div>
             @endif
             <div class="flex flex-col gap-5">
                 @if ($application->build_pack === 'dockerimage')
-                    <p class="text-sm text-neutral-500 dark:text-fg-dim">{{ __('Nothing to build. This application deploys a prebuilt Docker image.') }}</p>
+                    <p class="text-sm text-neutral-500 dark:text-fg-dim">{{ __('application.nothing_to_build_this_application_deploys') }}</p>
                 @else
                     <div class="flex flex-col gap-5">
                         @if ($buildPack === 'dockercompose')
@@ -219,41 +219,41 @@
                                     defaultFile="/docker-compose.yaml" disabled="shouldDisable()" />
                                 <div class="w-full sm:w-96">
                                     <x-forms.checkbox instantSave id="isPreserveRepositoryEnabled"
-                                        :label="__('Preserve repository during deployment')"
-                                        :helper="__('Git repository (based on the base directory settings) will be copied to the deployment directory.')"
+                                        :label="__('application.preserve_repository_during_deployment')"
+                                        :helper="__('application.git_repository_based_on_the_base')"
                                         x-bind:disabled="shouldDisable()" />
                                 </div>
                                 <div class="grid gap-4 pt-4">
                                         <div class="grid gap-4 lg:grid-cols-2">
                                             <x-forms.input x-bind:disabled="shouldDisable()"
-                                                :placeholder="__('docker compose build')" id="dockerComposeCustomBuildCommand"
-                                                :helper="__('The compose file path (<span class=\'dark:text-brand-light\'>-f</span> flag) and environment variables (<span class=\'dark:text-brand-light\'>--env-file</span> flag) are automatically injected based on your Base Directory and Docker Compose Location settings. You can override by providing your own <span class=\'dark:text-brand-light\'>-f</span> or <span class=\'dark:text-brand-light\'>--env-file</span> flags.<br><br>If you use this, you need to specify paths relatively and should use the same compose file in the custom command, otherwise the automatically configured labels / etc won\'t work.<br><br>Example usage: <span class=\'dark:text-brand-light\'>docker compose build</span>')"
-                                                :label="__('Custom build command')" />
+                                                :placeholder="__('application.docker_compose_build')" id="dockerComposeCustomBuildCommand"
+                                                :helper="__('application.the_compose_file_path_f_flag')"
+                                                :label="__('application.custom_build_command')" />
                                             <x-forms.input x-bind:disabled="shouldDisable()"
-                                                :placeholder="__('docker compose up -d')" id="dockerComposeCustomStartCommand"
-                                                :helper="__('The compose file path (<span class=\'dark:text-brand-light\'>-f</span> flag) and environment variables (<span class=\'dark:text-brand-light\'>--env-file</span> flag) are automatically injected based on your Base Directory and Docker Compose Location settings. You can override by providing your own <span class=\'dark:text-brand-light\'>-f</span> or <span class=\'dark:text-brand-light\'>--env-file</span> flags.<br><br>If you use this, you need to specify paths relatively and should use the same compose file in the custom command, otherwise the automatically configured labels / etc won\'t work.<br><br>Example usage: <span class=\'dark:text-brand-light\'>docker compose up -d</span>')"
-                                                :label="__('Custom start command')" />
+                                                :placeholder="__('application.docker_compose_up_d')" id="dockerComposeCustomStartCommand"
+                                                :helper="__('application.the_compose_file_path_f_flag_and')"
+                                                :label="__('application.custom_start_command')" />
                                         </div>
                                         @if ($this->dockerComposeCustomBuildCommand)
                                             <div wire:key="docker-compose-build-preview">
                                                 <x-forms.input readonly value="{{ $this->dockerComposeBuildCommandPreview }}"
-                                                    :label="__('Final build command (preview)')"
-                                                    :helper="__('This shows the actual command that will be executed with auto-injected flags.')" />
+                                                    :label="__('application.final_build_command_preview')"
+                                                    :helper="__('application.this_shows_the_actual_command_that')" />
                                             </div>
                                         @endif
                                         @if ($this->dockerComposeCustomStartCommand)
                                             <div wire:key="docker-compose-start-preview">
                                                 <x-forms.input readonly value="{{ $this->dockerComposeStartCommandPreview }}"
-                                                    :label="__('Final start command (preview)')"
-                                                    :helper="__('This shows the actual command that will be executed with auto-injected flags.')" />
+                                                    :label="__('application.final_start_command_preview')"
+                                                    :helper="__('application.this_shows_the_actual_command_that')" />
                                             </div>
                                         @endif
                                 </div>
                                 @if ($this->application->supportsWatchPaths())
                                     <div class="pt-4">
                                         <x-forms.textarea
-                                            :helper="__('Order-based pattern matching to filter Git webhook deployments. Enter one pattern per line. Commas do not separate patterns. Supports wildcards (*, **, ?) and negation (!). Last matching pattern wins.')"
-                                            placeholder="services/api/**" id="watchPaths" :label="__('Watch paths')"
+                                            :helper="__('application.order_based_pattern_matching_to_filter')"
+                                            placeholder="services/api/**" id="watchPaths" :label="__('application.watch_paths')"
                                             x-bind:disabled="shouldDisable()" />
                                     </div>
                                 @endif
@@ -265,51 +265,51 @@
                                 @if ($application->could_set_build_commands())
                                     @if ($application->settings->is_static)
                                         <x-forms.input placeholder="/dist" id="publishDirectory"
-                                            :label="__('Publish directory')" required x-bind:disabled="!canUpdate" />
+                                            :label="__('common.publish_directory')" required x-bind:disabled="!canUpdate" />
                                     @else
                                         <x-forms.input placeholder="/" id="publishDirectory"
-                                            :label="__('Publish directory')" x-bind:disabled="!canUpdate" />
+                                            :label="__('common.publish_directory')" x-bind:disabled="!canUpdate" />
                                     @endif
                                 @endif
                             </x-forms.repository-paths>
                             @if ($this->application->supportsWatchPaths())
                                 <div class="pb-4">
                                     <x-forms.textarea
-                                        :helper="__('Order-based pattern matching to filter Git webhook deployments. Enter one pattern per line. Commas do not separate patterns. Supports wildcards (*, **, ?) and negation (!). Last matching pattern wins.')"
-                                        placeholder="src/pages/**" id="watchPaths" :label="__('Watch paths')"
+                                        :helper="__('application.order_based_pattern_matching_to_filter')"
+                                        placeholder="src/pages/**" id="watchPaths" :label="__('application.watch_paths')"
                                         x-bind:disabled="!canUpdate" />
                                 </div>
                             @endif
                             @if ($application->could_set_build_commands() && ($buildPack === 'nixpacks' || $buildPack === 'railpack'))
                                 <div class="grid gap-4 lg:grid-cols-3">
-                                    <x-forms.input :helper="__('If you modify this, you probably need to have a :file', ['file' => $buildPack === 'railpack' ? 'railpack.json' : 'nixpacks.toml'])"
-                                        id="installCommand" :label="__('Install command')" x-bind:disabled="!canUpdate" />
-                                    <x-forms.input :helper="__('If you modify this, you probably need to have a :file', ['file' => $buildPack === 'railpack' ? 'railpack.json' : 'nixpacks.toml'])"
-                                        id="buildCommand" :label="__('Build command')" x-bind:disabled="!canUpdate" />
-                                    <x-forms.input :helper="__('If you modify this, you probably need to have a :file', ['file' => $buildPack === 'railpack' ? 'railpack.json' : 'nixpacks.toml'])"
-                                        id="startCommand" :label="__('Start command')" x-bind:disabled="!canUpdate" />
+                                    <x-forms.input :helper="__('application.if_you_modify_this_you_probably', ['file' => $buildPack === 'railpack' ? 'railpack.json' : 'nixpacks.toml'])"
+                                        id="installCommand" :label="__('application.install_command')" x-bind:disabled="!canUpdate" />
+                                    <x-forms.input :helper="__('application.if_you_modify_this_you_probably', ['file' => $buildPack === 'railpack' ? 'railpack.json' : 'nixpacks.toml'])"
+                                        id="buildCommand" :label="__('application.build_command')" x-bind:disabled="!canUpdate" />
+                                    <x-forms.input :helper="__('application.if_you_modify_this_you_probably', ['file' => $buildPack === 'railpack' ? 'railpack.json' : 'nixpacks.toml'])"
+                                        id="startCommand" :label="__('application.start_command')" x-bind:disabled="!canUpdate" />
                                 </div>
                             @endif
                             @if ($buildPack !== 'dockercompose')
                                 @php
                                     $hasBuildServers = \App\Models\Server::buildServers($application->team()?->id)->exists();
                                     $buildServerOptions = [
-                                        ['value' => false, 'label' => __('Deployment server')],
+                                        ['value' => false, 'label' => __('application.deployment_server')],
                                         $hasBuildServers
-                                            ? ['value' => true, 'label' => __('Available build server (auto-select)')]
-                                            : ['value' => true, 'label' => __('No build servers connected'), 'disabled' => true],
+                                            ? ['value' => true, 'label' => __('application.available_build_server_auto_select')]
+                                            : ['value' => true, 'label' => __('application.no_build_servers_connected'), 'disabled' => true],
                                     ];
                                     $buildServerFallbackPolicy = $application->environment->project->team->is_build_server_fallback_enabled
-                                        ? __('If no usable build server is available, Coolify builds on the deployment server.')
-                                        : __('If no usable build server is available, the deployment fails.');
+                                        ? __('application.if_no_usable_build_server_is')
+                                        : __('application.if_no_usable_build_server_is_available');
                                 @endphp
                                 <div class="grid gap-4 pt-2 sm:grid-cols-2">
                                     @if ($buildPack === 'dockerfile')
-                                        <x-forms.input id="dockerfileTargetBuild" :label="__('Docker build stage target')"
-                                            :helper="__('Useful if you have multi-staged dockerfile.')"
+                                        <x-forms.input id="dockerfileTargetBuild" :label="__('application.docker_build_stage_target')"
+                                            :helper="__('application.useful_if_you_have_multi_staged')"
                                             x-bind:disabled="!canUpdate" />
                                     @endif
-                                    <x-forms.listbox id="isBuildServerEnabled" :label="__('Builder selection')"
+                                    <x-forms.listbox id="isBuildServerEnabled" :label="__('application.builder_selection')"
                                         onChange="instantSave" :options="$buildServerOptions"
                                         helper="Build your application on a dedicated build server. Only servers with the role <strong>Builds only</strong> are used. Servers with the role <strong>Deployments and builds</strong> are not used. If several build servers are connected, Coolify picks an available one automatically. {{ $buildServerFallbackPolicy }} More info in the <a href='https://coolify.io/docs/knowledge-base/server/build-server' class='underline' target='_blank'>documentation</a>."
                                         x-bind:disabled="!canUpdate" />
@@ -323,21 +323,21 @@
                 <div class="mt-5 border-t border-neutral-200 pt-5 dark:border-white/[0.07]">
                     <div class="mb-1.5 flex items-center justify-between gap-3">
                         <label class="flex w-fit items-center gap-1.5" style="margin-bottom: 0">
-                            {{ __('Custom Nginx configuration') }}
-                            <x-helper :helper="__('You can add custom Nginx configuration here.')" />
+                            {{ __('application.custom_nginx_configuration') }}
+                            <x-helper :helper="__('application.you_can_add_custom_nginx_configuration')" />
                         </label>
                         @can('update', $application)
-                            <x-modal-confirmation :title="__('Confirm Nginx Configuration Generation?')"
-                                :buttonTitle="__('Generate default')"
+                            <x-modal-confirmation :title="__('application.confirm_nginx_configuration_generation')"
+                                :buttonTitle="__('application.generate_default')"
                                 submitAction="generateNginxConfiguration('{{ $application->settings->is_spa ? 'spa' : 'static' }}')"
                                 :actions="[
-                                    __('This will overwrite your current custom Nginx configuration.'),
-                                    __('The default configuration will be generated based on your application type (:type).', ['type' => $application->settings->is_spa ? 'SPA' : 'static']),
+                                    __('application.this_will_overwrite_your_current_custom'),
+                                    __('application.the_default_configuration_will_be_generated', ['type' => $application->settings->is_spa ? 'SPA' : 'static']),
                                 ]" />
                         @endcan
                     </div>
                     <x-forms.textarea id="customNginxConfiguration"
-                        :placeholder="__('Empty means default configuration will be used.')" rows="10"
+                        :placeholder="__('application.empty_means_default_configuration_will_be')" rows="10"
                         monacoEditorLanguage="nginx" useMonacoEditor x-bind:disabled="!canUpdate" />
                 </div>
             @endif
@@ -345,75 +345,75 @@
                 <div x-data="{ showRaw: true }" class="mt-5">
                     @can('update', $application)
                         <div class="mb-2 flex items-center justify-between gap-4">
-                            <h3>Docker Compose</h3>
+                            <h3>{{ __('common.docker_compose') }}</h3>
                             <x-forms.button x-show="{{ $application->settings->is_raw_compose_deployment_enabled ? 'false' : 'true' }}"
                                 @click.prevent="showRaw = !showRaw"
-                                x-text="showRaw ? {{ \Illuminate\Support\Js::from(__('Show deployable compose')) }} : {{ \Illuminate\Support\Js::from(__('Show raw compose')) }}"></x-forms.button>
+                                x-text="showRaw ? {{ \Illuminate\Support\Js::from(__('application.show_deployable_compose')) }} : {{ \Illuminate\Support\Js::from(__('application.show_raw_compose')) }}"></x-forms.button>
                         </div>
                         @if ($application->settings->is_raw_compose_deployment_enabled)
                             <x-forms.textarea rows="10" readonly id="dockerComposeRaw"
-                                :label="__('Docker compose content (applicationId: :id)', ['id' => $application->id])"
-                                :helper="__('You need to modify the docker compose file in the git repository.')"
+                                :label="__('application.docker_compose_content_applicationid_id', ['id' => $application->id])"
+                                :helper="__('application.you_need_to_modify_the_docker')"
                                 monacoEditorLanguage="yaml" useMonacoEditor />
                         @else
                             @if ((int) $application->compose_parsing_version >= 3)
                                 <div x-show="showRaw">
                                     <x-forms.textarea rows="10" readonly id="dockerComposeRaw"
-                                        :label="__('Docker compose content (raw)')"
-                                        :helper="__('You need to modify the docker compose file in the git repository.')"
+                                        :label="__('application.docker_compose_content_raw')"
+                                        :helper="__('application.you_need_to_modify_the_docker')"
                                         monacoEditorLanguage="yaml" useMonacoEditor />
                                 </div>
                             @endif
                             <div x-show="showRaw === false">
                                 <x-forms.textarea rows="10" readonly id="dockerCompose"
-                                    :label="__('Docker compose content')"
-                                    :helper="__('You need to modify the docker compose file in the git repository.')"
+                                    :label="__('application.docker_compose_content')"
+                                    :helper="__('application.you_need_to_modify_the_docker')"
                                     monacoEditorLanguage="yaml" useMonacoEditor />
                             </div>
                         @endif
                     @else
-                        <h3 class="mb-2">Docker Compose</h3>
-                        <x-callout type="info" :title="__('Hidden (only admins can view)')" class="mb-4">
-                            {{ __('The Docker Compose file can contain secrets.') }}
+                        <h3 class="mb-2">{{ __('common.docker_compose') }}</h3>
+                        <x-callout type="info" :title="__('common.hidden_only_admins_can_view')" class="mb-4">
+                            {{ __('application.the_docker_compose_file_can_contain') }}
                         </x-callout>
                     @endcan
                     <div class="w-full sm:w-96">
-                        <x-forms.checkbox :label="__('Escape special characters in labels?')"
-                            :helper="__('By default, $ (and other chars) is escaped. So if you write $ in the labels, it will be saved as $$.<br><br>If you want to use env variables inside the labels, turn this off.')"
+                        <x-forms.checkbox :label="__('application.escape_special_characters_in_labels')"
+                            :helper="__('application.by_default_and_other_chars_is')"
                             id="isContainerLabelEscapeEnabled" instantSave
                             x-bind:disabled="!canUpdate"></x-forms.checkbox>
-                        {{-- <x-forms.checkbox :label="__('Readonly labels')"
-                            :helper="__('Labels are readonly by default. Readonly means that edits you do to the labels could be lost and Coolify will autogenerate the labels for you. If you want to edit the labels directly, disable this option. <br><br>Be careful, it could break the proxy configuration after you restart the container as Coolify will now NOT autogenerate the labels for you (ofc you can always reset the labels to the coolify defaults manually).')"
+                        {{-- <x-forms.checkbox :label="__('application.readonly_labels')"
+                            :helper="__('application.labels_are_readonly_by_default_readonly')"
                             id="isContainerLabelReadonlyEnabled" instantSave></x-forms.checkbox> --}}
                     </div>
                 </div>
             @endif
             @if ($application->dockerfile)
                 <div class="mt-6">
-                    <x-forms.textarea label="Dockerfile" id="dockerfile" monacoEditorLanguage="dockerfile"
+                    <x-forms.textarea :label="__('common.dockerfile')" id="dockerfile" monacoEditorLanguage="dockerfile"
                         useMonacoEditor rows="6" x-bind:disabled="!canUpdate"> </x-forms.textarea>
                 </div>
             @endif
             @if ($buildPack !== 'dockercompose')
-                <x-application.settings-subsection id="container-image-section" :title="$application->build_pack === 'dockerimage' ? __('Image') : __('Image registry')">
+                <x-application.settings-subsection id="container-image-section" :title="$application->build_pack === 'dockerimage' ? __('common.image') : __('application.image_registry')">
                     @if ($application->destination->server->isSwarm())
                         @if ($application->build_pack !== 'dockerimage')
-                            <div>{!! __('Docker Swarm requires the image to be available in a registry. More info :link.', ['link' => '<a class="underline" href="https://coolify.io/docs/knowledge-base/docker/registry" target="_blank">'.e(__('here')).'</a>']) !!}</div>
+                            <div>{!! __('application.docker_swarm_requires_the_image_to', ['link' => '<a class="underline" href="https://coolify.io/docs/knowledge-base/docker/registry" target="_blank">'.e(__('common.here')).'</a>']) !!}</div>
                         @endif
                     @endif
                     <div class="grid gap-4 lg:grid-cols-2">
                         @if ($application->build_pack === 'dockerimage')
                             @if ($application->destination->server->isSwarm())
-                                <x-forms.input required id="dockerRegistryImageName" :label="__('Image')" placeholder="nginx"
+                                <x-forms.input required id="dockerRegistryImageName" :label="__('common.image')" placeholder="nginx"
                                     x-bind:disabled="!canUpdate" />
-                                <x-forms.input id="dockerRegistryImageTag" :label="__('Tag')" placeholder="alpine"
-                                    :helper="__('Enter a tag (e.g., \'latest\', \'v1.2.3\') or SHA256 hash (e.g., \'sha256-59e02939b1bf39f16c93138a28727aec520bb916da021180ae502c61626b3cf0\')')"
+                                <x-forms.input id="dockerRegistryImageTag" :label="__('common.tag')" placeholder="alpine"
+                                    :helper="__('application.enter_a_tag_e_g_latest')"
                                     x-bind:disabled="!canUpdate" />
                             @else
-                                <x-forms.input id="dockerRegistryImageName" :label="__('Image')" placeholder="nginx"
+                                <x-forms.input id="dockerRegistryImageName" :label="__('common.image')" placeholder="nginx"
                                     x-bind:disabled="!canUpdate" />
-                                <x-forms.input id="dockerRegistryImageTag" :label="__('Tag')" placeholder="alpine"
-                                    :helper="__('Enter a tag (e.g., \'latest\', \'v1.2.3\') or SHA256 hash (e.g., \'sha256-59e02939b1bf39f16c93138a28727aec520bb916da021180ae502c61626b3cf0\')')"
+                                <x-forms.input id="dockerRegistryImageTag" :label="__('common.tag')" placeholder="alpine"
+                                    :helper="__('application.enter_a_tag_e_g_latest')"
                                     x-bind:disabled="!canUpdate" />
                             @endif
                         @else
@@ -422,46 +422,46 @@
                                     $application->additional_servers->count() > 0 ||
                                     $application->settings->is_build_server_enabled ||
                                     ! $application->destination->server->canBuildApplications())
-                                <x-forms.input id="dockerRegistryImageName" required :label="__('Image')"
+                                <x-forms.input id="dockerRegistryImageName" required :label="__('common.image')"
                                     placeholder="ghcr.io/your-org/your-app" x-bind:disabled="!canUpdate" />
                                 <x-forms.input id="dockerRegistryImageTag"
                                     helper="If set, Coolify also tags the built image with this tag. The commit SHA tag stays, and the container runs it. <br><br>Example: If you set it to 'latest', Coolify pushes the image with the commit SHA tag and the latest tag. <br><br>Two applications cannot push the same Docker image name, also with different tags. Use a different image name for each application, for example ghcr.io/your-org/your-app-staging."
-                                    placeholder="latest" :label="__('Tag')"
+                                    placeholder="latest" :label="__('common.tag')"
                                     x-bind:disabled="!canUpdate" />
                             @else
                                 <x-forms.input id="dockerRegistryImageName"
-                                    :helper="__('Empty means it won\'t push the image to a docker registry. Pre-tag the image with your registry url if you want to push it to a private registry (default: Dockerhub). <br><br>Example: ghcr.io/myimage')"
+                                    :helper="__('application.empty_means_it_wont_push_the')"
                                     placeholder="ghcr.io/your-org/your-app"
-                                    :label="__('Image')" x-bind:disabled="!canUpdate" />
+                                    :label="__('common.image')" x-bind:disabled="!canUpdate" />
                                 <x-forms.input id="dockerRegistryImageTag"
                                     placeholder="latest"
                                     helper="If set, Coolify also tags the built image with this tag. The commit SHA tag stays, and the container runs it. <br><br>Example: If you set it to 'latest', Coolify pushes the image with the commit SHA tag and the latest tag. <br><br>Two applications cannot push the same Docker image name, also with different tags. Use a different image name for each application, for example ghcr.io/your-org/your-app-staging."
-                                    :label="__('Tag')" x-bind:disabled="!canUpdate" />
+                                    :label="__('common.tag')" x-bind:disabled="!canUpdate" />
                             @endif
                         @endif
                     </div>
                 </x-application.settings-subsection>
             @endif
-            <x-application.settings-subsection id="deployment-lifecycle-section" :title="__('Deployment commands')">
+            <x-application.settings-subsection id="deployment-lifecycle-section" :title="__('application.deployment_commands')">
             <div class="grid gap-4 sm:grid-cols-2">
                 <div class="flex flex-col gap-4">
-                    <x-forms.input x-bind:disabled="shouldDisable()" :placeholder="__('php artisan migrate')"
-                        id="preDeploymentCommand" :label="__('Pre-deployment')"
-                        :helper="__('An optional script or command to execute in the existing container before the deployment begins.<br>It is always executed with \'sh -c\', so you do not need add it manually.')" />
+                    <x-forms.input x-bind:disabled="shouldDisable()" :placeholder="__('application.php_artisan_migrate')"
+                        id="preDeploymentCommand" :label="__('application.pre_deployment')"
+                        :helper="__('application.an_optional_script_or_command_to')" />
                     @if ($buildPack === 'dockercompose')
                         <x-forms.input x-bind:disabled="shouldDisable()" id="preDeploymentCommandContainer"
-                            :label="__('Container name')"
-                            :helper="__('The name of the container to execute within. You can leave it blank if your application only has one container.')" />
+                            :label="__('application.container_name')"
+                            :helper="__('application.the_name_of_the_container_to')" />
                     @endif
                 </div>
                 <div class="flex flex-col gap-4">
-                    <x-forms.input x-bind:disabled="shouldDisable()" :placeholder="__('php artisan migrate')"
-                        id="postDeploymentCommand" :label="__('Post-deployment')"
-                        :helper="__('An optional script or command to execute in the newly built container after the deployment completes.<br>It is always executed with \'sh -c\', so you do not need add it manually.')" />
+                    <x-forms.input x-bind:disabled="shouldDisable()" :placeholder="__('application.php_artisan_migrate')"
+                        id="postDeploymentCommand" :label="__('application.post_deployment')"
+                        :helper="__('application.an_optional_script_or_command_to_execute')" />
                     @if ($buildPack === 'dockercompose')
                         <x-forms.input x-bind:disabled="shouldDisable()" id="postDeploymentCommandContainer"
-                            :label="__('Container name')"
-                            :helper="__('The name of the container to execute within. You can leave it blank if your application only has one container.')" />
+                            :label="__('application.container_name')"
+                            :helper="__('application.the_name_of_the_container_to')" />
                     @endif
                 </div>
             </div>
@@ -477,8 +477,8 @@
                     ]);
                     $portsExposesDomainHint = "You can also set a different internal port for each domain on the <a class='underline dark:text-white' href='{$applicationDomainsUrl}'>Domains</a> page.";
                 @endphp
-                <x-modal-input :title="__('Networking')" class="hidden" :wireIgnore="false"
-                    wireOpen="networkingModalOpen" :subtitle="__('Ports the container exposes, host port mappings and internal network aliases.')"
+                <x-modal-input :title="__('common.networking')" class="hidden" :wireIgnore="false"
+                    wireOpen="networkingModalOpen" :subtitle="__('application.ports_the_container_exposes_host_port')"
                     @open-networking-modal.window="modalOpen = true">
                 <x-slot:content></x-slot:content>
                 <form wire:submit="submit" class="flex flex-col">
@@ -492,8 +492,8 @@
                                     clip-rule="evenodd" />
                             </svg>
                             <div>
-                                <span class="font-semibold">{{ __('PORT environment variable detected (:port)', ['port' => $this->detectedPortInfo['port']]) }}</span>
-                                <p class="mt-1">{!! __('Your Ports Exposes field is empty. Consider setting it to :port to ensure the proxy routes traffic correctly.', ['port' => '<strong>'.e($this->detectedPortInfo['port']).'</strong>']) !!}</p>
+                                <span class="font-semibold">{{ __('application.port_environment_variable_detected_port', ['port' => $this->detectedPortInfo['port']]) }}</span>
+                                <p class="mt-1">{!! __('application.your_ports_exposes_field_is_empty', ['port' => '<strong>'.e($this->detectedPortInfo['port']).'</strong>']) !!}</p>
                             </div>
                         </div>
                     @elseif (!$this->detectedPortInfo['matches'])
@@ -505,8 +505,8 @@
                                     clip-rule="evenodd" />
                             </svg>
                             <div>
-                                <span class="font-semibold">{{ __('PORT mismatch detected') }}</span>
-                                <p class="mt-1">{!! __("Your PORT environment variable is set to :port, but it's not in your Ports Exposes configuration. Ensure they match for proper proxy routing.", ['port' => '<strong>'.e($this->detectedPortInfo['port']).'</strong>']) !!}</p>
+                                <span class="font-semibold">{{ __('application.port_mismatch_detected') }}</span>
+                                <p class="mt-1">{!! __('application.your_port_environment_variable_is_set', ['port' => '<strong>'.e($this->detectedPortInfo['port']).'</strong>']) !!}</p>
                             </div>
                         </div>
                     @else
@@ -518,82 +518,82 @@
                                     clip-rule="evenodd" />
                             </svg>
                             <div>
-                                <span class="font-semibold">{{ __('PORT environment variable configured') }}</span>
-                                <p class="mt-1">{{ __('Your PORT environment variable (:port) matches your Ports Exposes configuration.', ['port' => $this->detectedPortInfo['port']]) }}</p>
+                                <span class="font-semibold">{{ __('application.port_environment_variable_configured') }}</span>
+                                <p class="mt-1">{{ __('application.your_port_environment_variable_port_matches', ['port' => $this->detectedPortInfo['port']]) }}</p>
                             </div>
                         </div>
                     @endif
                 @endif
                 @if ((empty($portsExposes) || $portsExposes === '0') && !empty($fqdn))
-                    <x-callout type="info" :title="__('No ports exposed')" class="mb-4">
-                        {{ __('This application does not expose any ports and will not be reachable through the proxy or your domains.') }}
-                        {{ __('This behavior is normal for background workers, bots, or scheduled tasks.') }}
-                        {{ __('If your application needs to handle HTTP traffic, please specify the port(s) it listens on.') }}
+                    <x-callout type="info" :title="__('application.no_ports_exposed')" class="mb-4">
+                        {{ __('application.this_application_does_not_expose_any') }}
+                        {{ __('application.this_behavior_is_normal_for_background') }}
+                        {{ __('application.if_your_application_needs_to_handle') }}
                     </x-callout>
                 @endif
                 <div class="grid gap-4 lg:grid-cols-[14rem_16rem_minmax(0,1fr)]">
                     <div class="min-w-0">
                     @if ($isStatic || $buildPack === 'static')
-                        <x-forms.input id="portsExposes" :label="__('Ports exposes')" readonly
+                        <x-forms.input id="portsExposes" :label="__('application.ports_exposes')" readonly
                             :helper="$portsExposesDomainHint"
                             canGate="update" :canResource="$application"
                             x-bind:disabled="!canUpdate" />
                     @else
                         @if ($application->settings->is_container_label_readonly_enabled === false)
-                            <x-forms.input placeholder="3000,3001" id="portsExposes" :label="__('Ports exposes')" readonly
-                                :helper="__('Readonly labels are disabled. You can set the ports manually in the labels section.<br><br>').$portsExposesDomainHint"
+                            <x-forms.input placeholder="3000,3001" id="portsExposes" :label="__('application.ports_exposes')" readonly
+                                :helper="__('application.readonly_labels_are_disabled_you_can').$portsExposesDomainHint"
                                 canGate="update" :canResource="$application"
                                 x-bind:disabled="!canUpdate" />
                         @else
-                            <x-forms.input placeholder="3000,3001" id="portsExposes" :label="__('Ports exposes')"
-                                :helper="__('A comma separated list of ports your application uses. The first port will be used as default healthcheck port if nothing defined in the Healthcheck menu. Be sure to set this correctly.<br><br>').$portsExposesDomainHint"
+                            <x-forms.input placeholder="3000,3001" id="portsExposes" :label="__('application.ports_exposes')"
+                                :helper="__('application.a_comma_separated_list_of_ports_your').$portsExposesDomainHint"
                                 canGate="update" :canResource="$application"
                                 x-bind:disabled="!canUpdate" />
                         @endif
                     @endif
                     <p class="mt-1.5 text-xs text-neutral-500 dark:text-fg-dim">
-                        {{ __('You can also set an internal port per domain on') }}
-                        <a class="underline dark:text-white" href="{{ $applicationDomainsUrl }}" {{ wireNavigate() }}>{{ __('Domains') }}</a>.
+                        {{ __('application.you_can_also_set_an_internal') }}
+                        <a class="underline dark:text-white" href="{{ $applicationDomainsUrl }}" {{ wireNavigate() }}>{{ __('common.domains') }}</a>.
                     </p>
                     </div>
                     @if (!$application->destination->server->isSwarm())
-                        <x-forms.input placeholder="3000:3000" id="portsMappings" :label="__('Port mappings')"
-                            :helper="__('A comma separated list of ports you would like to map to the host system. Useful when you do not want to use domains.<br><br><span class=\'inline-block font-bold dark:text-brand-light\'>Format:</span> host:container<br><br><span class=\'inline-block font-bold dark:text-brand-light\'>Example:</span> 3000:3000,3002:3002<br><br>Rolling update is not supported if you have a port mapped to the host.')"
+                        <x-forms.input placeholder="3000:3000" id="portsMappings" :label="__('common.port_mappings')"
+                            :helper="__('application.a_comma_separated_list_of_ports')"
                             x-bind:disabled="!canUpdate" />
                     @endif
                     @if (!$application->destination->server->isSwarm())
-                        <x-forms.input id="customNetworkAliases" :label="__('Network aliases')"
-                            :helper="__('A comma separated list of custom network aliases you would like to add for container in Docker network.<br><br><span class=\'inline-block font-bold dark:text-brand-light\'>Example:</span><br>api.internal,api.local')"
+                        <x-forms.input id="customNetworkAliases" :label="__('application.network_aliases')"
+                            :helper="__('application.a_comma_separated_list_of_custom')"
                             wire:model="customNetworkAliases" x-bind:disabled="!canUpdate" />
                     @endif
                 </div>
                 <div class="mt-5 flex justify-end gap-2 border-t border-neutral-200 pt-4 dark:border-white/[0.07]">
-                    <x-forms.button type="button" @click="modalOpen = false">{{ __('Close') }}</x-forms.button>
-                    <x-forms.button type="submit" isHighlighted canGate="update" :canResource="$application">{{ __('Save') }}</x-forms.button>
+                    <x-forms.button type="button" @click="modalOpen = false">{{ __('common.close') }}</x-forms.button>
+                    <x-forms.button type="submit" isHighlighted canGate="update" :canResource="$application">{{ __('common.save') }}</x-forms.button>
                 </div>
                 </form>
                 </x-modal-input>
 
-                <x-application.settings-section id="container-section" :title="__('Container')" :helper="__('Options and labels applied to the container when it starts.')">
+                <x-application.settings-section id="container-section" :title="__('common.container')" :helper="__('application.options_and_labels_applied_to_the')">
                     <x-forms.input
-                        :helper="__('You can add custom docker run options that will be used when your container is started.<br>Note: Not all options are supported, as they could mess up Coolify\'s automation and could cause bad experience for users.<br><br>Check the <a class=\'underline dark:text-white\' href=\'https://coolify.io/docs/knowledge-base/docker/custom-commands\'>docs.</a>')"
-                        placeholder="--cap-add SYS_ADMIN --device=/dev/fuse --security-opt apparmor:unconfined --ulimit nofile=1024:1024 --tmpfs /run:rw,noexec,nosuid,size=65536k --hostname=myapp"
-                        id="customDockerRunOptions" :label="__('Custom Docker options')" x-bind:disabled="!canUpdate" />
-                <x-application.settings-subsection id="container-labels-section" :title="__('Labels')">
+                        :helper="__('application.you_can_add_custom_docker_run')"
+                        :placeholder="__('application.cap_add_sys_admin_device_dev')"
+                        id="customDockerRunOptions" :label="__('common.custom_docker_options')" x-bind:disabled="!canUpdate" />
+                <x-application.settings-subsection id="container-labels-section" :title="__('common.labels')">
                     <div class="grid w-full gap-4 sm:grid-cols-2">
-                        <x-forms.listbox id="isContainerLabelReadonlyEnabled" :label="__('Label management')"
+                        <x-forms.listbox id="isContainerLabelReadonlyEnabled" :label="__('application.label_management')"
                             onChange="instantSave"
-                            :helper="__('When Coolify manages the labels, they are regenerated automatically and manual edits can be lost.<br><br>If you edit them yourself, be careful: a wrong label set can break the proxy configuration after a restart (you can always reset to the Coolify defaults).')"
+                            :helper="__('application.when_coolify_manages_the_labels_they')"
                             :options="[
-                                ['value' => true, 'label' => __('Managed by Coolify (auto-generated)')],
-                                ['value' => false, 'label' => __('Managed manually (edit labels yourself)')],
+                                ['value' => true, 'label' => __('application.managed_by_coolify_auto_generated')],
+                                ['value' => false, 'label' => __('application.managed_manually_edit_labels_yourself')],
                             ]" x-bind:disabled="!canUpdate" />
-                        <x-forms.listbox id="isContainerLabelEscapeEnabled" :label="__('Special characters')"
+                        <x-forms.listbox id="isContainerLabelEscapeEnabled" :label="__('application.special_characters')"
                             onChange="instantSave"
-                            :helper="__('By default, $ (and other special characters) are escaped: writing $ saves it as $$.<br><br>Keep them unescaped if you want to use environment variables inside the labels.')"
+                            :helper="__('application.by_default_and_other_special_characters')"
                             :options="[
                                 ['value' => true, 'label' => 'Escape special characters ($ becomes $$)'],
-                                ['value' => false, 'label' => __('Keep unescaped (allow env variables)')],
+                                ['value' => false, 'label' => __('application.keep_unescaped_allow_env_variables')],
                             ]" x-bind:disabled="!canUpdate" />
                     </div>
                     @if (count($labelHostsLostOnManagedLabels) > 0)
@@ -606,21 +606,21 @@
                                         class="application-settings-form application-settings-section relative w-full lg:min-w-[36rem] lg:max-w-2xl"
                                         style="box-shadow: 0 0 0 1px var(--coollabs-hairline), var(--shadow-modal)">
                                         <header>
-                                            <h3 id="managed-labels-switch-title">Switch to labels managed by Coolify?</h3>
+                                            <h3 id="managed-labels-switch-title">{{ __('application.switch_to_labels_managed_by_coolify') }}</h3>
                                         </header>
                                         <div class="application-settings-section-body">
-                                            <x-callout type="warning" title="These hosts will stop working" class="mb-4">
-                                                Coolify makes the labels from the domains on the Domains page. Your labels route these hosts, but the domains do not contain them:
+                                            <x-callout type="warning" :title="__('application.these_hosts_will_stop_working')" class="mb-4">
+                                                {{ __('application.coolify_makes_the_labels_from_the') }}
                                                 <ul class="mt-2 ml-4 list-disc">
                                                     @foreach ($labelHostsLostOnManagedLabels as $url)
                                                         <li><strong>{{ $url }}</strong></li>
                                                     @endforeach
                                                 </ul>
-                                                <p class="mt-2">To keep them, add them on the Domains page after the switch, then redeploy.</p>
+                                                <p class="mt-2">{{ __('application.to_keep_them_add_them_on') }}</p>
                                             </x-callout>
                                             <div class="mt-4 flex flex-wrap justify-end gap-2 border-t border-neutral-200 pt-4 dark:border-white/[0.08]">
-                                                <x-forms.button @click="modalOpen = false; $wire.cancelManagedLabels()">Cancel</x-forms.button>
-                                                <x-forms.button wire:click="confirmManagedLabels" @click="modalOpen = false" isError>Switch anyway</x-forms.button>
+                                                <x-forms.button @click="modalOpen = false; $wire.cancelManagedLabels()">{{ __('common.cancel') }}</x-forms.button>
+                                                <x-forms.button wire:click="confirmManagedLabels" @click="modalOpen = false" isError>{{ __('application.switch_anyway') }}</x-forms.button>
                                             </div>
                                         </div>
                                     </div>
@@ -630,16 +630,16 @@
                     @endif
                     <div class="mt-5 border-t border-neutral-200 pt-5 dark:border-white/[0.07]">
                         <div class="mb-1.5 flex items-center justify-between gap-3">
-                            <label class="flex w-fit items-center gap-1.5" style="margin-bottom: 0">{{ __('Active labels') }}</label>
+                            <label class="flex w-fit items-center gap-1.5" style="margin-bottom: 0">{{ __('application.active_labels') }}</label>
                             @can('update', $application)
-                                <x-modal-confirmation :title="__('Confirm Labels Reset to Coolify Defaults?')"
-                                    :buttonTitle="__('Reset to defaults')" submitAction="resetDefaultLabels(true)"
+                                <x-modal-confirmation :title="__('application.confirm_labels_reset_to_coolify_defaults')"
+                                    :buttonTitle="__('application.reset_to_defaults')" submitAction="resetDefaultLabels(true)"
                                     :actions="[
-                                        __('All your custom proxy labels will be lost.'),
-                                        __('Proxy labels (traefik, caddy, etc) will be reset to the coolify defaults.'),
+                                        __('application.all_your_custom_proxy_labels_will'),
+                                        __('application.proxy_labels_traefik_caddy_etc_will'),
                                     ]" confirmationText="{{ $application->fqdn . '/' }}"
                                     confirmationLabel="Please confirm the execution of the actions by entering the Application URL below"
-                                    shortConfirmationLabel="Application URL" :confirmWithPassword="false"
+                                    :shortConfirmationLabel="__('application.application_url')" :confirmWithPassword="false"
                                     step2ButtonText="Permanently Reset Labels" />
                             @endcan
                         </div>

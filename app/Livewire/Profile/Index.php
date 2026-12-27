@@ -56,7 +56,7 @@ class Index extends Component
             $avatarStorage->store(Auth::user(), $this->avatar);
             $this->reset('avatar');
             $this->dispatch('avatar-updated', url: profile_avatar_url(Auth::user()->fresh()));
-            $this->dispatch('success', __('Profile picture updated.'));
+            $this->dispatch('success', __('profile.profile_picture_updated'));
 
             return true;
         } catch (\Throwable $e) {
@@ -71,7 +71,7 @@ class Index extends Component
         try {
             $avatarStorage->delete(Auth::user());
             $this->dispatch('avatar-updated', url: null);
-            $this->dispatch('success', __('Profile picture removed.'));
+            $this->dispatch('success', __('profile.profile_picture_removed'));
         } catch (\Throwable $e) {
             handleError($e, $this);
         }
@@ -105,7 +105,7 @@ class Index extends Component
             ]);
             auditLog('ui.user.profile_updated', $this->auditContext(['changed_fields' => ['name']]));
 
-            $this->dispatch('success', __('Profile updated.'));
+            $this->dispatch('success', __('profile.profile_updated'));
         } catch (\Throwable $e) {
             return handleError($e, $this);
         }
@@ -120,7 +120,7 @@ class Index extends Component
 
             // For self-hosted, check if email is enabled
             if (! isCloud() && ! is_transactional_emails_enabled()) {
-                $this->dispatch('error', __('Email functionality is not configured. Please contact your administrator.'));
+                $this->dispatch('error', __('profile.email_functionality_is_not_configured_please'));
 
                 return;
             }
@@ -137,7 +137,7 @@ class Index extends Component
                 $userEmailKey = 'email-change:user:'.Auth::id();
                 if (! RateLimiter::attempt($userEmailKey, 1, function () {}, 120)) {
                     $seconds = RateLimiter::availableIn($userEmailKey);
-                    $this->dispatch('error', __('Too many requests. Please wait :seconds seconds before trying again.', ['seconds' => $seconds]));
+                    $this->dispatch('error', __('profile.too_many_requests_please_wait_seconds', ['seconds' => $seconds]));
 
                     return;
                 }
@@ -145,7 +145,7 @@ class Index extends Component
                 // Rate limit by new email address (3 requests per hour per email)
                 $newEmailKey = 'email-change:email:'.md5($this->new_email);
                 if (! RateLimiter::attempt($newEmailKey, 3, function () {}, 3600)) {
-                    $this->dispatch('error', __('This email address has received too many verification requests. Please try again later.'));
+                    $this->dispatch('error', __('profile.this_email_address_has_received_too'));
 
                     return;
                 }
@@ -153,7 +153,7 @@ class Index extends Component
                 // Additional rate limit by IP address (5 requests per hour)
                 $ipKey = 'email-change:ip:'.client_ip(request());
                 if (! RateLimiter::attempt($ipKey, 5, function () {}, 3600)) {
-                    $this->dispatch('error', __('Too many requests from your IP address. Please try again later.'));
+                    $this->dispatch('error', __('profile.too_many_requests_from_your_ip'));
 
                     return;
                 }
@@ -165,7 +165,7 @@ class Index extends Component
             $this->show_email_change = false;
             $this->show_verification = true;
 
-            $this->dispatch('success', __('Verification code sent to :email', ['email' => $this->new_email]));
+            $this->dispatch('success', __('profile.verification_code_sent_to_email', ['email' => $this->new_email]));
         } catch (\Throwable $e) {
             return handleError($e, $this);
         }
@@ -189,7 +189,7 @@ class Index extends Component
                 if (! RateLimiter::attempt($verifyKey, 5, function () {}, 600)) {
                     $seconds = RateLimiter::availableIn($verifyKey);
                     $minutes = ceil($seconds / 60);
-                    $this->dispatch('error', __('Too many verification attempts. Please wait :minutes minutes before trying again.', ['minutes' => $minutes]));
+                    $this->dispatch('error', __('profile.too_many_verification_attempts_please_wait', ['minutes' => $minutes]));
 
                     // If too many failed attempts, clear the email change request for security
                     if (RateLimiter::attempts($verifyKey) >= 10) {
@@ -197,7 +197,7 @@ class Index extends Component
                         $this->new_email = '';
                         $this->email_verification_code = '';
                         $this->show_verification = false;
-                        $this->dispatch('error', __('Email change request cancelled due to too many failed attempts. Please start over.'));
+                        $this->dispatch('error', __('profile.email_change_request_cancelled_due_to'));
                     }
 
                     return;
@@ -205,7 +205,7 @@ class Index extends Component
             }
 
             if (! Auth::user()->isEmailChangeCodeValid($this->email_verification_code)) {
-                $this->dispatch('error', __('Invalid or expired verification code.'));
+                $this->dispatch('error', __('profile.invalid_or_expired_verification_code'));
 
                 return;
             }
@@ -222,11 +222,11 @@ class Index extends Component
                 $this->email_verification_code = '';
                 $this->show_verification = false;
 
-                $this->dispatch('success', __('Email address updated successfully.'));
+                $this->dispatch('success', __('profile.email_address_updated_successfully'));
                 $this->dispatch('close-email-change-modal');
                 auditLog('ui.user.email_changed', $this->auditContext());
             } else {
-                $this->dispatch('error', __('Failed to update email address.'));
+                $this->dispatch('error', __('profile.failed_to_update_email_address'));
             }
         } catch (\Throwable $e) {
             return handleError($e, $this);
@@ -242,7 +242,7 @@ class Index extends Component
 
             // Check if there's a pending request
             if (! Auth::user()->hasEmailChangeRequest()) {
-                $this->dispatch('error', __('No pending email change request.'));
+                $this->dispatch('error', __('profile.no_pending_email_change_request'));
 
                 return;
             }
@@ -255,7 +255,7 @@ class Index extends Component
 
             if ($timeSinceCreated < $halfExpiryMinutes) {
                 $minutesToWait = ceil($halfExpiryMinutes - $timeSinceCreated);
-                $this->dispatch('error', __('Please wait :minutes more minutes before requesting a new code.', ['minutes' => $minutesToWait]));
+                $this->dispatch('error', __('profile.please_wait_minutes_more_minutes_before', ['minutes' => $minutesToWait]));
 
                 return;
             }
@@ -267,7 +267,7 @@ class Index extends Component
                 // Rate limit by email address
                 $newEmailKey = 'email-change:email:'.md5(strtolower($pendingEmail));
                 if (! RateLimiter::attempt($newEmailKey, 3, function () {}, 3600)) {
-                    $this->dispatch('error', __('This email address has received too many verification requests. Please try again later.'));
+                    $this->dispatch('error', __('profile.this_email_address_has_received_too'));
 
                     return;
                 }
@@ -276,7 +276,7 @@ class Index extends Component
             // Generate and send new code
             Auth::user()->requestEmailChange($pendingEmail);
 
-            $this->dispatch('success', __('New verification code sent to :email', ['email' => $pendingEmail]));
+            $this->dispatch('success', __('profile.new_verification_code_sent_to_email', ['email' => $pendingEmail]));
         } catch (\Throwable $e) {
             return handleError($e, $this);
         }
@@ -290,7 +290,7 @@ class Index extends Component
         $this->show_email_change = false;
         $this->show_verification = false;
 
-        $this->dispatch('success', __('Email change request cancelled.'));
+        $this->dispatch('success', __('profile.email_change_request_cancelled'));
     }
 
     public function showEmailChangeForm()
@@ -312,7 +312,7 @@ class Index extends Component
         $this->uses_sso = true;
         $this->show_email_change = false;
         $this->show_verification = false;
-        $this->dispatch('error', __('Email addresses managed by SSO cannot be changed in Coolify.'));
+        $this->dispatch('error', __('profile.email_addresses_managed_by_sso_cannot'));
 
         return true;
     }
@@ -330,7 +330,7 @@ class Index extends Component
                 return;
             }
             if ($this->new_password !== $this->new_password_confirmation) {
-                $this->dispatch('error', __('The two new passwords does not match.'));
+                $this->dispatch('error', __('profile.the_two_new_passwords_does_not'));
 
                 return;
             }
@@ -340,7 +340,7 @@ class Index extends Component
                 'password' => Hash::make($this->new_password),
             ]);
             auditLog('ui.user.password_changed', $auditContext);
-            $this->dispatch('success', __('Password updated.'));
+            $this->dispatch('success', __('profile.password_updated'));
             $this->current_password = '';
             $this->new_password = '';
             $this->new_password_confirmation = '';
@@ -354,7 +354,7 @@ class Index extends Component
     {
         try {
             if (! verifyPasswordConfirmation($password, $this)) {
-                return __('The provided password is incorrect.');
+                return __('common.the_provided_password_is_incorrect');
             }
 
             app(DeleteUserAccount::class)->handle(Auth::user());

@@ -30,7 +30,7 @@ class DockerCleanupSuccess extends CustomEmailNotification
     public function toMail(): MailMessage
     {
         $mail = new MailMessage;
-        $mail->subject(__('Coolify: Docker cleanup job succeeded on :name', ['name' => $this->server->name]));
+        $mail->subject(__('notifications.coolify_docker_cleanup_job_succeeded_on', ['name' => $this->server->name]));
         $mail->view('emails.docker-cleanup-success', [
             'name' => $this->server->name,
             'text' => $this->message,
@@ -42,7 +42,7 @@ class DockerCleanupSuccess extends CustomEmailNotification
     public function toDiscord(): DiscordMessage
     {
         return new DiscordMessage(
-            title: ':white_check_mark: '.__('Coolify: Docker cleanup job succeeded on :name', ['name' => $this->server->name]),
+            title: ':white_check_mark: '.__('notifications.coolify_docker_cleanup_job_succeeded_on', ['name' => $this->server->name]),
             description: $this->message,
             color: DiscordMessage::successColor(),
         );
@@ -51,24 +51,24 @@ class DockerCleanupSuccess extends CustomEmailNotification
     public function toTelegram(): array
     {
         return [
-            'message' => __('Coolify: Docker cleanup job succeeded on :name!', ['name' => $this->server->name])."\n\n".$this->message,
+            'message' => __('notifications.coolify_docker_cleanup_job_succeeded_on_name', ['name' => $this->server->name])."\n\n".$this->message,
         ];
     }
 
     public function toPushover(): PushoverMessage
     {
         return new PushoverMessage(
-            title: __('Docker cleanup job succeeded'),
+            title: __('notifications.docker_cleanup_job_succeeded'),
             level: 'success',
-            message: __('Docker cleanup job succeeded on :name!', ['name' => $this->server->name])."\n\n".$this->message,
+            message: __('notifications.docker_cleanup_job_succeeded_on_name_2', ['name' => $this->server->name])."\n\n".$this->message,
         );
     }
 
     public function toSlack(): SlackMessage
     {
         return new SlackMessage(
-            title: __('Coolify: Docker cleanup job succeeded'),
-            description: __("Docker cleanup job succeeded on ':name'!", ['name' => $this->server->name])."\n\n".$this->message,
+            title: __('notifications.coolify_docker_cleanup_job_succeeded'),
+            description: __('notifications.docker_cleanup_job_succeeded_on_name', ['name' => $this->server->name])."\n\n".$this->message,
             color: SlackMessage::successColor()
         );
     }

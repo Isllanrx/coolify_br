@@ -39,8 +39,8 @@ class Create extends Component
         return array_merge(
             ValidationPatterns::combinedMessages(),
             [
-                'value.required' => __('The Private Key field is required.'),
-                'value.string' => __('The Private Key must be a valid string.'),
+                'value.required' => __('security.the_private_key_field_is_required'),
+                'value.string' => __('security.the_private_key_must_be_a'),
             ]
         );
     }
@@ -71,7 +71,7 @@ class Create extends Component
                 $this->reset('name', 'value', 'description', 'publicKey');
                 $this->dispatch('close-modal');
                 $this->dispatch('privateKeyCreated', keyId: $privateKey->id);
-                $this->dispatch('success', __('Private key created successfully.'));
+                $this->dispatch('success', __('common.private_key_created_successfully'));
 
                 return;
             }

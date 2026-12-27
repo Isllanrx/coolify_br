@@ -93,7 +93,7 @@ class Actions extends Component
         $team = $this->authorizedTeam();
 
         if ($this->quantity < UpdateSubscriptionQuantity::MIN_SERVER_LIMIT) {
-            $this->dispatch('error', __('Minimum server limit is :count.', ['count' => UpdateSubscriptionQuantity::MIN_SERVER_LIMIT]));
+            $this->dispatch('error', __('subscription.minimum_server_limit_is_count', ['count' => UpdateSubscriptionQuantity::MIN_SERVER_LIMIT]));
             $this->quantity = UpdateSubscriptionQuantity::MIN_SERVER_LIMIT;
 
             return true;
@@ -113,12 +113,12 @@ class Actions extends Component
             ]);
             $this->server_limits = $this->quantity;
             $this->pricePreview = null;
-            $this->dispatch('success', __('Server limit updated to :count.', ['count' => $this->quantity]));
+            $this->dispatch('success', __('subscription.server_limit_updated_to_count', ['count' => $this->quantity]));
 
             return true;
         }
 
-        $this->dispatch('error', $result['error'] ?? __('Failed to update server limit.'));
+        $this->dispatch('error', $result['error'] ?? __('subscription.failed_to_update_server_limit'));
         $this->quantity = (int) $this->server_limits;
 
         return true;
@@ -149,13 +149,13 @@ class Actions extends Component
 
         if ($result['success']) {
             $this->auditSubscriptionChange('refunded');
-            $this->dispatch('success', __('Subscription refunded successfully.'));
+            $this->dispatch('success', __('subscription.subscription_refunded_successfully'));
             $this->redirect(route('subscription.index'), navigate: true);
 
             return true;
         }
 
-        $this->dispatch('error', __('Something went wrong with the refund. Please :link.', ['link' => '<a href="'.config('constants.urls.contact').'" target="_blank" class="underline">'.__('contact us').'</a>']));
+        $this->dispatch('error', __('subscription.something_went_wrong_with_the_refund', ['link' => '<a href="'.config('constants.urls.contact').'" target="_blank" class="underline">'.__('subscription.contact_us').'</a>']));
 
         return true;
     }
@@ -175,7 +175,7 @@ class Actions extends Component
 
         $refund = in_array('refundLatestPayment', $selectedActions, true);
         if (! $this->cancelSubscriptionNow($team, $refund)) {
-            $this->dispatch('error', ($refund ? __('Something went wrong with the refund. Please :link.', ['link' => '<a href="'.config('constants.urls.contact').'" target="_blank" class="underline">'.__('contact us').'</a>']) : __('Something went wrong with the cancellation. Please :link.', ['link' => '<a href="'.config('constants.urls.contact').'" target="_blank" class="underline">'.__('contact us').'</a>'])));
+            $this->dispatch('error', ($refund ? __('subscription.something_went_wrong_with_the_refund', ['link' => '<a href="'.config('constants.urls.contact').'" target="_blank" class="underline">'.__('subscription.contact_us').'</a>']) : __('subscription.something_went_wrong_with_the_cancellation', ['link' => '<a href="'.config('constants.urls.contact').'" target="_blank" class="underline">'.__('subscription.contact_us').'</a>'])));
 
             return true;
         }
@@ -184,7 +184,7 @@ class Actions extends Component
             return $this->deleteAccountAfterCancellation($team);
         }
 
-        $this->dispatch('success', $refund ? __('Subscription refunded and cancelled successfully.') : __('Subscription cancelled successfully.'));
+        $this->dispatch('success', $refund ? __('subscription.subscription_refunded_and_cancelled_successfully') : __('subscription.subscription_cancelled_successfully'));
         $this->redirect(route('subscription.index'), navigate: true);
 
         return true;
@@ -202,12 +202,12 @@ class Actions extends Component
 
         if ($result['success']) {
             $this->auditSubscriptionChange('cancellation_scheduled', ['cancel_at_period_end' => true]);
-            $this->dispatch('success', __('Subscription will be cancelled at the end of the billing period.'));
+            $this->dispatch('success', __('subscription.subscription_will_be_cancelled_at_the'));
 
             return true;
         }
 
-        $this->dispatch('error', __('Something went wrong with the cancellation. Please :link.', ['link' => '<a href="'.config('constants.urls.contact').'" target="_blank" class="underline">'.__('contact us').'</a>']));
+        $this->dispatch('error', __('subscription.something_went_wrong_with_the_cancellation', ['link' => '<a href="'.config('constants.urls.contact').'" target="_blank" class="underline">'.__('subscription.contact_us').'</a>']));
 
         return true;
     }
@@ -219,12 +219,12 @@ class Actions extends Component
 
         if ($result['success']) {
             $this->auditSubscriptionChange('resumed');
-            $this->dispatch('success', __('Subscription resumed successfully.'));
+            $this->dispatch('success', __('subscription.subscription_resumed_successfully'));
 
             return true;
         }
 
-        $this->dispatch('error', __('Something went wrong resuming the subscription. Please :link.', ['link' => '<a href="'.config('constants.urls.contact').'" target="_blank" class="underline">'.__('contact us').'</a>']));
+        $this->dispatch('error', __('subscription.something_went_wrong_resuming_the_subscription', ['link' => '<a href="'.config('constants.urls.contact').'" target="_blank" class="underline">'.__('subscription.contact_us').'</a>']));
 
         return true;
     }
@@ -284,7 +284,7 @@ class Actions extends Component
             app(DeleteUserAccount::class)->handle(Auth::user(), $team);
         } catch (\Throwable $e) {
             report($e);
-            $this->dispatch('error', __('Your subscription was cancelled, but your account could not be deleted. Delete it from your profile page or :link.', ['link' => '<a href="'.config('constants.urls.contact').'" target="_blank" class="underline">'.__('contact us').'</a>']));
+            $this->dispatch('error', __('subscription.your_subscription_was_cancelled_but_your', ['link' => '<a href="'.config('constants.urls.contact').'" target="_blank" class="underline">'.__('subscription.contact_us').'</a>']));
             $this->redirect(route('subscription.index'), navigate: true);
 
             return true;

@@ -105,7 +105,7 @@ class DockerCleanupExecutions extends Component
         }
 
         if (! $this->selectedExecution->message) {
-            return collect([__('Waiting for execution output...')]);
+            return collect([__('server.waiting_for_execution_output')]);
         }
 
         $lines = collect(explode("\n", $this->selectedExecution->message));

@@ -1,19 +1,19 @@
 <div>
     <x-slot:title>
-        {{ __('Cloud-Init Scripts') }} | Coolify
+        {{ __('security.cloud_init_scripts') }} | Coolify
     </x-slot>
 
     <x-security.settings-layout>
-        <x-application.settings-section :title="__('Cloud-init scripts')"
-            :description="__('Reusable initialization scripts for cloud servers.')" flush>
+        <x-application.settings-section :title="__('security.cloud_init_scripts_2')"
+            :description="__('security.reusable_initialization_scripts_for_cloud_servers')" flush>
         <x-slot:actions>
             @can('create', App\Models\CloudInitScript::class)
-                <x-modal-input :title="__('New Cloud-Init Script')">
+                <x-modal-input :title="__('security.new_cloud_init_script')">
                     <x-slot:content>
                         <button type="button"
                             class="button button-highlighted">
                             <x-reicon name="plus" class="size-3.5" />
-                            {{ __('New script') }}
+                            {{ __('security.new_script') }}
                         </button>
                     </x-slot:content>
                     <livewire:security.cloud-init-script-form />
@@ -23,19 +23,19 @@
 
 
             @if ($scripts->isEmpty())
-                <x-empty :title="__('No cloud-init scripts')"
-                    :description="__('Create a script to reuse it during server provisioning.')"
+                <x-empty :title="__('security.no_cloud_init_scripts')"
+                    :description="__('security.create_a_script_to_reuse_it')"
                     icon-name="file-content" size="sm" />
             @else
                 <div>
                     <div class="grid grid-cols-[minmax(0,1fr)_12rem_4.5rem] items-center gap-3 border-b border-neutral-200 bg-neutral-50 px-4 py-2.5 text-[13px] font-medium text-neutral-500 dark:border-white/[0.08] dark:bg-white/[0.05] dark:text-fg-faint">
-                        <div class="pl-11">{{ __('Script') }}</div>
-                        <div>{{ __('Last updated') }}</div>
-                        <div class="text-right">Actions</div>
+                        <div class="pl-11">{{ __('security.script') }}</div>
+                        <div>{{ __('security.last_updated') }}</div>
+                        <div class="text-right">{{ __('common.actions') }}</div>
                     </div>
                     @foreach ($scripts as $script)
                         @can('view', $script)
-                            <x-modal-input :title="__('Edit Cloud-Init Script')" isFullWidth :wireIgnore="false" :contentClicks="false"
+                            <x-modal-input :title="__('security.edit_cloud_init_script')" isFullWidth :wireIgnore="false" :contentClicks="false"
                                 wire:key="cloud-init-script-{{ $script->id }}"
                                 class="border-b border-neutral-200 last:border-b-0 dark:border-white/[0.07]">
                                 <x-slot:content>
@@ -56,12 +56,12 @@
                                 </div>
                                 <div class="flex items-center">
                                     <span class="text-[10px] text-neutral-400 dark:text-fg-faint">
-                                        {{ __('Updated :time', ['time' => $script->updated_at->diffForHumans()]) }}
+                                        {{ __('security.updated_time', ['time' => $script->updated_at->diffForHumans()]) }}
                                     </span>
                                 </div>
                                 <div class="flex justify-end">
-                                    <button type="button" class="icon-button" title="{{ __('Edit cloud-init script') }}"
-                                        aria-label="{{ __('Edit :name', ['name' => $script->name]) }}" @click="modalOpen=true">
+                                    <button type="button" class="icon-button" title="{{ __('security.edit_cloud_init_script_2') }}"
+                                        aria-label="{{ __('security.edit_name', ['name' => $script->name]) }}" @click="modalOpen=true">
                                         <x-reicon name="settings" class="size-3.5" />
                                     </button>
                                 </div>

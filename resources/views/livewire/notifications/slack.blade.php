@@ -1,14 +1,14 @@
 <div>
     <x-slot:title>
-        {{ __('Slack Notifications') }} | Coolify
+        {{ __('notification_settings.slack_notifications') }} | Coolify
     </x-slot>
 
     <x-notification.settings-layout>
     <div class="application-settings-form flex flex-col gap-6">
         <form wire:submit="submit">
             <x-unsaved-bar action="submit" />
-            <x-application.settings-section title="Slack"
-                :description="__('Send team notifications to Slack through an incoming webhook.')">
+            <x-application.settings-section :title="__('common.slack')"
+                :description="__('notification_settings.send_team_notifications_to_slack_through')">
                 <x-slot:actions>
                     <x-notification.channel-actions :enabled="$slackEnabled" enabledProperty="slackEnabled"
                         toggleMethod="instantSaveSlackEnabled" :canUpdate="auth()->user()->can('update', $settings)"
@@ -18,10 +18,10 @@
                 <div class="grid gap-4 lg:grid-cols-2">
                     <div class="lg:col-span-2">
                         @can('update', $settings)
-                            <x-forms.input type="password" :required="$slackEnabled" id="slackWebhookUrl" :label="__('Webhook URL')"
-                                :helper="__('Create an incoming webhook in your Slack app settings.')" />
+                            <x-forms.input type="password" :required="$slackEnabled" id="slackWebhookUrl" :label="__('common.webhook_url')"
+                                :helper="__('notification_settings.create_an_incoming_webhook_in_your_slack')" />
                         @else
-                            <x-forms.input disabled :label="__('Webhook URL')" value="Hidden (only admins can view)" />
+                            <x-forms.input disabled :label="__('common.webhook_url')" value="Hidden (only admins can view)" />
                         @endcan
                     </div>
                 </div>

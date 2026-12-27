@@ -13,11 +13,11 @@
         <div class="ml-auto flex shrink-0 items-center gap-2">
             <button type="button" wire:click="loadRegistries" wire:loading.attr="disabled" class="button w-fit">
                 <x-reicon name="refresh" class="size-3.5" />
-                {{ __('Refresh') }}
+                {{ __('common.refresh') }}
             </button>
             @if ($server->isFunctional())
-                <x-modal-input :buttonTitle="__('New')" :title="__('Log in to a registry')"
-                    :subtitle="__('Runs docker login on :server.', ['server' => $server->name])">
+                <x-modal-input :buttonTitle="__('common.new_2')" :title="__('server.log_in_to_a_registry')"
+                    :subtitle="__('server.runs_docker_login_on_server', ['server' => $server->name])">
                     <livewire:server.docker-registries.login :server="$server"
                         :key="'registry-login-'.$server->uuid" />
                 </x-modal-input>
@@ -32,17 +32,17 @@
     @if (empty($visibleRows))
         @unless ($error)
             <div class="px-4 py-3 text-[12px] text-neutral-500 dark:text-fg-faint">
-                {{ __('Not logged in to any registry, and no resource on this server uses a private registry host.') }}
+                {{ __('server.not_logged_in_to_any_registry') }}
             </div>
         @endunless
     @else
         <div class="overflow-x-auto">
             <div
                 class="grid min-w-[760px] grid-cols-[minmax(0,1fr)_9rem_minmax(0,1fr)_4.5rem] border-b border-neutral-200 px-4 py-2 text-[11px] font-medium text-neutral-500 dark:border-white/[0.08] dark:text-fg-faint">
-                <div>{{ __('Registry') }}</div>
-                <div>{{ __('Status') }}</div>
-                <div>{{ __('Used by') }}</div>
-                <div class="text-right">Actions</div>
+                <div>{{ __('server.registry') }}</div>
+                <div>{{ __('common.status') }}</div>
+                <div>{{ __('common.used_by') }}</div>
+                <div class="text-right">{{ __('common.actions') }}</div>
             </div>
             @foreach ($visibleRows as $row)
                 @php
@@ -57,16 +57,16 @@
                         <div class="truncate font-mono">{{ $row['registry'] }}</div>
                         <div>
                             @if ($row['logged_in'] && ($loginChecks[$row['registry']]['ok'] ?? true) === false)
-                                <x-status-badge type="error" :label="__('Login failed')"
+                                <x-status-badge type="error" :label="__('server.login_failed')"
                                     :title="$loginChecks[$row['registry']]['message']" />
                             @elseif ($row['logged_in'])
                                 <x-status-badge type="success"
-                                    :label="$row['source'] === 'credHelpers' ? __('Credential helper') : __('Logged in')" />
+                                    :label="$row['source'] === 'credHelpers' ? __('server.credential_helper') : __('server.logged_in')" />
                             @elseif ($error)
-                                <x-status-badge :label="__('Unknown')" />
+                                <x-status-badge :label="__('common.unknown')" />
                             @else
-                                <x-status-badge :type="$row['registry'] === 'docker.io' ? 'neutral' : 'warning'" :label="__('Not logged in')"
-                                    :title="$row['registry'] === 'docker.io' ? __('Public Docker Hub images do not need a login.') : null" />
+                                <x-status-badge :type="$row['registry'] === 'docker.io' ? 'neutral' : 'warning'" :label="__('server.not_logged_in')"
+                                    :title="$row['registry'] === 'docker.io' ? __('server.public_docker_hub_images_do_not') : null" />
                             @endif
                         </div>
                         <div class="min-w-0 text-neutral-600 dark:text-fg-dim">
@@ -85,13 +85,13 @@
                         </div>
                         <div class="flex justify-end">
                             @if ($row['logged_in'] && $row['source'] === 'auths')
-                                <x-table.row-actions label="Registry actions">
+                                <x-table.row-actions :label="__('server.registry_actions')">
                                     <x-table.row-action wire:click="testLogin({{ \Illuminate\Support\Js::from($row['registry']) }})" wire:loading.attr="disabled"
-                                        wire:target="testLogin" title="Run docker login with the saved credentials">Test</x-table.row-action>
+                                        wire:target="testLogin" :title="__('server.run_docker_login_with_the_saved')">{{ __('server.test') }}</x-table.row-action>
                                     <x-modal-input title="Edit login for {{ $row['registry'] }}"
                                         subtitle="Runs docker login on {{ $server->name }} again. The new values replace the old login.">
                                         <x-slot:content>
-                                            <x-table.row-action>Edit</x-table.row-action>
+                                            <x-table.row-action>{{ __('common.edit') }}</x-table.row-action>
                                         </x-slot:content>
                                         <livewire:server.docker-registries.login :server="$server" :editRegistry="$row['registry']"
                                             :currentUsername="$row['username']"
@@ -105,7 +105,7 @@
                                                 'Deployments that need this registry fail until you log in again.',
                                             ]" :confirmWithText="false" :confirmWithPassword="false">
                                             <x-slot:trigger>
-                                                <x-table.row-action>Delete</x-table.row-action>
+                                                <x-table.row-action>{{ __('common.delete') }}</x-table.row-action>
                                             </x-slot:trigger>
                                         </x-modal-confirmation>
                                     </x-slot:danger>
@@ -113,10 +113,10 @@
                             @elseif ($row['logged_in'])
                                 <button type="button" wire:click="testLogin(@js($row['registry']))" wire:loading.attr="disabled"
                                     wire:target="testLogin" class="button w-fit"
-                                    title="{{ __('Run docker login with the saved credentials') }}">{{ __('Test') }}</button>
+                                    title="{{ __('server.run_docker_login_with_the_saved') }}">{{ __('server.test') }}</button>
                             @elseif (! $error && $server->isFunctional())
-                                <x-modal-input :buttonTitle="__('Log in')" :title="__('Log in to :registry', ['registry' => $row['registry']])"
-                                    :subtitle="__('Runs docker login on :server.', ['server' => $server->name])">
+                                <x-modal-input :buttonTitle="__('server.log_in')" :title="__('server.log_in_to_registry', ['registry' => $row['registry']])"
+                                    :subtitle="__('server.runs_docker_login_on_server', ['server' => $server->name])">
                                     <livewire:server.docker-registries.login :server="$server" :presetRegistry="$row['registry']"
                                         :key="'registry-login-'.$server->uuid.'-'.$row['registry']" />
                                 </x-modal-input>
@@ -149,8 +149,8 @@
 
     @if ($dockerHubRow && ! $error)
         <div class="border-t border-neutral-200 px-4 py-2.5 text-[12px] text-neutral-500 dark:border-white/[0.07] dark:text-fg-faint">
-            {{ trans_choice(':count resource on this server uses|:count resources on this server use', count($dockerHubRow['used_by'])) }}
-            {{ __('Docker Hub images. Public images need no login. Log in to Docker Hub for private images or higher pull limits.') }}
+            {{ trans_choice('server.count_resource_on_this_server_uses', count($dockerHubRow['used_by'])) }}
+            {{ __('server.docker_hub_images_public_images_need') }}
         </div>
     @endif
 </div>

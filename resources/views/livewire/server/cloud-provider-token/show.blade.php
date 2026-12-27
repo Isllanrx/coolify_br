@@ -1,6 +1,6 @@
 <div>
     <x-slot:title>
-        {{ data_get_str($server, 'name')->limit(10) }} > {{ __('Cloud Token') }} | Coolify
+        {{ data_get_str($server, 'name')->limit(10) }} > {{ __('server.cloud_token') }} | Coolify
     </x-slot>
 
     <livewire:server.navbar :server="$server" />
@@ -12,17 +12,17 @@
         <div class="application-settings-form w-full">
             @if ($server->hetzner_server_id || $server->vultr_instance_id || $server->digitalocean_droplet_id || $server->hostinger_virtual_machine_id)
                 <x-application.settings-section id="server-cloud-token-section"
-                    :title="__(':provider token', ['provider' => $providerName])"
-                    :helper="__('Choose the cloud credential used to manage this server.')" flush>
+                    :title="__('server.provider_token', ['provider' => $providerName])"
+                    :helper="__('server.choose_the_cloud_credential_used_to')" flush>
                     <x-slot:actions>
                         <div class="flex items-center gap-2">
                             <x-forms.button canGate="update" :canResource="$server"
                                 wire:click.prevent="validateToken">
                                 <x-reicon name="refresh" class="size-3.5" />
-                                {{ __('Validate token') }}
+                                {{ __('server.validate_token') }}
                             </x-forms.button>
                             @can('create', App\Models\CloudProviderToken::class)
-                                <x-modal-input :buttonTitle="__('+ Add')" :title="__('Add :provider Token', ['provider' => $providerName])">
+                                <x-modal-input :buttonTitle="__('common.add')" :title="__('server.add_provider_token', ['provider' => $providerName])">
                                     <livewire:security.cloud-provider-token-form :modal_mode="true"
                                         :provider="$provider" />
                                 </x-modal-input>
@@ -43,31 +43,31 @@
                                         {{ $token->name }}
                                     </p>
                                     @if (data_get($server, 'cloudProviderToken.id') === $token->id)
-                                        <x-status-badge :status="__('Active')" type="success" />
+                                        <x-status-badge :status="__('common.active')" type="success" />
                                     @endif
                                 </div>
                                 <p class="mt-0.5 text-xs text-neutral-500 dark:text-fg-dim">
-                                    {{ $token->description ?: __('Created :time', ['time' => $token->created_at->diffForHumans()]) }}
+                                    {{ $token->description ?: __('server.created_time', ['time' => $token->created_at->diffForHumans()]) }}
                                 </p>
                             </div>
                             @if (data_get($server, 'cloudProviderToken.id') !== $token->id)
                                 <x-forms.button canGate="update" :canResource="$server"
                                     wire:click="setCloudProviderToken({{ $token->id }})">
-                                    {{ __('Use this token') }}
+                                    {{ __('server.use_this_token') }}
                                 </x-forms.button>
                             @endif
                         </div>
                     @empty
                         <x-empty size="sm" :title="'No '.$providerName.' tokens'"
-                            :description="__('Add a token to manage this server through :provider.', ['provider' => $providerName])"
+                            :description="__('server.add_a_token_to_manage_this', ['provider' => $providerName])"
                             icon-name="keys" />
                     @endforelse
                 </x-application.settings-section>
             @else
-                <x-application.settings-section :title="__('Cloud token')"
-                    :helper="__('Cloud credentials are available for servers created through a supported provider.')">
-                    <x-empty size="sm" :title="__('No cloud provider integration')"
-                        :description="__('This server was not created through a supported cloud provider, so it does not require a managed cloud token.')"
+                <x-application.settings-section :title="__('server.cloud_token_2')"
+                    :helper="__('server.cloud_credentials_are_available_for_servers')">
+                    <x-empty size="sm" :title="__('server.no_cloud_provider_integration')"
+                        :description="__('server.this_server_was_not_created_through')"
                         icon-name="keys" />
                 </x-application.settings-section>
             @endif

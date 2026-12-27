@@ -3,16 +3,16 @@
     the values reads them from $wire, because the browser fills the edit form without a request.
 --}}
 <div class="grid gap-4 lg:grid-cols-2">
-    <x-forms.input required id="{{ $form }}.description" label="Description"
-        placeholder="CI deployment token" />
-    <x-forms.listbox id="{{ $form }}.expiresInDays" label="Expires in" :options="$expiryOptions"
+    <x-forms.input required id="{{ $form }}.description" :label="__('common.description')"
+        :placeholder="__('security.ci_deployment_token')" />
+    <x-forms.listbox id="{{ $form }}.expiresInDays" :label="__('security.expires_in')" :options="$expiryOptions"
         :x-effect="$form === 'editForm' ? 'options[0].label = editingToken?.keepLabel ?? options[0].label' : null" />
 </div>
 
 <div class="mt-4 border-t border-neutral-200 pt-3 dark:border-white/[0.08]">
     <div class="mb-2 flex items-center gap-2">
-        <h4 class="text-[12px] font-semibold text-black dark:text-fg">Permissions</h4>
-        <x-helper helper="Only grant the abilities this token needs." />
+        <h4 class="text-[12px] font-semibold text-black dark:text-fg">{{ __('common.permissions') }}</h4>
+        <x-helper :helper="__('security.only_grant_the_abilities_this_token')" />
     </div>
     {{-- A fixed panel escapes the scrolling modal body, so it is not cut off. --}}
     <div class="relative" x-data="{
@@ -52,42 +52,42 @@
             x-effect="if (permissionsOpen) $nextTick(() => positionPanel())"
             class="listbox-panel" style="position: fixed; z-index: 9999" :style="panelPosition" role="listbox">
             <div class="listbox-option p-0!">
-                <x-forms.checkbox id="permission-root" label="Root" fullWidth
+                <x-forms.checkbox id="permission-root" :label="__('security.root')" fullWidth
                     wire:model.live="{{ $form }}.permissions" domValue="root"
-                    helper="Full access to every API operation."
+                    :helper="__('security.full_access_to_every_api_operation')"
                     :disabled="!$canUseRootPermissions" />
             </div>
             <div class="listbox-option p-0!">
-                <x-forms.checkbox id="permission-write" label="Write" fullWidth
+                <x-forms.checkbox id="permission-write" :label="__('security.write')" fullWidth
                     wire:model.live="{{ $form }}.permissions" domValue="write"
-                    helper="Create and update resources."
+                    :helper="__('security.create_and_update_resources')"
                     :disabled="!$canUseWritePermissions"
                     x-bind:disabled="isRoot || {{ $canUseWritePermissions ? 'false' : 'true' }}" />
             </div>
             <div class="listbox-option p-0!">
-                <x-forms.checkbox id="permission-delete" label="Delete" fullWidth
+                <x-forms.checkbox id="permission-delete" :label="__('common.delete')" fullWidth
                     wire:model.live="{{ $form }}.permissions" domValue="delete"
-                    helper="Delete resources and their settings (every DELETE request)."
+                    :helper="__('security.delete_resources_and_their_settings_every')"
                     :disabled="!$canUseDeletePermissions"
                     x-bind:disabled="isRoot || {{ $canUseDeletePermissions ? 'false' : 'true' }}" />
             </div>
             <div class="listbox-option p-0!">
-                <x-forms.checkbox id="permission-deploy" label="Deploy" fullWidth
+                <x-forms.checkbox id="permission-deploy" :label="__('common.deploy')" fullWidth
                     wire:model.live="{{ $form }}.permissions" domValue="deploy"
-                    helper="Deploy, start, stop, and restart resources. With Write, also apply changes that run on servers immediately, such as scheduled tasks, proxy configuration, and imports."
+                    :helper="__('security.deploy_start_stop_and_restart_resources')"
                     :disabled="!$canUseDeployPermissions"
                     x-bind:disabled="isRoot || {{ $canUseDeployPermissions ? 'false' : 'true' }}" />
             </div>
             <div class="listbox-option p-0!">
-                <x-forms.checkbox id="permission-read" label="Read" fullWidth
+                <x-forms.checkbox id="permission-read" :label="__('security.read')" fullWidth
                     wire:model.live="{{ $form }}.permissions" domValue="read"
-                    helper="Read non-sensitive resource data."
+                    :helper="__('security.read_non_sensitive_resource_data')"
                     x-bind:disabled="isRoot" />
             </div>
             <div class="listbox-option p-0!">
-                <x-forms.checkbox id="permission-read-sensitive" label="Read sensitive data"
+                <x-forms.checkbox id="permission-read-sensitive" :label="__('security.read_sensitive_data')"
                     fullWidth wire:model.live="{{ $form }}.permissions" domValue="read:sensitive"
-                    helper="Include secrets, logs, passwords, and Compose content."
+                    :helper="__('security.include_secrets_logs_passwords_and_compose')"
                     :disabled="!$canUseSensitivePermissions"
                     x-bind:disabled="isRoot || {{ $canUseSensitivePermissions ? 'false' : 'true' }}" />
             </div>
@@ -125,18 +125,18 @@
     },
 }">
     <div class="mb-2 flex items-center gap-2">
-        <h4 class="text-[12px] font-semibold text-black dark:text-fg">Access</h4>
-        <x-helper helper="A limited token sees only the selected projects, environments, and resources, and cannot use team-level endpoints such as servers, keys, or notifications." />
+        <h4 class="text-[12px] font-semibold text-black dark:text-fg">{{ __('common.access') }}</h4>
+        <x-helper :helper="__('security.a_limited_token_sees_only_the_selected')" />
     </div>
     <div class="grid gap-4 lg:grid-cols-2">
-        <x-forms.listbox id="{{ $form }}.scopeMode" label="Resources" :options="[
+        <x-forms.listbox id="{{ $form }}.scopeMode" :label="__('common.resources')" :options="[
             ['value' => 'team', 'label' => 'All resources in the team', 'disabled' => !$canUseTeamScope],
             ['value' => 'selected', 'label' => 'Selected projects, environments, or resources'],
         ]" />
         <div class="min-w-0">
-            <x-forms.listbox id="{{ $form }}.selectedScopes" label="Selected" multiple searchable :portal="! $inModal" countLabel="resource"
+            <x-forms.listbox id="{{ $form }}.selectedScopes" :label="__('common.selected')" multiple searchable :portal="! $inModal" countLabel="resource"
                 x-bind:disabled="!isSelectedMode"
-                placeholder="Choose projects, environments, or resources"
+                :placeholder="__('security.choose_projects_environments_or_resources')"
                 emptyText="No projects or resources available."
                 :options="$this->scopeOptions" x-effect="coverScopes($data)" />
         </div>
@@ -149,7 +149,7 @@
                     x-text="scope.split(':')[0]"></span>
                 <span class="min-w-0 flex-1 truncate text-black dark:text-fg"
                     x-text="labels[scope] ?? scope"></span>
-                <button type="button" class="icon-button shrink-0" title="Remove"
+                <button type="button" class="icon-button shrink-0" title="{{ __('common.remove') }}"
                     :aria-label="'Remove ' + (labels[scope] ?? scope)"
                     @click="$wire.{{ $form }}.selectedScopes = $wire.{{ $form }}.selectedScopes.filter((value) => value !== scope)">
                     <x-reicon name="x" class="size-3.5" />

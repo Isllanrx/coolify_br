@@ -103,7 +103,7 @@ trait ManagesSmtpServers
             $this->isNewSmtpServer = false;
             $this->resetErrorBag();
             $this->loadEmailSettings();
-            $this->dispatch('success', 'Switched to SMTP server '.$this->settings->smtpServerName().'.');
+            $this->dispatch('success', __('common.switched_to_smtp_server_smtp_server', ['smtp_server_name' => $this->settings->smtpServerName()]));
         } catch (\Throwable $e) {
             $this->selectedSmtpServer = 'active';
 
@@ -127,7 +127,7 @@ trait ManagesSmtpServers
             $this->smtpServerName = $this->settings->smtp_server_name = $this->renamedSmtpServerName;
             $this->renamedSmtpServerName = null;
             $this->saveEmailSettings();
-            $this->dispatch('success', 'SMTP server renamed.');
+            $this->dispatch('success', __('common.smtp_server_renamed'));
         } catch (\Throwable $e) {
             return handleError($e, $this);
         }
@@ -156,7 +156,7 @@ trait ManagesSmtpServers
             $this->saveEmailSettings();
             $this->resetErrorBag();
             $this->loadEmailSettings();
-            $this->dispatch('success', 'SMTP server '.$name.' deleted. Now using '.$this->settings->smtpServerName().'.');
+            $this->dispatch('success', __('common.smtp_server_name_deleted_now_using', ['name' => $name, 'smtp_server_name' => $this->settings->smtpServerName()]));
         } catch (\Throwable $e) {
             return handleError($e, $this);
         }

@@ -178,8 +178,8 @@ class ByVultr extends Component
     protected function messages(): array
     {
         return [
-            'selected_token_id.required' => __('Please select a Vultr token.'),
-            'selected_token_id.exists' => __('Selected token not found.'),
+            'selected_token_id.required' => __('server.please_select_a_vultr_token'),
+            'selected_token_id.exists' => __('server.selected_token_not_found'),
         ];
     }
 
@@ -303,15 +303,15 @@ class ByVultr extends Component
         $summary = [];
 
         if (count($this->selectedVultrSshKeyIds) > 0) {
-            $summary[] = trans_choice(':count extra SSH key|:count extra SSH keys', count($this->selectedVultrSshKeyIds));
+            $summary[] = trans_choice('server.count_extra_ssh_key_count_extra', count($this->selectedVultrSshKeyIds));
         }
 
         if (! $this->enable_ipv6) {
-            $summary[] = __('IPv6 disabled');
+            $summary[] = __('server.ipv6_disabled');
         }
 
         if ($this->disable_public_ipv4) {
-            $summary[] = __('Public IPv4 disabled');
+            $summary[] = __('server.public_ipv4_disabled');
         }
 
         if (! empty($this->cloud_init_script)) {
@@ -338,7 +338,7 @@ class ByVultr extends Component
 
         if (! $token) {
             $this->loading_data = false;
-            $this->dispatch('error', __('Please select a valid Vultr token.'));
+            $this->dispatch('error', __('server.please_select_a_valid_vultr_token'));
 
             return;
         }
@@ -435,7 +435,7 @@ class ByVultr extends Component
             $this->authorize('create', Server::class);
 
             if (Team::serverLimitReached()) {
-                return $this->dispatch('error', __('You have reached the server limit for your subscription.'));
+                return $this->dispatch('error', __('common.you_have_reached_the_server_limit'));
             }
 
             if ($this->save_cloud_init_script && ! empty($this->cloud_init_script) && ! empty($this->cloud_init_script_name)) {
@@ -555,7 +555,7 @@ class ByVultr extends Component
             return true;
         }
 
-        $this->addError('enable_ipv6', __('Enable IPv6 when disabling public IPv4.'));
+        $this->addError('enable_ipv6', __('server.enable_ipv6_when_disabling_public_ipv4'));
 
         return false;
     }

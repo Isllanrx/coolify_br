@@ -1,8 +1,8 @@
 <x-emails.layout>
 
-{{ __('Coolify could not send :channel notifications for your team :failures times in a row, so we disabled :channel notifications.', ['channel' => $channel, 'failures' => $failures]) }}
+{{ __('emails.coolify_could_not_send_channel_notifications', ['channel' => $channel, 'failures' => $failures]) }}
 
-{{ __('Reason: :reason', ['reason' => $reason]) }}
+{{ __('common.reason_reason', ['reason' => $reason]) }}
 
-{{ __('Please fix the settings and enable :channel notifications again [here](:url).', ['channel' => $channel, 'url' => $url]) }}
+{{ __('emails.please_fix_the_settings_and_enable', ['channel' => $channel, 'url' => $url]) }}
 </x-emails.layout>

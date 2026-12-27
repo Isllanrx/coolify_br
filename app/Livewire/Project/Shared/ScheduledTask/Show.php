@@ -71,7 +71,7 @@ class Show extends Component
             $isValid = validate_cron_expression($this->frequency);
             if (! $isValid) {
                 $this->frequency = $this->task->frequency;
-                throw new \Exception(__('Invalid Cron / Human expression.'));
+                throw new \Exception(__('common.invalid_cron_human_expression'));
             }
             $this->task->enabled = $this->isEnabled;
             $this->task->name = str($this->name)->trim()->value();
@@ -107,7 +107,7 @@ class Show extends Component
             $changedFields = auditChangedFields($this->task);
             $this->task->save();
             $this->auditTaskUpdated($changedFields);
-            $this->dispatch('success', $this->isEnabled ? __('Scheduled task enabled.') : __('Scheduled task disabled.'));
+            $this->dispatch('success', $this->isEnabled ? __('project.scheduled_task_enabled') : __('project.scheduled_task_disabled'));
         } catch (\Exception $e) {
             return handleError($e);
         }
@@ -119,7 +119,7 @@ class Show extends Component
             $this->authorize('update', $this->resource);
             $this->authorize('update', $this->task);
             $this->auditTaskUpdated($this->syncData(true));
-            $this->dispatch('success', __('Scheduled task updated.'));
+            $this->dispatch('success', __('project.scheduled_task_updated'));
             $this->refreshTasks();
         } catch (\Exception $e) {
             return handleError($e);
@@ -132,7 +132,7 @@ class Show extends Component
             $this->authorize('update', $this->resource);
             $this->authorize('update', $this->task);
             $this->auditTaskUpdated($this->syncData(true));
-            $this->dispatch('success', __('Scheduled task updated.'));
+            $this->dispatch('success', __('project.scheduled_task_updated'));
         } catch (\Exception $e) {
             return handleError($e, $this);
         }
@@ -154,7 +154,7 @@ class Show extends Component
             $this->authorize('delete', $this->task);
             $this->task->delete();
             auditLog('ui.scheduled_task.deleted', $this->taskAuditContext());
-            $this->dispatch('success', __('Scheduled task deleted.'));
+            $this->dispatch('success', __('project.scheduled_task_deleted'));
             $this->dispatch('scheduledTaskDeleted')->to(All::class);
 
             // Without true, the confirmation modal refreshes this deleted task.
@@ -177,7 +177,7 @@ class Show extends Component
                 'scheduled_task_uuid' => $this->task->uuid,
                 'scheduled_task_name' => $this->task->name,
             ]);
-            $this->dispatch('success', __('Scheduled task executed.'));
+            $this->dispatch('success', __('project.scheduled_task_executed'));
         } catch (\Exception $e) {
             return handleError($e);
         }

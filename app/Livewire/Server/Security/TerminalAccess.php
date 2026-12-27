@@ -38,7 +38,7 @@ class TerminalAccess extends Component
 
             // Verify password
             if (! verifyPasswordConfirmation($password, $this)) {
-                return __('The provided password is incorrect.');
+                return __('common.the_provided_password_is_incorrect');
             }
 
             // Toggle the terminal setting
@@ -54,7 +54,7 @@ class TerminalAccess extends Component
                 'server_uuid' => $this->server->uuid,
                 'server_name' => $this->server->name,
             ]);
-            $this->dispatch('success', $this->isTerminalEnabled ? __('Terminal access has been enabled.') : __('Terminal access has been disabled.'));
+            $this->dispatch('success', $this->isTerminalEnabled ? __('server.terminal_access_has_been_enabled') : __('server.terminal_access_has_been_disabled'));
 
             return true;
         } catch (\Throwable $e) {

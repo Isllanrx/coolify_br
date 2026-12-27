@@ -72,9 +72,9 @@ class IntegrationTokenForm extends Component
     protected function messages(): array
     {
         return [
-            'capabilities.required' => __('Select at least one capability.'),
-            'capabilities.min' => __('Select at least one capability.'),
-            'token.regex' => __('Use a Doppler service token (dp.st.*) or service account token (dp.sa.*).'),
+            'capabilities.required' => __('security.select_at_least_one_capability'),
+            'capabilities.min' => __('security.select_at_least_one_capability'),
+            'token.regex' => __('security.use_a_doppler_service_token_dp'),
         ];
     }
 
@@ -111,7 +111,7 @@ class IntegrationTokenForm extends Component
                 $this->dispatch('close-modal');
             }
 
-            $this->dispatch('success', __('Integration token added successfully.'));
+            $this->dispatch('success', __('security.integration_token_added_successfully'));
         } catch (ConnectionException) {
             $this->dispatch('error', $validator->connectionErrorMessage($validated['provider']));
         } catch (\Throwable $e) {

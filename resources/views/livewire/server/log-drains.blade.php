@@ -1,6 +1,6 @@
 <div>
     <x-slot:title>
-        {{ data_get_str($server, 'name')->limit(10) }} > {{ __('Log Drains') }} | Coolify
+        {{ data_get_str($server, 'name')->limit(10) }} > {{ __('server.log_drains') }} | Coolify
     </x-slot>
 
     <livewire:server.navbar :server="$server" />
@@ -11,112 +11,112 @@
 
         <div class="application-settings-form flex w-full flex-col gap-6">
             @if ($server->isFunctional())
-                <x-application.settings-section id="server-log-drains-overview-section" :title="__('Log drains')"
-                    :helper="__('Forward container logs from this server to one external destination.')">
+                <x-application.settings-section id="server-log-drains-overview-section" :title="__('server.log_drains_2')"
+                    :helper="__('server.forward_container_logs_from_this_server_to')">
                     <x-slot:actions>
-                        <x-status-badge :status="$server->isLogDrainEnabled() ? __('Active') : __('Not configured')"
+                        <x-status-badge :status="$server->isLogDrainEnabled() ? __('common.active') : __('common.not_configured')"
                             :type="$server->isLogDrainEnabled() ? 'success' : 'neutral'" />
                     </x-slot:actions>
                     <p class="text-sm leading-6 text-neutral-600 dark:text-fg-dim">
-                        {{ __('Only one log drain can be active at a time. Disable the current destination before enabling another provider.') }}
+                        {{ __('server.only_one_log_drain_can_be_active') }}
                     </p>
                 </x-application.settings-section>
 
                 <form wire:submit="submit" class="contents">
                     <x-unsaved-bar action="submit" />
 
-                    <x-application.settings-section id="server-new-relic-drain-section" :title="__('New Relic')"
-                        :helper="__('Send logs through the New Relic Log API.')">
+                    <x-application.settings-section id="server-new-relic-drain-section" :title="__('server.new_relic')"
+                        :helper="__('server.send_logs_through_the_new_relic')">
                         <div class="grid gap-4 lg:grid-cols-3">
-                            <x-forms.listbox canGate="update" :canResource="$server" id="isLogDrainNewRelicEnabled" :label="__('Status')"
+                            <x-forms.listbox canGate="update" :canResource="$server" id="isLogDrainNewRelicEnabled" :label="__('common.status')"
                                 onChange="instantSave" :options="[
-                                    ['value' => false, 'label' => __('Disabled')],
-                                    ['value' => true, 'label' => __('Enabled')],
+                                    ['value' => false, 'label' => __('common.disabled')],
+                                    ['value' => true, 'label' => __('common.enabled')],
                                 ]"
                                 :disabled="$isLogDrainAxiomEnabled || $isLogDrainCustomEnabled || $isLogDrainCloudwatchEnabled || !auth()->user()->can('update', $server)" />
                             <x-forms.input canGate="update" :canResource="$server" type="password" :required="$isLogDrainNewRelicEnabled"
-                                id="logDrainNewRelicLicenseKey" :label="__('License key')"
+                                id="logDrainNewRelicLicenseKey" :label="__('server.license_key')"
                                 :disabled="$server->isLogDrainEnabled()" />
                             <x-forms.input canGate="update" :canResource="$server" :required="$isLogDrainNewRelicEnabled"
-                                id="logDrainNewRelicBaseUri" :label="__('Endpoint')"
+                                id="logDrainNewRelicBaseUri" :label="__('common.endpoint')"
                                 placeholder="https://log-api.eu.newrelic.com/log/v1"
-                                :helper="__('Use the EU or US New Relic Log API endpoint.')"
+                                :helper="__('server.use_the_eu_or_us_new')"
                                 :disabled="$server->isLogDrainEnabled()" />
                         </div>
                     </x-application.settings-section>
-                    <x-application.settings-section id="server-axiom-drain-section" :title="__('Axiom')"
-                        :helper="__('Send logs to an Axiom dataset using its ingest API.')">
+                    <x-application.settings-section id="server-axiom-drain-section" :title="__('server.axiom')"
+                        :helper="__('server.send_logs_to_an_axiom_dataset')">
                         <div class="mb-4 max-w-sm">
-                            <x-forms.listbox canGate="update" :canResource="$server" id="isLogDrainAxiomEnabled" :label="__('Status')"
+                            <x-forms.listbox canGate="update" :canResource="$server" id="isLogDrainAxiomEnabled" :label="__('common.status')"
                                 onChange="instantSave" :options="[
-                                    ['value' => false, 'label' => __('Disabled')],
-                                    ['value' => true, 'label' => __('Enabled')],
+                                    ['value' => false, 'label' => __('common.disabled')],
+                                    ['value' => true, 'label' => __('common.enabled')],
                                 ]"
                                 :disabled="$isLogDrainNewRelicEnabled || $isLogDrainCustomEnabled || $isLogDrainCloudwatchEnabled || !auth()->user()->can('update', $server)" />
                         </div>
                         <div class="grid gap-4 lg:grid-cols-3">
                             <x-forms.input canGate="update" :canResource="$server" type="password" :required="$isLogDrainAxiomEnabled"
-                                id="logDrainAxiomApiKey" :label="__('API key')"
+                                id="logDrainAxiomApiKey" :label="__('common.api_key')"
                                 :disabled="$server->isLogDrainEnabled()" />
                             <x-forms.input canGate="update" :canResource="$server" :required="$isLogDrainAxiomEnabled"
-                                id="logDrainAxiomDatasetName" :label="__('Dataset name')"
+                                id="logDrainAxiomDatasetName" :label="__('server.dataset_name')"
                                 :disabled="$server->isLogDrainEnabled()" />
                             <x-forms.input canGate="update" :canResource="$server" :required="$isLogDrainAxiomEnabled"
-                                id="logDrainAxiomDomain" :label="__('Edge domain')"
+                                id="logDrainAxiomDomain" :label="__('server.edge_domain')"
                                 placeholder="us-east-1.aws.edge.axiom.co"
-                                :helper="__('Base domain of the edge deployment of your Axiom organization.<br><br>US: <code>us-east-1.aws.edge.axiom.co</code><br>EU: <code>eu-central-1.aws.edge.axiom.co</code>')"
+                                :helper="__('server.base_domain_of_the_edge_deployment')"
                                 :disabled="$server->isLogDrainEnabled()" />
                         </div>
                     </x-application.settings-section>
-                    <x-application.settings-section id="server-cloudwatch-drain-section" :title="__('Amazon CloudWatch Logs')"
-                        :helper="__('Send container logs directly to CloudWatch Logs using the Docker awslogs logging driver.<br><br>AWS credentials are read by the Docker daemon on this server, not by Coolify. Attach an IAM instance role, or configure <code>AWS_ACCESS_KEY_ID</code> and <code>AWS_SECRET_ACCESS_KEY</code> for the Docker service or in <code>/root/.aws/credentials</code>.<br><br>The credentials need <code>logs:CreateLogStream</code> and <code>logs:PutLogEvents</code>, plus <code>logs:CreateLogGroup</code> if the log group does not exist yet.<br><br>Delivery errors do not stop containers; they appear in the Docker daemon logs (<code>journalctl -u docker</code>). Redeploy or restart resources to apply the logging driver.')">
+                    <x-application.settings-section id="server-cloudwatch-drain-section" :title="__('server.amazon_cloudwatch_logs')"
+                        :helper="__('server.send_container_logs_directly_to_cloudwatch')">
                         <div class="mb-4 max-w-sm">
-                            <x-forms.listbox canGate="update" :canResource="$server" id="isLogDrainCloudwatchEnabled" :label="__('Status')"
+                            <x-forms.listbox canGate="update" :canResource="$server" id="isLogDrainCloudwatchEnabled" :label="__('common.status')"
                                 onChange="instantSave" :options="[
-                                    ['value' => false, 'label' => __('Disabled')],
-                                    ['value' => true, 'label' => __('Enabled')],
+                                    ['value' => false, 'label' => __('common.disabled')],
+                                    ['value' => true, 'label' => __('common.enabled')],
                                 ]"
                                 :disabled="$isLogDrainNewRelicEnabled || $isLogDrainAxiomEnabled || $isLogDrainCustomEnabled || !auth()->user()->can('update', $server)" />
                         </div>
                         <div class="grid gap-4 lg:grid-cols-3">
                             <x-forms.input canGate="update" :canResource="$server" :required="$isLogDrainCloudwatchEnabled"
-                                id="logDrainCloudwatchGroup" :label="__('Log group')" placeholder="/coolify/production"
+                                id="logDrainCloudwatchGroup" :label="__('server.log_group')" placeholder="/coolify/production"
                                 :disabled="$server->isLogDrainEnabled()" />
                             <x-forms.input canGate="update" :canResource="$server"
-                                id="logDrainCloudwatchStreamPrefix" :label="__('Log stream prefix')" placeholder="docker/"
-                                :helper="__('Optional. Log streams are named after the container, prefixed with this value (e.g. docker/&lt;container name&gt;).')"
+                                id="logDrainCloudwatchStreamPrefix" :label="__('server.log_stream_prefix')" placeholder="docker/"
+                                :helper="__('server.optional_log_streams_are_named_after')"
                                 :disabled="$server->isLogDrainEnabled()" />
                             <x-forms.input canGate="update" :canResource="$server" :required="$isLogDrainCloudwatchEnabled"
-                                id="logDrainCloudwatchRegion" :label="__('Region')" placeholder="us-east-1"
+                                id="logDrainCloudwatchRegion" :label="__('common.region')" placeholder="us-east-1"
                                 :disabled="$server->isLogDrainEnabled()" />
                         </div>
                     </x-application.settings-section>
-                    <x-application.settings-section id="server-custom-drain-section" :title="__('Custom Fluent Bit')"
-                        helper="Provide the full Fluent Bit configuration and an optional parser configuration. The configuration must have an [INPUT] section with Name forward: containers send their logs to this input on port 24224. To use credential or certificate files, copy them to /data/coolify/log-drains/files on the server. Fluent Bit reads them at /files, for example: google_service_credentials /files/gcp.json">
+                    <x-application.settings-section id="server-custom-drain-section" :title="__('server.custom_fluent_bit')"
+                        :helper="__('server.provide_the_full_fluent_bit_configuration')">
                         <div class="mb-4 max-w-sm">
-                            <x-forms.listbox canGate="update" :canResource="$server" id="isLogDrainCustomEnabled" :label="__('Status')"
+                            <x-forms.listbox canGate="update" :canResource="$server" id="isLogDrainCustomEnabled" :label="__('common.status')"
                                 onChange="instantSave" :options="[
-                                    ['value' => false, 'label' => __('Disabled')],
-                                    ['value' => true, 'label' => __('Enabled')],
+                                    ['value' => false, 'label' => __('common.disabled')],
+                                    ['value' => true, 'label' => __('common.enabled')],
                                 ]"
                                 :disabled="$isLogDrainNewRelicEnabled || $isLogDrainAxiomEnabled || $isLogDrainCloudwatchEnabled || !auth()->user()->can('update', $server)" />
                         </div>
                         <div class="grid gap-4 lg:grid-cols-2">
                             <x-forms.textarea canGate="update" :canResource="$server" rows="8" :required="$isLogDrainCustomEnabled"
-                                id="logDrainCustomConfig" :label="__('Fluent Bit configuration')"
+                                id="logDrainCustomConfig" :label="__('server.fluent_bit_configuration')"
                                 :placeholder="implode(PHP_EOL, ['[INPUT]', '    Name forward', '', '[OUTPUT]', '    Name  stdout', '    Match *'])"
                                 :disabled="$server->isLogDrainEnabled()" />
                             <x-forms.textarea canGate="update" :canResource="$server" rows="8"
-                                id="logDrainCustomConfigParser" :label="__('Parser configuration')"
+                                id="logDrainCustomConfigParser" :label="__('server.parser_configuration')"
                                 :disabled="$server->isLogDrainEnabled()" />
                         </div>
                     </x-application.settings-section>
                 </form>
             @else
-                <x-application.settings-section :title="__('Log drains')"
-                    :helper="__('Forward container logs from this server to an external destination.')">
-                    <x-empty size="sm" :title="__('Server validation required')"
-                        :description="__('Validate this server before configuring log drains.')"
+                <x-application.settings-section :title="__('server.log_drains_2')"
+                    :helper="__('server.forward_container_logs_from_this_server')">
+                    <x-empty size="sm" :title="__('server.server_validation_required')"
+                        :description="__('server.validate_this_server_before_configuring_log')"
                         icon-name="notifications" />
                 </x-application.settings-section>
             @endif

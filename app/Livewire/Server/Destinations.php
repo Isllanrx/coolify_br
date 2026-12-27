@@ -33,7 +33,7 @@ class Destinations extends Component
         if ($this->server->isSwarm()) {
             $found = $this->server->swarmDockers()->where('network', $name)->first();
             if ($found) {
-                $this->dispatch('error', __('Network already added to this server.'));
+                $this->dispatch('error', __('common.network_already_added_to_this_server'));
 
                 return;
             } else {
@@ -47,7 +47,7 @@ class Destinations extends Component
         } else {
             $found = $this->server->standaloneDockers()->where('network', $name)->first();
             if ($found) {
-                $this->dispatch('error', __('Network already added to this server.'));
+                $this->dispatch('error', __('common.network_already_added_to_this_server'));
 
                 return;
             } else {
@@ -70,7 +70,7 @@ class Destinations extends Component
         }
         // A scan logs in over SSH outside the validation limit, so only on a validated server.
         if (! $this->server->isFunctional()) {
-            $this->dispatch('error', 'The server is not validated or not reachable. Validate it first.');
+            $this->dispatch('error', __('common.the_server_is_not_validated_or'));
 
             return;
         }
@@ -86,11 +86,11 @@ class Destinations extends Component
             return ! $alreadyAddedNetworks->contains('network', $network['Name']);
         });
         if ($this->networks->count() === 0) {
-            $this->dispatch('success', __('No new destinations found on this server.'));
+            $this->dispatch('success', __('server.no_new_destinations_found_on_this'));
 
             return;
         }
-        $this->dispatch('success', __('Scan done.'));
+        $this->dispatch('success', __('server.scan_done'));
     }
 
     private function auditDestinationCreated(StandaloneDocker|SwarmDocker $destination, string $type): void

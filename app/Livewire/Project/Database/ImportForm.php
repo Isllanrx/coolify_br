@@ -388,7 +388,7 @@ class ImportForm extends Component
         if (filled($this->customLocation)) {
             // Validate the custom location to prevent command injection
             if (! $this->validateServerPath($this->customLocation)) {
-                $this->dispatch('error', __('Invalid file path. Path must be absolute and contain only safe characters (alphanumerics, dots, dashes, underscores, slashes).'));
+                $this->dispatch('error', __('database.invalid_file_path_path_must_be'));
 
                 return;
             }
@@ -400,14 +400,14 @@ class ImportForm extends Component
             }
 
             if (! $this->server) {
-                $this->dispatch('error', __('Server not found. Please refresh the page.'));
+                $this->dispatch('error', __('database.server_not_found_please_refresh_the'));
 
                 return;
             }
 
             try {
                 if (! $this->serverFileExists($this->customLocation)) {
-                    $this->dispatch('error', __('The file does not exist or has been deleted.'));
+                    $this->dispatch('error', __('database.the_file_does_not_exist_or'));
 
                     return;
                 }
@@ -415,7 +415,7 @@ class ImportForm extends Component
                 $this->fileSource = 'server';
                 $this->discardStagedUpload();
                 $this->selectSqliteDatabaseFor($this->customLocation);
-                $this->dispatch('success', __('The file exists.'));
+                $this->dispatch('success', __('database.the_file_exists'));
             } catch (\Throwable $e) {
                 return handleError($e, $this);
             }
@@ -438,7 +438,7 @@ class ImportForm extends Component
 
         if (! Storage::exists($this->stagedUploadPath())) {
             $this->fileSource = null;
-            $this->dispatch('error', __('The uploaded file was not found. Please upload it again.'));
+            $this->dispatch('error', __('database.the_uploaded_file_was_not_found'));
 
             return;
         }
@@ -481,25 +481,25 @@ class ImportForm extends Component
     public function runImport(string $password = ''): bool|string
     {
         if (! verifyPasswordConfirmation($password, $this)) {
-            return __('The provided password is incorrect.');
+            return __('common.the_provided_password_is_incorrect');
         }
 
         $this->authorize('update', $this->resource);
 
         if (! ValidationPatterns::isValidContainerName($this->container)) {
-            $this->dispatch('error', __('Invalid container name.'));
+            $this->dispatch('error', __('project.invalid_container_name'));
 
             return true;
         }
 
         if (! in_array($this->fileSource, ['upload', 'server'], true)) {
-            $this->dispatch('error', __('Please select a file to import.'));
+            $this->dispatch('error', __('database.please_select_a_file_to_import'));
 
             return true;
         }
 
         if (! $this->server) {
-            $this->dispatch('error', __('Server not found. Please refresh the page.'));
+            $this->dispatch('error', __('database.server_not_found_please_refresh_the'));
 
             return true;
         }
@@ -584,13 +584,13 @@ class ImportForm extends Component
         $this->authorize('update', $this->resource);
 
         if (! $this->s3StorageId) {
-            $this->dispatch('error', 'Please select a storage.');
+            $this->dispatch('error', __('database.please_select_a_storage'));
 
             return;
         }
 
         if (blank($this->s3Path)) {
-            $this->dispatch('error', 'Please provide a file path.');
+            $this->dispatch('error', __('database.please_provide_a_file_path'));
 
             return;
         }
@@ -600,7 +600,7 @@ class ImportForm extends Component
 
         // Validate the S3 path early to prevent command injection in subsequent operations
         if (! $this->validateS3Path($cleanPath)) {
-            $this->dispatch('error', 'Invalid file path. Path must contain only safe characters (alphanumerics, dots, dashes, underscores, slashes).');
+            $this->dispatch('error', __('database.invalid_file_path_path_must_contain'));
 
             return;
         }
@@ -616,7 +616,7 @@ class ImportForm extends Component
 
             // Validate bucket name early
             if ($s3Storage->isS3() && ! $this->validateBucketName($s3Storage->bucket)) {
-                $this->dispatch('error', __('Invalid S3 bucket name. Bucket name must contain only letters, numbers, dots, and dashes, and must follow S3 bucket naming rules.'));
+                $this->dispatch('error', __('database.invalid_s3_bucket_name_bucket_name'));
 
                 return;
             }
@@ -627,7 +627,7 @@ class ImportForm extends Component
 
             // Check if file exists
             if (! $disk->exists($cleanPath)) {
-                $this->dispatch('error', 'File not found in the storage. Please check the path.');
+                $this->dispatch('error', __('database.file_not_found_in_the_storage'));
 
                 return;
             }
@@ -636,7 +636,7 @@ class ImportForm extends Component
             $this->s3FileSize = $disk->size($cleanPath);
             $this->selectSqliteDatabaseFor($cleanPath);
 
-            $this->dispatch('success', 'File found in the storage. Size: '.formatBytes($this->s3FileSize));
+            $this->dispatch('success', __('database.file_found_in_the_storage_size', ['s3_file_size' => formatBytes($this->s3FileSize)]));
         } catch (\Throwable $e) {
             $this->s3FileSize = null;
 
@@ -647,31 +647,31 @@ class ImportForm extends Component
     public function restoreFromS3(string $password = ''): bool|string
     {
         if (! verifyPasswordConfirmation($password, $this)) {
-            return __('The provided password is incorrect.');
+            return __('common.the_provided_password_is_incorrect');
         }
 
         $this->authorize('update', $this->resource);
 
         if (! ValidationPatterns::isValidContainerName($this->container)) {
-            $this->dispatch('error', __('Invalid container name.'));
+            $this->dispatch('error', __('project.invalid_container_name'));
 
             return true;
         }
 
         if (! $this->s3StorageId || blank($this->s3Path)) {
-            $this->dispatch('error', 'Please select a storage and provide a path first.');
+            $this->dispatch('error', __('database.please_select_a_storage_and_provide'));
 
             return true;
         }
 
         if (is_null($this->s3FileSize)) {
-            $this->dispatch('error', __('Please check the file first by clicking "Check File".'));
+            $this->dispatch('error', __('database.please_check_the_file_first_by'));
 
             return true;
         }
 
         if (! $this->server) {
-            $this->dispatch('error', __('Server not found. Please refresh the page.'));
+            $this->dispatch('error', __('database.server_not_found_please_refresh_the'));
 
             return true;
         }
@@ -692,7 +692,7 @@ class ImportForm extends Component
                 'replace_existing' => $this->replaceExisting,
                 'storage_id' => $this->s3StorageId,
             ]);
-            $this->dispatch('info', 'Restoring database from the storage. Progress will be shown in the activity monitor...');
+            $this->dispatch('info', __('database.restoring_database_from_the_storage_progress'));
         } catch (DatabaseImportException $e) {
             $this->importRunning = false;
             $this->dispatch('error', $e->getMessage());

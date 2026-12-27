@@ -172,10 +172,10 @@ class Show extends Component
             $this->services->each(fn ($service) => $deploy->deploy_resource($service));
 
             if ($started > 0) {
-                $this->dispatch('success', __('Mass deployment started.'));
+                $this->dispatch('success', __('common.mass_deployment_started'));
             }
             if ($refused->isNotEmpty()) {
-                $this->dispatch('error', 'Some applications were not deployed.', $refused->implode('<br>'));
+                $this->dispatch('error', __('common.some_applications_were_not_deployed'), $refused->implode('<br>'));
             }
         } catch (\Exception $e) {
             return handleError($e, $this);
@@ -195,7 +195,7 @@ class Show extends Component
         try {
             $resource = app(TagCanvas::class)->resources($this->tag->team_id)->get($uuid);
             if (! $resource) {
-                $this->dispatch('error', __('Resource not found.'));
+                $this->dispatch('error', __('common.resource_not_found'));
 
                 return;
             }

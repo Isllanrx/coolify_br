@@ -1,5 +1,5 @@
 <x-emails.layout>
-    {{ __('Your server (:name) disabled because it is not paid! All automations and integrations are stopped.', ['name' => $name]) }}
+    {{ __('emails.your_server_name_disabled_because_it', ['name' => $name]) }}
 
-    {{ __('Please update your subscription to enable the server again [here](https://app.coolify.io/subscription).') }}
+    {{ __('emails.please_update_your_subscription_to_enable') }}
 </x-emails.layout>

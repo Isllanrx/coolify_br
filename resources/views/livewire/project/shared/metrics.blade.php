@@ -6,64 +6,64 @@
                 str($resource->status)->contains('running'))) x-init="$wire.loadData()"
     @endif>
     @if ($resource->getMorphClass() === 'App\Models\Application' && $resource->build_pack === 'dockercompose')
-        <x-application.settings-section id="metrics-overview-section" :title="__('Metrics')"
-            :helper="__('Inspect CPU and memory usage for this application.')">
-            <x-empty size="sm" :title="__('Metrics unavailable')"
-                :description="__('Container metrics are not currently available for Docker Compose applications.')"
+        <x-application.settings-section id="metrics-overview-section" :title="__('common.metrics')"
+            :helper="__('project.inspect_cpu_and_memory_usage_for')">
+            <x-empty size="sm" :title="__('server.metrics_unavailable')"
+                :description="__('project.container_metrics_are_not_currently_available')"
                 icon-name="dashboard" />
         </x-application.settings-section>
     @elseif (!$resource->destination->server->isMetricsEnabled())
-        <x-application.settings-section id="metrics-overview-section" :title="__('Metrics')"
-            :helper="__('Inspect CPU and memory usage for this application.')">
+        <x-application.settings-section id="metrics-overview-section" :title="__('common.metrics')"
+            :helper="__('project.inspect_cpu_and_memory_usage_for')">
             <x-slot:actions>
                 <a class="button"
                     href="{{ route('server.metrics', ['server_uuid' => $resource->destination->server->uuid]) }}"
                     {{ wireNavigate() }}>
-                    {{ __('Server metrics') }}
+                    {{ __('project.server_metrics') }}
                     <x-external-link />
                 </a>
             </x-slot:actions>
-            <x-empty size="sm" :title="__('Metrics are not enabled')"
-                :description="__('Enable metrics for this server before collecting application usage data.')"
+            <x-empty size="sm" :title="__('project.metrics_are_not_enabled')"
+                :description="__('project.enable_metrics_for_this_server_before')"
                 icon-name="dashboard" />
         </x-application.settings-section>
     @elseif (!str($resource->status)->contains('running'))
-        <x-application.settings-section id="metrics-overview-section" :title="__('Metrics')"
-            :helper="__('Inspect CPU and memory usage for this application.')">
+        <x-application.settings-section id="metrics-overview-section" :title="__('common.metrics')"
+            :helper="__('project.inspect_cpu_and_memory_usage_for')">
             <x-slot:actions>
                 <x-status-badge status="Not running" type="neutral" />
             </x-slot:actions>
-            <x-empty size="sm" :title="__('Container is not running')"
-                :description="__('Start the application to begin collecting CPU and memory metrics.')"
+            <x-empty size="sm" :title="__('project.container_is_not_running')"
+                :description="__('project.start_the_application_to_begin_collecting')"
                 icon-name="dashboard" />
         </x-application.settings-section>
     @else
         @if ($this->pollSeconds())
             <div wire:key="metrics-poll-{{ $this->pollSeconds() }}" wire:poll.{{ $this->pollSeconds() }}s="pollData" class="hidden"></div>
         @endif
-        <x-application.settings-section id="metrics-overview-section" :title="__('Metrics')"
-            :helper="__('Inspect recent CPU and memory usage reported by Sentinel.')">
+        <x-application.settings-section id="metrics-overview-section" :title="__('common.metrics')"
+            :helper="__('common.inspect_recent_cpu_and_memory_usage')">
             <x-slot:actions>
                 <x-live-toggle :active="$live" storageKey="resource-metrics-live" />
             </x-slot:actions>
             <div class="max-w-xs">
-                <x-forms.listbox id="interval" :label="__('Time range')" onChange="setInterval" :options="[
-                    ['value' => 5, 'label' => __('Last 5 minutes')],
-                    ['value' => 10, 'label' => __('Last 10 minutes')],
-                    ['value' => 30, 'label' => __('Last 30 minutes')],
-                    ['value' => 60, 'label' => __('Last hour')],
-                    ['value' => 720, 'label' => __('Last 12 hours')],
-                    ['value' => 10080, 'label' => __('Last week')],
-                    ['value' => 43200, 'label' => __('Last 30 days')],
+                <x-forms.listbox id="interval" :label="__('common.time_range')" onChange="setInterval" :options="[
+                    ['value' => 5, 'label' => __('common.last_5_minutes')],
+                    ['value' => 10, 'label' => __('common.last_10_minutes')],
+                    ['value' => 30, 'label' => __('common.last_30_minutes')],
+                    ['value' => 60, 'label' => __('common.last_hour')],
+                    ['value' => 720, 'label' => __('common.last_12_hours')],
+                    ['value' => 10080, 'label' => __('common.last_week')],
+                    ['value' => 43200, 'label' => __('common.last_30_days')],
                 ]" />
             </div>
             <p class="mt-3 text-xs leading-5 text-neutral-500 dark:text-fg-dim">
-                Ranges up to one hour refresh live every five seconds. Longer ranges load once; turn on live refresh to update them every minute.
+                {{ __('common.ranges_up_to_one_hour_refresh') }}
             </p>
         </x-application.settings-section>
 
-        <x-application.settings-section id="cpu-metrics-section" :title="__('CPU usage')"
-            :helper="__('CPU usage of the container, as in docker stats. 100% means one CPU core is fully busy, so a container that uses more than one core can go above 100%. The maximum is the number of cores × 100%.')">
+        <x-application.settings-section id="cpu-metrics-section" :title="__('common.cpu_usage')"
+            :helper="__('project.cpu_usage_of_the_container_as')">
             <x-slot:actions>
                 <div wire:ignore id="{!! $chartId !!}-cpu-legend" class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs"></div>
             </x-slot:actions>
@@ -141,7 +141,7 @@
                             },
                         },
                         noData: {
-                            text: @js(__('Loading CPU metrics…')),
+                            text: @js(__('common.loading_cpu_metrics')),
                             style: {
                                 color: textColor,
                             },
@@ -204,7 +204,7 @@
                                 },
                             },
                             noData: {
-                                text: @js(__('No CPU metrics available')),
+                                text: @js(__('common.no_cpu_metrics_available')),
                                 style: {
                                     color: textColor,
                                 },
@@ -222,8 +222,8 @@
             @endscript
         </x-application.settings-section>
 
-        <x-application.settings-section id="memory-metrics-section" :title="__('Memory usage')"
-            :helper="__('Memory consumed by the application container, measured in megabytes.')">
+        <x-application.settings-section id="memory-metrics-section" :title="__('common.memory_usage')"
+            :helper="__('project.memory_consumed_by_the_application_container')">
             <x-slot:actions>
                 <div wire:ignore id="{!! $chartId !!}-memory-legend" class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs"></div>
             </x-slot:actions>
@@ -299,7 +299,7 @@
                             },
                         },
                         noData: {
-                            text: @js(__('Loading memory metrics…')),
+                            text: @js(__('common.loading_memory_metrics')),
                             style: {
                                 color: textColor,
                             },
@@ -358,7 +358,7 @@
                                 },
                             },
                             noData: {
-                                text: @js(__('No memory metrics available')),
+                                text: @js(__('common.no_memory_metrics_available')),
                                 style: {
                                     color: textColor,
                                 },

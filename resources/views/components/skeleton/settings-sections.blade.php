@@ -1,6 +1,6 @@
 @props([
     'count' => 2,
-    'label' => __('Loading'),
+    'label' => __('common.loading'),
 ])
 
 {{-- Settings section skeleton: a title bar and a content block per section. --}}

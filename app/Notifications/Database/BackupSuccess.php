@@ -41,7 +41,7 @@ class BackupSuccess extends CustomEmailNotification
     public function toMail(): MailMessage
     {
         $mail = new MailMessage;
-        $mail->subject(__('Coolify: Backup successfully done for :name', ['name' => $this->database->name]));
+        $mail->subject(__('notifications.coolify_backup_successfully_done_for_name', ['name' => $this->database->name]));
         $mail->view('emails.backup-success', [
             'name' => $this->name,
             'database_name' => $this->database_name,
@@ -55,13 +55,13 @@ class BackupSuccess extends CustomEmailNotification
     public function toDiscord(): DiscordMessage
     {
         $message = new DiscordMessage(
-            title: ':white_check_mark: '.__('Database backup successful'),
-            description: __('Database backup for :name (db::db) was successful.', ['name' => $this->name, 'db' => $this->database_name]),
+            title: ':white_check_mark: '.__('notifications.database_backup_successful'),
+            description: __('notifications.database_backup_for_name_db_db_was', ['name' => $this->name, 'db' => $this->database_name]),
             color: DiscordMessage::successColor(),
         );
 
-        $message->addField(__('Frequency'), $this->frequency, true);
-        $message->addField('Trigger', $this->trigger->label(), true);
+        $message->addField(__('common.frequency'), $this->frequency, true);
+        $message->addField(__('notifications.trigger'), $this->trigger->label(), true);
 
         return $message;
     }
@@ -78,18 +78,18 @@ class BackupSuccess extends CustomEmailNotification
     public function toPushover(): PushoverMessage
     {
         return new PushoverMessage(
-            title: __('Database backup successful'),
+            title: __('notifications.database_backup_successful'),
             level: 'success',
-            message: "Database backup for {$this->name} (db:{$this->database_name}) was successful.<br/><br/><b>Frequency:</b> {$this->frequency}.<br/><b>Trigger:</b> {$this->trigger->label()}",
+            message: __('notifications.database_backup_for_name_db_database_name_was_successful_frequency', ['name' => $this->name, 'database_name' => $this->database_name, 'frequency' => $this->frequency, 'label' => $this->trigger->label()]),
         );
     }
 
     public function toSlack(): SlackMessage
     {
-        $title = __('Database backup successful');
-        $description = __('Database backup for :name (db::db) was successful.', ['name' => $this->name, 'db' => $this->database_name]);
+        $title = __('notifications.database_backup_successful');
+        $description = __('notifications.database_backup_for_name_db_db_was', ['name' => $this->name, 'db' => $this->database_name]);
 
-        $description .= "\n\n*".__('Frequency:').'* '.$this->frequency;
+        $description .= "\n\n*".__('notifications.frequency').'* '.$this->frequency;
         $description .= "\n\n*Trigger:* {$this->trigger->label()}";
 
         return new SlackMessage(

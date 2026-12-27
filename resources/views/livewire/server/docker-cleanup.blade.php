@@ -1,6 +1,6 @@
 <div>
     <x-slot:title>
-        {{ data_get_str($server, 'name')->limit(10) }} > {{ __('Docker Cleanup') }} | Coolify
+        {{ data_get_str($server, 'name')->limit(10) }} > {{ __('server.docker_cleanup') }} | Coolify
     </x-slot>
 
     <livewire:server.navbar :server="$server" />
@@ -15,29 +15,29 @@
                 <x-unsaved-bar action="submit"
                     targets="dockerCleanupFrequency,dockerCleanupThreshold" />
 
-                <x-application.settings-section id="docker-cleanup-overview-section" :title="__('Docker cleanup')"
-                    :helper="__('Remove unused Docker data and keep disk usage under control.')">
+                <x-application.settings-section id="docker-cleanup-overview-section" :title="__('server.docker_cleanup_2')"
+                    :helper="__('server.remove_unused_docker_data_and_keep')">
                     <x-slot:actions>
                         @can('update', $server)
-                            <x-modal-confirmation :title="__('Confirm Docker Cleanup?')"
-                                :buttonTitle="__('Run cleanup')" isHighlightedButton submitAction="manualCleanup"
+                            <x-modal-confirmation :title="__('server.confirm_docker_cleanup')"
+                                :buttonTitle="__('server.run_cleanup')" isHighlightedButton submitAction="manualCleanup"
                                 :actions="[
-                                    __('Deletes stopped containers managed by Coolify.'),
-                                    __('Deletes unused images and clears the build cache.'),
-                                    __('Removes old Coolify helper images.'),
-                                    __('May delete unused volumes or networks when those options are enabled.'),
+                                    __('server.deletes_stopped_containers_managed_by_coolify'),
+                                    __('server.deletes_unused_images_and_clears_the'),
+                                    __('server.removes_old_coolify_helper_images'),
+                                    __('server.may_delete_unused_volumes_or_networks'),
                                 ]" :confirmWithText="false" :confirmWithPassword="false"
-                                :step2ButtonText="__('Run Docker Cleanup')" />
+                                :step2ButtonText="__('server.run_docker_cleanup')" />
                         @endcan
                     </x-slot:actions>
 
                     @if (!isCloud() && $this->isCleanupStale)
-                        <x-callout type="warning" :title="__('Docker cleanup may be stalled')">
-                            {{ __('The last cleanup ran') }} {{ $this->lastExecutionTime ?? 'at an unknown time' }}.
+                        <x-callout type="warning" :title="__('server.docker_cleanup_may_be_stalled')">
+                            {{ __('server.the_last_cleanup_ran') }} {{ $this->lastExecutionTime ?? 'at an unknown time' }}.
                             @if (!$this->isSchedulerHealthy)
-                                {{ __('The scheduled job manager also appears inactive.') }}
+                                {{ __('server.the_scheduled_job_manager_also_appears') }}
                             @endif
-                            {!! __('Run :command on the Coolify instance to clear stale locks.', ['command' => '<code class="rounded bg-black/10 px-1 dark:bg-white/10">php artisan cleanup:redis --clear-locks</code>']) !!}
+                            {!! __('server.run_command_on_the_coolify_instance', ['command' => '<code class="rounded bg-black/10 px-1 dark:bg-white/10">php artisan cleanup:redis --clear-locks</code>']) !!}
                         </x-callout>
                     @else
                         <div class="flex items-start gap-3">
@@ -46,57 +46,57 @@
                                 <x-reicon name="storages" class="size-4" />
                             </div>
                             <div>
-                                <p class="text-sm font-medium text-neutral-950 dark:text-fg">{{ __('Scheduled maintenance') }}</p>
+                                <p class="text-sm font-medium text-neutral-950 dark:text-fg">{{ __('server.scheduled_maintenance') }}</p>
                                 <p class="mt-1 text-xs leading-5 text-neutral-500 dark:text-fg-dim">
-                                    {{ __('Cleanup runs automatically using the schedule and threshold configured below.') }}
+                                    {{ __('server.cleanup_runs_automatically_using_the_schedule') }}
                                 </p>
                             </div>
                         </div>
                     @endif
                     <x-application.settings-subsection id="docker-cleanup-configuration-section"
-                        :title="__('Schedule')"
-                        :helper="__('Choose when cleanup runs and whether it should wait for a disk threshold.')">
+                        :title="__('common.schedule')"
+                        :helper="__('server.choose_when_cleanup_runs_and_whether')">
                         <div class="grid gap-4 lg:grid-cols-3">
                             <x-forms.input canGate="update" :canResource="$server" placeholder="0 0 * * *"
-                                id="dockerCleanupFrequency" :label="__('Cleanup frequency')" required
-                                :helper="__('Cron expression or preset such as hourly, daily, weekly, monthly, or yearly.')" />
-                            <x-forms.listbox id="forceDockerCleanup" :label="__('Cleanup trigger')"
-                                :helper="__('Forced cleanup runs on every schedule without waiting for the threshold.')"
+                                id="dockerCleanupFrequency" :label="__('server.cleanup_frequency')" required
+                                :helper="__('server.cron_expression_or_preset_such_as_hourly')" />
+                            <x-forms.listbox id="forceDockerCleanup" :label="__('server.cleanup_trigger')"
+                                :helper="__('server.forced_cleanup_runs_on_every_schedule')"
                                 onChange="instantSave" :options="[
-                                    ['value' => false, 'label' => __('Only above disk threshold')],
-                                    ['value' => true, 'label' => __('Run on every schedule')],
+                                    ['value' => false, 'label' => __('server.only_above_disk_threshold')],
+                                    ['value' => true, 'label' => __('server.run_on_every_schedule')],
                                 ]" />
                             @if (!$forceDockerCleanup)
                                 <x-forms.input canGate="update" :canResource="$server" id="dockerCleanupThreshold"
-                                    type="number" min="1" max="99" :label="__('Disk threshold')" required
-                                    :helper="__('Run cleanup after disk usage exceeds this percentage.')" />
+                                    type="number" min="1" max="99" :label="__('server.disk_threshold')" required
+                                    :helper="__('server.run_cleanup_after_disk_usage_exceeds')" />
                             @endif
                         </div>
                     </x-application.settings-subsection>
-                    <x-application.settings-subsection id="docker-cleanup-advanced-section" :title="__('Advanced cleanup')"
-                        :helper="__('Control destructive cleanup behavior and application image retention.')">
-                        <x-callout type="warning" :title="__('These options can remove recoverable data')">
-                            {{ __('Unused volumes may contain data from stopped containers, while removing retained images disables rollback to older application versions.') }}
+                    <x-application.settings-subsection id="docker-cleanup-advanced-section" :title="__('server.advanced_cleanup')"
+                        :helper="__('server.control_destructive_cleanup_behavior_and_application')">
+                        <x-callout type="warning" :title="__('server.these_options_can_remove_recoverable_data')">
+                            {{ __('server.unused_volumes_may_contain_data_from') }}
                         </x-callout>
 
                         <div class="mt-4 grid gap-4 lg:grid-cols-3">
-                            <x-forms.listbox id="deleteUnusedVolumes" :label="__('Unused volumes')"
-                                :helper="__('Permanently remove volumes not attached to running containers.')"
+                            <x-forms.listbox id="deleteUnusedVolumes" :label="__('server.unused_volumes')"
+                                :helper="__('server.permanently_remove_volumes_not_attached_to')"
                                 onChange="instantSave" :options="[
-                                    ['value' => false, 'label' => __('Keep unused volumes')],
-                                    ['value' => true, 'label' => __('Delete unused volumes')],
+                                    ['value' => false, 'label' => __('server.keep_unused_volumes')],
+                                    ['value' => true, 'label' => __('server.delete_unused_volumes')],
                                 ]" />
-                            <x-forms.listbox id="deleteUnusedNetworks" :label="__('Unused networks')"
-                                :helper="__('Remove Docker networks not attached to running containers.')"
+                            <x-forms.listbox id="deleteUnusedNetworks" :label="__('server.unused_networks')"
+                                :helper="__('server.remove_docker_networks_not_attached_to')"
                                 onChange="instantSave" :options="[
-                                    ['value' => false, 'label' => __('Keep unused networks')],
-                                    ['value' => true, 'label' => __('Delete unused networks')],
+                                    ['value' => false, 'label' => __('server.keep_unused_networks')],
+                                    ['value' => true, 'label' => __('server.delete_unused_networks')],
                                 ]" />
-                            <x-forms.listbox id="disableApplicationImageRetention" :label="__('Application images')"
-                                :helper="__('Choose Keep retained images to follow each application’s Images to keep setting under Rollback. Delete all old images ignores that setting and keeps only the running image.')"
+                            <x-forms.listbox id="disableApplicationImageRetention" :label="__('server.application_images')"
+                                :helper="__('server.choose_keep_retained_images_to_follow')"
                                 onChange="instantSave" :options="[
-                                    ['value' => false, 'label' => __('Keep retained images')],
-                                    ['value' => true, 'label' => __('Delete all old images')],
+                                    ['value' => false, 'label' => __('server.keep_retained_images')],
+                                    ['value' => true, 'label' => __('server.delete_all_old_images')],
                                 ]" />
                         </div>
                     </x-application.settings-subsection>
@@ -104,8 +104,8 @@
 
             </form>
 
-            <x-application.settings-section id="docker-cleanup-executions-section" :title="__('Recent executions')"
-                :helper="__('Review cleanup status, duration, and command output.')" flush>
+            <x-application.settings-section id="docker-cleanup-executions-section" :title="__('common.recent_executions')"
+                :helper="__('server.review_cleanup_status_duration_and_command')" flush>
                 <livewire:server.docker-cleanup-executions :server="$server" />
             </x-application.settings-section>
         </div>

@@ -17,7 +17,7 @@
     $muted = 'text-neutral-300 dark:text-fg-faint';
 @endphp
 @if (collect($paths)->isEmpty())
-    <x-empty size="sm" :title="__('No path data')" :description="__('No requests were recorded for the selected range.')"
+    <x-empty size="sm" :title="__('common.no_path_data')" :description="__('common.no_requests_were_recorded_for_the')"
         icon-name="unordered-list" />
 @else
     {{-- Keyed so the lazy-load morph inserts fresh nodes instead of reusing the
@@ -56,7 +56,7 @@
                     class="flex min-h-11 items-center gap-3 border-t border-neutral-200 px-4 py-2 transition-colors hover:bg-neutral-50 dark:border-white/[0.07] dark:hover:bg-white/[0.03]">
                     @if ($isOther)
                         <span class="min-w-0 flex-1 truncate text-[12px] text-neutral-500 dark:text-fg-dim"
-                            title="{{ __('All paths outside the top paths that Sentinel tracks') }}">{{ __('Other paths') }}</span>
+                            title="{{ __('common.all_paths_outside_the_top_paths') }}">{{ __('common.other_paths') }}</span>
                     @else
                         <span class="flex min-w-0 flex-1 items-baseline gap-1.5">
                             @if ($href)
@@ -71,7 +71,7 @@
                         </span>
                     @endif
                     <div class="hidden h-1 w-16 shrink-0 overflow-hidden rounded-full bg-neutral-100 sm:block dark:bg-white/[0.06]"
-                        title="{{ __('Request volume relative to the busiest row in this list') }}">
+                        title="{{ __('common.request_volume_relative_to_the_busiest') }}">
                         <div class="h-full rounded-full bg-[var(--chart-status-3xx)]" style="width: {{ $width }}%;"></div>
                     </div>
                     <span class="w-16 shrink-0 text-right text-[12px] font-medium tabular-nums text-black dark:text-fg"
@@ -81,7 +81,7 @@
                     <span @class(['w-12 shrink-0 text-right text-[12px] tabular-nums', $s5xx > 0 ? 'font-medium text-purple-600 dark:text-purple-400' : $muted])
                         title="{{ number_format($s5xx) }} server-error responses">{{ compactNumber($s5xx) }}</span>
                     <span @class(['hidden w-14 shrink-0 text-right text-[11px] tabular-nums lg:inline', $errorRate > 0 ? 'text-neutral-500 dark:text-fg-dim' : $muted])
-                        title="{{ __('Combined 4xx and 5xx response rate') }}">{{ $errorRate }}%</span>
+                        title="{{ __('common.combined_4xx_and_5xx_response_rate') }}">{{ $errorRate }}%</span>
                     <span class="hidden w-16 shrink-0 text-right text-[11px] tabular-nums text-neutral-400 sm:inline dark:text-fg-faint">{{ formatBytes($bytesOut) }}</span>
                     <span class="hidden w-16 shrink-0 text-right text-[11px] tabular-nums text-neutral-400 md:inline dark:text-fg-faint"
                         title="p95 latency: {{ number_format($p95, 1) }} ms">{{ formatLatency($p95) }}</span>

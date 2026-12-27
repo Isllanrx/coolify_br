@@ -1,0 +1,28 @@
+<?php
+
+return [
+    'add_a_variable_to_make_it' => 'أضف متغيرًا لإتاحته لموارد هذا النطاق.',
+    'built_in_read_only' => 'مدمج · للقراءة فقط',
+    'built_in_variable_managed_by_coolify' => 'متغير مدمج، يديره Coolify',
+    'count_reference_in_resource_variables_points' => ':count مرجع في متغيرات الموارد يشير إلى متغير مشترك غير موجود. افتح لوحة النطاق للعثور عليه.',
+    'count_references_in_resource_variables_point' => ':count مراجع في متغيرات الموارد تشير إلى متغير مشترك غير موجود. افتح لوحة النطاق للعثور عليها.',
+    'developer' => 'المطوّر',
+    'directly_above_its_line_without_this' => 'مباشرة فوق سطره. بدون هذا السطر، لا تتغير العلامة.',
+    'environment_shared_variables' => 'المتغيرات المشتركة للبيئة',
+    'every_shared_variable_is_in_use' => 'كل متغير مشترك قيد الاستخدام.',
+    'most_used' => 'الأكثر استخدامًا',
+    'new_shared_variable' => 'متغير مشترك جديد',
+    'no_environments_in_this_project' => 'لا توجد بيئات في هذا المشروع.',
+    'no_resource_uses_a_shared_variable' => 'لا يستخدم أي مورد متغيرًا مشتركًا بعد.',
+    'no_shared_variables' => 'لا توجد متغيرات مشتركة',
+    'no_shared_variables_yet' => 'لا توجد متغيرات مشتركة بعد.',
+    'normal' => 'عادي',
+    'project_environments' => 'بيئات المشروع',
+    'recently_changed' => 'تم تغييره مؤخرًا',
+    'reusable_environment_variables_across_resources' => 'متغيرات بيئة قابلة لإعادة الاستخدام عبر الموارد',
+    'search_variables' => 'البحث في المتغيرات',
+    'shared_variables' => 'المتغيرات المشتركة',
+    'to_make_a_variable_literal_put' => 'لجعل المتغير حرفيًا، ضع',
+    'value_comment' => 'القيمة / التعليق',
+    'variables' => 'المتغيرات',
+];

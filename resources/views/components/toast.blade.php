@@ -83,7 +83,7 @@
                     this.toasts = this.toasts.filter(item => item.id !== id);
                 }, 150);
             },
-        }" @toast-show.window="addToast($event)" role="region" aria-label="Notifications"
+        }" @toast-show.window="addToast($event)" role="region" aria-label="{{ __('common.notifications') }}"
             {{-- x-trap.inert of an open modal sets aria-hidden on every child of body, this list too. Remove it, so that
                  screen readers still announce the toasts that a modal action shows. The focus trap stays. --}}
             x-init="new MutationObserver(() => $el.hasAttribute('aria-hidden') && $el.removeAttribute('aria-hidden'))
@@ -145,7 +145,7 @@
                     </template>
 
                     <button type="button" x-show="toast.description && !toast.html"
-                        @click="copyToast(toast)" :title="toast.copied ? @js(__('Copied')) : @js(__('Copy details'))"
+                        @click="copyToast(toast)" :title="toast.copied ? @js(__('common.copied')) : @js(__('common.copy_details'))"
                         class="absolute right-10 top-2.5 flex size-7 items-center justify-center rounded-md text-neutral-400 opacity-0 transition-colors hover:bg-black/5 hover:text-neutral-700 group-hover:opacity-100 dark:text-fg-faint dark:hover:bg-white/[0.06] dark:hover:text-fg"
                         :class="{ 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400': toast.copied }">
                         <svg x-show="!toast.copied" class="size-3.5" xmlns="http://www.w3.org/2000/svg" fill="none"
@@ -156,7 +156,7 @@
                         <x-reicon name="check" x-show="toast.copied" class="size-3.5" />
                     </button>
 
-                    <button type="button" @click="removeToast(toast.id)" aria-label="{{ __('Dismiss') }}"
+                    <button type="button" @click="removeToast(toast.id)" aria-label="{{ __('common.dismiss') }}"
                         class="absolute right-2.5 top-2.5 flex size-7 items-center justify-center rounded-md text-neutral-400 transition-colors hover:bg-black/5 hover:text-neutral-700 dark:text-fg-faint dark:hover:bg-white/[0.06] dark:hover:text-fg">
                         <x-reicon name="x" class="size-3.5" />
                     </button>

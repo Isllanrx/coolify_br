@@ -179,7 +179,7 @@ class LogDrains extends Component
             $this->syncData();
 
             throw ValidationException::withMessages([
-                'logDrain' => __('Only one log drain can be enabled at a time. Disable the current log drain first.'),
+                'logDrain' => __('server.only_one_log_drain_can_be_enabled'),
             ]);
         }
 
@@ -243,10 +243,10 @@ class LogDrains extends Component
             $this->auditLogDrain('updated');
             if ($this->server->isLogDrainEnabled()) {
                 StartLogDrain::run($this->server);
-                $this->dispatch('success', __('Log drain service started.'));
+                $this->dispatch('success', __('server.log_drain_service_started'));
             } else {
                 StopLogDrain::run($this->server);
-                $this->dispatch('success', __('Log drain service stopped.'));
+                $this->dispatch('success', __('server.log_drain_service_stopped'));
             }
         } catch (ValidationException $e) {
             return $this->handleValidationError($e);
@@ -283,10 +283,10 @@ class LogDrains extends Component
 
             if ($this->server->isLogDrainEnabled()) {
                 StartLogDrain::run($this->server);
-                $this->dispatch('success', __('Log drain service started.'));
+                $this->dispatch('success', __('server.log_drain_service_started'));
             } else {
                 StopLogDrain::run($this->server);
-                $this->dispatch('success', __('Log drain service stopped.'));
+                $this->dispatch('success', __('server.log_drain_service_stopped'));
             }
         } catch (ValidationException $e) {
             // Validation runs before anything is saved, so keep the typed values and show the errors under the fields.
@@ -310,7 +310,7 @@ class LogDrains extends Component
         try {
             $this->authorize('update', $this->server);
             $this->syncData(true);
-            $this->dispatch('success', __('Settings saved.'));
+            $this->dispatch('success', __('common.settings_saved'));
         } catch (\Throwable $e) {
             return handleError($e, $this);
         }

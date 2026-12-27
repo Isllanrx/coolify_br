@@ -13,41 +13,41 @@
 @php
     $items = match ($section) {
         'team' => [
-            ['label' => __('General'), 'route' => 'team.index', 'active' => request()->routeIs('team.index', 'team.member.index', 'team.admin-view', 'team.danger-zone')],
+            ['label' => __('common.general'), 'route' => 'team.index', 'active' => request()->routeIs('team.index', 'team.member.index', 'team.admin-view', 'team.danger-zone')],
         ],
         'profile' => [
-            ['label' => __('General'), 'route' => 'profile', 'active' => request()->routeIs('profile')],
-            ['label' => __('Appearance'), 'route' => 'profile.appearance', 'active' => request()->routeIs('profile.appearance')],
+            ['label' => __('common.general'), 'route' => 'profile', 'active' => request()->routeIs('profile')],
+            ['label' => __('common.appearance'), 'route' => 'profile.appearance', 'active' => request()->routeIs('profile.appearance')],
         ],
         'notifications' => [
-            ['label' => __('Email'), 'route' => 'notifications.email', 'active' => request()->routeIs('notifications.*')],
+            ['label' => __('common.email'), 'route' => 'notifications.email', 'active' => request()->routeIs('notifications.*')],
         ],
         'security' => [
-            ['label' => __('Private Keys'), 'route' => 'security.private-key.index', 'active' => request()->routeIs('security.*')],
+            ['label' => __('common.private_keys'), 'route' => 'security.private-key.index', 'active' => request()->routeIs('security.*')],
         ],
         'settings' => [
-            ['label' => __('General'), 'route' => 'settings.index', 'active' => request()->routeIs('settings.*')],
+            ['label' => __('common.general'), 'route' => 'settings.index', 'active' => request()->routeIs('settings.*')],
         ],
         'source' => [
             [
-                'label' => __('General'),
+                'label' => __('common.general'),
                 'route' => 'source.github.show',
                 'active' => request()->routeIs('source.github.show', 'source.github.permissions', 'source.github.resources', 'source.github.danger'),
             ],
         ],
         'destination' => [
-            ['label' => __('General'), 'route' => 'destination.show', 'active' => request()->routeIs('destination.show', 'destination.resources', 'destination.danger')],
+            ['label' => __('common.general'), 'route' => 'destination.show', 'active' => request()->routeIs('destination.show', 'destination.resources', 'destination.danger')],
         ],
         'storage' => [
             [
-                'label' => __('General'),
+                'label' => __('common.general'),
                 'route' => 'storage.show',
                 'active' => request()->routeIs('storage.show', 'storage.danger', 'storage.resources'),
             ],
         ],
         'subscription' => [
             [
-                'label' => __('Plan'),
+                'label' => __('common.plan'),
                 'route' => 'subscription.show',
                 'active' => request()->routeIs('subscription.show'),
                 'icon' => 'subscription',
@@ -55,7 +55,7 @@
                 'visible' => isSubscriptionActive() || isSubscriptionOnGracePeriod(),
             ],
             [
-                'label' => __('Pricing'),
+                'label' => __('common.pricing'),
                 'route' => 'subscription.index',
                 'active' => request()->routeIs('subscription.index'),
                 'icon' => 'dashboard',

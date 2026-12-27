@@ -1,7 +1,7 @@
 <div>
     <x-slot:title>
         {{ data_get_str($service, 'name')->limit(10) }} >
-        {{ data_get_str($serviceDatabase, 'name')->limit(10) }} > {{ __('Backups') }} | Coolify
+        {{ data_get_str($serviceDatabase, 'name')->limit(10) }} > {{ __('common.backups') }} | Coolify
     </x-slot>
 
     <livewire:project.service.heading :service="$service" :parameters="$parameters" :query="$query" />
@@ -20,13 +20,13 @@
                                     {{ wireNavigate() }}
                                     href="{{ route('project.service.volume-backups.index', collect($parameters)->except(['stack_service_uuid', 'backup_uuid'])->all()) }}">
                                     <x-reicon name="arrow-right" class="size-3.5 rotate-180" />
-                                    {{ __('Back to backups') }}
+                                    {{ __('service.back_to_backups') }}
                                 </a>
                                 <h1 class="mt-2 text-xl font-semibold text-neutral-950 dark:text-fg">
-                                    {{ __(':name backup', ['name' => $serviceDatabase->human_name ?: $serviceDatabase->name]) }}
+                                    {{ __('service.name_backup', ['name' => $serviceDatabase->human_name ?: $serviceDatabase->name]) }}
                                 </h1>
                                 <p class="mt-1 text-[13px] text-neutral-500 dark:text-fg-dim">
-                                    {{ __(':frequency schedule', ['frequency' => $backup->frequency]) }}
+                                    {{ __('service.frequency_schedule', ['frequency' => $backup->frequency]) }}
                                 </p>
                             </div>
 
@@ -47,17 +47,17 @@
                     <section class="application-settings-section">
                         <div class="application-settings-section-header">
                             <div>
-                                <h2>{{ __('Scheduled backups') }}</h2>
-                                <p>{{ __('Automate backups for') }} {{ $serviceDatabase->human_name ?: $serviceDatabase->name }}.</p>
+                                <h2>{{ __('service.scheduled_backups') }}</h2>
+                                <p>{{ __('service.automate_backups_for') }} {{ $serviceDatabase->human_name ?: $serviceDatabase->name }}.</p>
                             </div>
                             @can('update', $serviceDatabase)
                                 <div class="flex flex-wrap items-center gap-2">
-                                    <x-modal-input title="Import backup" buttonTitle="Import backup">
+                                    <x-modal-input :title="__('common.import_backup')" :buttonTitle="__('common.import_backup')">
                                         <livewire:project.database.import :resource="$serviceDatabase"
                                             wire:key="service-database-import-{{ $serviceDatabase->uuid }}" />
                                     </x-modal-input>
                                     @if (filled($serviceDatabase->custom_type) || ! $serviceDatabase->is_migrated)
-                                        <x-modal-input buttonTitle="+ Add" title="New Scheduled Backup">
+                                        <x-modal-input :buttonTitle="__('common.add')" :title="__('common.new_scheduled_backup')">
                                             <livewire:project.database.create-scheduled-backup
                                                 :database="$serviceDatabase" />
                                         </x-modal-input>

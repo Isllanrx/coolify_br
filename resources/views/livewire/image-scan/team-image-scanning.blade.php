@@ -1,6 +1,6 @@
 <div>
     <x-slot:title>
-        Team Image Scanning | Coolify
+        {{ __('team.team_image_scanning_coolify') }}
     </x-slot>
 
     <x-team.settings-layout>

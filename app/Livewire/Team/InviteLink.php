@@ -83,10 +83,10 @@ class InviteLink extends Component
             // Prevent privilege escalation: users cannot invite someone with higher privileges
             $userRole = Role::tryFrom((string) auth()->user()->role());
             if (is_null($userRole) || ($userRole === Role::MEMBER && Role::from($this->role)->gt(Role::MEMBER))) {
-                throw new \Exception(__('Members cannot invite admins or owners.'));
+                throw new \Exception(__('team.members_cannot_invite_admins_or_owners'));
             }
             if ($userRole === Role::ADMIN && Role::from($this->role) === Role::OWNER) {
-                throw new \Exception(__('Admins cannot invite owners.'));
+                throw new \Exception(__('team.admins_cannot_invite_owners'));
             }
 
             $access = null;
@@ -168,18 +168,18 @@ class InviteLink extends Component
                 ]);
                 $mail->subject('You have been invited to '.currentTeam()->name.' on '.config('app.name').'.');
                 send_user_an_email($mail, $this->email);
-                $this->dispatch('success', __('Invitation sent via email.'));
+                $this->dispatch('success', __('team.invitation_sent_via_email'));
                 $this->dispatch('refreshInvitations');
 
                 return;
             } else {
-                $this->dispatch('success', __('Invitation link generated.'));
+                $this->dispatch('success', __('team.invitation_link_generated'));
                 $this->dispatch('refreshInvitations');
             }
         } catch (\Throwable $e) {
             $error_message = $e->getMessage();
             if ($e->getCode() === '23505') {
-                $error_message = __('Invitation already sent.');
+                $error_message = __('team.invitation_already_sent');
             }
 
             return handleError(error: $e, livewire: $this, customErrorMessage: $error_message);

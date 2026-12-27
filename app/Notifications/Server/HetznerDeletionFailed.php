@@ -32,7 +32,7 @@ class HetznerDeletionFailed extends CustomEmailNotification
     public function toMail(): MailMessage
     {
         $mail = new MailMessage;
-        $mail->subject(__('Coolify: [ACTION REQUIRED] Failed to delete Hetzner server #:id', ['id' => $this->hetznerServerId]));
+        $mail->subject(__('notifications.coolify_action_required_failed_to_delete_hetzner', ['id' => $this->hetznerServerId]));
         $mail->view('emails.hetzner-deletion-failed', [
             'hetznerServerId' => $this->hetznerServerId,
             'errorMessage' => $this->errorMessage,
@@ -44,9 +44,9 @@ class HetznerDeletionFailed extends CustomEmailNotification
     public function toDiscord(): DiscordMessage
     {
         return new DiscordMessage(
-            title: ':cross_mark: '.__('Coolify: [ACTION REQUIRED] Failed to delete Hetzner server'),
-            description: __('Failed to delete Hetzner server #:id from Hetzner Cloud.', ['id' => $this->hetznerServerId])."\n\n**".__('Error:').'** '.$this->errorMessage."\n\n".
-                __('The server has been removed from Coolify, but may still exist in your Hetzner Cloud account. Please check your Hetzner Cloud console and manually delete the server if needed.'),
+            title: ':cross_mark: '.__('notifications.coolify_action_required_failed_to_delete'),
+            description: __('common.failed_to_delete_hetzner_server_id', ['id' => $this->hetznerServerId])."\n\n**".__('common.error_2').'** '.$this->errorMessage."\n\n".
+                __('notifications.the_server_has_been_removed_from_coolify'),
             color: DiscordMessage::errorColor(),
         );
     }
@@ -54,27 +54,27 @@ class HetznerDeletionFailed extends CustomEmailNotification
     public function toTelegram(): array
     {
         return [
-            'message' => __('Coolify: [ACTION REQUIRED] Failed to delete Hetzner server #:id from Hetzner Cloud.', ['id' => $this->hetznerServerId])."\n\n".__('Error:').' '.$this->errorMessage."\n\n".
-                __('The server has been removed from Coolify, but may still exist in your Hetzner Cloud account. Please check your Hetzner Cloud console and manually delete the server if needed.'),
+            'message' => __('notifications.coolify_action_required_failed_to_delete_hetzner_server', ['id' => $this->hetznerServerId])."\n\n".__('common.error_2').' '.$this->errorMessage."\n\n".
+                __('notifications.the_server_has_been_removed_from_coolify'),
         ];
     }
 
     public function toPushover(): PushoverMessage
     {
         return new PushoverMessage(
-            title: __('Hetzner Server Deletion Failed'),
+            title: __('notifications.hetzner_server_deletion_failed'),
             level: 'error',
-            message: __('[ACTION REQUIRED] Failed to delete Hetzner server #:id.', ['id' => $this->hetznerServerId])."\n\n".__('Error:').' '.$this->errorMessage."\n\n".
-            __('The server has been removed from Coolify, but may still exist in your Hetzner Cloud account. Please check and manually delete if needed.'),
+            message: __('notifications.failed_to_delete_hetzner_server_id', ['id' => $this->hetznerServerId])."\n\n".__('common.error_2').' '.$this->errorMessage."\n\n".
+            __('notifications.the_server_has_been_removed_from'),
         );
     }
 
     public function toSlack(): SlackMessage
     {
         return new SlackMessage(
-            title: __('Coolify: [ACTION REQUIRED] Hetzner Server Deletion Failed'),
-            description: __('Failed to delete Hetzner server #:id from Hetzner Cloud.', ['id' => $this->hetznerServerId])."\n\n".__('Error:').' '.$this->errorMessage."\n\n".
-            __('The server has been removed from Coolify, but may still exist in your Hetzner Cloud account. Please check your Hetzner Cloud console and manually delete the server if needed.'),
+            title: __('notifications.coolify_action_required_hetzner_server_deletion'),
+            description: __('common.failed_to_delete_hetzner_server_id', ['id' => $this->hetznerServerId])."\n\n".__('common.error_2').' '.$this->errorMessage."\n\n".
+            __('notifications.the_server_has_been_removed_from_coolify'),
             color: SlackMessage::errorColor()
         );
     }

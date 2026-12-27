@@ -30,7 +30,7 @@ class ForceEnabled extends CustomEmailNotification
     public function toMail(): MailMessage
     {
         $mail = new MailMessage;
-        $mail->subject(__('Coolify: Server (:name) enabled again!', ['name' => $this->server->name]));
+        $mail->subject(__('notifications.coolify_server_name_enabled_again', ['name' => $this->server->name]));
         $mail->view('emails.server-force-enabled', [
             'name' => $this->server->name,
         ]);
@@ -41,8 +41,8 @@ class ForceEnabled extends CustomEmailNotification
     public function toDiscord(): DiscordMessage
     {
         return new DiscordMessage(
-            title: ':white_check_mark: '.__('Server enabled'),
-            description: __("Server ':name' enabled again!", ['name' => $this->server->name]),
+            title: ':white_check_mark: '.__('notifications.server_enabled'),
+            description: __('notifications.server_name_enabled_again', ['name' => $this->server->name]),
             color: DiscordMessage::successColor(),
         );
     }
@@ -50,24 +50,24 @@ class ForceEnabled extends CustomEmailNotification
     public function toTelegram(): array
     {
         return [
-            'message' => __('Coolify: Server (:name) enabled again!', ['name' => $this->server->name]),
+            'message' => __('notifications.coolify_server_name_enabled_again', ['name' => $this->server->name]),
         ];
     }
 
     public function toPushover(): PushoverMessage
     {
         return new PushoverMessage(
-            title: __('Server enabled'),
+            title: __('notifications.server_enabled'),
             level: 'success',
-            message: __('Server (:name) enabled again!', ['name' => $this->server->name]),
+            message: __('notifications.server_name_enabled_again_2', ['name' => $this->server->name]),
         );
     }
 
     public function toSlack(): SlackMessage
     {
         return new SlackMessage(
-            title: __('Server enabled'),
-            description: __("Server ':name' enabled again!", ['name' => $this->server->name]),
+            title: __('notifications.server_enabled'),
+            description: __('notifications.server_name_enabled_again', ['name' => $this->server->name]),
             color: SlackMessage::successColor()
         );
     }

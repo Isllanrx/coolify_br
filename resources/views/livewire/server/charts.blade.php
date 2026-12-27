@@ -1,6 +1,6 @@
 <div>
     <x-slot:title>
-        {{ data_get_str($server, 'name')->limit(10) }} > {{ __('Metrics') }} | Coolify
+        {{ data_get_str($server, 'name')->limit(10) }} > {{ __('common.metrics') }} | Coolify
     </x-slot>
 
     <livewire:server.navbar :server="$server" />
@@ -19,42 +19,42 @@
                     <x-unsaved-bar action="saveMetricsSettings"
                         targets="sentinelMetricsRefreshRateSeconds,sentinelMetricsHistoryDays,sentinelPushIntervalSeconds" />
 
-                    <x-application.settings-section id="server-metrics-overview-section" :title="__('Metrics')"
-                        :helper="__('Inspect recent CPU and memory usage reported by Sentinel.')">
+                    <x-application.settings-section id="server-metrics-overview-section" :title="__('common.metrics')"
+                        :helper="__('common.inspect_recent_cpu_and_memory_usage')">
                         <x-slot:actions>
                             <div class="flex items-center gap-2">
                                 <x-live-toggle :active="$live" storageKey="server-metrics-live" />
                                 <x-forms.button canGate="update" :canResource="$server" wire:click="toggleMetrics">
-                                    {{ __('Disable metrics') }}
+                                    {{ __('server.disable_metrics') }}
                                 </x-forms.button>
                             </div>
                         </x-slot:actions>
 
                         <div class="grid gap-4 lg:grid-cols-3">
                             <x-forms.input canGate="update" :canResource="$server" type="number" min="1"
-                                id="sentinelMetricsRefreshRateSeconds" :label="__('Collection rate')" required
-                                :helper="__('Seconds between metric samples.')" />
+                                id="sentinelMetricsRefreshRateSeconds" :label="__('server.collection_rate')" required
+                                :helper="__('server.seconds_between_metric_samples')" />
                             <x-forms.input canGate="update" :canResource="$server" type="number" min="1"
-                                id="sentinelMetricsHistoryDays" :label="__('History retention')" required
-                                :helper="__('Days of CPU and memory history to retain.')" />
+                                id="sentinelMetricsHistoryDays" :label="__('server.history_retention')" required
+                                :helper="__('server.days_of_cpu_and_memory_history')" />
                             <x-forms.input canGate="update" :canResource="$server" type="number" min="10"
-                                id="sentinelPushIntervalSeconds" :label="__('Push interval')" required
-                                :helper="__('Seconds between health reports sent to Coolify.')" />
+                                id="sentinelPushIntervalSeconds" :label="__('server.push_interval')" required
+                                :helper="__('server.seconds_between_health_reports_sent_to')" />
                         </div>
 
                         <div class="mt-4 max-w-xs">
-                            <x-forms.listbox id="interval" :label="__('Time range')" onChange="setInterval" :options="[
-                                ['value' => 5, 'label' => __('Last 5 minutes')],
-                                ['value' => 10, 'label' => __('Last 10 minutes')],
-                                ['value' => 30, 'label' => __('Last 30 minutes')],
-                                ['value' => 60, 'label' => __('Last hour')],
-                                ['value' => 720, 'label' => __('Last 12 hours')],
-                                ['value' => 10080, 'label' => __('Last week')],
-                                ['value' => 43200, 'label' => __('Last 30 days')],
+                            <x-forms.listbox id="interval" :label="__('common.time_range')" onChange="setInterval" :options="[
+                                ['value' => 5, 'label' => __('common.last_5_minutes')],
+                                ['value' => 10, 'label' => __('common.last_10_minutes')],
+                                ['value' => 30, 'label' => __('common.last_30_minutes')],
+                                ['value' => 60, 'label' => __('common.last_hour')],
+                                ['value' => 720, 'label' => __('common.last_12_hours')],
+                                ['value' => 10080, 'label' => __('common.last_week')],
+                                ['value' => 43200, 'label' => __('common.last_30_days')],
                             ]" />
                         </div>
                         <p class="mt-3 text-xs leading-5 text-neutral-500 dark:text-fg-dim">
-                            Ranges up to one hour refresh live every five seconds. Longer ranges load once; turn on live refresh to update them every minute.
+                            {{ __('common.ranges_up_to_one_hour_refresh') }}
                         </p>
                     </x-application.settings-section>
                 </form>
@@ -62,40 +62,40 @@
                 {{-- CPU is the primary signal, so it spans full width; the other four
                      charts fall into a 2x2 below (mirrors the fleet /metrics layout). --}}
                 <div class="grid gap-6 lg:grid-cols-2">
-                    <x-application.settings-section id="server-cpu-metrics-section" :title="__('CPU usage')" class="lg:col-span-2"
-                        :helper="__('Average usage of all CPU cores on this server. 100% means that all cores are fully busy. For example, on a server with 8 cores, one fully busy core shows as 12.5%.')">
+                    <x-application.settings-section id="server-cpu-metrics-section" :title="__('common.cpu_usage')" class="lg:col-span-2"
+                        :helper="__('server.average_usage_of_all_cpu_cores')">
                         <x-slot:actions>
                             <div wire:ignore id="{!! $chartId !!}-cpu-legend" class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs"></div>
                         </x-slot:actions>
                         <div wire:ignore id="{!! $chartId !!}-cpu" class="min-h-[240px] w-full"></div>
                     </x-application.settings-section>
 
-                    <x-application.settings-section id="server-memory-metrics-section" :title="__('Memory usage')"
-                        :helper="__('Percentage of physical memory currently used by this server.')">
+                    <x-application.settings-section id="server-memory-metrics-section" :title="__('common.memory_usage')"
+                        :helper="__('server.percentage_of_physical_memory_currently_used')">
                         <x-slot:actions>
                             <div wire:ignore id="{!! $chartId !!}-memory-legend" class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs"></div>
                         </x-slot:actions>
                         <div wire:ignore id="{!! $chartId !!}-memory" class="min-h-[240px] w-full"></div>
                     </x-application.settings-section>
 
-                    <x-application.settings-section id="server-network-metrics-section" :title="__('Network throughput')"
-                        :helper="__('Receive and transmit rate across the server\'s network interfaces.')">
+                    <x-application.settings-section id="server-network-metrics-section" :title="__('server.network_throughput')"
+                        :helper="__('server.receive_and_transmit_rate_across_the')">
                         <x-slot:actions>
                             <div wire:ignore id="{!! $chartId !!}-network-legend" class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs"></div>
                         </x-slot:actions>
                         <div wire:ignore id="{!! $chartId !!}-network" class="min-h-[240px] w-full"></div>
                     </x-application.settings-section>
 
-                    <x-application.settings-section id="server-load-metrics-section" :title="__('Load average')"
-                        :helper="__('One minute load average reported by the server.')">
+                    <x-application.settings-section id="server-load-metrics-section" :title="__('server.load_average')"
+                        :helper="__('server.one_minute_load_average_reported_by')">
                         <x-slot:actions>
                             <div wire:ignore id="{!! $chartId !!}-load-legend" class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs"></div>
                         </x-slot:actions>
                         <div wire:ignore id="{!! $chartId !!}-load" class="min-h-[240px] w-full"></div>
                     </x-application.settings-section>
 
-                    <x-application.settings-section id="server-disk-metrics-section" :title="__('Disk usage')"
-                        :helper="__('Percentage of the root filesystem used by this server.')">
+                    <x-application.settings-section id="server-disk-metrics-section" :title="__('common.disk_usage')"
+                        :helper="__('server.percentage_of_the_root_filesystem_used')">
                         <x-slot:actions>
                             <div wire:ignore id="{!! $chartId !!}-disk-legend" class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs"></div>
                         </x-slot:actions>
@@ -225,27 +225,27 @@
 
                             const cpuChart = new ApexCharts(
                                 document.getElementById('{!! $chartId !!}-cpu'),
-                                chartOptions('CPU', cpuColor, @js(__('Loading CPU metrics…'))),
+                                chartOptions('CPU', cpuColor, @js(__('common.loading_cpu_metrics'))),
                             );
                             const memoryChart = new ApexCharts(
                                 document.getElementById('{!! $chartId !!}-memory'),
-                                chartOptions(@js(__('Memory')), ramColor, @js(__('Loading memory metrics…'))),
+                                chartOptions(@js(__('common.memory')), ramColor, @js(__('common.loading_memory_metrics'))),
                             );
 
                             const diskChart = new ApexCharts(
                                 document.getElementById('{!! $chartId !!}-disk'),
-                                chartOptions(@js(__('Disk')), '#ef4444', @js(__('Loading disk metrics…')), formatPercent),
+                                chartOptions(@js(__('common.disk')), '#ef4444', @js(__('server.loading_disk_metrics')), formatPercent),
                             );
                             const networkChart = new ApexCharts(
                                 document.getElementById('{!! $chartId !!}-network'),
                                 {
-                                    ...chartOptions(@js(__('Network')), '#10b981', @js(__('Loading network metrics…')), formatRate),
+                                    ...chartOptions(@js(__('common.network')), '#10b981', @js(__('server.loading_network_metrics')), formatRate),
                                     colors: ['#10b981', '#f59e0b'],
                                 },
                             );
                             const loadChart = new ApexCharts(
                                 document.getElementById('{!! $chartId !!}-load'),
-                                chartOptions(@js(__('Load')), '#14b8a6', @js(__('Loading load metrics…')), formatNumber),
+                                chartOptions(@js(__('common.load')), '#14b8a6', @js(__('server.loading_load_metrics')), formatNumber),
                             );
 
                             const renderLegend = (key, items) => renderChartLegend(
@@ -294,7 +294,7 @@
                                         },
                                     },
                                     noData: {
-                                        text: @js(__('No CPU metrics available')),
+                                        text: @js(__('common.no_cpu_metrics_available')),
                                         style: {
                                             color: textColor,
                                         },
@@ -303,7 +303,7 @@
                                 memoryChart.updateOptions({
                                     colors: [ramColor],
                                     series: [{
-                                        name: @js(__('Memory')),
+                                        name: @js(__('common.memory')),
                                         data: data.memorySeries,
                                     }],
                                     xaxis: {
@@ -328,65 +328,65 @@
                                         },
                                     },
                                     noData: {
-                                        text: @js(__('No memory metrics available')),
+                                        text: @js(__('common.no_memory_metrics_available')),
                                         style: {
                                             color: textColor,
                                         },
                                     },
                                 });
                                 diskChart.updateOptions({
-                                    series: [{ name: @js(__('Disk')), data: data.diskSeries || [] }],
-                                    noData: { text: @js(__('No disk metrics available')) },
+                                    series: [{ name: @js(__('common.disk')), data: data.diskSeries || [] }],
+                                    noData: { text: @js(__('server.no_disk_metrics_available')) },
                                 });
                                 networkChart.updateOptions({
                                     series: [
                                         { name: 'RX', data: data.networkRxSeries || [] },
                                         { name: 'TX', data: data.networkTxSeries || [] },
                                     ],
-                                    noData: { text: @js(__('No network metrics available')) },
+                                    noData: { text: @js(__('server.no_network_metrics_available')) },
                                 });
                                 loadChart.updateOptions({
-                                    series: [{ name: @js(__('Load')), data: data.loadSeries || [] }],
-                                    noData: { text: @js(__('No load metrics available')) },
+                                    series: [{ name: @js(__('common.load')), data: data.loadSeries || [] }],
+                                    noData: { text: @js(__('server.no_load_metrics_available')) },
                                 });
 
                                 renderLegend('cpu', [{ name: 'CPU', color: cpuColor, data: data.cpuSeries, formatter: formatPercent }]);
-                                renderLegend('memory', [{ name: @js(__('Memory')), color: ramColor, data: data.memorySeries, formatter: formatPercent }]);
+                                renderLegend('memory', [{ name: @js(__('common.memory')), color: ramColor, data: data.memorySeries, formatter: formatPercent }]);
                                 renderLegend('network', [
                                     { name: 'RX', color: '#10b981', data: data.networkRxSeries, formatter: formatRate },
                                     { name: 'TX', color: '#f59e0b', data: data.networkTxSeries, formatter: formatRate },
                                 ]);
-                                renderLegend('load', [{ name: @js(__('Load')), color: '#14b8a6', data: data.loadSeries, formatter: formatNumber }]);
-                                renderLegend('disk', [{ name: @js(__('Disk')), color: '#ef4444', data: data.diskSeries, formatter: formatPercent }]);
+                                renderLegend('load', [{ name: @js(__('common.load')), color: '#14b8a6', data: data.loadSeries, formatter: formatNumber }]);
+                                renderLegend('disk', [{ name: @js(__('common.disk')), color: '#ef4444', data: data.diskSeries, formatter: formatPercent }]);
                             });
                         })();
                     </script>
                 @endscript
             @elseif ($server->isSentinelEnabled())
-                <x-application.settings-section id="server-metrics-overview-section" :title="__('Metrics')"
-                    :helper="__('Inspect recent CPU and memory usage reported by Sentinel.')">
-                    <x-empty size="sm" :title="__('Metrics are disabled')"
-                        :description="__('Enable metrics to begin collecting CPU and memory history for this server.')"
+                <x-application.settings-section id="server-metrics-overview-section" :title="__('common.metrics')"
+                    :helper="__('common.inspect_recent_cpu_and_memory_usage')">
+                    <x-empty size="sm" :title="__('server.metrics_are_disabled')"
+                        :description="__('server.enable_metrics_to_begin_collecting_cpu')"
                         icon-name="dashboard">
                         <x-slot:contents>
                             <x-forms.button canGate="update" :canResource="$server" isHighlighted
                                 wire:click="toggleMetrics">
-                                {{ __('Enable metrics') }}
+                                {{ __('server.enable_metrics') }}
                             </x-forms.button>
                         </x-slot:contents>
                     </x-empty>
                 </x-application.settings-section>
             @else
-                <x-application.settings-section id="server-metrics-overview-section" :title="__('Metrics')"
-                    :helper="__('Inspect recent CPU and memory usage reported by Sentinel.')">
-                    <x-empty size="sm" :title="__('Metrics unavailable')"
-                        :description="__('Sentinel metrics are unavailable on build and Swarm servers.')"
+                <x-application.settings-section id="server-metrics-overview-section" :title="__('common.metrics')"
+                    :helper="__('common.inspect_recent_cpu_and_memory_usage')">
+                    <x-empty size="sm" :title="__('server.metrics_unavailable')"
+                        :description="__('server.sentinel_metrics_are_unavailable_on_build')"
                         icon-name="dashboard">
                         <x-slot:contents>
                             <a class="button"
                                 href="{{ route('server.sentinel', ['server_uuid' => $server->uuid]) }}"
                                 {{ wireNavigate() }}>
-                                {{ __('View Sentinel') }}
+                                {{ __('server.view_sentinel') }}
                                 <x-external-link />
                             </a>
                         </x-slot:contents>

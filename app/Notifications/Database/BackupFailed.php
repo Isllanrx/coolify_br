@@ -70,7 +70,7 @@ class BackupFailed extends CustomEmailNotification implements ThrottledNotificat
     private function mail(?string $output): MailMessage
     {
         $mail = new MailMessage;
-        $mail->subject(__('Coolify: [ACTION REQUIRED] Database Backup FAILED for :name', ['name' => $this->database->name]));
+        $mail->subject(__('notifications.coolify_action_required_database_backup_failed', ['name' => $this->database->name]));
         $mail->view('emails.backup-failed', [
             'name' => $this->name,
             'database_name' => $this->database_name,
@@ -86,15 +86,15 @@ class BackupFailed extends CustomEmailNotification implements ThrottledNotificat
     public function toDiscord(): DiscordMessage
     {
         $message = new DiscordMessage(
-            title: ':cross_mark: '.__('Database backup failed'),
-            description: __('Database backup for :name (db::db) has FAILED.', ['name' => $this->name, 'db' => $this->database_name]),
+            title: ':cross_mark: '.__('notifications.database_backup_failed'),
+            description: __('notifications.database_backup_for_name_db_db', ['name' => $this->name, 'db' => $this->database_name]),
             color: DiscordMessage::errorColor(),
             isCritical: true,
         );
 
-        $message->addField(__('Frequency'), $this->frequency, true);
-        $message->addField('Trigger', $this->trigger->label(), true);
-        $message->addField(__('Output'), $this->output);
+        $message->addField(__('common.frequency'), $this->frequency, true);
+        $message->addField(__('notifications.trigger'), $this->trigger->label(), true);
+        $message->addField(__('common.output'), $this->output);
 
         return $message;
     }
@@ -111,20 +111,20 @@ class BackupFailed extends CustomEmailNotification implements ThrottledNotificat
     public function toPushover(): PushoverMessage
     {
         return new PushoverMessage(
-            title: __('Database backup failed'),
+            title: __('notifications.database_backup_failed'),
             level: 'error',
-            message: "Database backup for {$this->name} (db:{$this->database_name}) was FAILED<br/><br/><b>Frequency:</b> {$this->frequency}.<br/><b>Trigger:</b> {$this->trigger->label()}<br/><b>Reason:</b> {$this->output}",
+            message: __('notifications.database_backup_for_name_db_database_name_was', ['name' => $this->name, 'database_name' => $this->database_name, 'frequency' => $this->frequency, 'label' => $this->trigger->label(), 'output' => $this->output]),
         );
     }
 
     public function toSlack(): SlackMessage
     {
-        $title = __('Database backup failed');
-        $description = __('Database backup for :name (db::db) has FAILED.', ['name' => $this->name, 'db' => $this->database_name]);
+        $title = __('notifications.database_backup_failed');
+        $description = __('notifications.database_backup_for_name_db_db', ['name' => $this->name, 'db' => $this->database_name]);
 
-        $description .= "\n\n*".__('Frequency:').'* '.$this->frequency;
+        $description .= "\n\n*".__('notifications.frequency').'* '.$this->frequency;
         $description .= "\n\n*Trigger:* {$this->trigger->label()}";
-        $description .= "\n\n*".__('Error Output:').'* '.$this->output;
+        $description .= "\n\n*".__('notifications.error_output').'* '.$this->output;
 
         return new SlackMessage(
             title: $title,

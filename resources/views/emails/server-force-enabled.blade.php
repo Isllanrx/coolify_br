@@ -1,3 +1,3 @@
 <x-emails.layout>
-{{ __('Your server (:name) is enabled again!', ['name' => $name]) }}
+{{ __('emails.your_server_name_is_enabled_again', ['name' => $name]) }}
 </x-emails.layout>

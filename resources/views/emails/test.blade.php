@@ -1,3 +1,3 @@
 <x-emails.layout>
-{{ __('If you are seeing this, it means that your Email settings are correct.') }}
+{{ __('emails.if_you_are_seeing_this_it') }}
 </x-emails.layout>

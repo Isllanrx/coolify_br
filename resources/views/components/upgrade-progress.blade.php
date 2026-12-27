@@ -11,10 +11,10 @@
 --}}
 @php
     $steps = [
-        1 => __('Preparing'),
-        2 => __('Helper'),
-        3 => __('Image'),
-        4 => __('Restart'),
+        1 => __('common.preparing'),
+        2 => __('common.helper'),
+        3 => __('common.image'),
+        4 => __('common.restart'),
     ];
 @endphp
 

@@ -97,7 +97,7 @@
                     <x-slot:customActions>
                         <div
                             class="relative mx-auto flex w-full max-w-2xl flex-col gap-5 overflow-hidden rounded-2xl border border-red-200 bg-white p-5 shadow-modal sm:p-6 dark:border-red-500/20 dark:bg-surface">
-                            <button type="button" aria-label="{{ __('Dismiss real-time connection warning') }}"
+                            <button type="button" aria-label="{{ __('common.dismiss_real_time_connection_warning') }}"
                                 class="absolute top-3 right-3 flex size-7 items-center justify-center rounded-full text-neutral-400 transition-colors hover:bg-neutral-100 hover:text-black dark:text-fg-faint dark:hover:bg-white/[0.07] dark:hover:text-fg"
                                 @click="bannerVisible=false;disableRealtime()">
                                 <x-reicon name="x" class="size-3.5" />
@@ -110,11 +110,11 @@
                                 </div>
                                 <div class="min-w-0">
                                     <h2 class="text-[15px]! leading-5! font-semibold! text-black dark:text-fg">
-                                        {{ __('Cannot connect to real-time service') }}
+                                        {{ __('common.cannot_connect_to_real_time_service') }}
                                     </h2>
                                     <p class="mt-1 text-[12px] leading-5 text-neutral-500 dark:text-fg-dim">
-                                        {!! __('This will cause unusual problems on the UI. Open the :ports or get help on :discord.', [
-                                            'ports' => '<a class="font-medium text-coollabs underline decoration-coollabs/30 underline-offset-2 transition-colors hover:text-coollabs-100 dark:text-brand-light dark:decoration-brand-light/30 dark:hover:text-brand-light/90" href="https://coolify.io/docs/knowledge-base/server/firewall" target="_blank" rel="noopener noreferrer">'.e(__('required ports')).'</a>',
+                                        {!! __('common.this_will_cause_unusual_problems_on', [
+                                            'ports' => '<a class="font-medium text-coollabs underline decoration-coollabs/30 underline-offset-2 transition-colors hover:text-coollabs-100 dark:text-brand-light dark:decoration-brand-light/30 dark:hover:text-brand-light/90" href="https://coolify.io/docs/knowledge-base/server/firewall" target="_blank" rel="noopener noreferrer">'.e(__('common.required_ports')).'</a>',
                                             'discord' => '<a class="font-medium text-coollabs underline decoration-coollabs/30 underline-offset-2 transition-colors hover:text-coollabs-100 dark:text-brand-light dark:decoration-brand-light/30 dark:hover:text-brand-light/90" href="https://coollabs.io/discord" target="_blank" rel="noopener noreferrer">Discord</a>',
                                         ]) !!}
                                     </p>
@@ -125,12 +125,12 @@
                                 <a target="_blank" rel="noopener noreferrer"
                                     href="https://coolify.io/docs/knowledge-base/server/firewall"
                                     class="button h-9 justify-center sm:min-w-28">
-                                    {{ __('View docs') }}
+                                    {{ __('common.view_docs') }}
                                 </a>
                                 <button type="button"
                                     class="button h-9 justify-center bg-red-600! text-white! ring-1 ring-red-600/25 hover:bg-red-700! sm:min-w-40 dark:bg-red-500! dark:ring-red-500/30 dark:hover:bg-red-400!"
                                     @click="bannerVisible=false;disableRealtime()">
-                                    {{ __('Acknowledge & disable') }}
+                                    {{ __('common.acknowledge_disable') }}
                                 </button>
                             </div>
                         </div>
@@ -146,7 +146,7 @@
                     <div class="relative mx-auto flex w-full flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-modal transition-all duration-300 dark:border-white/[0.1] dark:bg-surface"
                         x-on:show-sponsorship-reminder.window="bannerVisible = true"
                         :class="reminders.sponsorship.compact ? 'max-w-sm gap-3 p-4' : 'max-w-2xl gap-5 p-5 sm:p-6'">
-                        <button type="button" aria-label="{{ __('Dismiss sponsorship reminder') }}"
+                        <button type="button" aria-label="{{ __('common.dismiss_sponsorship_reminder') }}"
                             class="absolute top-3 right-3 flex size-7 items-center justify-center rounded-full text-neutral-400 transition-colors hover:bg-neutral-100 hover:text-black dark:text-fg-faint dark:hover:bg-white/[0.07] dark:hover:text-fg"
                             @click="bannerVisible=false;disableSponsorship()">
                             <x-reicon name="x" class="size-3.5" />
@@ -159,11 +159,11 @@
                             </div>
                             <div class="min-w-0">
                                 <h2 class="text-[15px]! leading-5! font-semibold! text-black dark:text-fg">
-                                    {{ __('Love Coolify? Support our work.') }}
+                                    {{ __('common.love_coolify_support_our_work') }}
                                 </h2>
                                 <p x-show="!reminders.sponsorship.compact" x-transition.opacity
                                     class="mt-1 text-[12px] leading-5 text-neutral-500 dark:text-fg-dim">
-                                    {!! __('Coolify is profitable thanks to :you. Your support helps us build more features and keep improving the project.', ['you' => '<span class="font-semibold text-coollabs dark:text-brand-light">'.e(__('you')).'</span>']) !!}
+                                    {!! __('common.coolify_is_profitable_thanks_to_you', ['you' => '<span class="font-semibold text-coollabs dark:text-brand-light">'.e(__('common.you')).'</span>']) !!}
                                 </p>
                             </div>
                         </div>
@@ -171,22 +171,22 @@
                         <div class="flex flex-col gap-2 sm:flex-row sm:items-center">
                             <a target="_blank" href="https://github.com/sponsors/coollabsio"
                                 class="button button-highlighted h-9 justify-center sm:flex-1">
-                                {{ __('GitHub Sponsors') }}
+                                {{ __('common.github_sponsors') }}
                             </a>
                             <a x-show="!reminders.sponsorship.compact" x-transition.opacity target="_blank"
                                 href="https://opencollective.com/coollabsio/donate?interval=month&amount=10&name=&legalName=&email="
                                 class="button h-9 justify-center sm:flex-1">
-                                {{ __('Open Collective') }}
+                                {{ __('common.open_collective') }}
                             </a>
                             <a x-show="!reminders.sponsorship.compact" x-transition.opacity
                                 href="https://donate.stripe.com/8x2bJ104ifmB9kB45u38402" target="_blank"
                                 class="button h-9 justify-center sm:flex-1">
-                                {{ __('Stripe') }}
+                                {{ __('common.stripe') }}
                             </a>
                             <button x-show="!reminders.sponsorship.compact" x-transition.opacity type="button"
                                 class="h-9 cursor-pointer px-2 text-[12px] font-medium text-neutral-500 transition-colors hover:text-black sm:shrink-0 dark:text-fg-dim dark:hover:text-fg"
                                 @click="bannerVisible=false;disableSponsorship()">
-                                {{ __('Maybe next time') }}
+                                {{ __('common.maybe_next_time') }}
                             </button>
                         </div>
                     </div>
@@ -202,25 +202,24 @@
                         d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"
                         clip-rule="evenodd" />
                 </svg>
-                <span><span class="font-bold text-red-600 dark:text-red-500">Subscription Error.</span> Something went wrong. Please try
+                <span><span class="font-bold text-red-600 dark:text-red-500">{{ __('common.subscription_error') }}</span> Something went wrong. Please try
                     again or <a class="underline font-medium text-black dark:text-white"
-                        href="{{ config('constants.urls.contact') }}" target="_blank">{{ __('contact support') }}</a>.</span>
+                        href="{{ config('constants.urls.contact') }}" target="_blank">{{ __('common.contact_support_3') }}</a>.</span>
             </div>
         </x-banner>
     @endif
     @if (request()->query->get('success'))
-        <span x-init="$nextTick(() => window.toast(@js(__('Welcome onboard!')), {
+        <span x-init="$nextTick(() => window.toast(@js(__('common.welcome_onboard')), {
             type: 'success',
-            description: @js(__('Your subscription has been activated. It could take a few seconds before it is fully active.')),
+            description: @js(__('common.your_subscription_has_been_activated_it')),
             persistent: true,
         }))"></span>
     @endif
     @if (currentTeam()->subscriptionPastOverDue())
         <x-banner :closable=false>
-            <div><span class="font-bold text-red-600 dark:text-red-500">WARNING:</span> Your subscription is in over-due. If your
+            <div><span class="font-bold text-red-600 dark:text-red-500">{{ __('common.warning_2') }}</span> Your subscription is in over-due. If your
                 latest
-                payment is not paid within a week, all automations <span class="font-bold text-red-600 dark:text-red-500">will
-                    be deactivated</span>. Visit <a href="{{ route('subscription.show') }}" {{ wireNavigate() }}
+                payment is not paid within a week, all automations <span class="font-bold text-red-600 dark:text-red-500">{{ __('common.will_be_deactivated') }}</span>. Visit <a href="{{ route('subscription.show') }}" {{ wireNavigate() }}
                     class="underline font-medium text-black dark:text-white">/subscription</a> to check your subscription status or pay
                 your
                 invoice (or check your email for the invoice).
@@ -229,9 +228,8 @@
     @endif
     @if (currentTeam()->serverOverflow())
         <x-banner :closable=false>
-            <div><span class="font-bold text-red-600 dark:text-red-500">WARNING:</span> The number of active servers exceeds the limit
-                covered by your payment. If not resolved, some of your servers <span class="font-bold text-red-600 dark:text-red-500">will
-                    be deactivated</span>. Visit <a href="{{ route('subscription.show') }}" {{ wireNavigate() }}
+            <div><span class="font-bold text-red-600 dark:text-red-500">{{ __('common.warning_2') }}</span> The number of active servers exceeds the limit
+                covered by your payment. If not resolved, some of your servers <span class="font-bold text-red-600 dark:text-red-500">{{ __('common.will_be_deactivated') }}</span>. Visit <a href="{{ route('subscription.show') }}" {{ wireNavigate() }}
                     class="underline font-medium text-black dark:text-white">/subscription</a> to update your subscription or remove some
                 servers.
             </div>
@@ -243,7 +241,7 @@
                 <x-slot:customActions>
                     <div class="relative mx-auto flex w-full flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-modal transition-all duration-300 dark:border-white/[0.1] dark:bg-surface"
                         :class="reminders.notification.compact ? 'max-w-sm gap-3 p-4' : 'max-w-2xl gap-5 p-5 sm:p-6'">
-                        <button type="button" aria-label="{{ __('Dismiss notifications reminder') }}"
+                        <button type="button" aria-label="{{ __('common.dismiss_notifications_reminder') }}"
                             class="absolute top-3 right-3 flex size-7 items-center justify-center rounded-full text-neutral-400 transition-colors hover:bg-neutral-100 hover:text-black dark:text-fg-faint dark:hover:bg-white/[0.07] dark:hover:text-fg"
                             @click="bannerVisible=false;disableNotification()">
                             <x-reicon name="x" class="size-3.5" />
@@ -256,11 +254,11 @@
                             </div>
                             <div class="min-w-0">
                                 <h2 class="text-[15px]! leading-5! font-semibold! text-black dark:text-fg">
-                                    {{ __('No notifications enabled') }}
+                                    {{ __('common.no_notifications_enabled') }}
                                 </h2>
                                 <p x-show="!reminders.notification.compact" x-transition.opacity
                                     class="mt-1 text-[12px] leading-5 text-neutral-500 dark:text-fg-dim">
-                                    {!! __('Enable at least one notification channel so you receive important alerts. Visit :link to get started.', ['link' => '<a href="'.e(route('notifications.email')).'" '.e(wireNavigate()).' class="font-medium text-coollabs underline decoration-coollabs/30 underline-offset-2 transition-colors hover:text-coollabs-100 dark:text-brand-light dark:decoration-brand-light/30 dark:hover:text-brand-light/90">'.e(__('notifications')).'</a>']) !!}
+                                    {!! __('common.enable_at_least_one_notification_channel', ['link' => '<a href="'.e(route('notifications.email')).'" '.e(wireNavigate()).' class="font-medium text-coollabs underline decoration-coollabs/30 underline-offset-2 transition-colors hover:text-coollabs-100 dark:text-brand-light dark:decoration-brand-light/30 dark:hover:text-brand-light/90">'.e(__('common.notifications_2')).'</a>']) !!}
                                 </p>
                             </div>
                         </div>
@@ -268,12 +266,12 @@
                         <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-end">
                             <a href="{{ route('notifications.email') }}" {{ wireNavigate() }}
                                 class="button h-9 justify-center sm:min-w-28">
-                                {{ __('Open notifications') }}
+                                {{ __('common.open_notifications') }}
                             </a>
                             <button x-show="!reminders.notification.compact" x-transition.opacity type="button"
                                 class="button h-9 justify-center sm:min-w-32"
                                 @click="bannerVisible=false;disableNotification()">
-                                {{ __('Accept and close') }}
+                                {{ __('common.accept_and_close') }}
                             </button>
                         </div>
                     </div>

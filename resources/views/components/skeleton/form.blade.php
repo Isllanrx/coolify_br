@@ -1,6 +1,6 @@
 @props([
     'fields' => 4,
-    'label' => __('Loading'),
+    'label' => __('common.loading'),
 ])
 
 {{-- Form skeleton: a label and an input per field, two columns on wide screens. --}}

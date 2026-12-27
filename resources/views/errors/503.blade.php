@@ -5,7 +5,7 @@
         <x-toast />
         <x-error-page
             code="503"
-            :title="__('error.503_title')"
-            :description="__('error.503_desc')" />
+            :title="__('errors.503_title')"
+            :description="__('errors.503_desc')" />
     </body>
 @endsection

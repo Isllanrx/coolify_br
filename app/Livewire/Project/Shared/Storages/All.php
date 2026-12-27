@@ -101,7 +101,7 @@ class All extends Component
 
         $storage = $this->findStorageOrFail($storageId);
         if ($storage->shouldBeReadOnlyInUI()) {
-            $this->dispatch('error', __('This volume is read-only.'));
+            $this->dispatch('error', __('project.this_volume_is_read_only'));
 
             return;
         }
@@ -128,7 +128,7 @@ class All extends Component
             $this->auditStorageChange($this->resource, 'updated', $storage, ['changed_fields' => $changedFields]);
         }
 
-        $this->dispatch('success', __('Storage updated successfully'));
+        $this->dispatch('success', __('project.storage_updated_successfully'));
     }
 
     public function cancelRename(int $storageId): void
@@ -164,25 +164,25 @@ class All extends Component
         $this->authorize('delete', $this->resource);
 
         if (! verifyPasswordConfirmation($password, $this)) {
-            return __('The provided password is incorrect.');
+            return __('common.the_provided_password_is_incorrect');
         }
 
         $storage = $this->findStorageOrFail($storageId);
 
         if ($storage->isSharedWithAnotherResource()) {
-            $this->dispatch('error', __('This volume is connected to a SQLite database. Unlink it on the SQLite database page.'));
+            $this->dispatch('error', __('project.this_volume_is_connected_to_a'));
 
             return false;
         }
 
         if ($this->isComposeOrService && $storage->isDeclaredInCompose() && ! $storage->ignoresComposeDriverOptionsOfDeclaration()) {
-            $this->dispatch('error', __('This volume is managed by the current Docker Compose file.'));
+            $this->dispatch('error', __('project.this_volume_is_managed_by_the'));
 
             return false;
         }
 
         if ($storage->scheduledBackups()->exists()) {
-            $this->dispatch('error', __('Delete this volume backup schedule and its archives before deleting the volume.'));
+            $this->dispatch('error', __('project.delete_this_volume_backup_schedule_and'));
 
             return false;
         }
@@ -198,7 +198,7 @@ class All extends Component
                     'docker volume rm -f '.escapeshellarg($storage->name),
                 ], $server);
             } catch (\Throwable $exception) {
-                $this->dispatch('error', __('Failed to delete the Docker volume: :error', ['error' => $exception->getMessage()]));
+                $this->dispatch('error', __('project.failed_to_delete_the_docker_volume', ['error' => $exception->getMessage()]));
 
                 return false;
             }

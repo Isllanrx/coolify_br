@@ -48,7 +48,7 @@ class Index extends Component
         return array_merge(
             ValidationPatterns::combinedMessages(),
             [
-                'name.required' => __('The Name field is required.'),
+                'name.required' => __('common.the_name_field_is_required'),
             ]
         );
     }
@@ -105,7 +105,7 @@ class Index extends Component
             $this->reset('avatar');
             refreshSession();
             $this->dispatch('team-avatar-updated');
-            $this->dispatch('success', __('Team avatar updated.'));
+            $this->dispatch('success', __('team.team_avatar_updated'));
 
             return true;
         } catch (\Throwable $e) {
@@ -122,7 +122,7 @@ class Index extends Component
             $avatarStorage->deleteTeam($this->team);
             refreshSession();
             $this->dispatch('team-avatar-updated');
-            $this->dispatch('success', __('Team avatar removed.'));
+            $this->dispatch('success', __('team.team_avatar_removed'));
         } catch (\Throwable $e) {
             handleError($e, $this);
         }
@@ -140,7 +140,7 @@ class Index extends Component
             $this->authorize('update', $this->team);
             if ($this->is_two_factor_required && ! $this->team->is_two_factor_required && blank(auth()->user()->two_factor_confirmed_at)) {
                 $this->is_two_factor_required = false;
-                $this->dispatch('error', __('Enable two-factor authentication on your profile before you require it for the team.'));
+                $this->dispatch('error', __('team.enable_two_factor_authentication_on_your'));
 
                 return;
             }
@@ -148,7 +148,7 @@ class Index extends Component
             $this->team->save();
             refreshSession();
             $this->dispatch('team-updated');
-            $this->dispatch('success', __('Team updated.'));
+            $this->dispatch('success', __('team.team_updated'));
         } catch (\Throwable $e) {
             return handleError($e, $this);
         }

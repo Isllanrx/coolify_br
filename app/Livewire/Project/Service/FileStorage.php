@@ -163,7 +163,7 @@ class FileStorage extends Component
 
         $variablePath = $this->fileStorage->variable_fs_path;
         if (blank($variablePath)) {
-            $this->dispatch('error', 'This storage already uses the path of its variable.');
+            $this->dispatch('error', __('service.this_storage_already_uses_the_path'));
 
             return;
         }
@@ -173,7 +173,7 @@ class FileStorage extends Component
         $this->fileStorage->save();
         $this->auditFileStorageUpdate($changedFields, 'switched_to_variable_path');
         $this->fs_path = $variablePath;
-        $this->dispatch('success', 'The storage uses the path of its variable from the next deployment.');
+        $this->dispatch('success', __('service.the_storage_uses_the_path_of'));
     }
 
     public function convertToDirectory()
@@ -182,7 +182,7 @@ class FileStorage extends Component
             $this->authorize('update', $this->resource);
 
             if ($this->fileStorage->is_host_file) {
-                throw new \Exception(__('Host file mounts are bind-only and cannot be converted.'));
+                throw new \Exception(__('service.host_file_mounts_are_bind_only_and'));
             }
 
             $this->fileStorage->deleteStorageOnServer();
@@ -208,12 +208,12 @@ class FileStorage extends Component
             $this->authorize('update', $this->resource);
 
             if ($this->fileStorage->is_host_file) {
-                throw new \Exception(__('Host file mounts are bind-only and cannot be loaded from the server.'));
+                throw new \Exception(__('service.host_file_mounts_are_bind_only_and_cannot'));
             }
 
             $this->fileStorage->loadStorageOnServer();
             $this->syncData();
-            $this->dispatch('success', __('File storage loaded from server.'));
+            $this->dispatch('success', __('service.file_storage_loaded_from_server'));
         } catch (\Throwable $e) {
             return handleError($e, $this);
         } finally {
@@ -227,11 +227,11 @@ class FileStorage extends Component
             $this->authorize('update', $this->resource);
 
             if ($this->fileStorage->scheduledBackups()->exists()) {
-                throw new \RuntimeException(__('Delete this directory backup schedule and its archives before converting it to a file.'));
+                throw new \RuntimeException(__('service.delete_this_directory_backup_schedule_and_its'));
             }
 
             if ($this->fileStorage->is_host_file) {
-                throw new \Exception(__('Host file mounts are bind-only and cannot be converted.'));
+                throw new \Exception(__('service.host_file_mounts_are_bind_only_and'));
             }
 
             $this->fileStorage->deleteStorageOnServer();
@@ -258,25 +258,25 @@ class FileStorage extends Component
         $this->authorize('delete', $this->resource);
 
         if (! verifyPasswordConfirmation($password, $this)) {
-            return __('The provided password is incorrect.');
+            return __('common.the_provided_password_is_incorrect');
         }
 
         if ($this->fileStorage->scheduledBackups()->exists()) {
-            $this->dispatch('error', __('Delete this directory backup schedule and its archives before deleting the directory.'));
+            $this->dispatch('error', __('service.delete_this_directory_backup_schedule_and'));
 
             return false;
         }
 
         try {
-            $message = __('File deleted.');
+            $message = __('server.file_deleted');
             if ($this->fileStorage->is_directory) {
-                $message = __('Directory deleted.');
+                $message = __('service.directory_deleted');
             } elseif ($this->fileStorage->is_host_file) {
-                $message = __('Host file mount removed.');
+                $message = __('service.host_file_mount_removed');
             }
             $deletedFromServer = $this->canDeleteFromServer() && in_array('permanently_delete', $selectedActions, true);
             if ($deletedFromServer) {
-                $message = $this->fileStorage->is_directory ? __('Directory deleted from the server.') : __('File deleted from the server.');
+                $message = $this->fileStorage->is_directory ? __('service.directory_deleted_from_the_server') : __('service.file_deleted_from_the_server');
                 $this->fileStorage->deleteStorageOnServer();
             }
             $this->fileStorage->delete();
@@ -299,13 +299,13 @@ class FileStorage extends Component
         $this->authorize('update', $this->resource);
 
         if ($this->fileStorage->is_host_file) {
-            $this->dispatch('error', __('Host file mounts are bind-only and cannot be edited from the UI.'));
+            $this->dispatch('error', __('service.host_file_mounts_are_bind_only'));
 
             return;
         }
 
         if ($this->fileStorage->is_too_large) {
-            $this->dispatch('error', __('File on server is too large to edit from the UI.'));
+            $this->dispatch('error', __('service.file_on_server_is_too_large'));
 
             return;
         }
@@ -324,7 +324,7 @@ class FileStorage extends Component
             $this->fileStorage->save();
             $this->fileStorage->saveStorageOnServer();
             $this->auditFileStorageUpdate($changedFields);
-            $this->dispatch('success', __('File updated.'));
+            $this->dispatch('success', __('service.file_updated'));
         } catch (\Throwable $e) {
             $this->fileStorage->setRawAttributes($original);
             $this->fileStorage->save();
@@ -338,18 +338,18 @@ class FileStorage extends Component
     {
         $this->authorize('update', $this->resource);
         if ($this->fileStorage->is_host_file) {
-            $this->dispatch('error', __('Host file mounts are bind-only and cannot be edited from the UI.'));
+            $this->dispatch('error', __('service.host_file_mounts_are_bind_only'));
 
             return;
         }
 
         if ($this->fileStorage->is_too_large) {
-            $this->dispatch('error', __('File on server is too large to edit from the UI.'));
+            $this->dispatch('error', __('service.file_on_server_is_too_large'));
 
             return;
         }
         $this->auditFileStorageUpdate($this->syncData(true));
-        $this->dispatch('success', __('File updated.'));
+        $this->dispatch('success', __('service.file_updated'));
     }
 
     /**

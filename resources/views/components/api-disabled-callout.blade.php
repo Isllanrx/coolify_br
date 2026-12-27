@@ -1,14 +1,14 @@
-@props(['message' => __('This feature uses the Coolify API.')])
+@props(['message' => __('common.this_feature_uses_the_coolify_api')])
 
 @unless (instanceSettings()->is_api_enabled)
-    <x-callout type="warning" :title="__('API access is turned off')" {{ $attributes }}>
+    <x-callout type="warning" :title="__('common.api_access_is_turned_off')" {{ $attributes }}>
         {{ $message }}
         @if (isInstanceAdmin())
             <div class="mt-2">
-                <a href="{{ route('settings.advanced') }}" class="button" {{ wireNavigate() }}>{{ __('Enable API access') }}</a>
+                <a href="{{ route('settings.advanced') }}" class="button" {{ wireNavigate() }}>{{ __('common.enable_api_access') }}</a>
             </div>
         @else
-            {{ __('Ask an instance admin to enable API access.') }}
+            {{ __('common.ask_an_instance_admin_to_enable') }}
         @endif
     </x-callout>
 @endunless

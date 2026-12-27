@@ -20,9 +20,9 @@
                 default => 'neutral',
             };
             $statusText = match ($executionStatus) {
-                'success' => __('Success'),
-                'running' => __('Running'),
-                'failed' => __('Failed'),
+                'success' => __('common.success'),
+                'running' => __('project.running'),
+                'failed' => __('common.failed'),
                 default => ucfirst($executionStatus),
             };
             $server = data_get($this->task, 'application.destination.server')
@@ -45,10 +45,10 @@
                     </p>
                     <p class="mt-0.5 text-xs text-neutral-500 dark:text-fg-dim">
                         @if ($executionStatus === 'running')
-                            {{ __('In progress') }}
+                            {{ __('common.in_progress') }}
                         @else
                             {{ calculateDuration(data_get($execution, 'created_at'), data_get($execution, 'finished_at')) }}
-                            {{ __('· finished') }} {{ \Carbon\Carbon::parse(data_get($execution, 'finished_at'))->diffForHumans() }}
+                            {{ __('common.finished_2') }} {{ \Carbon\Carbon::parse(data_get($execution, 'finished_at'))->diffForHumans() }}
                         @endif
                     </p>
                 </div>
@@ -65,29 +65,29 @@
                         <div class="mt-3 flex flex-wrap gap-2">
                             @if ($this->hasMoreLogs())
                                 <x-forms.button wire:click.prevent="loadMoreLogs">
-                                    {{ __('Load more') }}
+                                    {{ __('common.load_more') }}
                                 </x-forms.button>
                                 <x-forms.button wire:click.prevent="loadAllLogs">
-                                    {{ __('Load all') }}
+                                    {{ __('project.load_all') }}
                                 </x-forms.button>
                             @endif
                             @if (strlen($execution->message) > 0 && $this->canReadOutput())
                                 <x-forms.button wire:click.prevent="downloadLogs({{ data_get($execution, 'id') }})">
-                                    {{ __('Download logs') }}
+                                    {{ __('common.download_logs') }}
                                 </x-forms.button>
                             @endif
                         </div>
                     @else
                         <p class="text-[13px] text-neutral-500 dark:text-fg-dim">
-                            {{ $executionStatus === 'running' ? __('Waiting for output…') : __('No output was recorded for this execution.') }}
+                            {{ $executionStatus === 'running' ? __('project.waiting_for_output') : __('common.no_output_was_recorded_for_this') }}
                         </p>
                     @endif
                 </div>
             @endif
         </div>
     @empty
-        <x-empty size="sm" :title="__('No executions yet')"
-            :description="__('Run this task now or wait for its next scheduled execution.')"
+        <x-empty size="sm" :title="__('project.no_executions_yet')"
+            :description="__('project.run_this_task_now_or_wait')"
             icon-name="browser-terminal" />
     @endforelse
 </div>
