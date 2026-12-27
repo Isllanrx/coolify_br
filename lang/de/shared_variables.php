@@ -1,0 +1,28 @@
+<?php
+
+return [
+    'add_a_variable_to_make_it' => 'Füge eine Variable hinzu, um sie Ressourcen in diesem Bereich zur Verfügung zu stellen.',
+    'built_in_read_only' => 'Integriert · Schreibgeschützt',
+    'built_in_variable_managed_by_coolify' => 'Integrierte Variable, von Coolify verwaltet',
+    'count_reference_in_resource_variables_points' => ':count Referenz in Ressourcenvariablen verweist auf eine gemeinsame Variable, die nicht existiert. Öffne eine Bereichs-Canvas, um sie zu finden.',
+    'count_references_in_resource_variables_point' => ':count Referenzen in Ressourcenvariablen verweisen auf gemeinsame Variablen, die nicht existieren. Öffne eine Bereichs-Canvas, um sie zu finden.',
+    'developer' => 'Entwickler',
+    'directly_above_its_line_without_this' => 'direkt über ihre Zeile. Ohne diese Zeile ändert sich das Flag nicht.',
+    'environment_shared_variables' => 'Gemeinsame Variablen der Umgebung',
+    'every_shared_variable_is_in_use' => 'Jede gemeinsame Variable wird verwendet.',
+    'most_used' => 'Am meisten verwendet',
+    'new_shared_variable' => 'Neue gemeinsame Variable',
+    'no_environments_in_this_project' => 'Keine Umgebungen in diesem Projekt.',
+    'no_resource_uses_a_shared_variable' => 'Noch keine Ressource verwendet eine gemeinsame Variable.',
+    'no_shared_variables' => 'Keine gemeinsamen Variablen',
+    'no_shared_variables_yet' => 'Noch keine gemeinsamen Variablen.',
+    'normal' => 'Normal',
+    'project_environments' => 'Projektumgebungen',
+    'recently_changed' => 'Kürzlich geändert',
+    'reusable_environment_variables_across_resources' => 'Wiederverwendbare Umgebungsvariablen über Ressourcen hinweg',
+    'search_variables' => 'Variablen durchsuchen',
+    'shared_variables' => 'Gemeinsame Variablen',
+    'to_make_a_variable_literal_put' => 'Um eine Variable literal zu machen, setze',
+    'value_comment' => 'Wert / Kommentar',
+    'variables' => 'Variablen',
+];

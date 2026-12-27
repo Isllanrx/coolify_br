@@ -1,0 +1,28 @@
+<?php
+
+return [
+    'add_a_variable_to_make_it' => 'इस स्कोप के रिसोर्स के लिए उपलब्ध कराने हेतु एक वेरिएबल जोड़ें।',
+    'built_in_read_only' => 'अंतर्निहित · केवल पढ़ने योग्य',
+    'built_in_variable_managed_by_coolify' => 'अंतर्निहित वेरिएबल, Coolify द्वारा प्रबंधित',
+    'count_reference_in_resource_variables_points' => 'रिसोर्स वेरिएबल में :count रेफ़रेंस ऐसे साझा वेरिएबल की ओर इशारा करता है जो मौजूद नहीं है। इसे खोजने के लिए स्कोप कैनवास खोलें।',
+    'count_references_in_resource_variables_point' => 'रिसोर्स वेरिएबल में :count रेफ़रेंस ऐसे साझा वेरिएबल की ओर इशारा करते हैं जो मौजूद नहीं हैं। उन्हें खोजने के लिए स्कोप कैनवास खोलें।',
+    'developer' => 'डेवलपर',
+    'directly_above_its_line_without_this' => 'को उसकी पंक्ति के ठीक ऊपर रखें। इस पंक्ति के बिना, फ़्लैग नहीं बदलता।',
+    'environment_shared_variables' => 'एनवायरनमेंट साझा वेरिएबल',
+    'every_shared_variable_is_in_use' => 'हर साझा वेरिएबल उपयोग में है।',
+    'most_used' => 'सबसे अधिक उपयोग',
+    'new_shared_variable' => 'नया साझा वेरिएबल',
+    'no_environments_in_this_project' => 'इस प्रोजेक्ट में कोई एनवायरनमेंट नहीं।',
+    'no_resource_uses_a_shared_variable' => 'अभी तक कोई संसाधन साझा वेरिएबल का उपयोग नहीं करता।',
+    'no_shared_variables' => 'कोई साझा वेरिएबल नहीं',
+    'no_shared_variables_yet' => 'अभी तक कोई साझा वेरिएबल नहीं।',
+    'normal' => 'सामान्य',
+    'project_environments' => 'प्रोजेक्ट एनवायरनमेंट',
+    'recently_changed' => 'हाल ही में बदला गया',
+    'reusable_environment_variables_across_resources' => 'संसाधनों में पुनः उपयोग योग्य एनवायरनमेंट वेरिएबल',
+    'search_variables' => 'वेरिएबल खोजें',
+    'shared_variables' => 'साझा वेरिएबल',
+    'to_make_a_variable_literal_put' => 'किसी वेरिएबल को literal बनाने के लिए,',
+    'value_comment' => 'मान / टिप्पणी',
+    'variables' => 'वेरिएबल',
+];

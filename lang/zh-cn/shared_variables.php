@@ -1,0 +1,28 @@
+<?php
+
+return [
+    'add_a_variable_to_make_it' => '添加变量，使其可供此范围内的资源使用。',
+    'built_in_read_only' => '内置 · 只读',
+    'built_in_variable_managed_by_coolify' => '内置变量，由 Coolify 管理',
+    'count_reference_in_resource_variables_points' => '资源变量中有 :count 处引用指向不存在的共享变量。请打开范围画布查找。',
+    'count_references_in_resource_variables_point' => '资源变量中有 :count 处引用指向不存在的共享变量。请打开范围画布查找。',
+    'developer' => '开发者',
+    'directly_above_its_line_without_this' => '放在其所在行的正上方。没有这一行，标志不会改变。',
+    'environment_shared_variables' => '环境共享变量',
+    'every_shared_variable_is_in_use' => '每个共享变量都在使用中。',
+    'most_used' => '最常用',
+    'new_shared_variable' => '新建共享变量',
+    'no_environments_in_this_project' => '此项目中没有环境。',
+    'no_resource_uses_a_shared_variable' => '尚无资源使用共享变量。',
+    'no_shared_variables' => '没有共享变量',
+    'no_shared_variables_yet' => '暂无共享变量。',
+    'normal' => '普通',
+    'project_environments' => '项目环境',
+    'recently_changed' => '最近更改',
+    'reusable_environment_variables_across_resources' => '跨资源复用的环境变量',
+    'search_variables' => '搜索变量',
+    'shared_variables' => '共享变量',
+    'to_make_a_variable_literal_put' => '要使变量成为字面量，请将',
+    'value_comment' => '值 / 注释',
+    'variables' => '变量',
+];

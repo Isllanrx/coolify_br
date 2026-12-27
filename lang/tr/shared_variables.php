@@ -1,0 +1,28 @@
+<?php
+
+return [
+    'add_a_variable_to_make_it' => 'Bu kapsamdaki kaynakların kullanımına açmak için bir değişken ekleyin.',
+    'built_in_read_only' => 'Yerleşik · Salt okunur',
+    'built_in_variable_managed_by_coolify' => 'Yerleşik değişken, Coolify tarafından yönetilir',
+    'count_reference_in_resource_variables_points' => 'Kaynak değişkenlerindeki :count referans, mevcut olmayan bir paylaşılan değişkene işaret ediyor. Bulmak için bir kapsam tuvali açın.',
+    'count_references_in_resource_variables_point' => 'Kaynak değişkenlerindeki :count referans, mevcut olmayan bir paylaşılan değişkene işaret ediyor. Bulmak için bir kapsam tuvali açın.',
+    'developer' => 'Geliştirici',
+    'directly_above_its_line_without_this' => 'satırının hemen üstüne koyun. Bu satır olmadan bayrak değişmez.',
+    'environment_shared_variables' => 'Ortam paylaşılan değişkenleri',
+    'every_shared_variable_is_in_use' => 'Paylaşılan değişkenlerin tümü kullanımda.',
+    'most_used' => 'En çok kullanılan',
+    'new_shared_variable' => 'Yeni Paylaşılan Değişken',
+    'no_environments_in_this_project' => 'Bu projede ortam yok.',
+    'no_resource_uses_a_shared_variable' => 'Henüz hiçbir kaynak paylaşılan değişken kullanmıyor.',
+    'no_shared_variables' => 'Paylaşılan değişken yok',
+    'no_shared_variables_yet' => 'Henüz paylaşılan değişken yok.',
+    'normal' => 'Normal',
+    'project_environments' => 'Proje ortamları',
+    'recently_changed' => 'Yakın zamanda değişen',
+    'reusable_environment_variables_across_resources' => 'Kaynaklar arasında yeniden kullanılabilir ortam değişkenleri',
+    'search_variables' => 'Değişkenleri ara',
+    'shared_variables' => 'Paylaşılan Değişkenler',
+    'to_make_a_variable_literal_put' => 'Bir değişkeni literal yapmak için şunu',
+    'value_comment' => 'Değer / yorum',
+    'variables' => 'Değişkenler',
+];

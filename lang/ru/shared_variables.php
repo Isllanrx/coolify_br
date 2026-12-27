@@ -1,0 +1,28 @@
+<?php
+
+return [
+    'add_a_variable_to_make_it' => 'Добавьте переменную, чтобы сделать её доступной ресурсам в этой области.',
+    'built_in_read_only' => 'Встроенная · Только чтение',
+    'built_in_variable_managed_by_coolify' => 'Встроенная переменная, управляется Coolify',
+    'count_reference_in_resource_variables_points' => 'Ссылок в переменных ресурсов, указывающих на несуществующую общую переменную: :count. Откройте холст области, чтобы найти её.',
+    'count_references_in_resource_variables_point' => 'Ссылок в переменных ресурсов, указывающих на несуществующие общие переменные: :count. Откройте холст области, чтобы найти их.',
+    'developer' => 'Разработчик',
+    'directly_above_its_line_without_this' => 'прямо над её строкой. Без этой строки флаг не меняется.',
+    'environment_shared_variables' => 'Общие переменные окружения',
+    'every_shared_variable_is_in_use' => 'Все общие переменные используются.',
+    'most_used' => 'Чаще всего используемые',
+    'new_shared_variable' => 'Новая общая переменная',
+    'no_environments_in_this_project' => 'В этом проекте нет окружений.',
+    'no_resource_uses_a_shared_variable' => 'Ни один ресурс пока не использует общую переменную.',
+    'no_shared_variables' => 'Нет общих переменных',
+    'no_shared_variables_yet' => 'Общих переменных пока нет.',
+    'normal' => 'Обычный',
+    'project_environments' => 'Окружения проекта',
+    'recently_changed' => 'Недавно изменённые',
+    'reusable_environment_variables_across_resources' => 'Переиспользуемые переменные окружения для всех ресурсов',
+    'search_variables' => 'Поиск переменных',
+    'shared_variables' => 'Общие переменные',
+    'to_make_a_variable_literal_put' => 'Чтобы сделать переменную литеральной, поставьте',
+    'value_comment' => 'Значение / комментарий',
+    'variables' => 'Переменные',
+];

@@ -1,0 +1,28 @@
+<?php
+
+return [
+    'add_a_variable_to_make_it' => 'Ajoutez une variable pour la rendre disponible aux ressources de cette portée.',
+    'built_in_read_only' => 'Intégré · Lecture seule',
+    'built_in_variable_managed_by_coolify' => 'Variable intégrée, gérée par Coolify',
+    'count_reference_in_resource_variables_points' => ':count référence dans les variables de ressource pointe vers une variable partagée qui n\'existe pas. Ouvrez un canevas de portée pour la trouver.',
+    'count_references_in_resource_variables_point' => ':count références dans les variables de ressource pointent vers une variable partagée qui n\'existe pas. Ouvrez un canevas de portée pour les trouver.',
+    'developer' => 'Développeur',
+    'directly_above_its_line_without_this' => 'juste au-dessus de sa ligne. Sans cette ligne, l\'indicateur ne change pas.',
+    'environment_shared_variables' => 'Variables partagées de l\'environnement',
+    'every_shared_variable_is_in_use' => 'Toutes les variables partagées sont utilisées.',
+    'most_used' => 'Les plus utilisés',
+    'new_shared_variable' => 'Nouvelle variable partagée',
+    'no_environments_in_this_project' => 'Aucun environnement dans ce projet.',
+    'no_resource_uses_a_shared_variable' => 'Aucune ressource n’utilise encore de variable partagée.',
+    'no_shared_variables' => 'Aucune variable partagée',
+    'no_shared_variables_yet' => 'Aucune variable partagée pour le moment.',
+    'normal' => 'Normal',
+    'project_environments' => 'Environnements du projet',
+    'recently_changed' => 'Modifié récemment',
+    'reusable_environment_variables_across_resources' => 'Variables d’environnement réutilisables entre les ressources',
+    'search_variables' => 'Rechercher des variables',
+    'shared_variables' => 'Variables partagées',
+    'to_make_a_variable_literal_put' => 'Pour rendre une variable littérale, placez',
+    'value_comment' => 'Valeur / commentaire',
+    'variables' => 'Variables',
+];

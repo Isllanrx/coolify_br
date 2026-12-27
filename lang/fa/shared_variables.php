@@ -1,0 +1,28 @@
+<?php
+
+return [
+    'add_a_variable_to_make_it' => 'یک متغیر اضافه کنید تا در دسترس منابع این محدوده قرار گیرد.',
+    'built_in_read_only' => 'داخلی · فقط خواندنی',
+    'built_in_variable_managed_by_coolify' => 'متغیر داخلی، مدیریت‌شده توسط Coolify',
+    'count_reference_in_resource_variables_points' => ':count ارجاع در متغیرهای منبع به یک متغیر مشترک اشاره می‌کند که وجود ندارد. برای یافتن آن، بوم محدوده را باز کنید.',
+    'count_references_in_resource_variables_point' => ':count ارجاع در متغیرهای منبع به یک متغیر مشترک اشاره می‌کنند که وجود ندارد. برای یافتن آن‌ها، بوم محدوده را باز کنید.',
+    'developer' => 'توسعه‌دهنده',
+    'directly_above_its_line_without_this' => 'درست بالای خط آن قرار دهید. بدون این خط، پرچم تغییر نمی‌کند.',
+    'environment_shared_variables' => 'متغیرهای مشترک محیط',
+    'every_shared_variable_is_in_use' => 'همه متغیرهای مشترک در حال استفاده هستند.',
+    'most_used' => 'بیشترین استفاده',
+    'new_shared_variable' => 'متغیر مشترک جدید',
+    'no_environments_in_this_project' => 'هیچ محیطی در این پروژه وجود ندارد.',
+    'no_resource_uses_a_shared_variable' => 'هنوز هیچ منبعی از متغیر مشترک استفاده نمی‌کند.',
+    'no_shared_variables' => 'بدون متغیر مشترک',
+    'no_shared_variables_yet' => 'هنوز متغیر مشترکی وجود ندارد.',
+    'normal' => 'عادی',
+    'project_environments' => 'محیط‌های پروژه',
+    'recently_changed' => 'اخیراً تغییر کرده',
+    'reusable_environment_variables_across_resources' => 'متغیرهای محیطی قابل استفاده مجدد در منابع',
+    'search_variables' => 'جستجوی متغیرها',
+    'shared_variables' => 'متغیرهای مشترک',
+    'to_make_a_variable_literal_put' => 'برای اینکه یک متغیر literal شود، این را',
+    'value_comment' => 'مقدار / توضیح',
+    'variables' => 'متغیرها',
+];
