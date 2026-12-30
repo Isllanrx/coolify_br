@@ -1,0 +1,307 @@
+#!/usr/bin/env python3
+import datetime
+import fcntl
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tarfile
+import tempfile
+import time
+import urllib.request
+from pathlib import Path
+
+ROOT = Path('/data/coolify-ptbr')
+SOURCE = Path('/data/coolify/source')
+BASE, OURS = ROOT / 'base', ROOT / 'ptbr'
+STATE_DIR, STATE = ROOT / 'estado', ROOT / 'estado' / 'estado.json'
+DISABLED, LOG = ROOT / 'desativado', ROOT / 'coolify-ptbr.log'
+OVERRIDE = ROOT / 'docker-compose.ptbr.yml'
+OFFICIAL, IMAGE = 'coollabsio/coolify', 'coolify-ptbr'
+VERSIONS = 'https://cdn.coollabs.io/coolify/versions.json'
+TARBALL = 'https://codeload.github.com/coollabsio/coolify/tar.gz/refs/tags/v{}'
+VERSION = re.compile(r'\d+\.\d+\.\d+(-[a-z]+\.\d+)?')
+MIN_FREE_GB, GRACE_SECONDS, HEALTH_SECONDS = 10, 180, 240
+
+
+class Failure(Exception):
+    pass
+
+
+def log(text):
+    line = f'[{datetime.datetime.now():%Y-%m-%d %H:%M:%S}] {text}'
+    print(line, flush=True)
+    with LOG.open('a') as handle:
+        handle.write(line + '\n')
+
+
+def run(*command, check=True, timeout=600, **options):
+    result = subprocess.run(command, capture_output=True, timeout=timeout, **options)
+    if check and result.returncode:
+        raise Failure(f'{" ".join(map(str, command[:4]))}: {result.stderr.decode(errors="replace").strip()[-800:]}')
+    return result
+
+
+def output(*command, **options):
+    return run(*command, **options).stdout.decode().strip()
+
+
+def current():
+    image = output('docker', 'inspect', 'coolify', '--format', '{{.Config.Image}}')
+    version = image.rsplit(':', 1)[-1]
+    if not VERSION.fullmatch(version):
+        raise Failure(f'versão não reconhecida na imagem {image}')
+    return image, version
+
+
+def files(root):
+    return sorted(str(path.relative_to(root)) for path in root.rglob('*') if path.is_file())
+
+
+def merge(upstream, target):
+    conflicts, removed, applied = [], [], 0
+    names = files(OURS)
+    if len(names) < 100 or not files(BASE):
+        raise Failure('pacote de tradução incompleto')
+    for name in names:
+        base, ours, theirs = BASE / name, OURS / name, upstream / name
+        destination = target / name
+        if not base.exists():
+            if theirs.exists() and theirs.read_bytes() != ours.read_bytes():
+                raise Failure(f'o arquivo {name} passou a existir na versão oficial')
+            content = ours.read_bytes()
+        elif not theirs.exists():
+            removed.append(name)
+            continue
+        elif theirs.read_bytes() == base.read_bytes():
+            content = ours.read_bytes()
+        else:
+            result = run('git', 'merge-file', '-p', str(ours), str(base), str(theirs), check=False)
+            if result.returncode:
+                conflicts.append(name)
+                continue
+            content = result.stdout
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_bytes(content)
+        applied += 1
+    if 'config/app.php' in conflicts + removed:
+        raise Failure('config/app.php mudou e o idioma padrão não pode ser definido')
+    return conflicts, removed, applied
+
+
+def write_state(**state):
+    state['verificado_em'] = datetime.datetime.now().isoformat(timespec='seconds')
+    temporary = STATE.with_suffix('.tmp')
+    temporary.write_text(json.dumps(state, ensure_ascii=False, indent=2))
+    temporary.chmod(0o644)
+    temporary.replace(STATE)
+
+
+def read_state():
+    return json.loads(STATE.read_text()) if STATE.exists() else {}
+
+
+def latest():
+    with urllib.request.urlopen(VERSIONS, timeout=20) as response:
+        version = json.load(response)['stable']['coolify']['version']
+    if not VERSION.fullmatch(version):
+        raise Failure('versão inválida em versions.json')
+    return version
+
+
+def download(version, target):
+    archive = target / 'source.tar.gz'
+    with urllib.request.urlopen(TARBALL.format(version), timeout=60) as response, archive.open('wb') as handle:
+        shutil.copyfileobj(response, handle)
+    with tarfile.open(archive) as tar:
+        tar.extractall(target, filter='data')
+    archive.unlink()
+    return next(path for path in target.iterdir() if path.is_dir())
+
+
+def verify(version=None):
+    installed = current()[1]
+    version = version or latest()
+    if not VERSION.fullmatch(version):
+        raise Failure('versão inválida')
+    with tempfile.TemporaryDirectory(dir=ROOT) as directory:
+        upstream = download(version, Path(directory))
+        try:
+            conflicts, removed, applied = merge(upstream, Path(directory) / 'resultado')
+        except Failure as error:
+            write_state(atual=installed, nova=version, situacao='incompativel', motivo=str(error), conflitos=[])
+            log(f'{version}: INCOMPATÍVEL, o painel ficaria em inglês. Motivo: {error}')
+            return 2
+    status = 'parcial' if conflicts else 'compativel'
+    write_state(atual=installed, nova=version, situacao=status, conflitos=conflicts, removidos=removed, aplicados=applied)
+    if conflicts:
+        log(f'{version}: COM CONFLITOS. {applied} arquivos em português, {len(conflicts)} ficariam em inglês:')
+        for name in conflicts:
+            log(f'  - {name}')
+        return 1
+    log(f'{version}: SEM CONFLITOS. {applied} arquivos em português, {len(removed)} removidos pela versão oficial.')
+    return 0
+
+
+def busy():
+    if (SOURCE / '.upgrade-status').exists() or run('pgrep', '-f', 'source/upgrade.sh', check=False).returncode == 0:
+        return 'atualização do Coolify em andamento'
+    query = ("select (select count(*) from application_deployment_queues where status in ('queued','in_progress'))"
+             " + (select count(*) from scheduled_database_backup_executions where status = 'running'"
+             " and created_at > now() - interval '6 hours')")
+    count = output('docker', 'exec', '-i', 'coolify-db', 'sh', '-c',
+                   'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -At', input=query.encode())
+    return f'{count} deploy(s) ou backup(s) em andamento' if count != '0' else None
+
+
+def compose(*arguments, override):
+    command = ['docker', 'compose', '--project-name', 'source', '--env-file', str(SOURCE / '.env')]
+    for path in (SOURCE / 'docker-compose.yml', SOURCE / 'docker-compose.prod.yml',
+                 SOURCE / 'docker-compose.custom.yml', SOURCE / 'docker-compose.postgres-upgrade.yml'):
+        if path.exists():
+            command += ['-f', str(path)]
+    if override:
+        command += ['-f', str(OVERRIDE)]
+    return run(*command, *arguments, check=False, timeout=HEALTH_SECONDS + 120)
+
+
+def recreate(version, override):
+    environment = {**os.environ, 'LATEST_IMAGE': version}
+    os.environ.update(environment)
+    result = compose('up', '-d', '--no-deps', '--no-build', '--wait', '--wait-timeout', str(HEALTH_SECONDS), 'coolify',
+                     override=override)
+    return result.returncode == 0, result.stderr.decode(errors='replace')[-1500:]
+
+
+def others():
+    lines = output('docker', 'ps', '--no-trunc', '--format', '{{.ID}} {{.Names}}').splitlines()
+    return {line.split()[0]: line.split()[1] for line in lines if line.split()[1] != 'coolify'}
+
+
+def build(version):
+    if shutil.disk_usage('/').free < MIN_FREE_GB * 1024 ** 3:
+        raise Failure(f'menos de {MIN_FREE_GB} GB livres em disco')
+    official, target = f'{OFFICIAL}:{version}', f'{IMAGE}:{version}'
+    with tempfile.TemporaryDirectory(dir=ROOT) as directory:
+        work = Path(directory)
+        upstream, context = work / 'oficial', work / 'contexto'
+        (upstream / 'resources').mkdir(parents=True)
+        container = output('docker', 'create', official)
+        try:
+            for name in ('app', 'config', 'lang', 'resources/views'):
+                run('docker', 'cp', f'{container}:/var/www/html/{name}', str((upstream / name).parent))
+        finally:
+            run('docker', 'rm', container, check=False)
+        conflicts, _, applied = merge(upstream, context / 'arquivos')
+        (context / 'Dockerfile').write_text(
+            f'FROM {official}\nCOPY --chown=www-data:www-data arquivos/ /var/www/html/\n')
+        run('docker', 'build', '--pull=false', '-t', target, str(context))
+        check = ('set -e; find app config lang -name "*.php" -print0 | xargs -0 -n 200 php -l > /dev/null; '
+                 'mkdir -p /tmp/v; VIEW_COMPILED_PATH=/tmp/v php artisan view:cache > /dev/null; '
+                 'find /tmp/v -name "*.php" -print0 | xargs -0 -n 200 php -l > /dev/null; '
+                 'php artisan config:show app.locale | grep -q pt-br')
+        run('docker', 'run', '--rm', '--network', 'none', '--cpus', '2', '--memory', '1g', '--entrypoint', 'sh',
+            '-e', 'APP_ENV=production', '-e', 'APP_KEY=base64:' + 'A' * 43 + '=', '-e', 'CACHE_DRIVER=array', target, '-c', check)
+    log(f'imagem {target} criada e validada: {applied} arquivos em português, {len(conflicts)} em inglês')
+    return target
+
+
+def apply():
+    image, version = current()
+    reason = busy()
+    if reason:
+        log(f'adiado: {reason}')
+        return 3
+    target = build(version)
+    OVERRIDE.write_text(f'services:\n  coolify:\n    image: {target}\n    pull_policy: never\n    volumes:\n'
+                        f'      - {STATE_DIR}:/var/www/html/storage/app/ptbr:ro\n')
+    reason = busy()
+    if reason:
+        log(f'adiado: {reason}')
+        return 3
+    before = others()
+    healthy, error = recreate(version, override=True)
+    if not healthy:
+        log(f'a imagem em português não ficou saudável, voltando para a oficial. {error}')
+        DISABLED.touch()
+        recovered, error = recreate(version, override=False)
+        log('imagem oficial restaurada' if recovered else f'ERRO ao restaurar a oficial: {error}')
+        return 4
+    DISABLED.unlink(missing_ok=True)
+    report(before)
+    log(f'Coolify {version} em português no ar (antes: {image})')
+    return 0
+
+
+def report(before):
+    after = others()
+    missing = [name for key, name in before.items() if key not in after]
+    log(f'outros containers: {len(before)} antes, {len(missing)} fora do ar depois {missing or ""}'.strip())
+
+
+def revert():
+    version = current()[1]
+    DISABLED.touch()
+    before = others()
+    healthy, error = recreate(version, override=False)
+    report(before)
+    log(f'Coolify {version} oficial no ar' if healthy else f'ERRO: {error}')
+    return 0 if healthy else 4
+
+
+def automatic():
+    image, version = current()
+    newest = latest()
+    state = read_state()
+    if newest != version and state.get('nova') != newest:
+        verify(newest)
+    if DISABLED.exists() or image.startswith(f'{IMAGE}:'):
+        return 0
+    started = output('docker', 'inspect', 'coolify', '--format', '{{.State.StartedAt}} {{.State.Health.Status}}').split()
+    age = time.time() - datetime.datetime.fromisoformat(started[0][:19] + '+00:00').timestamp()
+    if started[1] != 'healthy' or age < GRACE_SECONDS:
+        return 0
+    try:
+        return apply()
+    except Failure as error:
+        DISABLED.touch()
+        log(f'português não aplicado na versão {version}, o painel segue oficial: {error}')
+        return 2
+
+
+def prepare():
+    build(current()[1])
+    return 0
+
+
+def status():
+    image, version = current()
+    print(f'em execução: {image}\nreaplicação automática: {"desativada" if DISABLED.exists() else "ativada"}')
+    print(json.dumps(read_state(), ensure_ascii=False, indent=2))
+    return 0
+
+
+COMMANDS = {'verificar': verify, 'preparar': prepare, 'aplicar': apply, 'reverter': revert, 'auto': automatic, 'status': status}
+
+
+def main():
+    if len(sys.argv) < 2 or sys.argv[1] not in COMMANDS:
+        print('uso: coolify-ptbr verificar [versão] | preparar | aplicar | reverter | status | auto')
+        return 64
+    lock = (ROOT / '.lock').open('w')
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        print('outra execução em andamento')
+        return 0
+    arguments = sys.argv[2:3] if sys.argv[1] == 'verificar' else []
+    try:
+        return COMMANDS[sys.argv[1]](*arguments)
+    except (Failure, OSError, subprocess.TimeoutExpired, StopIteration) as error:
+        log(f'ERRO em {sys.argv[1]}: {error}')
+        return 1
+
+
+sys.exit(main())

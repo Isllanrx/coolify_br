@@ -3,16 +3,16 @@
     <section class="application-settings-section">
         <div class="application-settings-section-header">
             <div>
-                <h2>Color theme</h2>
-                <p>Choose the color scheme used in this browser.</p>
+                <h2>{{ __('common.color_theme') }}</h2>
+                <p>{{ __('common.choose_the_color_scheme_used_in') }}</p>
             </div>
         </div>
         <div class="application-settings-section-body grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             @foreach ([
-                ['value' => 'light', 'label' => 'Light', 'description' => 'Bright surfaces and dark text.', 'preview' => 'bg-white'],
-                ['value' => 'system', 'label' => 'System', 'description' => 'Follow your operating system.', 'preview' => 'bg-gradient-to-r from-white via-neutral-400 to-[#050505]'],
-                ['value' => 'dark', 'label' => 'Dark', 'description' => 'Dark surfaces and soft contrast.', 'preview' => 'bg-[#181818]'],
-                ['value' => 'custom', 'label' => 'Custom', 'description' => 'Pick a preset or your own colors.', 'preview' => ''],
+                ['value' => 'light', 'label' => __('common.light'), 'description' => __('common.bright_surfaces_and_dark_text'), 'preview' => 'bg-white'],
+                ['value' => 'system', 'label' => __('common.system'), 'description' => __('common.follow_your_operating_system'), 'preview' => 'bg-gradient-to-r from-white via-neutral-400 to-[#050505]'],
+                ['value' => 'dark', 'label' => __('common.dark'), 'description' => __('common.dark_surfaces_and_soft_contrast'), 'preview' => 'bg-[#181818]'],
+                ['value' => 'custom', 'label' => __('common.custom'), 'description' => __('common.pick_a_preset_or_your_own'), 'preview' => ''],
             ] as $option)
                 @if ($option['value'] === 'custom')
                     <div role="button" tabindex="0" @click="openCustomDialog()" @keydown.enter.prevent="openCustomDialog()"
@@ -71,8 +71,8 @@
     <section class="application-settings-section">
         <div class="application-settings-section-header">
             <div>
-                <h2>UI scale</h2>
-                <p>Choose the size of text and controls. Phones always use 100%.</p>
+                <h2>{{ __('common.ui_scale') }}</h2>
+                <p>{{ __('common.choose_the_size_of_text_and') }}</p>
             </div>
         </div>
         <div class="application-settings-section-body grid gap-3 sm:grid-cols-3">
@@ -105,14 +105,14 @@
     <section class="application-settings-section">
         <div class="application-settings-section-header">
             <div>
-                <h2>Page width</h2>
-                <p>Choose how content uses the available browser width.</p>
+                <h2>{{ __('common.page_width') }}</h2>
+                <p>{{ __('common.choose_how_content_uses_the_available') }}</p>
             </div>
         </div>
         <div class="application-settings-section-body grid gap-3 sm:grid-cols-2">
             @foreach ([
-                ['value' => 'full', 'label' => 'Full width', 'description' => 'Use all available space for page content.'],
-                ['value' => 'centered', 'label' => 'Centered', 'description' => 'Keep content centered at a comfortable maximum width.'],
+                ['value' => 'full', 'label' => __('common.full_width'), 'description' => __('common.use_all_available_space_for_page')],
+                ['value' => 'centered', 'label' => __('common.centered'), 'description' => __('common.keep_content_centered_at_a_comfortable')],
             ] as $option)
                 <button type="button" @click="setWidth('{{ $option['value'] }}')"
                     class="group overflow-hidden rounded-[10px] border border-neutral-200 bg-white text-left transition-[border-color,box-shadow] hover:border-neutral-300 hover:shadow-sm dark:border-white/[0.07] dark:bg-white/[0.05] dark:hover:border-white/[0.12]"
@@ -145,14 +145,14 @@
     <section class="application-settings-section">
         <div class="application-settings-section-header">
             <div>
-                <h2>Navigation style</h2>
-                <p>Choose how the top bar and sidebars sit on the page.</p>
+                <h2>{{ __('common.navigation_style') }}</h2>
+                <p>{{ __('common.choose_how_the_top_bar_and') }}</p>
             </div>
         </div>
         <div class="application-settings-section-body grid gap-3 sm:grid-cols-2">
             @foreach ([
-                ['value' => 'default', 'label' => 'Default', 'description' => 'Top bar and sidebars run edge to edge.'],
-                ['value' => 'floating', 'label' => 'Floating', 'description' => 'Framed panels float on a dotted backdrop, like the canvas.'],
+                ['value' => 'default', 'label' => __('common.default'), 'description' => __('common.top_bar_and_sidebars_run_edge')],
+                ['value' => 'floating', 'label' => __('common.floating'), 'description' => __('common.framed_panels_float_on_a_dotted')],
             ] as $option)
                 <button type="button" @click="setNavStyle('{{ $option['value'] }}')"
                     class="group overflow-hidden rounded-[10px] border border-neutral-200 bg-white text-left transition-[border-color,box-shadow] hover:border-neutral-300 hover:shadow-sm dark:border-white/[0.07] dark:bg-white/[0.05] dark:hover:border-white/[0.12]"
@@ -197,14 +197,14 @@
     <section class="application-settings-section">
         <div class="application-settings-section-header">
             <div>
-                <h2>Style</h2>
-                <p>Choose how buttons and sidebar items look.</p>
+                <h2>{{ __('common.style') }}</h2>
+                <p>{{ __('common.choose_how_buttons_and_sidebar_items') }}</p>
             </div>
         </div>
         <div class="application-settings-section-body grid gap-3 sm:grid-cols-2">
             @foreach ([
-                ['value' => '3d', 'label' => '3D', 'description' => 'Buttons and sidebar icons sit on a raised edge that lifts on hover.'],
-                ['value' => 'flat', 'label' => 'Flat', 'description' => 'No raised edges. Sidebar items are plain rows with a highlight for the current page.'],
+                ['value' => '3d', 'label' => '3D', 'description' => __('common.buttons_and_sidebar_icons_sit_on')],
+                ['value' => 'flat', 'label' => __('common.flat'), 'description' => __('common.no_raised_edges_sidebar_items_are')],
             ] as $option)
                 <button type="button" @click="setNavItems('{{ $option['value'] }}')"
                     class="group overflow-hidden rounded-[10px] border border-neutral-200 bg-white text-left transition-[border-color,box-shadow] hover:border-neutral-300 hover:shadow-sm dark:border-white/[0.07] dark:bg-white/[0.05] dark:hover:border-white/[0.12]"
@@ -245,14 +245,14 @@
     <section class="application-settings-section">
         <div class="application-settings-section-header">
             <div>
-                <h2>Chart times</h2>
-                <p>Choose which times chart tooltips show.</p>
+                <h2>{{ __('common.chart_times') }}</h2>
+                <p>{{ __('common.choose_which_times_chart_tooltips_show') }}</p>
             </div>
         </div>
         <div class="application-settings-section-body grid gap-3 sm:grid-cols-2">
             @foreach ([
-                ['value' => 'local', 'label' => 'Your time', 'description' => 'Show the time in the time zone of this browser.', 'lines' => ['Oct 24, 12:30:33']],
-                ['value' => 'utc', 'label' => 'Your time and UTC', 'description' => 'Also show the UTC time. Use it to compare with server logs.', 'lines' => ['Your time: Oct 24, 12:30:33 GMT+2', 'UTC: Oct 24, 10:30:33 UTC']],
+                ['value' => 'local', 'label' => __('common.your_time'), 'description' => __('common.show_the_time_in_the_time'), 'lines' => ['Oct 24, 12:30:33']],
+                ['value' => 'utc', 'label' => __('common.your_time_and_utc'), 'description' => __('common.also_show_the_utc_time_use'), 'lines' => [__('common.your_time_2').' Oct 24, 12:30:33 GMT+2', 'UTC: Oct 24, 10:30:33 UTC']],
             ] as $option)
                 <button type="button" @click="setChartTimes('{{ $option['value'] }}')"
                     class="group overflow-hidden rounded-[10px] border border-neutral-200 bg-white text-left transition-[border-color,box-shadow] hover:border-neutral-300 hover:shadow-sm dark:border-white/[0.07] dark:bg-white/[0.05] dark:hover:border-white/[0.12]"
@@ -298,21 +298,21 @@
                     style="box-shadow: 0 0 0 1px var(--coollabs-hairline), var(--shadow-modal)">
                     <header class="shrink-0">
                         <div class="min-w-0 flex-1 py-0.5">
-                            <h3 id="custom-theme-title" class="truncate">Custom theme</h3>
+                            <h3 id="custom-theme-title" class="truncate">{{ __('common.custom_theme') }}</h3>
                             <p class="mt-0.5 text-xs text-neutral-500 dark:text-fg-dim">
-                                Colors of Coolify in this browser. Text stays readable on every color.
+                                {{ __('common.colors_of_coolify_in_this_browser') }}
                             </p>
                         </div>
                         <button type="button" @click="dialogOpen = false"
                             class="flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-md text-neutral-500 outline-0 transition-colors hover:bg-neutral-100 hover:text-black focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent dark:text-fg-faint dark:hover:bg-white/[0.06] dark:hover:text-fg">
                             <x-reicon name="x" class="size-4" />
-                            <span class="sr-only">Close</span>
+                            <span class="sr-only">{{ __('common.close') }}</span>
                         </button>
                     </header>
                     <template x-if="dialogOpen">
                         <div class="application-settings-section-body grid min-h-0 flex-1 gap-6 overflow-y-auto lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
                             <div>
-                                <div class="mb-2 text-xs font-medium text-neutral-500 dark:text-fg-dim">Presets</div>
+                                <div class="mb-2 text-xs font-medium text-neutral-500 dark:text-fg-dim">{{ __('common.presets') }}</div>
                                 <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
                                     <template x-for="preset in presets" :key="preset.name">
                                         <button type="button" @click="setDraft(preset.theme && { ...preset.theme })"
@@ -333,16 +333,16 @@
                                     aria-hidden="true">
                                     <div class="flex w-2/5 flex-col gap-0.5 p-2.5"
                                         :style="`background: ${draftColors.sidebar}; color: ${textOn(draftColors.sidebar)}`">
-                                        <div class="mb-2 px-2 text-sm font-semibold">Coolify</div>
+                                        <div class="mb-2 px-2 text-sm font-semibold">{{ __('common.coolify') }}</div>
                                         <div class="flex items-center gap-2 rounded-md px-2 py-1.5 opacity-75">
-                                            <x-reicon name="dashboard" class="size-3.5" /> Dashboard
+                                            <x-reicon name="dashboard" class="size-3.5" /> {{ __('common.dashboard') }}
                                         </div>
                                         <div class="flex items-center gap-2 rounded-md px-2 py-1.5 font-medium"
                                             :style="`background: ${draftColors.selected}; color: ${textOn(draftColors.selected)}`">
-                                            <x-reicon name="projects" class="size-3.5" /> Projects
+                                            <x-reicon name="projects" class="size-3.5" /> {{ __('common.projects') }}
                                         </div>
                                         <div class="flex items-center gap-2 rounded-md px-2 py-1.5 opacity-75">
-                                            <x-reicon name="servers" class="size-3.5" /> Servers
+                                            <x-reicon name="servers" class="size-3.5" /> {{ __('common.servers') }}
                                             <span class="ml-auto rounded-full px-1.5 text-[10px] font-semibold"
                                                 :style="`background: ${accentFill(draftColors.accent)}; color: ${accentTextOn(draftColors.accent)}`">3</span>
                                         </div>
@@ -350,31 +350,31 @@
                                     <div class="flex min-w-0 flex-1 flex-col gap-2 p-3"
                                         :style="`background: ${draftColors.background}; color: ${textOn(draftColors.background)}`">
                                         <div class="flex items-center justify-between gap-2">
-                                            <span class="text-sm font-semibold">Projects</span>
+                                            <span class="text-sm font-semibold">{{ __('common.projects') }}</span>
                                             <span class="rounded-md px-2 py-1 text-[11px] font-medium"
-                                                :style="`background: ${accentFill(draftColors.accent)}; color: ${accentTextOn(draftColors.accent)}`">+ New</span>
+                                                :style="`background: ${accentFill(draftColors.accent)}; color: ${accentTextOn(draftColors.accent)}`">{{ __('common.new') }}</span>
                                         </div>
                                         <div class="rounded-md border p-2.5"
                                             :style="`background: color-mix(in oklab, ${textOn(draftColors.background)} 4%, ${draftColors.background}); border-color: color-mix(in oklab, ${textOn(draftColors.background)} 14%, ${draftColors.background})`">
-                                            <div class="font-medium">My first project</div>
+                                            <div class="font-medium">{{ __('common.my_first_project') }}</div>
                                             <div class="mt-0.5 opacity-60">production</div>
                                         </div>
                                         <div class="rounded-md border p-2.5"
                                             :style="`background: color-mix(in oklab, ${textOn(draftColors.background)} 4%, ${draftColors.background}); border-color: color-mix(in oklab, ${textOn(draftColors.background)} 14%, ${draftColors.background})`">
-                                            <div class="font-medium">Website</div>
+                                            <div class="font-medium">{{ __('common.website') }}</div>
                                             <div class="mt-0.5 opacity-60">staging</div>
                                         </div>
                                     </div>
                                 </div>
 
                                 <div>
-                                    <div class="mb-2 text-xs font-medium text-neutral-500 dark:text-fg-dim">Colors</div>
+                                    <div class="mb-2 text-xs font-medium text-neutral-500 dark:text-fg-dim">{{ __('common.colors') }}</div>
                                     <div class="flex flex-col gap-2.5">
                                         @foreach ([
-                                            'sidebar' => ['Sidebar', 'The navigation on the left'],
-                                            'selected' => ['Selected', 'The current page in the sidebar'],
-                                            'accent' => ['Accent', 'Buttons, links, and highlights'],
-                                            'background' => ['Background', 'Pages, cards, and panels'],
+                                            'sidebar' => [__('common.sidebar'), __('common.the_navigation_on_the_left')],
+                                            'selected' => [__('common.selected'), __('common.the_current_page_in_the_sidebar')],
+                                            'accent' => [__('common.accent'), __('common.buttons_links_and_highlights')],
+                                            'background' => [__('common.background'), __('common.pages_cards_and_panels')],
                                         ] as $key => [$label, $description])
                                             <div class="flex items-center gap-3">
                                                 <label class="relative size-9 shrink-0 cursor-pointer overflow-hidden rounded-md border border-black/10 shadow-sm dark:border-white/15">
@@ -382,7 +382,7 @@
                                                     {{-- autocomplete="off": Firefox session restore otherwise replays the value (#11813). --}}
                                                     <input type="color" autocomplete="off" :value="draftColors.{{ $key }}"
                                                         @input="setDraftColor('{{ $key }}', $event.target.value)"
-                                                        aria-label="{{ $label }} color"
+                                                        aria-label="{{ __('common.name_color', ['name' => $label]) }}"
                                                         class="absolute inset-0 h-full w-full cursor-pointer opacity-0" />
                                                 </label>
                                                 <div class="min-w-0 flex-1">
@@ -392,7 +392,7 @@
                                                 <input type="text" autocomplete="off" spellcheck="false" maxlength="7"
                                                     :value="draftColors.{{ $key }}"
                                                     @change="setDraftColor('{{ $key }}', $event.target.value); $event.target.value = draftColors.{{ $key }}"
-                                                    aria-label="{{ $label }} hex color"
+                                                    aria-label="{{ __('common.name_hex_color', ['name' => $label]) }}"
                                                     class="input w-28! shrink-0 font-mono text-sm" />
                                             </div>
                                         @endforeach
@@ -401,7 +401,7 @@
 
                                 <div>
                                     <label for="custom-theme-share-code"
-                                        class="mb-2 block text-xs font-medium text-neutral-500 dark:text-fg-dim">Share code</label>
+                                        class="mb-2 block text-xs font-medium text-neutral-500 dark:text-fg-dim">{{ __('common.share_code') }}</label>
                                     <div class="flex gap-2">
                                         <input id="custom-theme-share-code" x-ref="shareCode" type="text" autocomplete="off"
                                             spellcheck="false" :value="shareCode"
@@ -410,7 +410,7 @@
                                             :aria-invalid="shareCodeInvalid"
                                             class="input min-w-0 flex-1 font-mono text-sm"
                                             :class="shareCodeInvalid && 'border-error! ring-error!'" />
-                                        <button type="button" @click="copyShareCode()" aria-label="Copy share code"
+                                        <button type="button" @click="copyShareCode()" aria-label="{{ __('common.copy_share_code') }}"
                                             class="button shrink-0 px-2.5">
                                             <x-reicon name="copy" x-show="!shareCodeCopied" class="size-4" />
                                             <x-reicon name="check" x-show="shareCodeCopied" x-cloak class="size-4 text-success" />
@@ -419,16 +419,16 @@
                                     <p class="mt-1.5 text-xs"
                                         :class="shareCodeInvalid ? 'text-error' : 'text-neutral-500 dark:text-fg-dim'"
                                         x-text="shareCodeInvalid
-                                            ? 'Enter four hex colors, separated by commas.'
-                                            : 'Paste a code that someone shared, or copy yours.'"></p>
+                                            ? @js(__('common.enter_four_hex_colors_separated_by'))
+                                            : @js(__('common.paste_a_code_that_someone_shared'))"></p>
                                 </div>
                             </div>
                         </div>
                     </template>
                     <footer
                         class="flex shrink-0 flex-wrap items-center justify-end gap-2 border-t border-neutral-200 px-4 py-3 dark:border-white/[0.08]">
-                        <x-forms.button @click="dialogOpen = false">Cancel</x-forms.button>
-                        <x-forms.button isHighlighted @click="saveCustomTheme()">Save theme</x-forms.button>
+                        <x-forms.button @click="dialogOpen = false">{{ __('common.cancel') }}</x-forms.button>
+                        <x-forms.button isHighlighted @click="saveCustomTheme()">{{ __('common.save_theme') }}</x-forms.button>
                     </footer>
                 </div>
             </div>

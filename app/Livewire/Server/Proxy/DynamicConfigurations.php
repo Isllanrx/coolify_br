@@ -93,11 +93,11 @@ class DynamicConfigurations extends Component
             $totalBytes += $contentBytes;
         }
         if ($skippedFiles->isNotEmpty()) {
-            $this->dispatch('warning', 'Some dynamic configurations were not loaded because they exceed the safe display limits: '.$skippedFiles->implode(', '));
+            $this->dispatch('warning', __('server.some_dynamic_configurations_were_not_loaded', ['files' => $skippedFiles->implode(', ')]));
         }
         $this->contents = $contents;
         $this->dispatch('$refresh');
-        $this->dispatch('success', 'Dynamic configurations loaded.');
+        $this->dispatch('success', __('server.dynamic_configurations_loaded'));
     }
 
     public function mount()

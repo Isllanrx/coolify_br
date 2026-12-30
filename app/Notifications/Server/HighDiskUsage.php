@@ -52,7 +52,7 @@ class HighDiskUsage extends CustomEmailNotification implements ThrottledNotifica
     public function toMail(): MailMessage
     {
         $mail = new MailMessage;
-        $mail->subject("Coolify: Server ({$this->server->name}) high disk usage detected!");
+        $mail->subject(__('notifications.coolify_server_name_high_disk_usage_detected', ['name' => $this->server->name]));
         $mail->view('emails.high-disk-usage', [
             'name' => $this->server->name,
             'disk_usage' => $this->disk_usage,
@@ -65,16 +65,16 @@ class HighDiskUsage extends CustomEmailNotification implements ThrottledNotifica
     public function toDiscord(): DiscordMessage
     {
         $message = new DiscordMessage(
-            title: ':cross_mark: High disk usage detected',
-            description: "Server '{$this->server->name}' high disk usage detected!",
+            title: ':cross_mark: '.__('notifications.high_disk_usage_detected'),
+            description: __('notifications.server_name_high_disk_usage_detected', ['name' => $this->server->name]),
             color: DiscordMessage::errorColor(),
             isCritical: true,
         );
 
-        $message->addField('Disk usage', "{$this->disk_usage}%", true);
-        $message->addField('Threshold', "{$this->server_disk_usage_notification_threshold}%", true);
-        $message->addField('What to do?', '[Link](https://coolify.io/docs/knowledge-base/server/automated-cleanup)', true);
-        $message->addField('Change Settings', '[Threshold]('.base_url().'/server/'.$this->server->uuid.'#advanced) | [Notification]('.base_url().'/notifications/discord)');
+        $message->addField(__('common.disk_usage'), "{$this->disk_usage}%", true);
+        $message->addField(__('notifications.threshold'), "{$this->server_disk_usage_notification_threshold}%", true);
+        $message->addField(__('notifications.what_to_do'), '['.__('common.link').'](https://coolify.io/docs/knowledge-base/server/automated-cleanup)', true);
+        $message->addField(__('notifications.change_settings'), '['.__('notifications.threshold').']('.base_url().'/server/'.$this->server->uuid.'#advanced) | ['.__('notifications.notification').']('.base_url().'/notifications/discord)');
 
         return $message;
     }
@@ -82,36 +82,36 @@ class HighDiskUsage extends CustomEmailNotification implements ThrottledNotifica
     public function toTelegram(): array
     {
         return [
-            'message' => "Coolify: Server '{$this->server->name}' high disk usage detected!\nDisk usage: {$this->disk_usage}%. Threshold: {$this->server_disk_usage_notification_threshold}%.\nPlease cleanup your disk to prevent data-loss.\nHere are some tips: https://coolify.io/docs/knowledge-base/server/automated-cleanup.",
+            'message' => __('notifications.coolify_server_name_high_disk_usage', ['name' => $this->server->name])."\n".__('notifications.disk_usage_usage_threshold_threshold', ['usage' => $this->disk_usage, 'threshold' => $this->server_disk_usage_notification_threshold])."\n".__('notifications.please_cleanup_your_disk_to_prevent')."\n".__('notifications.here_are_some_tips').' https://coolify.io/docs/knowledge-base/server/automated-cleanup.',
         ];
     }
 
     public function toPushover(): PushoverMessage
     {
         return new PushoverMessage(
-            title: 'High disk usage detected',
+            title: __('notifications.high_disk_usage_detected'),
             level: 'warning',
-            message: "Server '{$this->server->name}' high disk usage detected!<br/><br/><b>Disk usage:</b> {$this->disk_usage}%.<br/><b>Threshold:</b> {$this->server_disk_usage_notification_threshold}%.<br/>Please cleanup your disk to prevent data-loss.",
+            message: __('notifications.server_name_high_disk_usage_detected', ['name' => $this->server->name]).'<br/><br/><b>'.__('notifications.disk_usage').'</b> '.$this->disk_usage.'%.<br/><b>'.__('notifications.threshold_2').'</b> '.$this->server_disk_usage_notification_threshold.'%.<br/>'.__('notifications.please_cleanup_your_disk_to_prevent'),
             buttons: [
-                'Change settings' => base_url().'/server/'.$this->server->uuid.'#advanced',
-                'Tips for cleanup' => 'https://coolify.io/docs/knowledge-base/server/automated-cleanup',
+                __('Change settings') => base_url().'/server/'.$this->server->uuid.'#advanced',
+                __('Tips for cleanup') => 'https://coolify.io/docs/knowledge-base/server/automated-cleanup',
             ],
         );
     }
 
     public function toSlack(): SlackMessage
     {
-        $description = "Server '{$this->server->name}' high disk usage detected!\n";
-        $description .= "Disk usage: {$this->disk_usage}%\n";
-        $description .= "Threshold: {$this->server_disk_usage_notification_threshold}%\n\n";
-        $description .= "Please cleanup your disk to prevent data-loss.\n";
-        $description .= "Tips for cleanup: https://coolify.io/docs/knowledge-base/server/automated-cleanup\n";
-        $description .= "Change settings:\n";
-        $description .= '- Threshold: '.base_url().'/server/'.$this->server->uuid."#advanced\n";
-        $description .= '- Notifications: '.base_url().'/notifications/slack';
+        $description = __('notifications.server_name_high_disk_usage_detected', ['name' => $this->server->name])."\n";
+        $description .= __('notifications.disk_usage')." {$this->disk_usage}%\n";
+        $description .= __('notifications.threshold_2')." {$this->server_disk_usage_notification_threshold}%\n\n";
+        $description .= __('notifications.please_cleanup_your_disk_to_prevent')."\n";
+        $description .= __('notifications.tips_for_cleanup')." https://coolify.io/docs/knowledge-base/server/automated-cleanup\n";
+        $description .= __('notifications.change_settings_2')."\n";
+        $description .= '- '.__('notifications.threshold_2').' '.base_url().'/server/'.$this->server->uuid."#advanced\n";
+        $description .= '- '.__('notifications.notifications').' '.base_url().'/notifications/slack';
 
         return new SlackMessage(
-            title: 'High disk usage detected',
+            title: __('notifications.high_disk_usage_detected'),
             description: $description,
             color: SlackMessage::errorColor()
         );

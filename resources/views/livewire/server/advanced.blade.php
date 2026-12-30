@@ -1,6 +1,6 @@
 <div>
     <x-slot:title>
-        {{ data_get_str($server, 'name')->limit(10) }} > Advanced | Coolify
+        {{ data_get_str($server, 'name')->limit(10) }} > {{ __('common.advanced') }} | Coolify
     </x-slot>
 
     <livewire:server.navbar :server="$server" />
@@ -12,47 +12,47 @@
         <form wire:submit="submit" class="application-settings-form flex w-full flex-col gap-6">
             <x-unsaved-bar action="submit" />
 
-            <x-application.settings-section id="server-disk-usage-section" title="Disk usage"
-                helper="Control when Coolify checks this server and when your team is notified.">
+            <x-application.settings-section id="server-disk-usage-section" :title="__('common.disk_usage')"
+                :helper="__('server.control_when_coolify_checks_this_server')">
                 <div class="grid gap-4 lg:grid-cols-3">
                     <x-forms.input canGate="update" :canResource="$server" placeholder="0 23 * * *"
-                        id="serverDiskUsageCheckFrequency" label="Check frequency" required
-                        helper="Cron expression or preset such as hourly, daily, weekly, monthly, or yearly." />
+                        id="serverDiskUsageCheckFrequency" :label="__('common.check_frequency')" required
+                        :helper="__('server.cron_expression_or_preset_such_as_hourly')" />
                     <x-forms.input canGate="update" :canResource="$server"
                         id="serverDiskUsageNotificationThreshold" type="number" min="1" max="99"
-                        label="Notification threshold" required
-                        helper="Notify the team when root filesystem usage exceeds this percentage." />
+                        :label="__('server.notification_threshold')" required
+                        :helper="__('server.notify_the_team_when_root_filesystem')" />
                     <x-forms.input canGate="update" :canResource="$server"
                         id="serverDiskUsageNotificationIntervalHours" type="number" min="1" max="720"
-                        label="Notification interval (hours)" required
-                        helper="Minimum time between high disk usage notifications for this server." />
+                        :label="__('server.notification_interval_hours')" required
+                        :helper="__('server.minimum_time_between_high_disk_usage')" />
                 </div>
             </x-application.settings-section>
 
-            <x-application.settings-section id="server-backups-section" title="Backups"
-                helper="Limit how much CPU volume backup compression may use on this server.">
+            <x-application.settings-section id="server-backups-section" :title="__('common.backups')"
+                :helper="__('server.limit_how_much_cpu_volume_backup')">
                 <x-forms.listbox canGate="update" :canResource="$server" id="backupCompressionCpuPercentage"
-                    label="Backup compression CPU" onChange="instantSave"
-                    helper="Sets how many CPU threads can be used to compress volume backups, based on this server's available CPUs." :options="[
-                        ['value' => 25, 'label' => 'Low (25%)'],
-                        ['value' => 50, 'label' => 'Balanced (50%)'],
-                        ['value' => 75, 'label' => 'High (75%)'],
-                        ['value' => 100, 'label' => 'Maximum (100%)'],
+                    :label="__('server.backup_compression_cpu')" onChange="instantSave"
+                    :helper="__('server.sets_how_many_cpu_threads_can')" :options="[
+                        ['value' => 25, 'label' => __('server.low_25')],
+                        ['value' => 50, 'label' => __('server.balanced_50')],
+                        ['value' => 75, 'label' => __('server.high_75')],
+                        ['value' => 100, 'label' => __('server.maximum_100')],
                     ]" />
             </x-application.settings-section>
 
-            <x-application.settings-section id="server-builds-section" title="Builds"
-                helper="Set deployment concurrency, execution timeouts, and queue capacity.">
+            <x-application.settings-section id="server-builds-section" :title="__('server.builds')"
+                :helper="__('server.set_deployment_concurrency_execution_timeouts_and')">
                 <div class="grid gap-4 lg:grid-cols-3">
                     <x-forms.input canGate="update" :canResource="$server" id="concurrentBuilds"
-                        type="number" min="1" label="Concurrent builds" required
-                        helper="Maximum deployments that can build at the same time." />
+                        type="number" min="1" :label="__('server.concurrent_builds')" required
+                        :helper="__('server.maximum_deployments_that_can_build_at')" />
                     <x-forms.input canGate="update" :canResource="$server" id="dynamicTimeout"
-                        type="number" min="1" label="Deployment timeout" required
-                        helper="Maximum deployment duration in seconds." />
+                        type="number" min="1" :label="__('server.deployment_timeout')" required
+                        :helper="__('server.maximum_deployment_duration_in_seconds')" />
                     <x-forms.input canGate="update" :canResource="$server" id="deploymentQueueLimit"
-                        type="number" min="1" label="Queue limit" required
-                        helper="Maximum queued deployments before new requests are rejected." />
+                        type="number" min="1" :label="__('server.queue_limit')" required
+                        :helper="__('server.maximum_queued_deployments_before_new_requests')" />
                 </div>
             </x-application.settings-section>
         </form>

@@ -31,18 +31,18 @@ class ApiTokenFailingNotification extends CustomEmailNotification
 
     private function summary(): string
     {
-        return "API token '{$this->tokenName}' sent {$this->failedRequests} failed requests in one minute. Coolify now answers its requests with 429 (Too Many Requests) until the failures stop.";
+        return __('API token \':p1\' sent :p2 failed requests in one minute. Coolify now answers its requests with 429 (Too Many Requests) until the failures stop.', ['p1' => $this->tokenName, 'p2' => $this->failedRequests]);
     }
 
     private function action(): string
     {
-        return 'Find the client that uses this token and fix its requests, give the token the permissions it needs, or revoke the token.';
+        return __('Find the client that uses this token and fix its requests, give the token the permissions it needs, or revoke the token.');
     }
 
     public function toMail(): MailMessage
     {
         $mail = new MailMessage;
-        $mail->subject("Coolify: API token '{$this->tokenName}' sends many failed requests");
+        $mail->subject(__('notifications.coolify_api_token_token_name_sends', ['token_name' => $this->tokenName]));
         $mail->view('emails.api-token-failing', [
             'summary' => $this->summary(),
             'action' => $this->action(),
@@ -56,13 +56,13 @@ class ApiTokenFailingNotification extends CustomEmailNotification
     public function toDiscord(): DiscordMessage
     {
         $message = new DiscordMessage(
-            title: '🔑 API token sends many failed requests',
-            description: $this->summary()."\n\n**Action Required:** ".$this->action(),
+            title: __('notifications.api_token_sends_many_failed_requests_2'),
+            description: __('notifications.summary_action_required_action', ['summary' => $this->summary(), 'action' => $this->action()]),
             color: DiscordMessage::warningColor(),
         );
 
-        $message->addField('Last failed request', $this->lastRequest);
-        $message->addField('Manage tokens', "[Open API Tokens]({$this->manageUrl})");
+        $message->addField(__('notifications.last_failed_request'), $this->lastRequest);
+        $message->addField(__('notifications.manage_tokens'), "[Open API Tokens]({$this->manageUrl})");
 
         return $message;
     }
@@ -70,7 +70,7 @@ class ApiTokenFailingNotification extends CustomEmailNotification
     public function toTelegram(): array
     {
         return [
-            'message' => "Coolify: {$this->summary()}\n\nLast failed request: {$this->lastRequest}\n\nAction Required: {$this->action()}",
+            'message' => __("Coolify: :p1\n\nLast failed request: :p2\n\nAction Required: :p3", ['p1' => $this->summary(), 'p2' => $this->lastRequest, 'p3' => $this->action()]),
             'buttons' => [
                 [
                     'text' => 'Manage API tokens',
@@ -83,11 +83,11 @@ class ApiTokenFailingNotification extends CustomEmailNotification
     public function toPushover(): PushoverMessage
     {
         $message = e($this->summary()).'<br/><br/>';
-        $message .= 'Last failed request: '.e($this->lastRequest).'<br/><br/>';
+        $message .= __('Last failed request: ').e($this->lastRequest).'<br/><br/>';
         $message .= '<b>Action Required:</b> '.e($this->action());
 
         return new PushoverMessage(
-            title: 'API token sends many failed requests',
+            title: __('notifications.api_token_sends_many_failed_requests'),
             level: 'warning',
             message: $message,
             buttons: [
@@ -102,12 +102,12 @@ class ApiTokenFailingNotification extends CustomEmailNotification
     public function toSlack(): SlackMessage
     {
         $description = $this->summary()."\n\n";
-        $description .= "Last failed request: {$this->lastRequest}\n\n";
+        $description .= __("Last failed request: :p1\n\n", ['p1' => $this->lastRequest]);
         $description .= '*Action Required:* '.$this->action()."\n\n";
-        $description .= "Manage tokens: {$this->manageUrl}";
+        $description .= __('Manage tokens: :p1', ['p1' => $this->manageUrl]);
 
         return new SlackMessage(
-            title: '🔑 API token sends many failed requests',
+            title: __('notifications.api_token_sends_many_failed_requests_2'),
             description: $description,
             color: SlackMessage::warningColor(),
         );

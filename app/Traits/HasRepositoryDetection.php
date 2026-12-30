@@ -95,13 +95,13 @@ trait HasRepositoryDetection
 
         $destination = find_resource_destination_for_current_team(data_get($this->query, 'destination'));
         if (! $destination) {
-            $this->dispatch('error', 'Destination not found.');
+            $this->dispatch('error', __('common.destination_not_found'));
 
             return;
         }
         // Like the server picker: only a validated server. A scan logs in over SSH outside the validation limit.
         if (! $destination->server->isFunctional()) {
-            $this->dispatch('error', 'The server is not validated or not reachable. Validate it first.');
+            $this->dispatch('error', __('common.the_server_is_not_validated_or'));
 
             return;
         }
@@ -116,7 +116,7 @@ trait HasRepositoryDetection
             // The exception can contain the clone command with a Git token, so do not log the message.
             Log::debug('Repository detection failed', ['exception' => $e::class]);
             $this->detectionFailed = true;
-            $this->dispatch('error', 'Smart Scan could not read the repository. Check the repository access and the branch.');
+            $this->dispatch('error', __('common.smart_scan_could_not_read_the'));
         }
         $this->detectionRan = true;
     }

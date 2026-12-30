@@ -147,7 +147,7 @@ class ServerImageScanning extends Component
         try {
             SetServerImageScanning::run($this->server, true);
             $this->auditImageScanning('image_scanning_enabled');
-            $this->dispatch('success', 'Image scanning turned on. Coolify is getting the scanner.');
+            $this->dispatch('success', __('image_scan.image_scanning_turned_on_coolify_is'));
         } catch (ImageScanningRefused $e) {
             $this->dispatch('error', message: $e->getMessage());
         } catch (\Throwable $e) {
@@ -162,13 +162,13 @@ class ServerImageScanning extends Component
         try {
             SetServerImageScanning::ensureManagedHere($this->server);
             if (! $this->server->settings->refresh()->is_image_scan_enabled) {
-                $this->dispatch('error', message: 'Turn on image scanning first.');
+                $this->dispatch('error', message: __('image_scan.turn_on_image_scanning_first'));
 
                 return;
             }
 
             SetServerImageScanning::prepareScanner($this->server);
-            $this->dispatch('success', 'Coolify is getting the scanner.');
+            $this->dispatch('success', __('image_scan.coolify_is_getting_the_scanner'));
         } catch (\Throwable $e) {
             return handleError($e, $this);
         }
@@ -181,7 +181,7 @@ class ServerImageScanning extends Component
         try {
             SetServerImageScanning::run($this->server, false);
             $this->auditImageScanning('image_scanning_disabled');
-            $this->dispatch('success', 'Image scanning turned off.');
+            $this->dispatch('success', __('image_scan.image_scanning_turned_off'));
         } catch (\Throwable $e) {
             return handleError($e, $this);
         }
@@ -195,7 +195,7 @@ class ServerImageScanning extends Component
         try {
             SetServerImageScanning::ensureManagedHere($this->server);
             if (! ScanImage::acquireServerLock($lock, $this->server, 0)) {
-                $this->dispatch('error', message: 'A scan or a scanner update is running on this server. Try again when it is complete.');
+                $this->dispatch('error', message: __('image_scan.a_scan_or_a_scanner_update'));
 
                 return;
             }
@@ -205,7 +205,7 @@ class ServerImageScanning extends Component
             // Records the server as empty, so the page can hide the delete action until the data comes back.
             Cache::put(PrepareImageScannerJob::diskUsedCacheKey($this->server), 0, now()->addDays(7));
             $this->auditImageScanning('image_scanner_data_deleted');
-            $this->dispatch('success', 'Scanner data deleted.');
+            $this->dispatch('success', __('image_scan.scanner_data_deleted'));
         } catch (\Throwable $e) {
             return handleError($e, $this, 'Could not delete the scanner data.');
         } finally {

@@ -7,12 +7,12 @@
         default => 'neutral',
     };
     $dnsLabel = match ($row['dns_status']) {
-        'ok' => 'DNS matches',
-        'failed' => 'DNS mismatch',
-        'skipped' => 'DNS skipped',
-        'checking' => 'Checking DNS...',
-        'pending' => 'Not checked',
-        default => 'DNS unknown',
+        'ok' => __('common.dns_matches'),
+        'failed' => __('common.dns_mismatch'),
+        'skipped' => __('common.dns_skipped'),
+        'checking' => __('common.checking_dns_2'),
+        'pending' => __('common.not_checked'),
+        default => __('common.dns_unknown'),
     };
     $gridClass = 'service-domains-overview-grid';
     $publicUrl = getFqdnWithoutPort($row['url']);
@@ -40,7 +40,7 @@
                 @if ($isSuggested)
                     <span
                         class="min-w-0 text-[13px] text-black sm:truncate dark:text-white"
-                        title="{{ $row['url'] }} (not configured yet)">
+                        title="{{ __('common.url_not_configured_yet', ['url' => $row['url']]) }}">
                         {{ $row['url'] }}
                     </span>
                 @else
@@ -74,54 +74,54 @@
             @endif
         </div>
 
-        <div class="service-domain-detail" title="Protocol redirect">
-            <span class="service-domain-detail-label">Protocol redirect</span>
-            <span>{{ str_starts_with($row['url'], 'https://') && $isForceHttpsEnabled ? 'HTTP → HTTPS' : 'Disabled' }}</span>
+        <div class="service-domain-detail" title="{{ __('common.protocol_redirect') }}">
+            <span class="service-domain-detail-label">{{ __('common.protocol_redirect') }}</span>
+            <span>{{ str_starts_with($row['url'], 'https://') && $isForceHttpsEnabled ? __('common.http_https') : __('common.disabled') }}</span>
         </div>
-        <div class="service-domain-detail" title="Domain redirect">
-            <span class="service-domain-detail-label">Domain redirect</span>
-            <span>{{ match ($rowDirection) { 'www' => 'non-www → www', 'non-www' => 'www → non-www', default => 'Disabled' } }}</span>
+        <div class="service-domain-detail" title="{{ __('common.domain_redirect') }}">
+            <span class="service-domain-detail-label">{{ __('common.domain_redirect') }}</span>
+            <span>{{ match ($rowDirection) { 'www' => __('common.non_www_www'), 'non-www' => __('common.www_non_www'), default => __('common.disabled') } }}</span>
         </div>
         <div class="service-domain-detail"
-            title="{{ ($row['has_port_override'] ?? false) ? 'Custom internal port for this domain' : 'Inherited from the application or Compose service port' }}">
-            <span class="service-domain-detail-label">Internal port</span>
+            title="{{ ($row['has_port_override'] ?? false) ? __('common.custom_internal_port_for_this_domain') : __('application.inherited_from_the_application_or_compose') }}">
+            <span class="service-domain-detail-label">{{ __('common.internal_port') }}</span>
             @if (filled($row['internal_port'] ?? null))
-                <span aria-label="Internal port {{ $row['internal_port'] }}">{{ $row['internal_port'] }}</span>
+                <span aria-label="{{ __('common.internal_port_internal_port', ['internal_port' => $row['internal_port']]) }}">{{ $row['internal_port'] }}</span>
             @else
-                <span role="img" aria-label="No internal port" title="No internal port. Set Ports Exposes or a per-domain internal port so the proxy can route this domain." class="text-red-500 dark:text-red-400">
+                <span role="img" aria-label="{{ __('application.no_internal_port') }}" title="{{ __('application.no_internal_port_set_ports_exposes') }}" class="text-red-500 dark:text-red-400">
                     <x-reicon name="alert-triangle" class="size-4" />
                 </span>
             @endif
         </div>
         <div class="service-domain-detail">
-            <span class="service-domain-detail-label">Search indexing</span>
-            <span role="img" aria-label="{{ $isNoindexed ? 'Search indexing blocked' : 'Search indexing allowed' }}"
-                title="{{ $isNoindexed ? 'Search indexing blocked' : 'Search indexing allowed' }}">
+            <span class="service-domain-detail-label">{{ __('common.search_indexing') }}</span>
+            <span role="img" aria-label="{{ $isNoindexed ? __('common.search_indexing_blocked') : __('common.search_indexing_allowed') }}"
+                title="{{ $isNoindexed ? __('common.search_indexing_blocked') : __('common.search_indexing_allowed') }}">
                 <x-reicon :name="$isNoindexed ? 'x' : 'check'" class="size-4" />
             </span>
         </div>
 
-        <div class="service-domain-mobile-summary" aria-label="Domain routing summary">
+        <div class="service-domain-mobile-summary" aria-label="{{ __('common.domain_routing_summary') }}">
             @if (str_starts_with($row['url'], 'https://') && $isForceHttpsEnabled)
-                <span>HTTP → HTTPS</span>
+                <span>{{ __('common.http_https') }}</span>
             @endif
             @if (in_array($rowDirection, ['www', 'non-www'], true))
-                <span>{{ $rowDirection === 'www' ? 'non-www → www' : 'www → non-www' }}</span>
+                <span>{{ $rowDirection === 'www' ? __('common.non_www_www') : __('common.www_non_www') }}</span>
             @elseif (! str_starts_with($row['url'], 'https://') || ! $isForceHttpsEnabled)
-                <span>No redirects</span>
+                <span>{{ __('common.no_redirects') }}</span>
             @endif
-            <span>Port {{ $row['internal_port'] ?? 'missing' }}</span>
-            <span>{{ $isNoindexed ? 'Noindex' : 'Indexable' }}</span>
+            <span>{{ __('common.port') }} {{ $row['internal_port'] ?? __('common.missing') }}</span>
+            <span>{{ $isNoindexed ? __('common.noindex') : __('common.indexable') }}</span>
         </div>
 
         <div class="service-domain-dns flex min-w-0 items-center">
             @if ($row['dns_status'] === 'failed')
                 <x-status-badge as="button" @click="$dispatch('open-dns-records-modal')" :status="$dnsLabel" :type="$dnsType"
-                    title="View DNS records to fix" class="cursor-pointer hover:bg-neutral-200 dark:hover:bg-white/[0.1]" />
+                    :title="__('common.view_dns_records_to_fix')" class="cursor-pointer hover:bg-neutral-200 dark:hover:bg-white/[0.1]" />
             @elseif ($row['dns_status'] === 'checking')
                 <x-status-badge dynamic :title="$row['dns_message']">
-                    <x-loading compact aria-label="Checking DNS" />
-                    <span class="truncate">Checking DNS...</span>
+                    <x-loading compact :aria-label="__('common.checking_dns')" />
+                    <span class="truncate">{{ __('common.checking_dns_2') }}</span>
                 </x-status-badge>
             @else
                 <x-status-badge :status="$dnsLabel" :type="$dnsType"
@@ -135,34 +135,34 @@
                     <button type="button" wire:click="checkDomainDns({{ $index }})"
                         wire:loading.attr="disabled"
                         wire:target="checkDomainDns({{ $index }}),checkAllDns"
-                        class="icon-button shrink-0" title="Check DNS" aria-label="Check DNS">
+                        class="icon-button shrink-0" title="{{ __('common.check_dns') }}" aria-label="{{ __('common.check_dns') }}">
                         <x-reicon name="refresh" class="size-3.5" />
                     </button>
                     @if ($isSuggested && ! $labelsAreWritable)
                         @if ($row['needs_force_add'] ?? false)
                             <x-forms.button wire:click="addSuggestedDomain({{ $index }})" isError class="h-7! px-2! text-[12px]!">
-                                Continue
+                                {{ __('common.continue') }}
                             </x-forms.button>
                         @else
                             <x-forms.button wire:click="addSuggestedDomain({{ $index }})" isHighlighted class="h-7! shrink-0 px-2.5! text-[12px]!">
-                                Add domain
+                                {{ __('common.add_domain') }}
                             </x-forms.button>
                         @endif
                     @endif
                 @else
-                    <x-table.row-actions label="Domain actions">
+                    <x-table.row-actions :label="__('common.domain_actions')">
                         <x-table.row-action wire:click="checkDomainDns({{ $index }})"
                             wire:loading.attr="disabled"
                             wire:target="checkDomainDns({{ $index }}),checkAllDns">
-                            Check DNS
+                            {{ __('common.check_dns') }}
                         </x-table.row-action>
                         <x-table.row-action
                             x-on:click="openEditDomain({{ \Illuminate\Support\Js::from($index) }}, {{ \Illuminate\Support\Js::from($row['url']) }}, {{ \Illuminate\Support\Js::from($editingParts) }}, {{ \Illuminate\Support\Js::from($row['service']) }}, {{ \Illuminate\Support\Js::from($isNoindexed ? 'noindex' : 'index') }}, {{ \Illuminate\Support\Js::from($rowDirection) }}, {{ \Illuminate\Support\Js::from($row['inherited_port'] ?? null) }})"
                             aria-label="Edit {{ $publicUrl }}">
-                            Edit
+                            {{ __('common.edit') }}
                         </x-table.row-action>
                         <x-slot:danger>
-                            <x-modal-confirmation buttonFullWidth title="Remove domain?" buttonTitle="Remove"
+                            <x-modal-confirmation buttonFullWidth :title="__('common.remove_domain')" :buttonTitle="__('common.remove')"
                                 isErrorButton canGate="update" :canResource="$application"
                                 submitAction="removeDomainByKey({{ $domainKey }})" :actions="[
                                     'This domain will be removed from the application.',
@@ -170,7 +170,7 @@
                                 ]" :checkboxes="[['id' => 'deleteManagedDns', 'label' => 'Also delete the DNS record created by Coolify, if present.']]"
                                 :confirmWithPassword="false" :confirmWithText="false" step2ButtonText="Remove domain">
                                 <x-slot:trigger>
-                                    <x-table.row-action>Delete</x-table.row-action>
+                                    <x-table.row-action>{{ __('common.delete') }}</x-table.row-action>
                                 </x-slot:trigger>
                             </x-modal-confirmation>
                         </x-slot:danger>

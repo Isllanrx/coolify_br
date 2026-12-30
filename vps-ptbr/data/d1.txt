@@ -1,0 +1,384 @@
+P0|O Coolify cria a conta root a partir dos valores ROOT_USER_* em /data/coolify/source/.env, mas os rejeitou. Leia o motivo em docker logs coolify e execute o instalador novamente com os valores corrigidos.
+P1|O Coolify ainda não terminou de iniciar. Aguarde alguns segundos e tente novamente.
+P2|A janela de configuração da conta root foi encerrada. Reinicie o Coolify no servidor (docker restart coolify) para abri-la novamente.
+P3|Muitas tentativas de cadastro. Tente novamente mais tarde.
+P4|Ler segredos
+P5|Acesso total
+P6|Ver recursos, logs e configurações. Os segredos ficam ocultos.
+P7|Ver também variáveis de ambiente e outros segredos.
+P8|Implantar, iniciar, parar e reiniciar.
+P9|Alterar configurações e criar recursos.
+P10|Excluir recursos.
+P11|Todos os níveis, sem limites.
+P12|Antes da atualização do Coolify
+P13|Aguardando job
+P14|Tempo esgotado
+P15|Espaço em disco insuficiente em {}: são necessários {} GB.
+P16|Espaço em disco insuficiente em {}.
+P17|O banco de vulnerabilidades tem {} dias. {} não consegue acessar grype.anchore.io.
+P18|O banco de vulnerabilidades ainda não está em {}. Aguarde a primeira atualização terminar ou verifique se {} consegue acessar grype.anchore.io.
+P19|A verificação do banco de vulnerabilidades demorou demais e foi interrompida. O Grype lê o arquivo inteiro do banco, o que é lento em um disco lento. Aumente o limite de tempo do Grype na página Vulnerabilidades de {}.
+P20|O Docker demorou demais para exportar a imagem e foi interrompido. Aumente o limite de tempo do Syft na página Vulnerabilidades de {}.
+P21|O Syft demorou demais e foi interrompido. Aumente o limite de tempo do Syft na página Vulnerabilidades de {}.
+P22|O Grype demorou demais e foi interrompido. Aumente o limite de tempo do Grype na página Vulnerabilidades de {}.
+P23|A verificação demorou demais e foi interrompida.
+P24|O scanner ficou sem memória e foi interrompido. Aumente o limite de memória do scanner na página Vulnerabilidades de {} e confirme que {} tem essa quantidade de memória livre.
+P25|Outra verificação ainda está em execução em {}.
+P26|O Coolify não consegue ler esta imagem do registro. Faça login no registro em {}.
+P27|A verificação de imagens está desativada no servidor de build.
+P28|Ative a verificação de imagens em {}.
+P29|O Coolify não consegue verificar a imagem porque esta aplicação usa um comando de build ou de início personalizado.
+P30|A imagem não está em {}. Clique em Verificar agora para baixá-la e verificá-la. Uma imagem criada pelo Coolify precisa de um novo deploy.
+P31|O Coolify não conseguiu baixar a imagem para {}. Verifique o nome da imagem e faça login no registro em {} se ela for privada.
+P32|O resultado da verificação era grande demais para ser lido por completo.
+P33|O Coolify não encontrou o banco de pacotes de um gerenciador compatível (dpkg, rpm, apk, pacman) em {}.
+P34|Não foi possível executar a verificação.
+P35|Bloqueia um deploy quando a nova imagem adiciona um problema que atacantes estão usando ou provavelmente usarão.
+P36|Bloqueia também problemas críticos, altos e médios contabilizados que têm correção, e sistemas operacionais que não recebem mais correções de segurança.
+P37|Bloquear o deploy
+P38|Principais redes
+P39|Principais IPs
+P40|Redes de clientes com mais tráfego. Os IPs são anonimizados para /24 (IPv4) e /48 (IPv6).
+P41|IPs de clientes com mais tráfego (IP real do visitante, resolvido atrás do Cloudflare / proxies reversos).
+P42|Sua conta {} atingiu um limite de recursos, por exemplo, o limite de servidores. Remova recursos não utilizados ou peça a {} um limite maior.
+P43|O tipo de servidor, a imagem ou a localização selecionada não está disponível agora. Selecione outra localização ou outro tipo de servidor.
+P44|Já existe um recurso com o mesmo nome na sua conta {}, por exemplo, um servidor ou uma chave SSH. Use outro nome.
+P45|O token de API {} é inválido ou expirou. Atualize o token do provedor de nuvem no Coolify.
+P46|O token de API {} não tem permissão para esta requisição. Use um token com acesso de leitura e escrita.
+P49|A inicialização do banco de dados terminou sem executar os comandos de início.
+P50|O registro DNS já aponta para {}.
+P51|Esta ação não é autorizada.
+P53|Limite de requisições excedido.
+P56|Veja a outra aba.
+P57|Os e-mails transacionais não estão ativos
+P58|O convite expirou ou foi revogado.
+P59|Você não tem permissão para aceitar este convite.
+P60|Defina sua senha antes de aceitar outro convite.
+P61|Abra o link do convite que você recebeu ou redefina sua senha por e-mail.
+P62|Convite expirado.
+P63|O provedor OAuth não está ativado
+P64|Banco de dados não encontrado.
+P65|Tipo de arquivo não suportado. Extensões permitidas: 
+P66|O arquivo excede o tamanho máximo permitido de 
+P67|O tamanho total do arquivo é obrigatório para um envio em mais de uma parte.
+P68|O arquivo enviado falhou na validação.
+P83|Retorno OAuth do Gitea inválido. Falta o código ou o estado.
+P84|Estado OAuth do Gitea inválido ou expirado. Inicie a autorização novamente.
+P85|Você não está autorizado a conectar este App Gitea / Forgejo.
+P86|Falha na troca de token
+P87|Falha no OAuth do Gitea: {}
+P116|Falta o código do manifesto do GitHub App.
+P117|As credenciais do GitHub App já estão configuradas.
+P118|A resposta de conversão do manifesto do GitHub App está incompleta.
+P121|Ação de configuração do GitHub App inválida.
+P122|Falta o ID de instalação do GitHub App.
+P123|Não foi possível verificar a instalação do GitHub App: {}
+P124|Uma nova origem foi adicionada para esta instalação. Cada conta que instala o GitHub App tem sua própria origem.
+P125|Falta o ID ou a chave privada do GitHub App.
+P126|A API do GitHub retornou HTTP {}: 
+P127|A instalação pertence a outro GitHub App.
+P128|Retorno OAuth do GitLab inválido. Falta o código ou o estado.
+P129|Estado OAuth do GitLab inválido ou expirado. Inicie a autorização novamente.
+P130|Você não está autorizado a conectar este App GitLab.
+P131|Falha no OAuth do GitLab: {}
+P146|Autenticação necessária
+P147|Você não tem permissão para criar recursos.
+P148|Você não tem permissão para atualizar este recurso.
+P149|O servidor MCP está desativado para esta equipe.
+P150|Seu acesso nesta equipe é limitado a alguns projetos.
+P153|Limite de envios atingido. Tente novamente mais tarde.
+P154|Sua equipe exige autenticação de dois fatores. Configure-a para continuar.
+P157|O servidor não está acessível.
+P158|Criado pelo Coolify
+P159|Já existe um ambiente com este nome.
+P160|Você trocou para outra equipe depois que esta página foi aberta. Nada foi criado. Recarregue a página e tente novamente.
+P161|O nome de uma tag não pode conter espaços.
+P162|O nome da tag deve ter pelo menos 2 caracteres depois da limpeza.
+P163|Já existe uma tag com este nome.
+P164|Um provedor DNS conectado pode criar este registro.
+P165|Registro DNS criado por {}.
+P166|Outra alteração de DNS para {} está em andamento. Tente novamente em alguns segundos.
+P167|Backup ativado.
+P168|Backup desativado.
+P169|Algo deu errado.
+P170|Este servidor é gerenciado por outra instância do Coolify.
+P171|O nome do servidor é obrigatório.
+P172|Este servidor SMTP não existe mais. Recarregue a página.
+P173|Este é o único servidor SMTP. Para parar de usar SMTP, selecione outro provedor.
+P174|Não está pronto
+P176|Nenhum recurso
+P177|Projeto: {}
+P178|O que cada recurso da sua equipe precisa, conforme a última verificação de imagem
+P179|Verificação de imagens da equipe
+P180|Regras de verificação e vulnerabilidades ignoradas da equipe
+P181|Configurações da verificação de imagens
+P182|Permita a verificação de imagens, o banco de vulnerabilidades e as regras padrão de verificação
+P183|Adicione armazenamento S3, SFTP, FTPS ou WebDAV para backups
+P185|Armazenamento de estruturas de dados em memória (Redis ou Valkey)
+P187|Recursos com 
+P188|Segurança de 
+P189|Ocultar
+P190|Mostrar
+P191|Limite de memória do scanner salvo. Ele vale para a próxima verificação.
+P192|Limite de tempo do Syft salvo. Ele vale para a próxima verificação.
+P193|Limite de tempo do Grype salvo. Ele vale para a próxima verificação.
+P194|Limite de CPU do scanner salvo. Ele vale para a próxima verificação.
+P195|Escolha um dos valores listados. Valores acima do que este servidor tem não são permitidos.
+P196|Não foi possível excluir os dados do scanner.
+P197|Iniciar verificação
+P198|Ler imagem
+P199|Encontrar vulnerabilidades
+P200|Correção disponível na origem
+P201|Ainda sem correção
+P202|Esta atualização não é mais oferecida. Recarregue a página.
+P203|O Coolify não pode executar esta atualização. Siga os passos desta página.
+P204|O Coolify não refaz o build dos próprios recursos.
+P205|Isto não está nos resultados da verificação.
+P206|Atacantes estão usando ou provavelmente usarão este problema, por isso a opção de ignorá-lo precisa expirar. Escolha 30 ou 90 dias.
+P207|Vulnerabilidades de 
+P208|Muitas notificações de teste. Aguarde alguns segundos e tente novamente.
+P209|Este provedor precisa de um nome de usuário.
+P210|Este provedor precisa de uma senha.
+P211|Informe a senha deste nome de usuário.
+P212|O token da API do bot não é válido. Copie-o novamente do @BotFather.
+P214|A senha atual está incorreta.
+P215|O prefixo do nome do container pode conter somente letras minúsculas, números e hifens simples entre eles.
+P216|O nome do resolver pode conter somente letras, números, hifens e sublinhados.
+P217|Escolha "Nenhum" em vez de um resolver personalizado chamado "none".
+P219|Servidor nº {}
+P220|A configuração de redirecionamento é obrigatória.
+P221|A configuração de redirecionamento deve ser um texto.
+P222|A configuração de redirecionamento deve ser both, www ou non-www.
+P223|Não adicionado · www
+P224|Não adicionado · sem www
+P225|A validação de DNS está desativada nas configurações da instância.
+P226|Verificação de DNS ignorada para aplicações em vários servidores.
+P227|Nenhum servidor disponível para a validação de DNS.
+P228|O diretório base deve ser um caminho válido que começa com / e contém somente caracteres seguros.
+P229|O diretório de publicação deve ser um caminho válido que começa com / e contém somente caracteres seguros.
+P230|O alvo de build do Dockerfile deve conter somente caracteres alfanuméricos, pontos, hifens e sublinhados.
+P231|O comando de início do Docker Compose contém caracteres inválidos. Permitidos: alfanuméricos, encadeamento && / ||, aspas balanceadas, globs (*, ?), ! e caracteres seguros de caminho/argumento. Bloqueados: & isolado, | isolado, ;, $, crase, (, ), <, >, \, quebras de linha.
+P232|O comando de build do Docker Compose contém caracteres inválidos. Permitidos: alfanuméricos, encadeamento && / ||, aspas balanceadas, globs (*, ?), ! e caracteres seguros de caminho/argumento. Bloqueados: & isolado, | isolado, ;, $, crase, (, ), <, >, \, quebras de linha.
+P233|As opções personalizadas de execução do Docker contêm caracteres inválidos. Permitidos: alfanuméricos, encadeamento && / ||, aspas balanceadas, globs (*, ?), ! e caracteres seguros de caminho/argumento. Bloqueados: & isolado, | isolado, ;, $, crase, (, ), <, >, \, quebras de linha.
+P234|O comando de instalação contém caracteres inválidos. Permitidos: alfanuméricos, encadeamento && / ||, aspas balanceadas, globs (*, ?), ! e caracteres seguros de caminho/argumento. Bloqueados: & isolado, | isolado, ;, $, crase, (, ), <, >, \, quebras de linha.
+P235|O comando de build contém caracteres inválidos. Permitidos: alfanuméricos, encadeamento && / ||, aspas balanceadas, globs (*, ?), ! e caracteres seguros de caminho/argumento. Bloqueados: & isolado, | isolado, ;, $, crase, (, ), <, >, \, quebras de linha.
+P236|O comando de início contém caracteres inválidos. Permitidos: alfanuméricos, encadeamento && / ||, aspas balanceadas, globs (*, ?), ! e caracteres seguros de caminho/argumento. Bloqueados: & isolado, | isolado, ;, $, crase, (, ), <, >, \, quebras de linha.
+P237|O nome do container do comando de pré-deploy deve conter somente caracteres alfanuméricos, pontos, hifens e sublinhados.
+P238|O nome do container do comando de pós-deploy deve conter somente caracteres alfanuméricos, pontos, hifens e sublinhados.
+P239|O campo Repositório Git é obrigatório.
+P240|O campo Branch Git é obrigatório.
+P241|O campo Build Pack é obrigatório.
+P242|O campo Imagem estática é obrigatório.
+P243|O campo Diretório base é obrigatório.
+P244|As portas expostas devem ser uma lista de números de porta separados por vírgula (por exemplo, 3000,3001).
+P245|A configuração Estático é obrigatória.
+P246|A configuração Estático deve ser verdadeira ou falsa.
+P247|A configuração SPA é obrigatória.
+P248|A configuração SPA deve ser verdadeira ou falsa.
+P249|A configuração Servidor de build é obrigatória.
+P250|A configuração Servidor de build deve ser verdadeira ou falsa.
+P251|A configuração de escape dos labels do container é obrigatória.
+P252|A configuração de escape dos labels do container deve ser verdadeira ou falsa.
+P253|A configuração de labels somente leitura do container é obrigatória.
+P254|A configuração de labels somente leitura do container deve ser verdadeira ou falsa.
+P255|A configuração Preservar repositório é obrigatória.
+P256|A configuração Preservar repositório deve ser verdadeira ou falsa.
+P257|A configuração HTTP Basic Auth é obrigatória.
+P258|A configuração HTTP Basic Auth deve ser verdadeira ou falsa.
+P259|Repositório Git
+P260|Branch Git
+P261|SHA do commit Git
+P262|Imagem estática
+P263|Mapeamentos de portas
+P264|Nome da imagem no registro Docker
+P265|Tag da imagem no registro Docker
+P266|Localização do Dockerfile
+P267|Localização do Docker Compose
+P269|Labels personalizados
+P270|Alvo de build do Dockerfile
+P271|Comandos docker run personalizados
+P272|Aliases de rede Docker personalizados
+P273|Comando de início personalizado do Docker Compose
+P274|Comando de build personalizado do Docker Compose
+P281|O DNS ainda não foi verificado.
+P282|Cada linha deve ser "host tipo-da-chave chave" (por exemplo, "[git.example.com]:2222 ssh-ed25519 AAAA..."). Hosts com hash e comentários não são aceitos.
+P283|Informe a senha ou o token deste nome de usuário.
+P284|O Coolify sempre usa as chaves de host publicadas de 
+P285|Selecione um servidor.
+P286|Selecione um servidor e um destino.
+P287|Informe um nome para o novo projeto ou ambiente.
+P288|Você não tem permissão para criar projetos nesta equipe.
+P290|Armazenamento S3: 
+P291|Você precisa de acesso de escrita em toda a equipe para adicionar um armazenamento S3 a este backup.
+P292|Usuário administrador
+P293|Senha do administrador
+P294|O campo Imagem Docker é obrigatório.
+P295|A imagem Docker deve ser um texto.
+P296|A porta pública é obrigatória quando o banco de dados é público.
+P297|A porta pública deve ser um número inteiro.
+P298|A porta pública deve ser no mínimo 1.
+P299|A porta pública não pode ser maior que 65535.
+P300|O tempo limite da porta pública deve ser um número inteiro.
+P301|O tempo limite da porta pública deve ser no mínimo 1.
+P302|Senha do Dragonfly
+P303|Servidor não encontrado para este banco de dados do serviço.
+P304|Servidor não encontrado para este banco de dados.
+P305|Senha do KeyDB
+P306|Senha root
+P307|Usuário do MariaDB
+P308|Senha do MariaDB
+P309|Banco de dados MariaDB
+P310|Configuração do MariaDB
+P311|Mapeamento de portas
+P312|É público
+P313|Tempo limite da porta pública
+P314|Opções personalizadas do Docker
+P315|Usuário root
+P316|Banco de dados MongoDB
+P317|Configuração do Mongo
+P318|Opções personalizadas de execução do Docker
+P319|Usuário do MySQL
+P320|Senha do MySQL
+P321|Banco de dados MySQL
+P322|Configuração do MySQL
+P323|Preferir (seguro)
+P324|Exigir (seguro)
+P325|Verificar CA (seguro)
+P326|Verificação completa (seguro)
+P327|Usuário do Postgres
+P328|Senha do Postgres
+P329|Banco de dados Postgres
+P330|Banco Postgres
+P331|Argumentos do initdb do Postgres
+P332|Método de autenticação de host do Postgres
+P333|Configuração do Postgres
+P334|Scripts de inicialização
+P335|Usuário do Redis
+P336|Senha do Redis
+P337|Configuração do Redis
+P338|Selecione uma aplicação primeiro.
+P339|O campo Arquivos do banco de dados é obrigatório.
+P340|Os arquivos do banco de dados devem ser nomes de arquivo separados por vírgula contendo somente letras, números, pontos, hifens e sublinhados.
+P342|Falha ao carregar as branches de {}/{} com o erro: 
+P344|Repositório Git (com App Gitea / Forgejo)
+P345|Implante repositórios públicos ou privados do Gitea, Forgejo ou Codeberg por meio de um App Gitea / Forgejo, com webhooks automáticos e previews de pull request.
+P346|Um banco de dados relacional extensível com forte suporte a SQL.
+P347|Um armazenamento chave-valor em memória para cache, filas e sessões.
+P348|Um banco de dados NoSQL que armazena documentos semelhantes a JSON.
+P349|Um banco de dados orientado a colunas para análises em tempo real.
+P352|O formato da imagem do banco de dados é inválido.
+P353|A montagem será removida do container.
+P354|O {} selecionado será excluído permanentemente do container.
+P355|O diretório selecionado e todo o seu conteúdo serão excluídos permanentemente do servidor.
+P356|O arquivo selecionado será excluído permanentemente do servidor.
+P357|Somente a configuração da montagem será removida. O {} em {} não é excluído do servidor.
+P358|O campo Docker Compose Raw é obrigatório.
+P359|O campo Docker Compose é obrigatório.
+P360|Tipo de recurso inválido para o tipo de armazenamento de montagem de arquivo!
+P361|Recurso desconhecido
+P362|Aplicação do serviço
+P363|Banco de dados do serviço
+P364|Somente aplicações podem usar vários servidores.
+P368|Deploys de preview: 
+P369|O acesso ao terminal é restrito aos administradores da equipe
+P370|Selecione um container.
+P371|Formato do nome do container inválido
+P372|O servidor não conseguiu baixar a imagem auxiliar do Coolify (
+P374|O host da verificação de integridade deve ser um hostname, um endereço IPv4 ou um endereço IPv6.
+P375|O limite máximo de memória deve ser um número seguido de uma unidade (b, k, m, g). Exemplo: 256m, 1g. Use 0 para ilimitado.
+P376|O limite máximo de swap deve ser um número seguido de uma unidade (b, k, m, g). Exemplo: 256m, 1g. Use 0 para ilimitado.
+P377|O limite flexível de memória deve ser um número seguido de uma unidade (b, k, m, g). Exemplo: 256m, 1g. Use 0 para ilimitado.
+P378|A quantidade de CPUs deve ser um número (inteiro ou decimal). Exemplo: 0.5, 2.
+P379|Os conjuntos de CPU devem ser uma lista de números ou intervalos de CPU separados por vírgula. Exemplo: 0-2 ou 0,1,3.
+P380|O swappiness deve ser um número inteiro entre 0 e 100.
+P381|O swappiness deve estar entre 0 e 100.
+P382|O peso de CPU deve ser um número inteiro.
+P383|O peso de CPU deve ser um número positivo.
+P384|Aguardando a saída da tarefa...
+P385|Entradas de backup com falha foram limpas.
+P386|Nenhuma entrada de backup com falha que possa ser removida com segurança foi encontrada.
+P387|{} entradas de backup excluídas foram limpas.
+P388|Nenhuma entrada de backup excluída foi encontrada.
+P389|Excluir todos os arquivos locais criados por este agendamento.
+P390|Excluir todos os arquivos do S3 criados por este agendamento.
+P391|Você não tem permissão para abrir um terminal para este recurso.
+P392|O acesso ao terminal está desativado neste servidor.
+P393|O nome do container não é válido.
+P394|O container não está em execução.
+P395|Nenhum shell está disponível neste container.
+P396|Não foi possível iniciar a sessão do terminal.
+P397|Segredo do webhook do GitHub
+P398|Segredo do webhook do GitLab
+P399|Segredo do webhook do Bitbucket
+P400|Segredo do webhook do Gitea
+P401|Selecione pelo menos um projeto, ambiente ou recurso.
+P402|Você não tem permissão para conceder permissões write:sensitive a tokens.
+P403|Um token não pode ter mais acesso do que você. Escolha menos permissões ou projetos, ambientes ou recursos mais restritos.
+P404|Um projeto, ambiente ou recurso selecionado não existe nesta equipe.
+P405|Token de API pausado.
+P406|Token de API retomado.
+P407|App Gitea
+P408|Expressão Cron / humana inválida para a frequência de verificação do uso de disco.
+P409|Certificado de CA do Coolify
+P410|Excluir todos os recursos ({} no total): 
+P411|Remover também do servidor os containers, volumes e arquivos destes recursos
+P412|Os recursos são excluídos somente do Coolify. Os containers, volumes e arquivos permanecem no servidor e continuam em execução.
+P413|Remover a chave pública da chave SSH deste servidor de ~/.ssh/authorized_keys no servidor
+P414|A chave pública permanece no servidor, por isso esta chave SSH ainda pode fazer login.
+P415|Expressão Cron / humana inválida para a frequência de limpeza do Docker.
+P416|Use seu nome de usuário do Docker Hub e um token de acesso pessoal.
+P417|Use seu nome de usuário do GitHub e um token de acesso pessoal (classic) com o escopo read:packages.
+P418|Use um deploy token ou um token de acesso pessoal com o escopo read_registry.
+P419|Cole a chave JSON de uma conta de serviço com o papel Artifact Registry Reader.
+P420|Use o ID e o segredo de um service principal ou um token com escopo de repositório.
+P421|Cole a saída de aws ecr get-login-password. Este token expira em 12 horas.
+P422|Cancelado por um usuário.
+P423|Os runners foram desativados neste servidor.
+P424|Tipo de log drain desconhecido.
+P425|Erro da API da Hetzner: 
+P431|O Caddy rejeitou a configuração, por isso ela não foi salva. 
+P432|Não há uma nova chave de host para confiar.
+P433|O servidor enviou outra chave de host nova. Recarregue a página e compare a chave novamente.
+P434|A verificação da chave de host está desativada para este servidor. Recarregue a página e ative a verificação primeiro.
+P435|Este servidor foi transferido para outra instância do Coolify.
+P436|Vulnerabilidades do servidor {} ({})
+P437|O IPv4 público deve ser um endereço IPv4 válido.
+P438|O IPv6 público deve ser um endereço IPv6 válido.
+P439|Este servidor foi transferido para outra instância do Coolify e não pode ser revalidado aqui.
+P440|O servidor Hetzner está desligado. Ligue-o antes de validar.
+P441|O servidor Hetzner está {}. Aguarde até que esteja em execução e valide.
+P442|A instância Vultr está 
+P443|O droplet da DigitalOcean foi excluído ou não está mais acessível. Vincule este servidor novamente antes de validar.
+P444|O droplet da DigitalOcean está 
+P445|A VPS da Hostinger está 
+P447|Os pré-requisitos ({}) não puderam ser instalados. Instale-os manualmente antes de continuar.
+P448|Os pré-requisitos ({}) não estão instalados. Instale-os antes de continuar.
+P451|URL da instância inválida.
+P452|A URL não pode ter mais de 255 caracteres.
+P453|A versão do helper de desenvolvimento deve seguir o formato de tag do Docker (alfanumérico, _, ., -; o primeiro caractere não pode ser . nem -).
+P454|Banco de dados do Coolify
+P455|O endereço do remetente das notificações é obrigatório para testar o remetente de notificações.
+P456|A URI de redirecionamento deve terminar com {}.
+P460|GitHub App atualizado. Agora você pode configurar os detalhes.
+P461|O nome de usuário não pode conter quebras de linha nem aspas.
+P462|Selecione a chave privada usada para o login.
+P463|É utilizável
+P464|O provedor rejeita URLs no estilo de caminho, por isso "Usar URLs no estilo de caminho" agora está desativado. Salve para manter.
+P465|Testado com a ação "ListObjectsV2".
+P466|Testado listando o diretório de backup.
+P467|O backup S3 foi desativado para este agendamento.
+P468|Senha inválida.
+P469|Cancelada imediatamente pelo usuário
+P470|Assinatura cancelada imediatamente pelo usuário em 
+P471|Erro da API do Stripe: 
+P472|Escolha um acesso de membro válido.
+P473|Já existe um convite pendente para {}.
+P474|Você foi convidado para 
+P475|O usuário root não pode ser removido da equipe root.
+P476|O usuário root deve continuar como proprietário da equipe root.
+P477|Escolha pelo menos um escopo nesta equipe.
+P478|Escolha pelo menos um nível.
+P479|Equipe inteira
+P480|Leitura em toda a equipe (padrão)
+P481|Acesso do membro convidado
+P482|Acesso de {}

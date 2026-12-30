@@ -1,0 +1,98 @@
+{} ({}), excluded|{} ({}), excluído do monitoramento
+{} (Application), {}|{} (Aplicação), {}
+{} (Service), {}|{} (Serviço), {}
+{} (Database), {}|{} (Banco de dados), {}
+Proxy: {}|Proxy: {}
+up {#}d|ativo há {} d
+Status do servidor: {}|Status do servidor: {}
+A autenticação de dois fatores está {}|A autenticação de dois fatores está {}
+Nenhuma correspondência {}|Nenhuma correspondência em {}
+Buscar {}|Buscar {}
+Filtrar por {}|Filtrar por {}
+Go to {}|Ir para {}
+Os {} desta lista, de todas as páginas.|Os {} desta lista, de todas as páginas.
+{} conectado à sua equipe|{} conectadas à sua equipe
+{} será clonados|{} serão clonados
+{} server does not scan images.|{} servidor não verifica imagens.
+{} on {} was not scanned, so Coolify cannot tell.|{} em {} não foi verificado, por isso o Coolify não sabe dizer.
+{} on {} were not scanned, so Coolify cannot tell.|{} em {} não foram verificados, por isso o Coolify não sabe dizer.
+{} was not scanned, so Coolify cannot tell.|{} não foi verificado, por isso o Coolify não sabe dizer.
+{} were not scanned, so Coolify cannot tell.|{} não foram verificados, por isso o Coolify não sabe dizer.
+Not checked ({})|Não verificados ({})
+No fix yet ({})|Ainda sem correção ({})
+Update now ({})|Atualize agora ({})
+Check needed ({})|Verificação necessária ({})
+No action needed ({})|Nenhuma ação necessária ({})
+Use Coolify default ({})|Usar o padrão do Coolify ({})
+Mode: {}|Modo: {}
+Team: {}|Equipe: {}
++{#} more|+{} outros
+Stable channel|Canal estável
+Nightly channel|Canal nightly
+Preview channel|Canal preview
+{} unapplied.|{} não aplicadas.
+{#}-{#} of {#}|{}-{} de {}
+{#}–{#} of {#}|{}–{} de {}
+Page {#} of {#}|Página {} de {}
+{} pasted lines ready to send|{} linhas coladas prontas para enviar
+{} added.|{} adicionado.
+{} added. Connect it from the dot of the step before.|{} adicionado. Conecte a partir do ponto da etapa anterior.
+{} already has the {} tag.|{} já tem a tag {}.
+{} already uses {}.|{} já usa {}.
+{} uses {} inside a longer value. Edit it on the resource.|{} usa {} dentro de um valor maior. Edite no recurso.
+{} resources deployed.|{} recursos implantados.
+{} variables saved.|{} variáveis salvas.
+{} variable saved.|{} variável salva.
+Saved {} resources. Not deployed.|{} recursos salvos. Não implantados.
+Saved {} resource. Not deployed.|{} recurso salvo. Não implantado.
+Domains saved: {}.|Domínios salvos: {}.
+{}: deployment cancelled.|{}: deploy cancelado.
+{}: deployment failed. See the logs.|{}: o deploy falhou. Veja os logs.
+{}: fill in {}.|{}: preencha {}.
+{} (click to open)|{} (clique para abrir)
+(could not read the deployment: {})|(não foi possível ler o deploy: {})
+Failed to create WebSocket connection: {}|Falha ao criar a conexão WebSocket: {}
+Used by {}|Usado por {}
+Deployment {}|Deploy {}
+Installed {}|Instalado {}
+{#} other {}|{} outras {}
+{#} more {} this update fixes|{} outros {} corrigidos por esta atualização
+{} in installed kernels that do not run {}|{} em kernels instalados que não estão em execução ({})
+{#} {} on {#} {}.|{} {} em {} {}.
+{#} of {#}|{} de {}
+Kernel {}|Kernel {}
+Repository permission "{}": {}|Permissão de repositório "{}": {}
+Organization permission "{}": {}|Permissão da organização "{}": {}
+Webhook event "{}"|Evento de webhook "{}"
+To use this GitHub App with another account or organization, click Repositories and install it there. Coolify adds a new source for each installation.|Para usar este GitHub App com outra conta ou organização, clique em Repositórios e instale-o lá. O Coolify adiciona uma nova origem para cada instalação.
+This is the server where Coolify is running on. Don't delete this!|Este é o servidor em que o Coolify está em execução. Não o exclua!
+The private key for the Coolify host machine (localhost).|A chave privada da máquina host do Coolify (localhost).
+Coolify's internal Docker network|Rede Docker interna do Coolify
+Your account will be permanently deleted from Coolify.|Sua conta será excluída permanentemente do Coolify.
+Please confirm the execution of the actions by entering the Project Name below|Confirme a execução das ações informando abaixo o nome do projeto
+Please confirm the execution of the actions by entering the {} below|Confirme a execução das ações informando abaixo: {}
+Please confirm by entering the {} below|Confirme informando abaixo: {}
+minio.internal or 192.168.1.50|minio.internal ou 192.168.1.50
+backup.example.com or 192.168.1.50|backup.example.com ou 192.168.1.50
+Go to destino|Ir para o destino
+Go to fonte|Ir para a origem
+Choose project|Escolher projeto
+Image vulnerabilities|Vulnerabilidades da imagem
+Limite de reinicializações atingido, Image vulnerabilities|Limite de reinicializações atingido, vulnerabilidades da imagem
+Contents: read|Contents: leitura
+Metadata: read|Metadata: leitura
+Email: read|Email: leitura
+Destination Type|Tipo de destino
+Postgres Db|Banco Postgres
+Postgres User|Usuário Postgres
+Postgres Password|Senha do Postgres
+Buscar projects|Buscar projetos
+KEY=value, one per line|CHAVE=valor, uma por linha
+now|agora
+Never|Nunca
+Running now|Em execução agora
+user icon|Ícone do usuário
+Team Variáveis|Variáveis da equipe
+Project Variáveis|Variáveis do projeto
+Environment Variáveis|Variáveis do ambiente
+Server Variáveis|Variáveis do servidor

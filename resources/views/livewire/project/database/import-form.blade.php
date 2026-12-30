@@ -66,65 +66,65 @@
     },
 }">
         <div class="flex flex-col gap-6">
-            <x-callout type="danger" title="Restoring a backup changes database data">
-                Review the source and import command before continuing. Existing objects can cause the import to fail unless replacement is enabled.
+            <x-callout type="danger" :title="__('database.restoring_a_backup_changes_database_data')">
+                {{ __('database.review_the_source_and_import_command') }}
             </x-callout>
 
             <section>
-                <h3 class="text-sm font-semibold text-black dark:text-fg">Restore configuration</h3>
-                <p class="mt-0.5 text-xs text-neutral-500 dark:text-fg-dim">Configure how the selected backup is applied to this database.</p>
+                <h3 class="text-sm font-semibold text-black dark:text-fg">{{ __('database.restore_configuration') }}</h3>
+                <p class="mt-0.5 text-xs text-neutral-500 dark:text-fg-dim">{{ __('database.configure_how_the_selected_backup_is') }}</p>
                 <div class="mt-4 space-y-4">
             @if ($resourceDbType === 'standalone-postgresql' && $dumpAll)
-                            <x-callout type="warning" title="Full restore runs as a superuser">
-                                Restoring all databases needs a PostgreSQL superuser (it recreates databases and roles), so Coolify cannot restrict it. Only use a backup you trust.
-                                <span class="mt-1 block">The backup also replaces PostgreSQL administrator role passwords, including the destination administrator password. If the administrator password changes, update it in Coolify's database configuration after the restore.</span>
+                            <x-callout type="warning" :title="__('database.full_restore_runs_as_a_superuser')">
+                                {{ __('database.restoring_all_databases_needs_a_postgresql') }}
+                                <span class="mt-1 block">{{ __('database.the_backup_also_replaces_postgresql_administrator') }}</span>
                             </x-callout>
             @endif
                     @if ($resourceDbType !== 'standalone-sqlite')
                     <div class="max-w-sm">
-                        <x-forms.listbox id="dumpAll" label="Backup contents" live :options="[
-                            ['value' => true, 'label' => 'Backup contains all databases'],
-                            ['value' => false, 'label' => 'Backup contains one database'],
+                        <x-forms.listbox id="dumpAll" :label="__('database.backup_contents')" live :options="[
+                            ['value' => true, 'label' => __('database.backup_contains_all_databases')],
+                            ['value' => false, 'label' => __('database.backup_contains_one_database')],
                         ]" />
                     </div>
                     @endif
                     @if (in_array($resourceDbType, ['standalone-postgresql', 'postgresql'], true) && ! $dumpAll)
                         <div class="max-w-sm">
-                            <x-forms.checkbox id="replaceExisting" live label="Replace objects that already exist"
-                                helper="Archive backups: drops matching tables, functions, types, and other PostgreSQL objects before restoring them. SQL backups: recreates the database before the restore."
+                            <x-forms.checkbox id="replaceExisting" live :label="__('database.replace_objects_that_already_exist')"
+                                :helper="__('database.archive_backups_drops_matching_tables_functions')"
                                 canGate="update" :canResource="$this->resource" />
                         </div>
                         <div class="max-w-sm">
-                            <x-forms.checkbox id="keepOwners" live label="Keep owners and privileges"
-                                helper="Archive backups: restores object owners and GRANTs from the backup. Leave this off for backups from another server (for example Amazon RDS): its roles usually do not exist here, and the whole restore would be rolled back."
+                            <x-forms.checkbox id="keepOwners" live :label="__('database.keep_owners_and_privileges')"
+                                :helper="__('database.archive_backups_restores_object_owners_and')"
                                 canGate="update" :canResource="$this->resource" />
                         </div>
                     @endif
                     @if (in_array($resourceDbType, ['standalone-mysql', 'standalone-mariadb', 'mysql', 'mariadb'], true) && $dumpAll)
                         <div class="max-w-sm">
-                            <x-forms.checkbox id="restoreMysqlUsers" live label="Restore users and privileges (mysql system database)"
-                                helper="Off: the system databases (mysql, sys) of the backup are skipped, so this database keeps its own users and passwords. On: the users, passwords, and privileges of the backup replace the current ones."
+                            <x-forms.checkbox id="restoreMysqlUsers" live :label="__('database.restore_users_and_privileges_mysql_system')"
+                                :helper="__('database.off_the_system_databases_mysql_sys')"
                                 canGate="update" :canResource="$this->resource" />
                         </div>
                         @if ($restoreMysqlUsers)
-                            <x-callout type="warning" title="Restoring users changes passwords">
-                                The backup replaces all users, passwords, and privileges, including the root password. After the next restart of the database, the passwords from the backup apply, so the credentials Coolify stores for this database, and its health check, may stop working.
-                                <span class="mt-1 block">Update the passwords in Coolify's database configuration after the restore.</span>
+                            <x-callout type="warning" :title="__('database.restoring_users_changes_passwords')">
+                                {{ __('database.the_backup_replaces_all_users_passwords') }}
+                                <span class="mt-1 block">{{ __('database.update_the_passwords_in_coolifys_database') }}</span>
                             </x-callout>
                         @endif
                     @endif
                     @if ($resourceDbType === 'standalone-sqlite' && count($this->sqliteDatabaseFiles) > 0)
                         <div class="max-w-sm">
-                            <x-forms.listbox id="sqliteDatabase" label="Restore into" live
-                                helper="The database file the backup replaces. Coolify preselects the file named in the backup file name."
+                            <x-forms.listbox id="sqliteDatabase" :label="__('database.restore_into')" live
+                                :helper="__('database.the_database_file_the_backup_replaces')"
                                 :options="collect($this->sqliteDatabaseFiles)->map(fn ($file) => ['value' => $file, 'label' => $file])->all()"
                                 canGate="update" :canResource="$this->resource" />
                         </div>
                     @endif
                     @if ($resourceDbType === 'standalone-mongodb')
                         <div class="max-w-sm">
-                            <x-forms.checkbox id="replaceExisting" live label="Replace collections that already exist"
-                                helper="Drops each collection from the backup before restoring it. Without this option, documents that already exist are skipped."
+                            <x-forms.checkbox id="replaceExisting" live :label="__('database.replace_collections_that_already_exist')"
+                                :helper="__('database.drops_each_collection_from_the_backup')"
                                 canGate="update" :canResource="$this->resource" />
                         </div>
                     @endif
@@ -133,11 +133,11 @@
                             class="inline-flex cursor-pointer items-center gap-1.5 text-xs font-medium text-neutral-500 hover:text-black dark:text-fg-dim dark:hover:text-fg">
                             <x-reicon name="chevron-down" class="size-3.5 transition-transform"
                                 ::class="showCommand ? '' : '-rotate-90'" />
-                            <span x-text="showCommand ? 'Hide import command' : 'Show import command'">Show import command</span>
+                            <span x-text="showCommand ? 'Hide import command' : 'Show import command'">{{ __('database.show_import_command') }}</span>
                         </button>
                         <div x-cloak x-show="showCommand" class="mt-3">
-                            <x-forms.textarea rows="10" readonly label="Import command"
-                                helper="Coolify detects the backup format (SQL, archive, gzip, bz2, xz, zip, or tar) before it changes the database."
+                            <x-forms.textarea rows="10" readonly :label="__('database.import_command')"
+                                :helper="__('database.coolify_detects_the_backup_format_sql')"
                                 wire:model="restoreCommandText" canGate="update"
                                 :canResource="$this->resource" />
                         </div>
@@ -146,8 +146,8 @@
             </section>
 
             <section class="border-t border-neutral-200 pt-6 dark:border-white/[0.06]">
-                <h3 class="text-sm font-semibold text-black dark:text-fg">Backup source</h3>
-                <p class="mt-0.5 text-xs text-neutral-500 dark:text-fg-dim">Choose a local file or a file in a backup storage.</p>
+                <h3 class="text-sm font-semibold text-black dark:text-fg">{{ __('database.backup_source') }}</h3>
+                <p class="mt-0.5 text-xs text-neutral-500 dark:text-fg-dim">{{ __('database.choose_a_local_file_or_a') }}</p>
                 <div class="mt-4 grid gap-3 sm:grid-cols-2">
                     <button type="button" @click="restoreType = 'file'"
                         class="flex min-h-20 items-center gap-3 rounded-[10px] border p-3 text-left transition-colors"
@@ -159,9 +159,8 @@
                             <x-reicon name="file" class="size-4" />
                         </span>
                         <span>
-                            <span class="block text-[13px] font-semibold">File</span>
-                            <span class="mt-0.5 block text-[11px] text-neutral-500 dark:text-fg-faint">Upload a
-                                backup or use a server path.</span>
+                            <span class="block text-[13px] font-semibold">{{ __('common.file') }}</span>
+                            <span class="mt-0.5 block text-[11px] text-neutral-500 dark:text-fg-faint">{{ __('database.upload_a_backup_or_use_a') }}</span>
                         </span>
                     </button>
 
@@ -176,9 +175,8 @@
                                 <x-reicon name="storages" class="size-4" />
                             </span>
                             <span>
-                                <span class="block text-[13px] font-semibold">Storage</span>
-                                <span class="mt-0.5 block text-[11px] text-neutral-500 dark:text-fg-faint">Download
-                                    a backup from a backup storage.</span>
+                                <span class="block text-[13px] font-semibold">{{ __('common.storage') }}</span>
+                                <span class="mt-0.5 block text-[11px] text-neutral-500 dark:text-fg-faint">{{ __('database.download_a_backup_from_a_backup') }}</span>
                             </span>
                         </button>
                 @endif
@@ -190,18 +188,18 @@
                     class="mt-4">
                     <form class="flex flex-col gap-3 sm:flex-row sm:items-end">
                         <div class="min-w-0 flex-1">
-                            <x-forms.input label="File path on the server"
+                            <x-forms.input :label="__('database.file_path_on_the_server')"
                                 placeholder="/home/user/backup.sql.gz" wire:model="customLocation"
                                 x-model="$wire.customLocation" canGate="update"
                                 :canResource="$this->resource" />
                         </div>
                         <x-forms.button wire:click="checkFile" x-bind:disabled="!$wire.customLocation"
-                            canGate="update" :canResource="$this->resource">Check file</x-forms.button>
+                            canGate="update" :canResource="$this->resource">{{ __('database.check_file') }}</x-forms.button>
                     </form>
 
                     <div class="my-4 flex items-center gap-3 text-[10px] font-medium uppercase tracking-wide text-neutral-400 dark:text-fg-faint">
                         <span class="h-px flex-1 bg-neutral-200 dark:bg-white/[0.08]"></span>
-                        or upload
+                        {{ __('database.or_upload') }}
                         <span class="h-px flex-1 bg-neutral-200 dark:bg-white/[0.08]"></span>
                     </div>
 
@@ -223,17 +221,17 @@
                                 x-show="filesize" x-text="filesize"></p>
                         </div>
                         <div class="shrink-0">
-                            <x-modal-confirmation title="Restore Database from File?" buttonTitle="Restore from File"
+                            <x-modal-confirmation :title="__('database.restore_database_from_file')" :buttonTitle="__('database.restore_from_file')"
                                 submitAction="runImport" isErrorButton>
                                 <x-slot:button-title>
-                                    Restore from file
+                                    {{ __('database.restore_from_file_2') }}
                                 </x-slot:button-title>
-                                This will:
+                                {{ __('database.this_will') }}
                                 <ul class="list-disc list-inside pt-2">
-                                    <li>Copy backup file to database container</li>
-                                    <li>Execute restore command</li>
+                                    <li>{{ __('database.copy_backup_file_to_database_container') }}</li>
+                                    <li>{{ __('database.execute_restore_command') }}</li>
                                 </ul>
-                                <p class="pt-2 font-semibold text-error">Existing objects can cause the import to fail unless replacement is enabled.</p>
+                                <p class="pt-2 font-semibold text-error">{{ __('database.existing_objects_can_cause_the_import') }}</p>
                             </x-modal-confirmation>
                         </div>
                     </div>
@@ -256,11 +254,11 @@
                     <div x-cloak x-show="restoreType === 's3'"
                         class="mt-4">
                         <div class="grid gap-4 sm:grid-cols-2">
-                            <x-forms.listbox id="s3StorageId" label="Storage" :options="$s3StorageOptions"
-                                placeholder="Select storage" live />
+                            <x-forms.listbox id="s3StorageId" :label="__('common.storage')" :options="$s3StorageOptions"
+                                :placeholder="__('database.select_storage')" live />
 
-                            <x-forms.input label="File path"
-                                helper="Path to the backup file in the storage, e.g., /backups/database-2025-01-15.gz"
+                            <x-forms.input :label="__('database.file_path')"
+                                :helper="__('database.path_to_the_backup_file_in')"
                                 placeholder="/backups/database-backup.gz" wire:model.blur="s3Path"
                                 wire:keydown.enter="checkS3File" canGate="update"
                                 :canResource="$this->resource" />
@@ -269,7 +267,7 @@
                         <div class="mt-3 flex justify-end">
                             <x-forms.button wire:click="checkS3File" x-bind:disabled="!s3StorageId || !s3Path"
                                 canGate="update" :canResource="$this->resource">
-                                Check file
+                                {{ __('database.check_file') }}
                             </x-forms.button>
                         </div>
 
@@ -282,18 +280,18 @@
                                         {{ formatBytes($s3FileSize ?? 0) }}</p>
                                 </div>
                                 <div class="shrink-0">
-                                        <x-modal-confirmation title="Restore Database from Storage?" buttonTitle="Restore from storage"
+                                        <x-modal-confirmation :title="__('database.restore_database_from_storage')" :buttonTitle="__('database.restore_from_storage')"
                                             submitAction="restoreFromS3" isErrorButton>
                                             <x-slot:button-title>
-                                            Restore from storage
+                                            {{ __('database.restore_from_storage') }}
                                             </x-slot:button-title>
-                                        This will:
+                                        {{ __('database.this_will') }}
                                             <ul class="list-disc list-inside pt-2">
-                                                <li>Download backup from the storage</li>
-                                                <li>Copy file into database container</li>
-                                                <li>Execute restore command</li>
+                                                <li>{{ __('database.download_backup_from_the_storage') }}</li>
+                                                <li>{{ __('database.copy_file_into_database_container') }}</li>
+                                                <li>{{ __('database.execute_restore_command') }}</li>
                                             </ul>
-                                        <p class="pt-2 font-semibold text-error">Existing objects can cause the import to fail unless replacement is enabled.</p>
+                                        <p class="pt-2 font-semibold text-error">{{ __('database.existing_objects_can_cause_the_import') }}</p>
                                         </x-modal-confirmation>
                                 </div>
                             </div>
@@ -305,7 +303,7 @@
         </div>
 
             <x-process-dialog @databaserestore.window="processDialogOpen = true" closeWithX size="xl">
-                <x-slot:title>Database Restore Output</x-slot:title>
+                <x-slot:title>{{ __('database.database_restore_output') }}</x-slot:title>
                 <x-slot:content>
                     <div class="flex h-full min-h-0 flex-col" wire:ignore>
                         <livewire:activity-monitor wire:key="database-restore-{{ $resourceUuid }}" fullHeight />

@@ -107,7 +107,7 @@ class Storage extends Component
     public function refreshStoragesFromEvent()
     {
         $this->refreshStorages();
-        $this->dispatch('warning', 'File storage changed. Usually it means that the file / directory is already defined on the server, so Coolify set it up for you properly on the UI.');
+        $this->dispatch('warning', __('service.file_storage_changed_usually_it_means'));
     }
 
     public function refreshStorages()
@@ -284,7 +284,7 @@ class Storage extends Component
             ], [...ValidationPatterns::volumeNameMessages(), ...ValidationPatterns::volumeMountPathMessages()]);
 
             if ($reason = $this->volumeUnavailableReason) {
-                $this->dispatch('error', 'Failed to add volume.', $reason);
+                $this->dispatch('error', __('service.failed_to_add_volume'), $reason);
 
                 return;
             }
@@ -297,7 +297,7 @@ class Storage extends Component
                 'resource_type' => $this->resource->getMorphClass(),
             ]);
             if ($volume->hasDuplicateName()) {
-                $this->addError('name', 'The name is in use by another volume of this resource.');
+                $this->addError('name', __('service.the_name_is_in_use_by'));
 
                 return;
             }
@@ -307,7 +307,7 @@ class Storage extends Component
             $this->activeTab = 'volumes';
             $this->refreshStorages();
             $this->dispatch('configurationChanged');
-            $this->dispatch('success', 'Volume added successfully');
+            $this->dispatch('success', __('service.volume_added_successfully'));
             $this->dispatch('closeStorageModal', 'volume');
         } catch (\Throwable $e) {
             return handleError($e, $this);
@@ -348,7 +348,7 @@ class Storage extends Component
             $this->activeTab = 'files';
             $this->refreshStorages();
             $this->dispatch('configurationChanged');
-            $this->dispatch('success', 'File mount added successfully');
+            $this->dispatch('success', __('service.file_mount_added_successfully'));
             $this->dispatch('closeStorageModal', 'file');
         } catch (\Throwable $e) {
             return handleError($e, $this);
@@ -383,7 +383,7 @@ class Storage extends Component
             $this->activeTab = 'files';
             $this->refreshStorages();
             $this->dispatch('configurationChanged');
-            $this->dispatch('success', 'Host file mount added successfully');
+            $this->dispatch('success', __('service.host_file_mount_added_successfully'));
             $this->dispatch('closeStorageModal', 'host-file');
         } catch (\Throwable $e) {
             return handleError($e, $this);
@@ -424,7 +424,7 @@ class Storage extends Component
             $this->activeTab = 'directories';
             $this->refreshStorages();
             $this->dispatch('configurationChanged');
-            $this->dispatch('success', 'Directory mount added successfully');
+            $this->dispatch('success', __('service.directory_mount_added_successfully'));
             $this->dispatch('closeStorageModal', 'directory');
         } catch (\Throwable $e) {
             return handleError($e, $this);

@@ -83,7 +83,7 @@ class ResourceOperations extends Component
             if ($environment_id !== null) {
                 $new_environment = $this->findResourceTeamEnvironment($environment_id);
                 if (! $new_environment) {
-                    return $this->addError('environment_id', 'Environment not found.');
+                    return $this->addError('environment_id', __('project.environment_not_found'));
                 }
             }
             $this->authorize('createAnyResource', [$new_environment]);
@@ -93,12 +93,12 @@ class ResourceOperations extends Component
 
             $new_destination = $this->findResourceTeamDestination($destination_uuid);
             if (! $new_destination) {
-                return $this->addError('destination_id', 'Destination not found.');
+                return $this->addError('destination_id', __('common.destination_not_found'));
             }
             $uuid = new_public_id();
             $server = $new_destination->server;
             if (! $server->canHostResources()) {
-                return $this->addError('destination_id', 'The selected server cannot host resources.');
+                return $this->addError('destination_id', __('project.the_selected_server_cannot_host_resources'));
             }
             auditLog('ui.resource.clone_started', [
                 'team_id' => $this->resource->team()?->id,
@@ -287,7 +287,7 @@ class ResourceOperations extends Component
             $this->authorize('update', $this->resource);
             $new_environment = $this->findResourceTeamEnvironment($environment_id);
             if (! $new_environment) {
-                return $this->addError('environment_id', 'Environment not found.');
+                return $this->addError('environment_id', __('project.environment_not_found'));
             }
             $this->authorize('createAnyResource', [$new_environment]);
             EnvironmentVariable::authorizeSharedVariableReferencesInEnvironment($this->resource, $new_environment);
@@ -331,7 +331,7 @@ class ResourceOperations extends Component
 
             $new_destination = $this->findResourceTeamDestination($destination_uuid);
             if (! $new_destination) {
-                return $this->dispatch('error', 'Destination not found.');
+                return $this->dispatch('error', __('common.destination_not_found'));
             }
 
             $result = MigrateResourceToDestination::run(
@@ -384,7 +384,7 @@ class ResourceOperations extends Component
 
     private function resourceTeamId(): int
     {
-        return $this->resource->team()?->id ?? throw new RuntimeException('The resource has no team.');
+        return $this->resource->team()?->id ?? throw new RuntimeException(__('project.the_resource_has_no_team'));
     }
 
     /** Cloning and moving stay inside the resource team; the session team can differ after a team switch. */

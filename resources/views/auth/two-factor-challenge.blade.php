@@ -1,5 +1,5 @@
 <x-layout-simple>
-    <x-auth.shell title="Coolify" description="Verify your identity to finish signing in.">
+    <x-auth.shell :title="__('common.coolify')" :description="__('sign_in.verify_your_identity_to_finish_signing')">
         <div class="flex flex-col gap-4" x-data="{
             showRecovery: false,
             submitting: false,
@@ -37,8 +37,8 @@
 
             <div class="auth-guidance">
                 <x-reicon name="info-circle" class="mt-0.5 size-4 shrink-0" />
-                <p x-show="!showRecovery">Enter the 6-digit code from your authenticator app.</p>
-                <p x-show="showRecovery" x-cloak>Enter one of the recovery codes you saved when setting up two-factor authentication.</p>
+                <p x-show="!showRecovery">{{ __('sign_in.enter_the_6_digit_code_from') }}</p>
+                <p x-show="showRecovery" x-cloak>{{ __('sign_in.enter_one_of_the_recovery_codes') }}</p>
             </div>
 
             <form x-ref="challengeForm" action="/two-factor-challenge" method="POST" class="flex flex-col gap-4"
@@ -57,7 +57,7 @@
                         @endfor
                         <input x-ref="authenticatorCode" type="text" name="code" inputmode="numeric"
                             pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" autofocus
-                            aria-label="Two-factor authentication code" :disabled="showRecovery"
+                            aria-label="{{ __('sign_in.two_factor_authentication_code') }}" :disabled="showRecovery"
                             x-init="codeFocused = document.activeElement === $el"
                             @input="submitAuthenticatorCode($event)" @focus="codeFocused = true"
                             @blur="codeFocused = false"
@@ -65,7 +65,7 @@
                     </div>
                     <button type="button" class="auth-text-link self-center"
                         x-on:click="showRecovery = true; $nextTick(() => $refs.recoveryCode.focus())">
-                        Use a recovery code
+                        {{ __('sign_in.use_a_recovery_code') }}
                     </button>
                 </div>
 
@@ -74,19 +74,19 @@
                         x-bind:disabled="!showRecovery" label="{{ __('input.recovery_code') }}" />
                     <button type="button" class="auth-text-link self-center"
                         x-on:click="showRecovery = false; $nextTick(() => $refs.authenticatorCode.focus())">
-                        Use an authenticator code
+                        {{ __('sign_in.use_an_authenticator_code') }}
                     </button>
                 </div>
 
                 <x-forms.button class="w-full justify-center" type="submit" x-bind:disabled="submitting" isHighlighted>
-                    Verify and continue
+                    {{ __('sign_in.verify_and_continue') }}
                 </x-forms.button>
             </form>
         </div>
 
         <x-slot:footer>
-            <span>Not your account?</span>
-            <a href="/login" class="auth-text-link">Back to login</a>
+            <span>{{ __('common.not_your_account') }}</span>
+            <a href="/login" class="auth-text-link">{{ __('sign_in.back_to_login') }}</a>
         </x-slot:footer>
     </x-auth.shell>
 </x-layout-simple>

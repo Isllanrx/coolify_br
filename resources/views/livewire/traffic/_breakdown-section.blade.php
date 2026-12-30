@@ -18,7 +18,7 @@
 @endphp
 <x-application.settings-section id="analytics-{{ $dimension }}-section" :title="$label" :helper="$helper" flush>
     @if (collect($rows)->isEmpty())
-        <x-empty size="sm" title="No data"
+        <x-empty size="sm" :title="__('common.no_data')"
             :description="'No '.strtolower($label).' data for the selected range.'" icon-name="network" />
     @else
         {{-- Keyed so the lazy-load morph does not reuse the placeholder skeleton nodes. --}}

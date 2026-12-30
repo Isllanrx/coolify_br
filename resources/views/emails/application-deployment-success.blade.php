@@ -1,12 +1,11 @@
 <x-emails.layout>
 @if ($pull_request_id === 0)
-A new version of {{ $name }} is available at [{{ $fqdn }}]({{ $fqdn }}) .
+{{ __('emails.a_new_version_of_name_is', ['name' => $name, 'fqdn' => $fqdn]) }}
 @else
-Pull request #{{ $pull_request_id }} of {{ $name }} deployed successfully
-[{{ $fqdn }}]({{ $fqdn }}).
+{{ __('emails.pull_request_id_of_name_deployed', ['id' => $pull_request_id, 'name' => $name, 'fqdn' => $fqdn]) }}
 @endif
 
 <x-emails.deployment-commit :commit="$commit ?? null" />
-[View Deployment Logs]({{ $deployment_url }})
+[{{ __('emails.view_deployment_logs') }}]({{ $deployment_url }})
 
 </x-emails.layout>

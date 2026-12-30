@@ -192,9 +192,9 @@ class Domains extends Component
         $host = parse_url($url, PHP_URL_HOST) ?: $url;
 
         match ($status) {
-            'ok' => $this->dispatch('success', "DNS is configured correctly for {$host}."),
-            'failed' => $this->dispatch('error', "DNS is not configured for {$host}. Review the required DNS record. If you changed it recently, DNS propagation can take some time, so please try again later."),
-            default => $this->dispatch('info', "DNS check skipped for {$host}."),
+            'ok' => $this->dispatch('success', __('application.dns_is_configured_correctly_for_host', ['host' => $host])),
+            'failed' => $this->dispatch('error', __('application.dns_is_not_configured_for_host', ['host' => $host])),
+            default => $this->dispatch('info', __('application.dns_check_skipped_for_host', ['host' => $host])),
         };
     }
 
@@ -214,7 +214,7 @@ class Domains extends Component
         $this->service->parse();
         $this->refreshDomains();
         $this->dispatch('configurationChanged')->to(ConfigurationChecker::class);
-        $this->dispatch('success', 'Search engine indexing updated.');
+        $this->dispatch('success', __('common.search_engine_indexing_updated'));
     }
 
     public function updateForceHttps(int $serviceApplicationId, bool $enabled): void
@@ -232,7 +232,7 @@ class Domains extends Component
         $this->service->parse();
         $this->refreshDomains();
         $this->dispatch('configurationChanged')->to(ConfigurationChecker::class);
-        $this->dispatch('success', 'HTTP to HTTPS redirect updated.');
+        $this->dispatch('success', __('common.http_to_https_redirect_updated'));
     }
 
     public function updatePermanentRedirect(int $serviceApplicationId, bool $enabled): void
@@ -250,7 +250,7 @@ class Domains extends Component
         $this->service->parse();
         $this->refreshDomains();
         $this->dispatch('configurationChanged')->to(ConfigurationChecker::class);
-        $this->dispatch('success', 'Redirect type updated.');
+        $this->dispatch('success', __('common.redirect_type_updated'));
     }
 
     public function loadDomainState(): void
@@ -367,7 +367,7 @@ class Domains extends Component
             'internal_port' => $port['internal_port'],
             'has_port_override' => $port['has_port_override'],
             'dns_status' => 'pending',
-            'dns_message' => 'Not checked yet.',
+            'dns_message' => __('common.not_checked_yet'),
             'expected_ip' => $this->serverIp,
             'checked_at' => null,
             'check_id' => null,
@@ -718,32 +718,32 @@ class Domains extends Component
      */
     protected function suggestedDomainMeta(bool $suggestedIsWww, ?string $redirectOverride = null): array
     {
-        $pendingMessage = 'Not configured yet.';
+        $pendingMessage = __('common.not_configured_yet');
         $redirect = $this->normalizeRedirect($redirectOverride);
 
         return match ($redirect) {
             'www' => $suggestedIsWww
                 ? [
-                    'label' => 'Not added · canonical www',
+                    'label' => __('common.not_added_canonical_www'),
                     'role' => 'canonical',
                     'pending_message' => $pendingMessage,
                     'dns_suffix' => '',
                 ]
                 : [
-                    'label' => 'Not added · redirect source',
+                    'label' => __('common.not_added_redirect_source'),
                     'role' => 'redirect_source',
                     'pending_message' => $pendingMessage,
                     'dns_suffix' => '',
                 ],
             'non-www' => $suggestedIsWww
                 ? [
-                    'label' => 'Not added · redirect source',
+                    'label' => __('common.not_added_redirect_source'),
                     'role' => 'redirect_source',
                     'pending_message' => $pendingMessage,
                     'dns_suffix' => '',
                 ]
                 : [
-                    'label' => 'Not added · canonical non-www',
+                    'label' => __('common.not_added_canonical_non_www'),
                     'role' => 'canonical',
                     'pending_message' => $pendingMessage,
                     'dns_suffix' => '',
@@ -773,7 +773,7 @@ class Domains extends Component
 
             $app = $this->findServiceApp($serviceApplicationId);
             if (! $app) {
-                $this->dispatch('error', 'Service application not found.');
+                $this->dispatch('error', __('service.service_application_not_found'));
 
                 return;
             }
@@ -820,7 +820,7 @@ class Domains extends Component
             $this->forceSaveDomains = false;
             $this->forceRemovePort = false;
             if ($this->notifyRedirectUpdate) {
-                $this->dispatch('success', 'Redirect updated.');
+                $this->dispatch('success', __('application.redirect_updated'));
             }
             $this->dispatch('configurationChanged');
             $this->pruneDomainDnsStatusesToCurrentDomains();
@@ -861,7 +861,7 @@ class Domains extends Component
             $missing = $hasWww === 0 ? 'www' : 'non-www';
             $this->dispatch(
                 'error',
-                "Redirect requires both www and non-www domains, but the {$missing} host could not be added automatically (e.g. only IP/sslip hosts).<br><br>Please add the {$missing} domain manually ({$dnsHint})."
+                __('common.redirect_requires_both_www_and_non', ['missing' => $missing, 'dns_hint' => $dnsHint])
             );
 
             return false;
@@ -1023,14 +1023,14 @@ class Domains extends Component
 
             $app = $this->findServiceApp($this->newServiceApplicationId);
             if (! $app) {
-                $this->dispatch('error', 'Select a service application.');
+                $this->dispatch('error', __('service.select_a_service_application'));
 
                 return;
             }
 
             $normalized = ValidationPatterns::normalizeApplicationDomains($this->newDomain);
             if (blank($normalized)) {
-                $this->addError('newDomain', 'Please enter a valid domain URL.');
+                $this->addError('newDomain', __('common.please_enter_a_valid_domain_url'));
 
                 return;
             }
@@ -1049,7 +1049,7 @@ class Domains extends Component
             );
             foreach ($newUrls as $url) {
                 if ($currentCanonicalDomains->contains(DomainPortOverrides::withoutPort($url))) {
-                    $this->addError('newDomain', "Domain {$url} is already configured for this service.");
+                    $this->addError('newDomain', __('service.domain_url_is_already_configured_for', ['url' => $url]));
 
                     return;
                 }
@@ -1072,7 +1072,7 @@ class Domains extends Component
             $this->refreshDomains();
             $addedUrls = array_values(array_unique(array_merge($newUrls, $pairedUrls)));
             if ($this->configureDnsAfterDomainAdd($addedUrls)) {
-                $this->dispatch('success', 'Domain added.');
+                $this->dispatch('success', __('common.domain_added'));
 
                 return;
             }
@@ -1107,12 +1107,12 @@ class Domains extends Component
 
             if ($failedDnsChecks > 0) {
                 $this->persistAllDomainDnsStatuses();
-                $this->dispatch('error', 'Some DNS checks could not be started. Try again from the Domains page.');
+                $this->dispatch('error', __('common.some_dns_checks_could_not_be'));
             }
 
             $this->dispatch('success', $failedDnsChecks === $dnsChecks->count()
-                ? 'Domain added.'
-                : 'Domain added. DNS check started.');
+                ? __('common.domain_added')
+                : __('application.domain_added_dns_check_started'));
         } catch (\Throwable $e) {
             handleError($e, $this);
         }
@@ -1135,7 +1135,7 @@ class Domains extends Component
             }
 
             $this->domainRows[$index]['dns_status'] = 'checking';
-            $this->domainRows[$index]['dns_message'] = 'Checking DNS...';
+            $this->domainRows[$index]['dns_message'] = __('common.checking_dns_2');
             $this->domainRows[$index]['check_id'] = $checkId;
         }
     }
@@ -1157,7 +1157,7 @@ class Domains extends Component
             }
 
             $this->domainRows[$index]['dns_status'] = 'skipped';
-            $this->domainRows[$index]['dns_message'] = 'DNS check could not be started.';
+            $this->domainRows[$index]['dns_message'] = __('application.dns_check_could_not_be_started');
             $this->domainRows[$index]['checked_at'] = now()->toIso8601String();
         }
     }
@@ -1235,7 +1235,7 @@ class Domains extends Component
 
             $normalized = ValidationPatterns::normalizeApplicationDomains($this->editingDomain);
             if (blank($normalized) || count($this->splitDomains($normalized)) !== 1) {
-                $this->addError('editingDomain', 'Please enter a single valid domain URL.');
+                $this->addError('editingDomain', __('common.please_enter_a_single_valid_domain'));
 
                 return;
             }
@@ -1254,7 +1254,7 @@ class Domains extends Component
                 ->reject(fn (string $url): bool => $url === $oldUrl)
                 ->map(fn (string $url): string => DomainPortOverrides::withoutPort($url));
             if ($otherCanonicalDomains->contains(DomainPortOverrides::withoutPort($newUrl))) {
-                $this->addError('editingDomain', "Domain {$newUrl} is already configured for this service.");
+                $this->addError('editingDomain', __('service.domain_new_url_is_already_configured', ['new_url' => $newUrl]));
 
                 return;
             }
@@ -1311,7 +1311,7 @@ class Domains extends Component
             $this->forceSaveDomains = false;
             $this->forceRemovePort = false;
             $this->pendingAction = null;
-            $this->dispatch('success', 'Domain updated.');
+            $this->dispatch('success', __('application.domain_updated'));
             $this->refreshDomains();
             $urlsToCheck = $this->configureDnsAfterDomainEdit($urlsToCheck, $previousDnsHostnames);
             if ($urlsToCheck !== []) {
@@ -1349,7 +1349,7 @@ class Domains extends Component
 
             $this->forceSaveDomains = false;
             $this->forceRemovePort = false;
-            $this->dispatch('success', 'Domain removed.');
+            $this->dispatch('success', __('application.domain_removed'));
             $this->pruneDomainDnsStatusesToCurrentDomains();
             $this->refreshDomains();
         } catch (\Throwable $e) {
@@ -1449,7 +1449,7 @@ class Domains extends Component
             $this->pendingAction = null;
             $this->forceSaveDomains = false;
             $this->forceRemovePort = false;
-            $this->dispatch('success', 'Domain added.');
+            $this->dispatch('success', __('common.domain_added'));
             $this->refreshDomains();
             $this->checkUrlsDns($newUrls, (int) $app->id);
         } catch (\Throwable $e) {
@@ -1465,7 +1465,7 @@ class Domains extends Component
             $app = $this->findServiceApp($this->newServiceApplicationId);
             $server = $this->service->server;
             if (! $app || ! $server) {
-                $this->dispatch('error', 'Service application or server not found.');
+                $this->dispatch('error', __('service.service_application_or_server_not_found'));
 
                 return;
             }
@@ -1578,7 +1578,7 @@ class Domains extends Component
         $this->auditServiceApplicationUpdate($app, $changedFields);
 
         if (str($app->fqdn)->contains(',')) {
-            $this->dispatch('warning', 'Some services do not support multiple domains, which can lead to problems and is NOT RECOMMENDED.<br><br>Only use multiple domains if you know what you are doing.');
+            $this->dispatch('warning', __('service.some_services_do_not_support_multiple'));
         }
 
         $this->dispatch('configurationChanged');
@@ -1659,7 +1659,7 @@ class Domains extends Component
             } catch (\Throwable) {
                 $this->markUrlsDnsCheckUnavailable([$url], (int) $application->id, $checkId);
                 $this->persistAllDomainDnsStatuses();
-                $this->dispatch('error', 'The DNS check could not be started. Try again from the Domains page.');
+                $this->dispatch('error', __('common.the_dns_check_could_not_be'));
             }
         }
     }

@@ -23,7 +23,7 @@ class Member extends Component
 
             if (Role::from(auth()->user()->role())->lt(Role::ADMIN)
                 || Role::from($this->getMemberRole())->gt(auth()->user()->role())) {
-                throw new \Exception('You are not authorized to perform this action.');
+                throw new \Exception(__('team.you_are_not_authorized_to_perform'));
             }
             $this->updateRole(Role::ADMIN);
             $this->dispatch('reloadWindow');
@@ -39,7 +39,7 @@ class Member extends Component
 
             if (Role::from(auth()->user()->role())->lt(Role::OWNER)
                 || Role::from($this->getMemberRole())->gt(auth()->user()->role())) {
-                throw new \Exception('You are not authorized to perform this action.');
+                throw new \Exception(__('team.you_are_not_authorized_to_perform'));
             }
             $this->updateRole(Role::OWNER);
             $this->dispatch('reloadWindow');
@@ -55,7 +55,7 @@ class Member extends Component
 
             if (Role::from(auth()->user()->role())->lt(Role::ADMIN)
                 || Role::from($this->getMemberRole())->gt(auth()->user()->role())) {
-                throw new \Exception('You are not authorized to perform this action.');
+                throw new \Exception(__('team.you_are_not_authorized_to_perform'));
             }
             $this->updateRole(Role::MEMBER);
             $this->dispatch('reloadWindow');
@@ -71,7 +71,7 @@ class Member extends Component
 
             if (Role::from(auth()->user()->role())->lt(Role::ADMIN)
                 || Role::from($this->getMemberRole())->gt(auth()->user()->role())) {
-                throw new \Exception('You are not authorized to perform this action.');
+                throw new \Exception(__('team.you_are_not_authorized_to_perform'));
             }
             $teamId = currentTeam()->id;
             if ($this->isRootUserInRootTeam()) {

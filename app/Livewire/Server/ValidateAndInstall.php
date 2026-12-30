@@ -67,7 +67,7 @@ class ValidateAndInstall extends Component
             ]);
             $this->dispatch(
                 'error',
-                'Cannot revalidate',
+                __('server.cannot_revalidate'),
                 $this->error
             );
 
@@ -316,7 +316,7 @@ class ValidateAndInstall extends Component
         if ($this->server->isSwarm()) {
             $swarmInstalled = $this->server->validateDockerSwarm();
             if ($swarmInstalled) {
-                $this->dispatch('success', 'Docker Swarm is initiated.');
+                $this->dispatch('success', __('server.docker_swarm_is_initiated'));
             }
         } else {
             $this->docker_version = $this->server->validateDockerEngineVersion();
@@ -334,11 +334,11 @@ class ValidateAndInstall extends Component
                     CheckAndStartSentinelJob::dispatch($this->server);
                 }
                 if (! $this->server->isProxyShouldRun()) {
-                    $this->dispatch('success', 'Server validated.');
+                    $this->dispatch('success', __('server.server_validated'));
 
                     return;
                 }
-                $this->dispatch('success', 'Server validated, proxy is starting in a moment.');
+                $this->dispatch('success', __('server.server_validated_proxy_is_starting_in'));
                 $proxyShouldRun = CheckProxy::run($this->server, true);
                 if (! $proxyShouldRun) {
                     return;

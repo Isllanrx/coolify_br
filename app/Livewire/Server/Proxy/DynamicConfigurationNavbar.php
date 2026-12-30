@@ -39,7 +39,7 @@ class DynamicConfigurationNavbar extends Component
             validateFilenameSafe($file, 'proxy configuration filename');
 
             if ($proxy_type === 'CADDY' && $file === 'Caddyfile') {
-                $this->dispatch('error', 'Cannot delete Caddyfile.');
+                $this->dispatch('error', __('server.cannot_delete_caddyfile'));
 
                 return;
             }
@@ -50,7 +50,7 @@ class DynamicConfigurationNavbar extends Component
             if ($proxy_type === 'CADDY') {
                 $this->server->reloadCaddy();
             }
-            $this->dispatch('success', 'File deleted.');
+            $this->dispatch('success', __('server.file_deleted'));
             $this->dispatch('loadDynamicConfigurations');
             $this->dispatch('refresh');
         } catch (\Throwable $e) {

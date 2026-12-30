@@ -1,0 +1,336 @@
+Access|Acesso
+Action|Ação
+Actions|Ações
+Active|Ativo
+Add|Adicionar
+All servers|Todos os servidores
+Analytics|Análises
+Appliance|Appliance
+Application|Aplicação
+Application model|Modelo Application
+Applications|Aplicações
+Backup enabled|Backup ativado
+Bandwidth|Largura de banda
+Base directory|Diretório base
+Blocked|Bloqueado
+Browser|Navegador
+Build command|Comando de build
+Build only|Somente build
+Build settings|Configurações de build
+Cancelled|Cancelado
+Changed|Alterado
+Check failed|Verificação falhou
+Check off|Verificação desativada
+Cities|Cidades
+Close|Fechar
+Cloud Tokens|Tokens de nuvem
+Configuration|Configuração
+Configuration required|Configuração necessária
+Connected|Conectado
+Countries|Países
+Dashboard|Painel
+Database|Banco de dados
+Databases|Bancos de dados
+Default|Padrão
+Degraded|Degradado
+Delete|Excluir
+Deleted|Excluído
+Deploying|Implantando
+Deployments|Deploys
+Description|Descrição
+Desktop|Computador
+Destination|Destino
+Destinations|Destinos
+Dev|Dev
+Developer|Desenvolvedor
+Directory|Diretório
+Disable|Desativar
+Disabled|Desativado
+Disk|Disco
+Docker image|Imagem Docker
+Domains|Domínios
+Done|Concluído
+Edge|Edge
+Email|E-mail
+Enable|Ativar
+Enabled|Ativado
+Ended|Encerrado
+Environment|Ambiente
+Environment model|Modelo Environment
+Environment name|Nome do ambiente
+Environment variables|Variáveis de ambiente
+Environments|Ambientes
+Errors|Erros
+Executions|Execuções
+Exited|Encerrado
+Experimental|Experimental
+Exploited|Explorada
+Failed|Falhou
+False|Falso
+Filter|Filtrar
+Finished|Concluído
+General|Geral
+Git source|Origem Git
+Healthy|Saudável
+Held|Retido
+Image|Imagem
+In progress|Em andamento
+In registry|No registro
+Inactive|Inativo
+Install command|Comando de instalação
+Integration Tokens|Tokens de integração
+Integrations|Integrações
+Key|Chave
+Key changed|Chave alterada
+Likely exploited|Provavelmente explorada
+Load|Carga
+Match|Correspondência
+Memory|Memória
+Metrics|Métricas
+Mobile|Celular
+Name|Nome
+Names|Nomes
+Network|Rede
+Networks|Redes
+Never|Nunca
+New Server|Novo servidor
+New environment|Novo ambiente
+New project|Novo projeto
+No|Não
+None|Nenhum
+Not running|Não está em execução
+Notifications|Notificações
+Off|Desligado
+On|Ligado
+Open|Abrir
+Operator|Operador
+Optional|Opcional
+Other|Outro
+Overview|Visão geral
+Password|Senha
+Patching|Atualizações
+Path|Caminho
+Pause|Pausar
+Private Keys|Chaves privadas
+Private key|Chave privada
+Project|Projeto
+Project model|Modelo Project
+Projects|Projetos
+Publish directory|Diretório de publicação
+Queued|Na fila
+Read|Ler
+Reboot required|Reinicialização necessária
+Recovery pending|Recuperação pendente
+Redirect|Redirecionamento
+Refresh|Atualizar
+Region|Região
+Remove|Remover
+Repository|Repositório
+Repository URL|URL do repositório
+Requests|Requisições
+Reset|Redefinir
+Resources|Recursos
+Restart|Reiniciar
+Restarting|Reiniciando
+Resume|Retomar
+Role|Função
+Rollback unavailable|Reversão indisponível
+Rollbacks|Reversões
+Running|Em execução
+Running image|Imagem em execução
+Saved|Salvo
+Scan failed|Verificação falhou
+Scheduled|Agendado
+Search|Buscar
+Search sources|Buscar origens
+Secret|Segredo
+Section|Seção
+Security|Segurança
+Server|Servidor
+Server model|Modelo Server
+Server unavailable|Servidor indisponível
+Servers|Servidores
+Service|Serviço
+Services|Serviços
+Service model|Modelo Service
+Settings|Configurações
+Show|Mostrar
+Source|Origem
+Sources|Origens
+Stable|Estável
+Standalone Docker|Docker autônomo
+Star|Favoritar
+Start|Iniciar
+Start command|Comando de início
+Starting|Iniciando
+State|Estado
+Stop|Parar
+Stopping|Parando
+Stopped|Parado
+Storage|Armazenamento
+Storages|Armazenamentos
+Strict|Estrito
+Subscription|Assinatura
+Success|Sucesso
+System|Sistema
+Tag model|Modelo Tag
+Team|Equipe
+Teams|Equipes
+Team model|Modelo Team
+Template|Modelo
+True|Verdadeiro
+Unavailable|Indisponível
+Unhealthy|Não saudável
+Unknown|Desconhecido
+Unreachable|Inacessível
+Unstar|Desfavoritar
+Use|Usar
+User|Usuário
+Users|Usuários
+User model|Modelo User
+Username|Nome de usuário
+Value|Valor
+Variables|Variáveis
+Viewer|Leitor
+Visitors|Visitantes
+Waiting|Aguardando
+Write|Escrever
+Yes|Sim
+Aubergine|Berinjela
+Blossom|Florescer
+Blur Black|Preto desfocado
+Cosmic Lagoon|Lagoa cósmica
+Cosmic Purple|Roxo cósmico
+Ember|Brasa
+Forest|Floresta
+Golden Hour|Hora dourada
+Golden Nebula|Nebulosa dourada
+Icy Mist|Névoa gelada
+Midnight|Meia-noite
+Neon Glow|Brilho neon
+Neon Nebula|Nebulosa neon
+Paper|Papel
+Slate|Ardósia
+Tropical Storm|Tempestade tropical
+Afghanistan|Afeganistão
+Albania|Albânia
+Algeria|Argélia
+Anguilla|Anguila
+Antarctica|Antártida
+Armenia|Armênia
+Australia|Austrália
+Austria|Áustria
+Azerbaijan|Azerbaijão
+Bahrain|Bahrein
+Belarus|Belarus
+Belgium|Bélgica
+Bermuda|Bermudas
+Bhutan|Butão
+Bolivia|Bolívia
+Botswana|Botsuana
+Brazil|Brasil
+Bulgaria|Bulgária
+Cambodia|Camboja
+Cameroon|Camarões
+Canada|Canadá
+Chad|Chade
+Colombia|Colômbia
+Comoros|Comores
+Croatia|Croácia
+Cyprus|Chipre
+Czechia|Tchéquia
+Denmark|Dinamarca
+Djibouti|Djibuti
+Ecuador|Equador
+Egypt|Egito
+Eritrea|Eritreia
+Estonia|Estônia
+Eswatini|Essuatíni
+Ethiopia|Etiópia
+Finland|Finlândia
+France|França
+Gabon|Gabão
+Gambia|Gâmbia
+Georgia|Geórgia
+Germany|Alemanha
+Ghana|Gana
+Greece|Grécia
+Greenland|Groenlândia
+Grenada|Granada
+Guadeloupe|Guadalupe
+Guinea|Guiné
+Guyana|Guiana
+Hungary|Hungria
+Iceland|Islândia
+India|Índia
+Indonesia|Indonésia
+Iran|Irã
+Iraq|Iraque
+Ireland|Irlanda
+Italy|Itália
+Japan|Japão
+Jordan|Jordânia
+Kazakhstan|Cazaquistão
+Kenya|Quênia
+Kiribati|Quiribati
+Kyrgyzstan|Quirguistão
+Latvia|Letônia
+Lebanon|Líbano
+Lesotho|Lesoto
+Liberia|Libéria
+Libya|Líbia
+Lithuania|Lituânia
+Luxembourg|Luxemburgo
+Malaysia|Malásia
+Maldives|Maldivas
+Martinique|Martinica
+Mauritania|Mauritânia
+Mauritius|Maurício
+Mexico|México
+Micronesia|Micronésia
+Moldova|Moldávia
+Monaco|Mônaco
+Mongolia|Mongólia
+Morocco|Marrocos
+Mozambique|Moçambique
+Namibia|Namíbia
+Netherlands|Países Baixos
+Nicaragua|Nicarágua
+Niger|Níger
+Nigeria|Nigéria
+Norway|Noruega
+Oman|Omã
+Pakistan|Paquistão
+Panama|Panamá
+Paraguay|Paraguai
+Philippines|Filipinas
+Poland|Polônia
+Qatar|Catar
+Romania|Romênia
+Russia|Rússia
+Rwanda|Ruanda
+Serbia|Sérvia
+Singapore|Singapura
+Slovakia|Eslováquia
+Slovenia|Eslovênia
+Somalia|Somália
+Spain|Espanha
+Sudan|Sudão
+Sweden|Suécia
+Switzerland|Suíça
+Syria|Síria
+Tajikistan|Tadjiquistão
+Tanzania|Tanzânia
+Thailand|Tailândia
+Tokelau|Tokelau
+Tunisia|Tunísia
+Turkmenistan|Turcomenistão
+Ukraine|Ucrânia
+Uruguay|Uruguai
+Uzbekistan|Uzbequistão
+Vietnam|Vietnã
+Yemen|Iêmen
+Zambia|Zâmbia
+Zimbabwe|Zimbábue
+Turkey|Turquia
+Türkiye|Turquia

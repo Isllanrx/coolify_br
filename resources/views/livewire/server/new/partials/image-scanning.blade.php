@@ -1,7 +1,7 @@
-<x-application.settings-section title="Image scanning"
-    description="Scan the images on this server for known vulnerabilities. You can change this later in the security settings of the server.">
-    <x-forms.listbox id="scan_images" label="Scan images for vulnerabilities"
-        helper="By default, scans use up to 1 CPU and 1 GB of memory while they run. The vulnerability database and scanner images use about 4.5 GB of disk space. Allow extra space for saved package lists and temporary space for one image."
+<x-application.settings-section :title="__('server.image_scanning')"
+    :description="__('server.scan_the_images_on_this_server')">
+    <x-forms.listbox id="scan_images" :label="__('server.scan_images_for_vulnerabilities')"
+        :helper="__('server.by_default_scans_use_up_to')"
         :options="[
             ['value' => 'off', 'label' => 'Off'],
             ['value' => 'on', 'label' => 'On'],

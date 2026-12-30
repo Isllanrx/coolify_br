@@ -21,7 +21,7 @@ class NavbarDeleteTeam extends Component
     {
         try {
             if (! verifyPasswordConfirmation($password, $this)) {
-                return 'The provided password is incorrect.';
+                return __('common.the_provided_password_is_incorrect');
             }
 
             $currentTeam = currentTeam();

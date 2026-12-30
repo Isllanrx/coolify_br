@@ -71,22 +71,22 @@ class ByIp extends Component
     protected function messages(): array
     {
         return array_merge(ValidationPatterns::combinedMessages(), [
-            'private_key_id.integer' => 'The Private Key field must be an integer.',
-            'private_key_id.nullable' => 'The Private Key field is optional.',
-            'private_key_id.exists' => 'The selected Private Key is invalid.',
-            'new_private_key_name.string' => 'The Private Key Name must be a string.',
-            'new_private_key_description.string' => 'The Private Key Description must be a string.',
-            'new_private_key_value.string' => 'The Private Key Value must be a string.',
-            'ip.required' => 'The IP Address/Domain is required.',
-            'ip.string' => 'The IP Address/Domain must be a string.',
-            'user.required' => 'The User field is required.',
-            'user.string' => 'The User field must be a string.',
+            'private_key_id.integer' => __('server.the_private_key_field_must_be'),
+            'private_key_id.nullable' => __('server.the_private_key_field_is_optional'),
+            'private_key_id.exists' => __('server.the_selected_private_key_is_invalid'),
+            'new_private_key_name.string' => __('server.the_private_key_name_must_be'),
+            'new_private_key_description.string' => __('server.the_private_key_description_must_be'),
+            'new_private_key_value.string' => __('server.the_private_key_value_must_be'),
+            'ip.required' => __('server.the_ip_address_domain_is_required'),
+            'ip.string' => __('server.the_ip_address_domain_must_be'),
+            'user.required' => __('server.the_user_field_is_required'),
+            'user.string' => __('server.the_user_field_must_be_a'),
             ...ValidationPatterns::serverUsernameMessages(),
-            'port.required' => 'The Port field is required.',
-            'port.integer' => 'The Port field must be an integer.',
-            'port.between' => 'The Port field must be between 1 and 65535.',
-            'server_role.required' => 'The Server Role field is required.',
-            'server_role.in' => 'The selected Server Role is invalid.',
+            'port.required' => __('server.the_port_field_is_required'),
+            'port.integer' => __('server.the_port_field_must_be_an'),
+            'port.between' => __('server.the_port_field_must_be_between'),
+            'server_role.required' => __('server.the_server_role_field_is_required'),
+            'server_role.in' => __('server.the_selected_server_role_is_invalid'),
         ]);
     }
 
@@ -108,7 +108,7 @@ class ByIp extends Component
             $this->authorize('create', PrivateKey::class);
 
             if (! in_array($type, ['ed25519', 'rsa'], true)) {
-                $this->dispatch('error', 'Invalid private key type.');
+                $this->dispatch('error', __('common.invalid_private_key_type'));
 
                 return;
             }
@@ -122,7 +122,7 @@ class ByIp extends Component
             ]);
 
             $this->handlePrivateKeyCreated($privateKey->id);
-            $this->dispatch('success', 'Private key created successfully.');
+            $this->dispatch('success', __('common.private_key_created_successfully'));
         } catch (\Throwable $e) {
             handleError($e, $this);
         }
@@ -137,7 +137,7 @@ class ByIp extends Component
 
     public function instantSave()
     {
-        // $this->dispatch('success', 'Application settings updated!');
+        // $this->dispatch('success', __('common.application_settings_updated'));
     }
 
     public function submit()
@@ -147,14 +147,14 @@ class ByIp extends Component
             $this->authorize('create', Server::class);
             $this->ip = Server::normalizeIp($this->ip);
             if (Server::sshEndpointInUse($this->ip, $this->port)) {
-                return $this->dispatch('error', 'A server with this IP/Domain and SSH port already exists.');
+                return $this->dispatch('error', __('onboarding.a_server_with_this_ip_domain'));
             }
 
             if (is_null($this->private_key_id)) {
-                return $this->dispatch('error', 'You must select a private key');
+                return $this->dispatch('error', __('server.you_must_select_a_private_key'));
             }
             if (Team::serverLimitReached()) {
-                return $this->dispatch('error', 'You have reached the server limit for your subscription.');
+                return $this->dispatch('error', __('common.you_have_reached_the_server_limit'));
             }
             $payload = [
                 'name' => $this->name,

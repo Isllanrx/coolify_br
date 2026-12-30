@@ -217,20 +217,20 @@ class Vulnerabilities extends Component
         $owners = $this->owners();
 
         if ($this->progress($owners) !== null) {
-            $this->dispatch('error', 'A scan is already running.');
+            $this->dispatch('error', __('image_scan.a_scan_is_already_running'));
 
             return;
         }
 
         $policy = ImageScanPolicyResolver::for($resource);
         if ($policy->scanServer instanceof Server && $policy->scanServer->isTransferredAway()) {
-            $this->dispatch('error', 'Another Coolify instance manages this server now.');
+            $this->dispatch('error', __('security.another_coolify_instance_manages_this_server'));
 
             return;
         }
 
         if (! $policy->scanEnabled) {
-            $this->dispatch('error', 'Image scanning is off for this resource.');
+            $this->dispatch('error', __('image_scan.image_scanning_is_off_for_this_resource'));
 
             return;
         }
@@ -239,7 +239,7 @@ class Vulnerabilities extends Component
         if ($resource instanceof Application) {
             $imageRefs = $this->applicationImageRefs($resource);
             if ($imageRefs === []) {
-                $this->dispatch('error', 'Deploy the app first.');
+                $this->dispatch('error', __('image_scan.deploy_the_app_first'));
 
                 return;
             }
@@ -257,7 +257,7 @@ class Vulnerabilities extends Component
         );
 
         if (! $started) {
-            $this->dispatch('error', 'A scan started less than a minute ago. Try again later.');
+            $this->dispatch('error', __('image_scan.a_scan_started_less_than_a'));
 
             return;
         }
@@ -267,7 +267,7 @@ class Vulnerabilities extends Component
             'resource_type' => $resource->getMorphClass(),
             'resource_uuid' => $this->resourceUuid,
         ]);
-        $this->dispatch('success', 'Scan started');
+        $this->dispatch('success', __('image_scan.scan_started'));
     }
 
     /**
@@ -279,7 +279,7 @@ class Vulnerabilities extends Component
         $this->authorize('update', $resource);
         abort_unless($resource instanceof Application && $resource->build_pack === 'dockercompose', 404);
         if ($resource->destination?->server?->isTransferredAway()) {
-            $this->dispatch('error', 'Another Coolify instance manages this server now.');
+            $this->dispatch('error', __('security.another_coolify_instance_manages_this_server'));
 
             return;
         }
@@ -299,7 +299,7 @@ class Vulnerabilities extends Component
             'service' => $service,
             'user_id' => auth()->id(),
         ]);
-        $this->dispatch('success', 'The next deploy uses the image of the compose file.');
+        $this->dispatch('success', __('image_scan.the_next_deploy_uses_the_image'));
     }
 
     /**
@@ -339,7 +339,7 @@ class Vulnerabilities extends Component
             throw $e;
         } catch (Throwable $e) {
             report($e);
-            $this->dispatch('error', 'The update could not start.');
+            $this->dispatch('error', __('image_scan.the_update_could_not_start'));
 
             return true;
         }
@@ -347,7 +347,7 @@ class Vulnerabilities extends Component
         $this->loadedOwners = null;
         $this->scans = null;
         $this->rows = null;
-        $this->dispatch('success', 'Update started.');
+        $this->dispatch('success', __('image_scan.update_started'));
 
         return true;
     }
@@ -389,7 +389,7 @@ class Vulnerabilities extends Component
             throw $e;
         } catch (Throwable $e) {
             report($e);
-            $this->dispatch('error', 'The update could not start.');
+            $this->dispatch('error', __('image_scan.the_update_could_not_start'));
 
             return true;
         }
@@ -397,7 +397,7 @@ class Vulnerabilities extends Component
         $this->loadedOwners = null;
         $this->scans = null;
         $this->rows = null;
-        $this->dispatch('success', 'Update started.');
+        $this->dispatch('success', __('image_scan.update_started'));
 
         return true;
     }
@@ -428,24 +428,24 @@ class Vulnerabilities extends Component
 
         $running = SecurityCard::runningDeployment($application);
         if (! $running instanceof ApplicationDeploymentQueue) {
-            $this->dispatch('error', 'Deploy the app first.');
+            $this->dispatch('error', __('image_scan.deploy_the_app_first'));
 
             return true;
         }
         if (! SecurityCard::knowsRunningCommit($application, $running)) {
-            $this->dispatch('error', 'Coolify does not know which commit runs now. Redeploy the app first.');
+            $this->dispatch('error', __('image_scan.coolify_does_not_know_which_commit'));
 
             return true;
         }
 
         $server = $application->deploymentServer($running);
         if (! $server instanceof Server) {
-            $this->dispatch('error', 'The server of the running deployment is no longer one of this app.');
+            $this->dispatch('error', __('image_scan.the_server_of_the_running_deployment'));
 
             return true;
         }
         if ($server->isTransferredAway()) {
-            $this->dispatch('error', 'Another Coolify instance manages this server now.');
+            $this->dispatch('error', __('security.another_coolify_instance_manages_this_server'));
 
             return true;
         }
@@ -470,13 +470,13 @@ class Vulnerabilities extends Component
             throw $e;
         } catch (Throwable $e) {
             report($e);
-            $this->dispatch('error', 'The rebuild could not start.');
+            $this->dispatch('error', __('image_scan.the_rebuild_could_not_start'));
 
             return true;
         }
 
         if (($result['status'] ?? null) !== 'queued') {
-            $this->dispatch('error', 'The rebuild did not start.', (string) ($result['message'] ?? ''));
+            $this->dispatch('error', __('image_scan.the_rebuild_did_not_start'), (string) ($result['message'] ?? ''));
 
             return true;
         }
@@ -487,7 +487,7 @@ class Vulnerabilities extends Component
             'resource_uuid' => (string) $application->uuid,
             'commit' => $running->commit,
         ]);
-        $this->dispatch('success', 'Rebuild started.');
+        $this->dispatch('success', __('image_scan.rebuild_started'));
 
         return true;
     }
@@ -570,7 +570,7 @@ class Vulnerabilities extends Component
             'package' => $ignore->package,
             'expires_at' => $ignore->expires_at?->toIso8601String(),
         ]);
-        $this->dispatch('success', 'Ignored');
+        $this->dispatch('success', __('image_scan.ignored'));
 
         return true;
     }
@@ -976,7 +976,7 @@ class Vulnerabilities extends Component
             return FindingsExport::ids($rows);
         }
 
-        $count = trans_choice('{1} 1 finding|[2,*] :count findings', count($rows), ['count' => number_format(count($rows))]);
+        $count = trans_choice('image_scan.count_findings', count($rows), ['count' => number_format(count($rows))]);
         $scope = $this->showIgnored ? 'ignored' : self::FIX_STATES[$this->fixState];
         $title = 'Vulnerabilities of '.$this->resource()->getAttribute('name')." ({$count}, {$scope})";
 

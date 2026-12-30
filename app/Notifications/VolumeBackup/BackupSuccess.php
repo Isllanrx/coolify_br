@@ -30,7 +30,7 @@ class BackupSuccess extends CustomEmailNotification implements ThrottledNotifica
     {
         $this->onQueue('high');
         $resource = $backup->targetResource();
-        $this->resourceName = $resource?->name ?? 'Unknown resource';
+        $this->resourceName = $resource?->name ?? __('Unknown resource');
         $this->target = $backup->targetType().' '.$backup->targetName();
         $this->frequency = $backup->frequency;
 
@@ -77,9 +77,9 @@ class BackupSuccess extends CustomEmailNotification implements ThrottledNotifica
     public function title(): string
     {
         return match ($this->level()) {
-            'error' => 'Storage backup upload failed',
-            'warning' => 'Storage backup succeeded with a warning',
-            'success' => 'Storage backup successful',
+            'error' => __('Storage backup upload failed'),
+            'warning' => __('Storage backup succeeded with a warning'),
+            'success' => __('Storage backup successful'),
         };
     }
 
@@ -87,12 +87,12 @@ class BackupSuccess extends CustomEmailNotification implements ThrottledNotifica
     {
         $warning = $withWarning ? $this->warning : null;
         if ($this->uploadFailed) {
-            return rtrim("Storage backup of {$this->target} ({$this->resourceName}) was created on the server, but the upload to the backup storage failed. The local archive is kept. {$warning}");
+            return rtrim(__('Storage backup of :p1 (:p2) was created on the server, but the upload to the backup storage failed. The local archive is kept. :p3', ['p1' => $this->target, 'p2' => $this->resourceName, 'p3' => $warning]));
         }
 
-        $summary = "Storage backup of {$this->target} ({$this->resourceName}) was successful.";
+        $summary = __('Storage backup of :p1 (:p2) was successful.', ['p1' => $this->target, 'p2' => $this->resourceName]);
 
-        return $warning ? $summary." Warning: {$warning}" : $summary;
+        return $warning ? $summary.__(' Warning: :p1', ['p1' => $warning]) : $summary;
     }
 
     public function toMail(): MailMessage
@@ -109,9 +109,9 @@ class BackupSuccess extends CustomEmailNotification implements ThrottledNotifica
     {
         $mail = new MailMessage;
         $mail->subject(match ($this->level()) {
-            'error' => "Coolify: Storage backup upload failed for {$this->resourceName}",
-            'warning' => "Coolify: Storage backup succeeded with a warning for {$this->resourceName}",
-            'success' => "Coolify: Storage backup successfully done for {$this->resourceName}",
+            'error' => __('Coolify: Storage backup upload failed for :p1', ['p1' => $this->resourceName]),
+            'warning' => __('Coolify: Storage backup succeeded with a warning for :p1', ['p1' => $this->resourceName]),
+            'success' => __('Coolify: Storage backup successfully done for :p1', ['p1' => $this->resourceName]),
         });
         $mail->view('emails.volume-backup-result', [
             'summary' => $this->summary($withWarning),
@@ -138,9 +138,9 @@ class BackupSuccess extends CustomEmailNotification implements ThrottledNotifica
             },
         );
 
-        $message->addField('Frequency', $this->frequency, true);
+        $message->addField(__('common.frequency'), $this->frequency, true);
         if ($this->url) {
-            $message->addField('Resource', '[Link]('.$this->url.')');
+            $message->addField(__('common.resource'), '['.__('common.link').']('.$this->url.')');
         }
 
         return $message;
@@ -148,10 +148,10 @@ class BackupSuccess extends CustomEmailNotification implements ThrottledNotifica
 
     public function toTelegram(): array
     {
-        $data = ['message' => "Coolify: {$this->summary()}\n\nFrequency: {$this->frequency}"];
+        $data = ['message' => __('notifications.coolify_summary', ['summary' => $this->summary()])."\n\n".__('notifications.frequency')." {$this->frequency}"];
 
         if ($this->url) {
-            $data['buttons'] = [['text' => 'Open resource in Coolify', 'url' => $this->url]];
+            $data['buttons'] = [['text' => __('notifications.open_resource_in_coolify_2'), 'url' => $this->url]];
         }
 
         return $data;
@@ -162,8 +162,8 @@ class BackupSuccess extends CustomEmailNotification implements ThrottledNotifica
         return new PushoverMessage(
             title: $this->title(),
             level: $this->level(),
-            message: "{$this->summary()}<br/><br/><b>Frequency:</b> {$this->frequency}.",
-            buttons: $this->url ? [['text' => 'Open resource in Coolify', 'url' => $this->url]] : [],
+            message: $this->summary().'<br/><br/><b>'.__('notifications.frequency').'</b> '.$this->frequency.'.',
+            buttons: $this->url ? [['text' => __('notifications.open_resource_in_coolify_2'), 'url' => $this->url]] : [],
         );
     }
 
@@ -171,7 +171,7 @@ class BackupSuccess extends CustomEmailNotification implements ThrottledNotifica
     {
         return new SlackMessage(
             title: $this->title(),
-            description: $this->summary()."\n\n*Frequency:* {$this->frequency}".($this->url ? "\n\n<{$this->url}|Open resource in Coolify>" : ''),
+            description: $this->summary()."\n\n*".__('notifications.frequency')."* {$this->frequency}".($this->url ? "\n\n<{$this->url}|".__('notifications.open_resource_in_coolify_2').'>' : ''),
             color: match ($this->level()) {
                 'error' => SlackMessage::errorColor(),
                 'warning' => SlackMessage::warningColor(),

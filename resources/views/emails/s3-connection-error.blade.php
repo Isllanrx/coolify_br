@@ -1,6 +1,4 @@
 <x-emails.layout>
 
-Connection could not be established with one of your backup storages ({{ $name }}). Please fix it [here]({{ $url }}).
-
-{{ $reason }}
+{{ __('emails.connection_could_not_be_established_with', ['name' => $name, 'url' => $url, 'reason' => $reason]) }}
 </x-emails.layout>

@@ -6,31 +6,31 @@
             <x-server.provider-token-picker provider="hostinger" providerLabel="Hostinger"
                 :tokens="$available_tokens" />
             <p class="text-[11px] text-neutral-500 dark:text-fg-faint">
-                New to Hostinger?
+                {{ __('server.new_to_hostinger') }}
                 <a href="https://www.hostinger.com/vps/coolify-hosting?ref=coolify.io" target="_blank"
                     rel="noopener noreferrer"
-                    class="font-medium text-coollabs hover:underline dark:text-brand-light">Create an account</a>
-                through Coolify's affiliate link.
+                    class="font-medium text-coollabs hover:underline dark:text-brand-light">{{ __('server.create_an_account') }}</a>
+                {{ __('server.through_coolifys_affiliate_link') }}
             </p>
         </div>
     @elseif ($current_step === 2)
         <div wire:init="loadHostingerData">
             @if ($loading_data)
-                <x-application.settings-section title="Loading Hostinger"
-                    description="Fetching data centers, plans, billing periods, and operating systems.">
+                <x-application.settings-section :title="__('server.loading_hostinger')"
+                    :description="__('server.fetching_data_centers_plans_billing_periods')">
                     <div class="flex min-h-40 items-center justify-center">
-                        <x-loading text="Loading Hostinger data..." />
+                        <x-loading :text="__('server.loading_hostinger_data')" />
                     </div>
                 </x-application.settings-section>
             @elseif ($provider_data_error)
-                <x-application.settings-section title="Unable to load Hostinger"
-                    description="The selected token could not access the provider API.">
-                    <x-callout type="error" title="Provider request failed">
+                <x-application.settings-section :title="__('server.unable_to_load_hostinger')"
+                    :description="__('server.the_selected_token_could_not_access')">
+                    <x-callout type="error" :title="__('server.provider_request_failed')">
                         <pre class="mt-2 whitespace-pre-wrap break-words text-[11px]">{{ $provider_data_error }}</pre>
                     </x-callout>
                     <div class="mt-4">
                         <a class="button" href="{{ route('server.create.type', ['type' => 'hostinger']) }}"
-                            {{ wireNavigate() }}>Select another token</a>
+                            {{ wireNavigate() }}>{{ __('server.select_another_token') }}</a>
                     </div>
                 </x-application.settings-section>
             @else
@@ -61,79 +61,78 @@
                 @endphp
 
                 <form wire:submit="submit" class="flex flex-col gap-6">
-                    <x-application.settings-section title="Hostinger server"
-                        description="Choose the data center, plan, operating system, and Coolify SSH key.">
+                    <x-application.settings-section :title="__('server.hostinger_server')"
+                        :description="__('server.choose_the_data_center_plan_operating')">
                         <x-slot:actions>
                             <button type="submit" class="button button-highlighted"
                                 wire:loading.attr="disabled" wire:target="submit"
                                 @disabled(!$private_key_id)>
-                                Buy and create
+                                {{ __('server.buy_and_create') }}
                                 <x-loading-on-button wire:loading wire:target="submit" />
                             </button>
                         </x-slot:actions>
 
                         <div class="grid gap-4 lg:grid-cols-2">
                             <div class="lg:col-span-2">
-                                <x-forms.input id="server_name" label="Server name"
-                                    helper="A friendly name shown in Coolify and used as the VPS hostname." />
+                                <x-forms.input id="server_name" :label="__('common.server_name_2')"
+                                    :helper="__('server.a_friendly_name_shown_in_coolify')" />
                             </div>
-                            <x-forms.listbox id="selected_data_center_id" label="Data center" required live
-                                placeholder="Select a data center" :options="$dataCenterOptions" />
-                            <x-forms.listbox id="selected_price_id" label="Plan and billing period" required live
-                                :disabled="!$selected_data_center_id" placeholder="Select a plan"
+                            <x-forms.listbox id="selected_data_center_id" :label="__('server.data_center')" required live
+                                :placeholder="__('server.select_a_data_center')" :options="$dataCenterOptions" />
+                            <x-forms.listbox id="selected_price_id" :label="__('server.plan_and_billing_period')" required live
+                                :disabled="!$selected_data_center_id" :placeholder="__('server.select_a_plan')"
                                 :options="$priceOptions" />
-                            <x-forms.listbox id="selected_os_template_id" label="Operating system" required live
-                                :disabled="!$selected_price_id" placeholder="Select an operating system"
+                            <x-forms.listbox id="selected_os_template_id" :label="__('server.operating_system')" required live
+                                :disabled="!$selected_price_id" :placeholder="__('server.select_an_operating_system')"
                                 :options="$osTemplateOptions" />
-                            <x-forms.listbox id="selected_app_template_id" label="Operating system with application"
-                                live :disabled="!$selected_price_id" placeholder="Or select an operating system with an application"
+                            <x-forms.listbox id="selected_app_template_id" :label="__('server.operating_system_with_application')"
+                                live :disabled="!$selected_price_id" :placeholder="__('server.or_select_an_operating_system_with')"
                                 :options="$appTemplateOptions"
-                                helper="Replaces the operating system selected above. Applications and panels, such as another Coolify or CyberPanel, can conflict with the Coolify proxy on ports 80 and 443." />
+                                :helper="__('server.replaces_the_operating_system_selected_above')" />
                             @if ($private_keys->isEmpty())
                                 <div>
-                                    <label class="mb-1.5 flex w-fit items-center gap-1.5">Private key
+                                    <label class="mb-1.5 flex w-fit items-center gap-1.5">{{ __('common.private_key_2') }}
                                         <x-highlighted text="*" />
                                     </label>
                                     <div
                                         class="flex min-h-8 items-center justify-between gap-3 rounded-lg border border-warning/30 bg-warning/5 px-3 py-2">
-                                        <span class="text-[11px] text-neutral-600 dark:text-fg-dim">A private key is required.</span>
-                                        <x-modal-input title="New Private Key">
+                                        <span class="text-[11px] text-neutral-600 dark:text-fg-dim">{{ __('server.a_private_key_is_required') }}</span>
+                                        <x-modal-input :title="__('server.new_private_key')">
                                             <x-slot:content>
-                                                <button type="button" class="button">Create key</button>
+                                                <button type="button" class="button">{{ __('server.create_key') }}</button>
                                             </x-slot:content>
                                             <livewire:security.private-key.create :modal_mode="true" from="server" />
                                         </x-modal-input>
                                     </div>
                                 </div>
                             @else
-                                <x-forms.listbox id="private_key_id" label="Private key" required
-                                    placeholder="Select a private key" :options="$privateKeyOptions"
-                                    helper="This key is added to the Hostinger VPS automatically." />
+                                <x-forms.listbox id="private_key_id" :label="__('common.private_key_2')" required
+                                    :placeholder="__('common.select_a_private_key')" :options="$privateKeyOptions"
+                                    :helper="__('server.this_key_is_added_to_the_hostinger')" />
                             @endif
                         </div>
                     </x-application.settings-section>
 
-                    <x-application.settings-section title="Advanced options"
-                        description="Provider backups, account SSH keys, and post-install automation.">
+                    <x-application.settings-section :title="__('server.advanced_options')"
+                        :description="__('server.provider_backups_account_ssh_keys_and')">
                         <div class="flex flex-col gap-4">
                             <div class="-mx-2.5 grid justify-items-start gap-3 lg:grid-cols-2">
-                                <x-forms.checkbox id="enable_backups" label="Enable weekly Hostinger backups (extra cost)"
-                                    helper="Hostinger charges extra for backups. Check the price in hPanel before you enable them." />
+                                <x-forms.checkbox id="enable_backups" :label="__('server.enable_weekly_hostinger_backups_extra_cost')"
+                                    :helper="__('server.hostinger_charges_extra_for_backups_check')" />
                             </div>
-                            <x-forms.listbox label="Extra SSH keys" id="selected_public_key_ids"
-                                helper="Existing keys from the Hostinger account." multiple searchable
-                                :disabled="count($hostinger_public_keys) === 0" searchPlaceholder="Search SSH keys…"
-                                :placeholder="count($hostinger_public_keys) ? 'Select SSH keys' : 'No account keys found'"
+                            <x-forms.listbox :label="__('server.extra_ssh_keys')" id="selected_public_key_ids"
+                                :helper="__('server.existing_keys_from_the_hostinger_account')" multiple searchable
+                                :disabled="count($hostinger_public_keys) === 0" :searchPlaceholder="__('server.search_ssh_keys')"
+                                :placeholder="count($hostinger_public_keys) ? __('server.select_ssh_keys') : __('server.no_account_keys_found')"
                                 :options="collect($hostinger_public_keys)->map(fn ($publicKey) => ['value' => $publicKey['id'], 'label' => $publicKey['name']])->values()->all()" />
                             @if ($post_install_scripts)
                                 <x-forms.listbox id="selected_post_install_script_id"
-                                    label="Hostinger post-install script"
-                                    placeholder="No post-install script" :options="$postInstallScriptOptions"
-                                    helper="Hostinger runs this as /post_install after setup and writes output to /post_install.log." />
+                                    :label="__('server.hostinger_post_install_script')"
+                                    :placeholder="__('server.no_post_install_script')" :options="$postInstallScriptOptions"
+                                    :helper="__('server.hostinger_runs_this_as_post_install')" />
                             @endif
-                            <x-callout type="warning" title="This purchase is billed by Hostinger">
-                                The VPS is purchased with your Hostinger account's default payment method. Review the
-                                selected plan and billing period before continuing.
+                            <x-callout type="warning" :title="__('server.this_purchase_is_billed_by_hostinger')">
+                                {{ __('server.the_vps_is_purchased_with_your') }}
                             </x-callout>
                         </div>
                     </x-application.settings-section>

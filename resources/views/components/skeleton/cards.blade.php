@@ -1,6 +1,6 @@
 @props([
     'count' => 6,
-    'label' => 'Loading',
+    'label' => __('common.loading'),
 ])
 
 {{-- Card grid skeleton: an icon tile, a title, and two description lines per card. --}}

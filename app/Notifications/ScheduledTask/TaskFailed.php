@@ -54,8 +54,8 @@ class TaskFailed extends CustomEmailNotification implements ThrottledNotificatio
     public function title(): string
     {
         return $this->disabled
-            ? "Scheduled task ({$this->task->name}) was disabled because it keeps failing."
-            : "Scheduled task ({$this->task->name}) failed.";
+            ? __('Scheduled task (:p1) was disabled because it keeps failing.', ['p1' => $this->task->name])
+            : __('Scheduled task (:p1) failed.', ['p1' => $this->task->name]);
     }
 
     /**
@@ -64,17 +64,15 @@ class TaskFailed extends CustomEmailNotification implements ThrottledNotificatio
     public function streakSummary(): string
     {
         if ($this->disabled) {
-            return ($this->task->disabled_reason ?? 'Disabled automatically.').' Fix the task, then enable it again.';
+            return ($this->task->disabled_reason ?? __('Disabled automatically.')).__(' Fix the task, then enable it again.');
         }
 
         $failures = (int) $this->task->consecutive_failures;
         $summary = $failures > 1 && $this->task->failing_since
-            ? "It failed {$failures} times in a row since {$this->task->failing_since->toDateTimeString()} UTC. "
+            ? __('It failed :p1 times in a row since :p2 UTC. ', ['p1' => $failures, 'p2' => $this->task->failing_since->toDateTimeString()])
             : '';
 
-        return $summary.'While it keeps failing, you get at most one notification each day. After '
-            .ScheduledTask::AUTO_DISABLE_AFTER_FAILURES.' failures in a row over more than '
-            .ScheduledTask::AUTO_DISABLE_AFTER_HOURS.' hours, Coolify disables the task.';
+        return $summary.__('While it keeps failing, you get at most one notification each day. After :failures failures in a row over more than :hours hours, Coolify disables the task.', ['failures' => ScheduledTask::AUTO_DISABLE_AFTER_FAILURES, 'hours' => ScheduledTask::AUTO_DISABLE_AFTER_HOURS]);
     }
 
     public function toMail(): MailMessage
@@ -90,7 +88,7 @@ class TaskFailed extends CustomEmailNotification implements ThrottledNotificatio
     private function mail(?string $output): MailMessage
     {
         $mail = new MailMessage;
-        $mail->subject("Coolify: [ACTION REQUIRED] {$this->title()}");
+        $mail->subject(__('notifications.coolify_action_required_title', ['title' => $this->title()]));
         $mail->view('emails.scheduled-task-failed', [
             'task' => $this->task,
             'url' => $this->url,
@@ -111,7 +109,7 @@ class TaskFailed extends CustomEmailNotification implements ThrottledNotificatio
         );
 
         if ($this->url) {
-            $message->addField('Scheduled task', '[Link]('.$this->url.')');
+            $message->addField(__('notifications.scheduled_task'), '['.__('common.link').']('.$this->url.')');
         }
 
         return $message;
@@ -119,10 +117,10 @@ class TaskFailed extends CustomEmailNotification implements ThrottledNotificatio
 
     public function toTelegram(): array
     {
-        $message = "Coolify: {$this->title()}\n\n{$this->streakSummary()}\n\nOutput: {$this->output}";
+        $message = __("Coolify: :p1\n\n:p2\n\nOutput: :p3", ['p1' => $this->title(), 'p2' => $this->streakSummary(), 'p3' => $this->output]);
         if ($this->url) {
             $buttons[] = [
-                'text' => 'Open task in Coolify',
+                'text' => __('notifications.open_task_in_coolify'),
                 'url' => (string) $this->url,
             ];
         }
@@ -137,19 +135,19 @@ class TaskFailed extends CustomEmailNotification implements ThrottledNotificatio
         $message = "{$this->title()}<br/>{$this->streakSummary()}<br/>";
 
         if ($this->output) {
-            $message .= "<br/><b>Error Output:</b>{$this->output}";
+            $message .= '<br/><b>'.__('notifications.error_output').'</b>'.$this->output;
         }
 
         $buttons = [];
         if ($this->url) {
             $buttons[] = [
-                'text' => 'Open task in Coolify',
+                'text' => __('notifications.open_task_in_coolify'),
                 'url' => (string) $this->url,
             ];
         }
 
         return new PushoverMessage(
-            title: $this->disabled ? 'Scheduled task disabled' : 'Scheduled task failed',
+            title: $this->disabled ? __('Scheduled task disabled') : __('Scheduled task failed'),
             level: 'error',
             message: $message,
             buttons: $buttons,
@@ -158,15 +156,15 @@ class TaskFailed extends CustomEmailNotification implements ThrottledNotificatio
 
     public function toSlack(): SlackMessage
     {
-        $title = $this->disabled ? 'Scheduled task disabled' : 'Scheduled task failed';
+        $title = $this->disabled ? __('Scheduled task disabled') : __('Scheduled task failed');
         $description = $this->title()."\n\n".$this->streakSummary();
 
         if ($this->output) {
-            $description .= "\n\n*Error Output:* {$this->output}";
+            $description .= "\n\n*".__('notifications.error_output').'* '.$this->output;
         }
 
         if ($this->url) {
-            $description .= "\n\n*Task URL:* {$this->url}";
+            $description .= "\n\n*".__('notifications.task_url').'* '.$this->url;
         }
 
         return new SlackMessage(
@@ -180,7 +178,7 @@ class TaskFailed extends CustomEmailNotification implements ThrottledNotificatio
     {
         $data = [
             'success' => false,
-            'message' => $this->disabled ? 'Scheduled task disabled' : 'Scheduled task failed',
+            'message' => $this->disabled ? __('Scheduled task disabled') : __('Scheduled task failed'),
             'event' => $this->disabled ? 'task_disabled' : 'task_failed',
             'task_name' => $this->task->name,
             'task_uuid' => $this->task->uuid,

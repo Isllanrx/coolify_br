@@ -1,0 +1,555 @@
+3|Somado entre {} servidores; visitantes vistos em vários servidores podem ser contados mais de uma vez.
+6|Instalado em {}.
+8|Ativar métricas em {}
+9|Ativar métricas em {} servidores
+11|Editar login de {}
+12|Excluir o login de {}?
+14|O link de convite de {} para de funcionar.
+18|{} · agendamento {}
+20|Este reinício faz o build de uma nova imagem, porque uma configuração de build mudou: {}.
+22|{} · Sem estoque
+24|Acesso atual: {}
+28|ID da exportação: {}
+30|{} selecionados
+32|Mais informações sobre {}
+34|Excluir não utilizados ({})
+35|Excluir {} certificados que nenhuma rota e nenhum recurso deste servidor usa: {}.
+37|Principais {} por quantidade de requisições no intervalo selecionado.
+38|Sem dados de {} no intervalo selecionado.
+42|Confiável, modo {}
+44|{} explorados
+45|A verificação de imagens está desativada para {}.
+46|{} corrigidos por uma atualização
+47|Atualização disponível: {}
+48|Atualizar {}?
+49|O Coolify atualiza {}.
+55|App Gitea / Forgejo para {}
+57|Ordenar por {}
+61|Nenhum token {}
+63|{} servidores não verificam imagens.
+66|{} usado por backups de bancos de dados e volumes.
+67|Destino {}
+69|A aplicação {} será removida deste servidor e continuará em execução em {}.
+71|Nenhuma conta corresponde a {}.
+75|Deve ser exatamente igual ao segredo configurado em {}. Novos segredos precisam de pelo menos 16 caracteres. Segredos com menos de 32 caracteres são bloqueados por um minuto depois de 30 entregas com falha, inclusive para entregas válidas. Deixe vazio para desativar este webhook.
+77|A chave de host {} de {} será removida.
+79|A partir do próximo deploy, o armazenamento monta {}.
+80|O Coolify não move os dados de {}. Copie-os você mesmo se precisar deles.
+84|Novo servidor SMTP: {}
+85|O servidor SMTP {} é excluído. O Coolify passa a usar o próximo servidor da lista.
+87|Armazenamento {}
+90|{} copiado como Markdown.
+91|IDs de {} copiados.
+93|Assinatura cancelada imediatamente pelo usuário em {}
+95|# Padrão do Compose: {}
+96|Deploys de preview: {}
+98|Faltam permissões obrigatórias: {}
+100|Manter atual ({})
+102|O servidor principal usa {} e {} usa {}. Todos os servidores de uma aplicação devem usar o mesmo proxy, porque compartilham os mesmos labels de proxy.
+103|Um recurso que um membro com acesso a esta aplicação não pode alterar usa a imagem Docker {}. Defina outro nome de imagem Docker ou dê ao membro acesso a esse recurso.
+104|Um recurso que você não pode alterar usa a imagem Docker {}. Defina outro nome de imagem Docker.
+105|A aplicação {}
+106|{} também faz o build da imagem Docker {}. O Coolify marca cada build com o SHA do commit (latest para um Dockerfile definido no Coolify, pr-<id>-<commit> para previews) e envia a tag da imagem Docker somente como adicional. Uma tag diferente não separa as imagens, por isso uma aplicação pode executar a imagem da outra. Defina um nome de imagem Docker diferente para cada aplicação nas configurações Gerais, por exemplo {}-staging.
+107|A origem Git desta aplicação ({} com ID {}) não existe. Selecione uma origem Git na página Origem da aplicação e implante novamente.
+116|Este preview compartilha uma rede com a produção. A variável {} usa o nome de serviço "{}" como hostname, o que pode alcançar o container de produção. Use ${{}} como hostname.
+118|Falha ao ler a origem Git. Verifique o acesso ao repositório e tente novamente.{}
+119|O arquivo Docker Compose em {} (branch: {}) tem um include que o Coolify não pode usar, por isso o Coolify não o carregou. {}
+120|O arquivo Docker Compose em {} (branch: {}) é um link simbólico. O Coolify lê somente arquivos comuns do repositório. Faça commit do próprio arquivo em vez de um link.
+121|Arquivo Docker Compose não encontrado em: {} (branch: {})<br><br>Verifique se você usou a extensão correta (.yaml ou .yml) no nome do arquivo.
+122|Falha ao ler o arquivo Docker Compose do repositório.{}
+123|O Coolify não carregou o arquivo Docker Compose em {} (branch: {}). {}
+124|Não é seguro usar o arquivo Docker Compose em {} (branch: {}), por isso o Coolify não o carregou. {}
+125|O arquivo Docker Compose em {} (branch: {}) está vazio.<br><br>Verifique se o arquivo no repositório tem conteúdo e se suas alterações foram enviadas com commit e push.
+127|Disponível no build: {}
+128|Disponível no runtime: {}
+129|Oculto ({})
+131|Não foi possível criar um arquivo temporário para gravar [{}].
+132|Não foi possível gravar [{}].
+133|Não foi possível substituir [{}].
+137|Atualização automática iniciada: Coolify {} para {}.
+138|Atualização automática concluída: o Coolify agora está na {}.
+139|A atualização automática falhou: {} Corrija a causa e inicie a atualização novamente: {}/settings/updates
+143|Erro da API da Hetzner: {}
+145|Status no Stripe: {}
+146|Erro ao verificar a assinatura {}: {}
+147|Falha ao cancelar a assinatura {}: {}
+148|Assinatura cancelada por exclusão da conta do usuário em {}
+150|Erro do Stripe: {}
+155|O Cloudflare envia {} para outro servidor. {}
+156|O DNS aponta para {} ({}) (ou Cloudflare).
+157|O DNS aponta para {} (ou Cloudflare).
+159|Erro ao interpretar a saída do zypper: {}
+161|Ignorado: o cache de build não foi limpo porque o deploy {} está na fila ou em execução neste servidor.
+162|A limpeza do Docker não terminou em {} segundos. Os comandos restantes não foram executados.
+164|Não foi possível verificar se os containers pararam: {}
+165|Estes containers ainda estão em execução: {}
+166|O Coolify copiou os dados do volume de '{}' para o clone, mas não conseguiu iniciar '{}' novamente. Inicie manualmente. Erro: {}
+167|A cópia dos dados do volume de '{}' para o clone falhou. O clone pode ter dados parciais ou nenhum dado.
+168|O Coolify iniciou '{}' novamente.
+169|O Coolify não conseguiu iniciar '{}' novamente. Inicie manualmente.
+170|O Coolify não copiou os dados do volume de '{}' para o clone, porque não conseguiu parar '{}'. O clone não tem dados copiados.
+171|Alguns containers de '{}' ainda estavam em execução, por isso o Coolify iniciou novamente os containers parados.
+172|Alguns containers de '{}' ainda estão em execução. O Coolify não conseguiu iniciar novamente os containers parados. Inicie '{}' manualmente.
+173|'{}' ainda está em execução.
+174|Alguns containers de '{}' pararam e outros ainda estão em execução. O Coolify não conseguiu colocar na fila um novo deploy de '{}' para recuperar os containers parados. Reimplante manualmente.
+175|Alguns containers de '{}' pararam e outros ainda estavam em execução, por isso o Coolify iniciou um novo deploy de '{}' para recuperar os containers parados
+176|{}. O Coolify não encontrou o commit que estava em execução, por isso o novo deploy usa o commit ou a tag de imagem configurada.
+177|{} com o commit que estava em execução ({}).
+179|{} não pode processar a requisição agora. Tente novamente mais tarde.
+180|{} não encontrou um recurso solicitado, por exemplo, a localização, o tipo de servidor, a imagem ou a chave SSH.
+181|{} rejeitou a requisição por causa de um conflito com um recurso existente.
+182|{} rejeitou a requisição como inválida. Verifique os valores selecionados e os limites da sua conta.{}
+183|Campos inválidos: {}.
+184|(código do erro: {})
+186|O token do Cloudflare precisa da permissão {}.
+187|Já existem vários registros DNS para {}. Atualize-os no Cloudflare.
+189|O Cloudflare não retornou uma conta para a zona {}.
+190|O token do Cloudflare deste tunnel não existe mais. Exclua o tunnel {} no Cloudflare.
+191|{} Exclua o tunnel {} no Cloudflare.
+192|O Cloudflare não respondeu. Exclua o tunnel {} no Cloudflare.
+193|O Cloudflare não conseguiu excluir o tunnel {}. Exclua-o no Cloudflare.
+194|Nenhuma zona do Cloudflare do token {} gerencia {}.
+195|O registro DNS {} mudou fora do Coolify e não foi alterado.
+196|Não foi possível excluir o registro DNS {}. Exclua-o no Cloudflare.
+199|Um arquivo Docker Compose pode incluir e estender no máximo {} arquivos.
+200|{} não é um arquivo Docker Compose.
+201|Cada {} deve ser um texto não vazio.
+202|Includes remotos não são suportados ({}). Adicione o arquivo ao repositório.
+203|O {} {} não pode usar variáveis.
+204|O {} {} contém caracteres que não são permitidos.
+205|O {} {} deve ser um caminho relativo dentro do repositório.
+206|O {} {} deve ficar dentro do repositório.
+208|A seção include precisa do Docker Compose {} ou mais recente no servidor. O servidor tem a {}.
+209|{} excede o limite de tamanho de 5 MiB.
+211|{} (variável de build)
+213|As atualizações automáticas de segurança não são suportadas para o gerenciador de pacotes {}.
+222|O comando falhou: {}
+227|Aguardando o Coolify {} ficar disponível...
+231|{} recursos precisam de uma atualização de segurança agora.
+233|Este banco de dados ClickHouse mantém os dados atuais no volume Docker sem nome {}, não no volume de dados. Um início ou reinício usaria o volume de dados, e os dados atuais pareceriam perdidos. Na página Geral do banco de dados, clique primeiro em "Manter dados atuais".
+235|Excluir todos os recursos ({} no total): {}
+237|Não foi possível remover estes volumes: {}
+239|Exclua todos os projetos, servidores e origens Git da equipe "{}".
+240|Torne outro membro da equipe "{}" administrador ou proprietário.
+241|a equipe "{}"
+242|Não foi possível cancelar a assinatura de {}. Sua conta não foi excluída. Tente novamente.
+243|Os servidores, projetos e origens Git da equipe "{}" serão removidos do Coolify. Nada é parado nos servidores.
+245|Arquivos de configuração salvos em {}.
+250|Não há um login salvo para {} neste servidor.
+251|O comando falhou com o código de saída {}.
+253|Erro da API do Doppler: {}
+255|Aviso: há um diretório não vazio em {} no servidor. O Coolify não gravou o arquivo de configuração de {}. Remova o diretório no servidor e inicie o recurso novamente.
+256|Aviso: há um link simbólico ou arquivo especial em {} no servidor. O Coolify não gravou o arquivo de configuração de {}.
+257|Aviso: o Coolify não consegue verificar o arquivo de configuração {} no servidor.
+258|Gravando {} arquivos de configuração ausentes.
+259|Aviso: o Coolify não consegue gravar o arquivo de configuração {}: {}
+263|Abra para ver este {}
+265|A variável de ambiente {} já existe.
+266|Isso adiciona uma referência à variável compartilhada {}.{}. Verifique o arquivo Docker Compose e carregue-o com o botão Carregar compose.
+267|Isso adiciona uma referência à variável compartilhada {}.{}, e nenhum usuário está logado para verificar se a referência é permitida. Carregue o arquivo Docker Compose no Coolify com um usuário que possa ler a variável e implante novamente.
+268|Este token de API é limitado a projetos, ambientes ou recursos selecionados, por isso não pode referenciar a variável compartilhada {} {}. Use um token de toda a equipe.
+269|Você não pode referenciar a variável compartilhada {}, porque não pode ler o valor dela.
+270|O recurso referencia a variável compartilhada {}.{}, e você não pode ler as variáveis de {} do ambiente de destino.
+272|⚠️ Aviso de variável de ambiente de build: {}={}
+273|Definir {} como {} em uma variável de build pode causar problemas. {} Considere: {}
+275|A execução do comando falhou (código de saída {}): {} Erro: {}
+276|A conexão SSH falhou. Tentando novamente... (Tentativa {}/{}, aguardando {}s) Erro: {}
+278|O servidor não conseguiu baixar a imagem auxiliar do Coolify ({}:{}). Verifique se o servidor consegue acessar o registro.
+280|Não foi possível adicionar a regra de exclusão automática ao bucket "{}". O provedor S3 deve suportar regras de ciclo de vida, e a chave deve ter permissão para alterá-las. Erro: {}
+281|"{}" usa um hostname interno do Docker. Seus servidores e navegadores não conseguem acessá-lo. Use um endpoint S3 com endereço público ou de LAN.
+282|Não foi possível conectar a "{}". Verifique o endpoint. Seus servidores e navegadores também precisam acessá-lo. Erro: {}
+283|O bucket "{}" permite listagem anônima. Torne o bucket privado antes de usá-lo para downloads de arquivos.
+286|, +{} outros
+288|Recursos com {} ({})
+289|Segurança de {} ({})
+290|{} não verificados, por isso o Coolify não sabe dizer.
+292|Falha na requisição FTPS: {}
+294|Pull request: {}
+295|[... Saída truncada no limite de {} ...]
+297|Você não pode excluir este GitHub App porque ele está em uso por {} aplicação(ões). Exclua-as primeiro.
+299|Falha ao carregar as branches de {}/{} com o erro: {}
+301|Não foi possível ler o grupo de runners: {}
+303|Não foi possível criar um grupo de runners: {}
+304|Não foi possível registrar o runner no GitHub: {}
+305|Não foi possível ler a execução do workflow: {}
+306|Não foi possível ler o job do workflow: {}
+307|Não foi possível cancelar a execução do workflow: o GitHub App precisa da permissão de repositório "Actions": escrita ({}).
+308|Não foi possível cancelar a execução do workflow: {}
+309|Não foi possível remover o runner do GitHub: {}
+328|A notificação de {} falhou com o código de status {}.
+330|Chaves de segredo ausentes: {} (referenciadas por {}).
+331|Não foi possível buscar os segredos remotos: {}
+333|Muitas requisições de chaves do gerenciador de segredos. Tente novamente em {} segundos.
+337|Erro da API da Hostinger: {}
+338|O pedido {} da Hostinger aguarda pagamento. Conclua a configuração da VPS no hPanel.
+340|Baixando o build verificado de {}.
+343|Erro da API do Stripe: {}
+345|Erro da API do Infisical: {}
+346|O login no Infisical falhou: {}
+352|Os pacotes do Sysbox não estão disponíveis para a arquitetura {}.
+353|O Sysbox precisa do kernel Linux {} ou mais recente. Este servidor executa o {}.
+354|{} não é um objeto JSON válido. Corrija-o e instale o Sysbox novamente.
+359|Não foi possível conectar à API de {}. Verifique a conexão de rede do Coolify e tente novamente.
+363|{} já é membro de {}.
+364|Você foi convidado para {} em {}.
+368|O Coolify não consegue verificar o arquivo {} no servidor.
+369|Há um link simbólico ou arquivo especial em {} no servidor. O Coolify não gravou o arquivo.
+370|O item a seguir é um diretório no servidor, mas você está tentando marcá-lo como arquivo: {}<br><br>Exclua o diretório no servidor ou marque-o como diretório.
+371|{} inválido: o caminho está vazio.
+372|{} inválido: use um caminho absoluto em vez de ~.
+373|{} inválido: um caminho relativo deve ficar dentro do diretório do recurso.
+374|{} inválido: segmentos '.' e '..' não são permitidos.
+375|{} inválido: o diretório raiz não pode ser montado.
+376|{} é um link simbólico no servidor. O Coolify não grava um arquivo por meio de um link simbólico. Remova o link ou use outro caminho.
+378|{} deve ter pelo menos {} caracteres.
+380|O Caddy rejeitou a configuração, por isso ela não foi salva. {}
+382|Falta um campo obrigatório no documento de descoberta: {}
+384|Não foi possível interpretar o JWKS: {}
+385|A validação do id_token falhou: {}
+390|Falha ao gerar uma nova chave {}: {}
+391|Falha ao abrir o arquivo de bloqueio da chave SSH: {}
+392|Falha ao obter o bloqueio da chave SSH: {}
+393|Falha ao gravar a chave SSH no sistema de arquivos. Verifique o espaço em disco e as permissões de: {}
+394|O arquivo da chave SSH não foi criado: {}
+395|A verificação do conteúdo do arquivo da chave SSH falhou: {}
+397|Nenhuma versão mais recente de {} é melhor ainda. O Coolify verifica novamente todos os dias.
+398|Não é possível ler as tags de {}. Faça login em {} em {}.
+399|Limite diário de verificações de versão atingido em {}. O Coolify verifica novamente amanhã.
+400|Certificado não confiável em {}. Instale a CA dele em {}.
+401|O Coolify não conseguiu verificar se há versões mais recentes de {}. Ele tenta novamente amanhã.
+403|O status da assinatura é '{}'.
+409|O recurso ainda usa {}. Remova o domínio primeiro; o registro DNS dele é então liberado.
+410|{} não é um domínio deste recurso.
+411|O endereço deve ser um endereço público do servidor: {}.
+412|Nenhum provedor DNS conectado da equipe gerencia {}.
+413|Vários provedores DNS gerenciam {}. Defina integration_token_uuid como um destes: {}.
+417|{} não é um nome de variável válido.
+418|Já existe uma variável com a chave {}.
+420|{} containers
+422|O armazenamento {} não pode conter caracteres de controle.
+423|O endpoint S3 não é permitido: {}
+424|O nome do bucket S3 não é permitido: {}
+425|As configurações do armazenamento não são permitidas: {}
+426|O Coolify não consegue gravar em {} no armazenamento: {}
+427|Não foi possível conectar ao servidor {}: {}
+428|Não foi possível conectar ao servidor {} em 15 segundos. Verifique o host, a porta, as credenciais e as configurações de rede/firewall.
+432|{} deve usar o esquema {}.
+433|Requisição a {} recusada: {}
+434|Redirecionamento para outro host recusado ({}://{}).
+436|O container_name de {} deve ser coolify-proxy. O Coolify usa esse nome para gerenciar o proxy.
+453|Usar o padrão de {} ({})
+467|{}: vulnerabilidade {}
+468|Vulnerabilidade {}
+470|Ignorado: o job na fila não iniciou em {} minutos.
+471|O job de limpeza do Docker falhou com o seguinte erro: {}
+472|Execução agendada ignorada: {}
+474|Desativada automaticamente depois de {} execuções seguidas com falha desde {} UTC.
+476|Provedor de gerenciador de segredos não suportado [{}].
+478|Altere a versão para {} no arquivo Compose desta aplicação e reimplante.
+479|Atualize para {}.
+480|Baixe o build mais recente de {} e reimplante.
+481|Baixe o build mais recente de {} e reinicie.
+482|Altere a imagem base para {} no seu Dockerfile e reimplante.
+483|Atualize {} para {} ou mais recente no seu Dockerfile.
+484|Atualize {} para {} ou mais recente e reimplante.{}
+486|{} não recebe mais correções de segurança.
+487|Refazer o build do commit {} sem cache.
+488|O Coolify refaz o build do commit {} sem cache e o reimplanta.
+489|Baixar o build mais recente de {}?
+490|Baixe o build de {} que o Coolify verificou.
+491|O Coolify baixa exatamente o build que verificou, não um build enviado depois da verificação. As configurações mantêm {}, por isso reinícios posteriores baixam o build mais recente normalmente.
+492|Atualizar para {}
+493|Atualizar para {}?
+494|Baixe as imagens e reinicie o serviço: {}.
+496|{}, que não recebe mais correções de segurança.
+497|Esta imagem usa {} {}
+498|{} que atacantes {}.
+499|Deploy bloqueado: esta imagem tem {} que atacantes {}.
+500|Deploy bloqueado: esta imagem tem problemas de segurança que atacantes {}.
+501|Deploy bloqueado: esta imagem tem {} que {} de uma atualização de segurança.
+502|{} problemas de segurança
+503|corrigido em {}
+504|e mais {}
+506|O Coolify precisa verificar esta imagem novamente: {}.
+507|Outros {} problemas que atacantes {} ainda não têm correção.
+508|Outro problema que atacantes {} ainda não tem correção.
+509|{} de {} imagens foram verificadas
+510|a última verificação foi {}
+511|e outros {} problemas que esta atualização corrige
+512|Esta é uma versão de correção de {}. Seus dados permanecem como estão. O banco de dados reinicia e fica indisponível por alguns segundos.
+513|{} tem {} que atacantes {}. {}
+514|{} não precisa de ação.
+515|{} precisa de outra verificação: {}.
+516|{} ainda não foi verificado.
+517|O Coolify está verificando se há versões mais recentes de {}.
+518|{} ainda fora da imagem {} mais recente.
+519|Nenhum ataque conhecido a {}.
+520|Até lá, limite o acesso a {} ou ignore os problemas em partes não utilizadas.
+521|Até lá, limite o acesso a {} ou ignore o problema se a parte não for utilizada.
+522|{} tem um build mais recente de {}.
+523|{} é a versão mais recente desta linha em {}.
+524|{} é a versão {} mais recente em {}.
+525|{} O Coolify a verificou{}
+526|{} é a versão mais recente da sua imagem base. O Coolify a verificou{}
+527|O aviso lista {} {} como a primeira versão corrigida.
+528|A imagem {} atual já tem os pacotes de sistema corrigidos.
+529|{} de {} imagens {} de uma atualização
+530|{} problemas conhecidos
+531|O Coolify verificou {}
+532|um build mais recente de {}
+533|{}: você já executa o {} mais recente.
+534|build de {}
+535|versão {}
+536|{}: {} mais recente, mas não melhor.
+537|{}, uma nova versão principal, corrige {}. O Coolify não muda a versão principal por você, porque ela pode exigir migração de dados ou mudanças no código: leia antes as notas de atualização.
+538|A versão principal mais recente, {}, também não é melhor.
+539|{}, e ainda não existe uma versão corrigida de {}.
+540|{}. Existem versões corrigidas, mas a imagem ainda não as inclui.
+541|{}. Alguns deles têm uma versão corrigida que a imagem ainda não inclui.
+542|Ela tem outros {} problemas que atacantes não costumam usar.
+543|um problema {}
+544|{} problemas {}
+545|{} tem um build mais recente que corrige {}.{}
+546|{} tem {}. {} para corrigir {}.
+547|{} tem {} que atacantes {}.
+548|{} deles
+549|{} para corrigir {}.
+550|Isto corrige {} {}.
+551|Um build mais recente desta imagem está disponível. {}
+552|Atacantes não costumam usar {}.
+553|{} críticos
+554|{} altos
+555|{} médios
+556|{} tem {} que atacantes {}, e ainda não existe uma versão corrigida. O Coolify verifica todos os dias e avisa quando sair uma correção. Até lá, limite quem pode acessar esta aplicação ou {}.
+557|Ela deixa de usar {} {}
+559|Atualize {} e {} para {}.
+563|O servidor {} não usa o Traefik.
+572|Muitas validações do servidor. Tente novamente em {} segundos.
+573|O Coolify não conseguiu ler a versão do Docker Engine. Execute "{}" no servidor com o usuário {}. O comando deve terminar sem erro e exibir somente JSON. Textos de arquivos de inicialização do shell (por exemplo, ~/.bashrc) quebram a saída.
+574|O Docker Engine {} está instalado, mas o Coolify precisa da versão {} ou mais recente. Atualize o Docker: {}.
+576|{} minutos
+578|schema_version {} não suportado. Esperado: {}.
+579|Falta coolify_version. Exporte o servidor novamente com o Coolify {} ou mais recente.
+580|Este pacote foi exportado do Coolify {}. Atualize esta instância (Coolify {}) para a {} ou mais recente antes de importá-lo.
+581|Falta server.{}.
+582|O pacote tem {} {}. Um pacote pode ter no máximo {} {}.
+588|{} não é um id válido. Um id pode conter somente letras, dígitos, hifens e sublinhados (no máximo 64 caracteres).
+589|{} deve ser um texto.
+590|{} não é uma expressão cron ou frequência válida.
+591|{}.ports_mappings deve ser um texto.
+592|{}.ports_mappings deve ser uma lista de mapeamentos de portas separados por vírgula (por exemplo, 5432:5432,127.0.0.1:8080:80/udp).
+594|O servidor '{}' agora é gerenciado por {}. Esta instância parou de gerenciá-lo.
+603|{} {} entre recursos no canvas do ambiente {} não transferidos, porque um dos recursos conectados permanece nesta instância.
+604|Um {} usado neste servidor não pertence à equipe do servidor. Selecione primeiro um {} desta equipe.
+605|Chave SSH {}: {} A chave é movida sem alteração. Troque-a por uma chave Ed25519 depois da transferência.
+606|O registro DNS {} não é transferido, porque o token do provedor DNS pertence a outra equipe. A instância de destino não o gerencia.
+607|O registro DNS {} continua gerenciado por esta instância, porque um recurso não transferido também o usa. A instância de destino não o atualiza nem o exclui.
+613|Não é possível ler o ícone do projeto {}, por isso ele não é transferido. Envie-o novamente na instância de destino.
+614|O ícone do projeto {} tem mais de 2 MB, por isso não é transferido. Envie-o novamente na instância de destino.
+616|Já existe um servidor com o UUID {} nesta instância.
+617|Já existe um servidor com o IP/domínio {} e a porta SSH {} nesta instância.
+618|Servidor importado, mas a instância não conseguiu assumi-lo automaticamente: {}
+619|O servidor com o UUID {} ainda está sendo excluído nesta instância. Aguarde um minuto e transfira novamente.
+620|Já existe um servidor com o UUID {} nesta instância. Exclua-o ou transfira-o primeiro, ou importe com preserve_uuids=false.
+621|Já existe um servidor com o IP/domínio {} e a porta SSH {} nesta instância. Remova-o primeiro.
+622|O servidor '{}' foi transferido para esta instância. Abra o servidor para concluir a transferência: {} etapas para verificar.
+623|O {} com UUID {} não pode ser usado nesta instância. O modo de adoção precisa do mesmo UUID para manter os containers em execução. Se você excluiu o {} nesta instância, exclua-o permanentemente primeiro.
+624|A variável compartilhada da equipe {} já existe nesta instância. Ela mantém o valor daqui, que pode ser diferente do valor na instância de origem.
+625|O ícone do projeto {} não foi importado, porque {}. Envie-o novamente nas configurações do projeto.
+626|As configurações de runners do GitHub deste servidor não foram importadas, porque não são válidas: {} Configure os runners do GitHub no servidor novamente.
+627|Uma conexão entre recursos no canvas do ambiente {} não foi importada, porque um dos recursos não foi importado.
+628|Aplicação {}: {} não foi encontrado nesta instância; defina a origem novamente.
+629|Aplicação {}: a chave privada não foi encontrada nesta instância; selecione a chave privada novamente.
+630|Aplicação {}
+631|Banco de dados {}
+632|Serviço {}
+633|O volume {} monta um banco SQLite que não faz parte desta transferência. O Coolify não o protege quando esse banco ou as aplicações dele são excluídos.
+634|Backup de {}: o envio ao S3 foi desativado porque o armazenamento S3 não foi encontrado.
+635|Backup de {}: o armazenamento S3 não foi encontrado; selecione-o novamente.
+636|{}: o token do gerenciador de segredos não foi encontrado nesta instância; vincule a origem do gerenciador de segredos novamente.
+637|Registro DNS {}: a zona DNS ou os recursos não foram importados, por isso esta instância não o gerencia.
+638|Registro DNS {}: esta instância não conseguiu assumir a propriedade; ela não vai alterá-lo nem excluí-lo.
+639|As regras de verificação de vulnerabilidades de {} não foram importadas, porque não são válidas: {} Defina as regras novamente.
+640|A opção de ignorar a vulnerabilidade de {} não foi importada, porque {}.
+641|não é válido: {}
+643|Executando as verificações antes da transferência para {}.
+644|{} de {} verificações falharam: {}
+645|A transferência não começou, porque {} verificação(ões) falhou(aram). Corrija e transfira novamente.
+646|Resultado da transferência desconhecido: {}
+647|A transferência falhou: {}
+650|Esta instância não consegue se conectar ao servidor por SSH: {}. Corrija a conexão e transfira novamente.
+651|{} deploy(s) neste servidor estão na fila ou em execução. Aguarde o término ou cancele-os e depois transfira o servidor.
+652|nenhum {} está em execução no servidor
+653|{} {}(s) neste servidor estão em execução. Aguarde o término e depois transfira o servidor.
+656|Exportação {} criada. Enviando para {}. O destino importa o servidor e assume o gerenciamento.
+659|Servidor migrado para {}. As automações foram desativadas nesta instância.
+660|Esta instância não consegue acessar {}: {}
+661|O token de API da outra instância precisa de root, ou de read:sensitive e write, de um administrador ou proprietário. {}
+662|A outra instância não conhece este servidor ou não suporta transferências. {}
+663|A outra instância não iniciou a transferência de volta (HTTP {}): {}
+665|Não foi possível acessar a instância de destino em {}: {}
+666|A transferência para o destino falhou: {}
+667|A instância de destino não suporta transferência de servidores. Atualize-a para o Coolify {} ou mais recente.
+669|A importação no destino falhou (HTTP {}): {}
+671|Elas não foram executadas, porque "{}" falhou.
+672|Esta instância não consegue acessar a instância de destino: {}
+674|A instância de destino respondeu com HTTP {}: {}
+676|A requisição de importação não terminou ({}). O destino ainda pode concluir a importação, por isso esta instância pergunta o resultado a ele.
+677|Perguntando ao destino o resultado da importação (tentativa {} de {}).
+679|O Docker Compose rejeitou o arquivo, por isso o Coolify não o salvou. {}
+681|A requisição atual contém URLs duplicadas: {}. Use force_domain_override=true para continuar.
+683|O servidor SFTP enviou uma resposta inesperada (tipo {}).
+684|O servidor SFTP não respondeu em {} segundos.
+686|O servidor não retorna o tipo de "{}".
+687|"{}" existe e não é um diretório.
+689|Variáveis de {}
+690|Variável de {}
+691|Variáveis de {} / {}
+693|O token {} é válido.
+694|A validação do token {} falhou. Verifique o token.
+697|O Coolify sempre usa as chaves de host publicadas de {}. Remova as linhas desses hosts.
+702|A conexão SSH falhou: o Coolify não conseguiu ler a chave de host SSH do servidor{}
+706|A conexão SSH falhou{}
+708|Falha ao gerar a chave privada: {}
+709|Falha ao exportar a chave privada: {}
+711|Falha ao gerar o CSR: {}
+712|Falha ao assinar o certificado: {}
+713|Falha ao exportar o certificado: {}
+714|A geração do certificado SSL falhou: {}
+717|Não foi possível criar um diretório de clone no servidor {}: o nome não é um nome de diretório válido.
+718|Não foi possível criar um diretório temporário de clone no servidor {}.
+727|Baixando a imagem {}.
+729|Tipo de banco de dados não suportado: {}
+731|O proxy TCP do banco de dados {} foi desativado por causa de um erro: {}
+746|A configuração personalizada do log drain não é permitida: {}
+747|A configuração personalizada do parser do log drain não é permitida: {}
+759|A configuração {} do Sentinel não pode conter uma quebra de linha.
+765|Aviso: não foi possível conectar {} à rede {}.
+766|Removendo o container {}, para que ele não mantenha o volume excluído {}.
+768|O servidor {} não está funcional.
+770|Falha ao parar o banco de dados: {}
+774|{} de {} imagens
+775|Verificar novamente: {}.
+779|Muitas requisições de API com falha. Tente novamente depois de {} segundos.
+781|As notificações de {} foram desativadas depois de {} entregas seguidas com falha. Motivo: {} Corrija as configurações e ative as notificações de {} novamente: {}/notifications/{}
+785|Marcada como concluída por {}.
+786|A instância anterior mantém uma cópia da chave SSH. Abra a chave SSH deste servidor em Segurança > Chaves privadas e use Rotacionar chave. Isso move o servidor para uma nova chave e remove a chave pública antiga de ~/.ssh/authorized_keys no servidor.{}
+787|A chave também é fraca: {} Rotacionar chave a substitui por uma chave Ed25519.
+788|URL de webhook do GitHub App {}
+789|URLs de configuração e de retorno do GitHub App {}
+790|Webhooks do GitLab do App GitLab {}
+791|Webhook manual de {}
+792|O domínio {} aponta para o servidor
+793|O armazenamento S3 {} funciona a partir desta instância
+794|Origem Git de {}
+795|O Sentinel enviou dados em {}.
+796|Não é possível consultar o GitHub com a chave do App. {}
+797|URL atual: {}
+798|Um webhook chegou em {}.
+799|Resolve para {}; o servidor é {}. Se houver um proxy ou balanceador de carga na frente, marque como concluída.
+800|O GitHub respondeu com HTTP {}: {}
+801|O GitHub App {} não consegue ler o repositório.
+802|Usa {}.
+804|Não é possível determinar a versão mais recente: CDN indisponível e a versão em cache ({}) é mais antiga que a versão em execução ({})
+805|Não é possível fazer downgrade de {} para {}. Se precisar, faça manualmente com comandos do Docker.
+806|O backup do banco de dados falhou, por isso a atualização não foi iniciada.{} Você pode desativar "Backup antes da atualização" em Configurações > Backup para atualizar sem backup.
+811|A variável {} também define a imagem de {}. Altere as versões no arquivo Compose.
+812|O arquivo Compose também usa a variável {} em outro lugar. Altere a versão no arquivo Compose.
+813|A variável {} define mais de uma destas imagens. Altere as versões no arquivo Compose.
+814|A variável {} está bloqueada, por isso o Coolify não a altera.
+815|A variável {} se refere a outra variável. Altere a versão lá.
+816|O arquivo Compose define a imagem de {} de outra forma. Altere-a no arquivo Compose.
+818|O limite mínimo de servidores é {}.
+821|Outra atualização do Coolify já está em execução. Aguarde o término. Se ela parou, você pode atualizar novamente {} minutos depois da última atualização de status.
+823|Tipo de arquivo não suportado. Extensões permitidas: {}
+824|O arquivo excede o tamanho máximo permitido de {}.
+826|Os envios de backup desta equipe usam todo o limite de armazenamento de {}. Importe os backups enviados ou aguarde os envios incompletos expirarem e tente novamente.
+828|{} deve ter um formato YAML válido. Erro: {}
+829|{} deve ser um script bash válido (começando com #!) ou um YAML cloud-config válido. Erro ao interpretar o YAML: {}
+831|As seguintes entradas não são endereços IP válidos de servidores DNS: {}
+833|{} não é permitido: {}
+834|a linha {} usa a diretiva {}.
+835|a linha {} não é um cabeçalho de seção válido.
+836|a linha {} usa a seção [{}]. Seções permitidas: {}.
+837|a linha {} está fora de uma seção.
+838|a linha {} tem uma chave inválida.
+839|a linha {} usa a chave {}.
+840|a linha {} deve indicar um plugin literalmente.
+841|a linha {} usa o plugin {}.
+843|As seguintes entradas não são endereços IP ou notações CIDR válidas: {}
+845|Logs de instalação de {}
+847|A instância Vultr está {}. Ligue-a antes de validar.
+848|O droplet da DigitalOcean está {}. Ligue-o antes de validar.
+849|A VPS da Hostinger está {}. Ligue-a antes de validar.
+850|Os pré-requisitos ({}) não estão instalados. Instale-os antes de continuar ou use a validação com instalação.
+852|Nome de variável de ambiente inválido {}. Os nomes devem começar com uma letra ou sublinhado e conter somente letras, números e sublinhados.
+853|{} deve ter pelo menos {} caractere.
+855|Erro da API do Vault: {}
+857|Vulnerabilidades de {} ({}, {})
+859|As verificações usam até {} CPU e {} de memória durante a execução. O banco de vulnerabilidades e as imagens do scanner usam cerca de 4,5 GB de disco. Reserve espaço extra para as listas de pacotes salvas e espaço temporário para uma imagem.
+860|Ferramentas do scanner: {}.
+861|O Coolify baixa o banco de vulnerabilidades mais recente todos os dias, entre 02:00 e 05:00 no horário do servidor.{}
+862|Banco gerado {}.
+863|Disco usado pelos dados do scanner: {}.
+864|O Coolify não conseguiu baixar as imagens do scanner. Verifique se o servidor consegue acessar {}.
+866|{} indisponível
+867|Acesso de {}
+868|Ações de {}
+872|{} já está neste ambiente.
+873|{} movido com sucesso.
+877|{} agendamento(s) de backup deixarão de salvar no S3. Os objetos existentes neste armazenamento não serão excluídos.
+879|{} (servidor de build)
+887|Copiar {}
+889|Voltar ao menu {}
+893|O próximo deploy usa o volume externo '{}' em vez deste volume.
+894|O próximo deploy monta o caminho do host '{}' em vez deste volume. O Coolify não copia os dados.
+895|Este volume ainda está em uso por: {}. Depois que você excluir esta entrada, o próximo deploy inicia o recurso sem os dados deste volume. Faça backup dos dados primeiro, se precisar deles.
+897|O download do backup de {} falhou depois de {} de {} bytes (código de saída {}): {}
+898|Não foi possível excluir {}.
+899|Um ou mais arquivos de backup não puderam ser excluídos do armazenamento {}.
+914|O domínio {} já está em uso pela aplicação '{}'{}
+916|Canal {}
+918|Todos os achados ({})
+920|O Coolify não consegue acessar {}.
+921|O Amazon Linux {} está disponível
+923|Atualizar {} selecionados
+924|{} deles podem reiniciar o Docker, os containers em execução ou serviços essenciais do sistema, ou precisar de uma reinicialização.
+925|{} {} podem reiniciar o Docker, os containers em execução ou serviços essenciais do sistema, ou precisar de uma reinicialização.
+926|{} retidos
+928|Informe o identificador de {} para confirmar.
+929|Identificador de {}
+931|Logs de instalação de {}
+933|O horário do sistema está fora de sincronia com o horário da API do GitHub:<br>- Horário do sistema: {} UTC<br>- Horário do GitHub: {} UTC<br>- Diferença: {} segundos<br>Sincronize o relógio do sistema.
+935|Falha ao obter o token de instalação de {} com o erro: {}
+936|Tipo de token não suportado: {}
+937|Tipo de origem não suportado: {}
+938|A chamada à API do GitHub falhou:<br>Erro: {}<br>Status do limite de requisições:<br>- Chamadas restantes: {}<br>- Horário de redefinição: {} UTC
+939|Falha ao carregar os repositórios de {} com o erro: {}
+941|Formato YAML inválido: {}
+942|Nome de serviço do Docker Compose inválido: {} Os nomes de serviço não podem conter metacaracteres de shell.
+943|Definição de volume do Docker inválida (sintaxe de array): {} Use nomes de caminho seguros, sem metacaracteres de shell.
+944|Serviço {}: {}
+945|O nome do serviço "{}" deve começar com uma letra ou um dígito e conter somente letras, dígitos, ".", "-" e "_". O Docker usa a mesma regra para nomes de containers, e o Coolify usa o nome do serviço no início do nome do container.
+946|O serviço "{}" define {} como {}. O Coolify define um container_name para cada serviço, e o Docker Compose não pode executar mais de um container com o mesmo container_name. Remova {} ou defina cada instância como um serviço separado.
+947|O volume {} continua em uso, por isso os dados não são movidos. A variável dele fornece o caminho no host {}. Para usar esse caminho, copie os dados, exclua a entrada {} em Armazenamento persistente e reimplante.
+948|Definição de volume do Docker inválida (sintaxe de array): o valor de {} não é um caminho seguro. {}
+949|no serviço {}
+950|{} do Docker Compose inválido "{}"{}. Os nomes de rede devem começar com um caractere alfanumérico e conter somente caracteres alfanuméricos, pontos, hifens e sublinhados{}
+952|O volume '{}' está declarado como {}, mas esta aplicação usa um parser antigo do Compose, por isso o Coolify usa '{}'. Para usar o volume externo, copie seus dados para ele e clone esta aplicação ou crie-a novamente.
+953|O volume '{}' está declarado como {}, mas o Coolify ainda usa '{}' porque este recurso já o usava. Para usar o volume externo, copie seus dados para ele, exclua a entrada de armazenamento '{}' e reimplante.
+955|{}: o caminho do container {} contém uma variável. O Coolify não suporta variáveis no caminho do container de um volume. Escreva o caminho sem variáveis, por exemplo, /app/data.
+956|Definição de volume do Docker inválida: {} Use nomes de caminho seguros, sem metacaracteres de shell.
+961|{} não pode ter mais de {} KB.
+965|{} inválido: contém o caractere proibido '{}' ({}). Metacaracteres de shell não são permitidos por motivos de segurança.
+966|{} inválido: contém um byte nulo. Bytes nulos não são permitidos em nomes de arquivo por motivos de segurança.
+967|{} inválido: a sequência de diretório pai ('..') não é permitida.
+968|{} inválido: contém o caractere proibido '{}' ({}).
+969|{} inválido: contém um byte nulo. Bytes nulos não são permitidos em caminhos de montagem de arquivos por motivos de segurança.
+970|{} inválido: separadores de diretório com barra invertida não são permitidos.
+971|{} inválido: segmentos de caminho relativo ('.' ou '..') não são permitidos.
+972|{} inválido: o caminho resolvido deve ficar dentro do diretório de configuração do recurso.
+973|{} inválido: não pode começar com hífen.
+974|{} inválido: contém caracteres não permitidos. Somente caracteres alfanuméricos, pontos, hifens, sublinhados e barras são permitidos.
+981|Linha {}: flag desconhecida "{}". Flags permitidas: {}.
+983|A origem de volume {} resolve para um caminho acima de /. Remova alguns segmentos ../.
+992|Muitas tentativas. Tente novamente em {} segundos.

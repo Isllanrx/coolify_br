@@ -70,7 +70,7 @@ class Show extends Component
     {
         $ownedToken = CloudProviderToken::where('team_id', $this->server->team_id)->find(filter_var($tokenId, FILTER_VALIDATE_INT, FILTER_NULL_ON_FAILURE));
         if (is_null($ownedToken)) {
-            $this->dispatch('error', 'You are not allowed to use this token.');
+            $this->dispatch('error', __('server.you_are_not_allowed_to_use_this'));
 
             return;
         }
@@ -97,7 +97,7 @@ class Show extends Component
                 'provider' => $ownedToken->provider,
             ]);
 
-            $this->dispatch('success', "{$this->providerName} token updated successfully.");
+            $this->dispatch('success', __('server.provider_token_updated_successfully', ['provider' => $this->providerName]));
             $this->dispatch('refreshServerShow');
         } catch (\Exception $e) {
             $this->server->refresh();
@@ -117,7 +117,7 @@ class Show extends Component
             if (! $response->successful()) {
                 return [
                     'valid' => false,
-                    'error' => 'This token is invalid or has insufficient permissions.',
+                    'error' => __('server.this_token_is_invalid_or_has'),
                 ];
             }
 
@@ -129,7 +129,7 @@ class Show extends Component
                 if (! $serverResponse->successful()) {
                     return [
                         'valid' => false,
-                        'error' => 'This token cannot access this server. It may belong to a different Hetzner project.',
+                        'error' => __('server.this_token_cannot_access_this_server'),
                     ];
                 }
             }
@@ -142,7 +142,7 @@ class Show extends Component
                 if (! $serverResponse->successful()) {
                     return [
                         'valid' => false,
-                        'error' => 'This token cannot access this instance. It may belong to a different Vultr account.',
+                        'error' => __('server.this_token_cannot_access_this_instance'),
                     ];
                 }
             }
@@ -155,7 +155,7 @@ class Show extends Component
                 if (! $serverResponse->successful()) {
                     return [
                         'valid' => false,
-                        'error' => 'This token cannot access this droplet. It may belong to a different DigitalOcean account.',
+                        'error' => __('server.this_token_cannot_access_this_droplet'),
                     ];
                 }
             }
@@ -169,7 +169,7 @@ class Show extends Component
                 if (! $serverResponse->successful()) {
                     return [
                         'valid' => false,
-                        'error' => 'This token cannot access this VPS. It may belong to a different Hostinger account.',
+                        'error' => __('server.this_token_cannot_access_this_vps'),
                     ];
                 }
             }
@@ -178,7 +178,7 @@ class Show extends Component
         } catch (\Throwable $e) {
             return [
                 'valid' => false,
-                'error' => 'Failed to validate token: '.$e->getMessage(),
+                'error' => __('server.failed_to_validate_token_error', ['error' => $e->getMessage()]),
             ];
         }
     }
@@ -189,7 +189,7 @@ class Show extends Component
             $this->authorize('update', $this->server);
             $token = $this->server->cloudProviderToken;
             if (! $token) {
-                $this->dispatch('error', "No {$this->providerName} token is associated with this server.");
+                $this->dispatch('error', __('server.no_provider_token_is_associated_with', ['provider' => $this->providerName]));
 
                 return;
             }
@@ -201,9 +201,9 @@ class Show extends Component
             ])->timeout(10)->get($endpoint);
 
             if ($response->successful()) {
-                $this->dispatch('success', "{$this->providerName} token is valid and working.");
+                $this->dispatch('success', __('server.provider_token_is_valid_and_working', ['provider' => $this->providerName]));
             } else {
-                $this->dispatch('error', "{$this->providerName} token is invalid or has insufficient permissions.");
+                $this->dispatch('error', __('server.provider_token_is_invalid_or_has', ['provider' => $this->providerName]));
             }
 
             auditLog('ui.server.cloud_token_validated', [

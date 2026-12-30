@@ -95,15 +95,15 @@ class Danger extends Component
     public function delete($password, $selectedActions = [])
     {
         if (! verifyPasswordConfirmation($password, $this)) {
-            return 'The provided password is incorrect.';
+            return __('common.the_provided_password_is_incorrect');
         }
 
         if (! $this->resource) {
-            return 'Resource not found.';
+            return __('common.resource_not_found');
         }
 
         if ($this->resource instanceof StandaloneSqlite && $this->resource->hasConnectedApplications()) {
-            $this->dispatch('error', 'This database volume is mounted by '.$this->resource->connectedApplicationNames()->implode(', ').'. Remove those mounts before deleting the database.');
+            $this->dispatch('error', __('project.this_database_volume_is_mounted_by', ['applications' => $this->resource->connectedApplicationNames()->implode(', ')]));
 
             return;
         }
@@ -144,7 +144,7 @@ class Danger extends Component
             $this->authorize('manage', $this->resource);
 
             if (! verifyPasswordConfirmation($password, $this)) {
-                return 'The provided password is incorrect.';
+                return __('common.the_provided_password_is_incorrect');
             }
 
             FlushDatabase::run($this->resource);
@@ -153,7 +153,7 @@ class Danger extends Component
                 'database_uuid' => $this->resource->uuid,
                 'database_name' => $this->resource->name,
             ]);
-            $this->dispatch('success', 'Database flushed.');
+            $this->dispatch('success', __('project.database_flushed'));
 
             return true;
         } catch (\Throwable $e) {

@@ -1,0 +1,201 @@
+server|servidor
+servers|servidores
+application|aplicação
+applications|aplicações
+service|serviço
+services|serviços
+database|banco de dados
+databases|bancos de dados
+project|projeto
+projects|projetos
+environment|ambiente
+environments|ambientes
+resource|recurso
+resources|recursos
+source|origem
+sources|origens
+destination|destino
+destinations|destinos
+storage|armazenamento
+storages|armazenamentos
+variable|variável
+variables|variáveis
+image|imagem
+images|imagens
+package|pacote
+packages|pacotes
+finding|achado
+findings|achados
+problem|problema
+problems|problemas
+fix|correção
+fixes|correções
+change|alteração
+changes|alterações
+request|requisição
+requests|requisições
+deployment|deploy
+deployments|deploys
+update|atualização
+updates|atualizações
+security update|atualização de segurança
+security updates|atualizações de segurança
+vulnerability|vulnerabilidade
+vulnerabilities|vulnerabilidades
+matching user|usuário correspondente
+matching users|usuários correspondentes
+Git source|origem Git
+Git sources|origens Git
+git source|origem Git
+file|arquivo
+files|arquivos
+user|usuário
+users|usuários
+member|membro
+members|membros
+tag|tag
+tags|tags
+team|equipe
+teams|equipes
+country|país
+countries|países
+city|cidade
+cities|cidades
+path|caminho
+paths|caminhos
+visitor|visitante
+visitors|visitantes
+agent|agente
+agents|agentes
+connection|conexão
+connections|conexões
+step is|etapa está
+steps are|etapas estão
+month|mês
+months|meses
+year|ano
+years|anos
+day|dia
+days|dias
+hour|hora
+hours|horas
+minute|minuto
+minutes|minutos
+second|segundo
+seconds|segundos
+frame|quadro
+frames|quadros
+more|a mais
+running|em execução
+stopped|parado
+starting|iniciando
+restarting|reiniciando
+exited|encerrado
+degraded|degradado
+healthy|saudável
+unhealthy|não saudável
+unknown|desconhecido
+excluded|excluído do monitoramento
+paused|pausado
+created|criado
+removing|removendo
+queued|na fila
+finished|concluído
+failed|falhou
+success|sucesso
+pending|pendente
+waiting|aguardando
+in progress|em andamento
+cancelled|cancelado
+idle|ocioso
+online|online
+low|baixo
+medium|médio
+high|alto
+critical|crítico
+yes|sim
+no|não
+none|nenhum
+on|ligado
+off|desligado
+true|verdadeiro
+false|falso
+enabled|ativada
+disabled|desativada
+default|padrão
+primary|principal
+shown|exibidas
+hidden|ocultas
+owner|proprietário
+admin|administrador
+viewer|leitor
+developer|desenvolvedor
+read|leitura
+write|escrita
+deploy|deploy
+full|total
+sensitive|sensível
+daily|diário
+weekly|semanal
+monthly|mensal
+hourly|de hora em hora
+yearly|anual
+manual|manual
+scheduled|agendado
+warn|avisar
+enforce|impor
+strict|estrito
+are using|estão usando
+are likely to use|provavelmente usarão
+needs|precisa
+need|precisam
+is|é
+are|são
+was|foi
+were|foram
+it|ele
+them|eles
+some of them|alguns deles
+this app|esta aplicação
+this service|este serviço
+this database|este banco de dados
+This app|Esta aplicação
+the server|o servidor
+the kernel|o kernel
+the transfer|a transferência
+these problems|estes problemas
+this problem|este problema
+a security problem|um problema de segurança
+a serious problem|um problema grave
+already running|já em execução
+used by attackers|usado por atacantes
+likely to be exploited|provavelmente explorado
+known exploited|exploração conhecida
+the last check is incomplete|a última verificação está incompleta
+and 1 more problem that this update fixes|e outro problema que esta atualização corrige
+ignore the problems if the affected parts are not used|ignore os problemas se as partes afetadas não forem usadas
+ignore the problem if the affected part is not used|ignore o problema se a parte afetada não for usada
+the scan result was too large to read completely|o resultado da verificação era grande demais para ser lido por completo
+the vulnerability database is out of date|o banco de vulnerabilidades está desatualizado
+the running image is not the checked image|a imagem em execução não é a imagem verificada
+another Coolify instance|outra instância do Coolify
+an unknown entry|uma entrada desconhecida
+its resource is not in the bundle|o recurso não está no pacote
+its content is not valid|o conteúdo não é válido
+it is larger than 2 MB|tem mais de 2 MB
+it is not a JPEG image|não é uma imagem JPEG
+no server with the same UUID exists|não existe um servidor com o mesmo UUID
+the archived copy of this server on this instance is replaced|a cópia arquivada deste servidor nesta instância é substituída
+server unreachable|servidor inacessível
+remote command failed|o comando remoto falhou
+unknown error|erro desconhecido
+a database error occurred|ocorreu um erro no banco de dados
+no details|sem detalhes
+service application|aplicação do serviço
+service database|banco de dados do serviço
+on all resources|em todos os recursos
+not uploaded|não enviado
+deleted|excluído
+shared|compartilhada
+a while ago|há algum tempo
+Attention required|Atenção necessária

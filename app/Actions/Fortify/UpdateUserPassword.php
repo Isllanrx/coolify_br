@@ -29,7 +29,7 @@ class UpdateUserPassword implements UpdatesUserPasswords
         Validator::make($input, [
             'current_password' => ['required', 'string', function (string $attribute, mixed $value, Closure $fail): void {
                 if (! checkCurrentUserPassword($value)) {
-                    $fail(__('The provided password does not match your current password.'));
+                    $fail(__('common.the_provided_password_does_not_match'));
                 }
             }],
             'password' => ['required', Password::defaults(), 'confirmed'],

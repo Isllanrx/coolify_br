@@ -1,12 +1,16 @@
 <x-emails.layout>
-Database backup for {{ $name }} @if($database_name)(db:{{ $database_name }})@endif with frequency of {{ $frequency }} was FAILED.
+@if($database_name)
+{{ __('emails.database_backup_for_name_db_database', ['name' => $name, 'database' => $database_name, 'frequency' => $frequency]) }}
+@else
+{{ __('emails.database_backup_for_name_with_frequency', ['name' => $name, 'frequency' => $frequency]) }}
+@endif
 
 @isset($trigger)
-Trigger: {{ $trigger }}
+{{ __('emails.trigger_trigger', ['trigger' => $trigger]) }}
 @endisset
 
 @isset($output)
-### Reason
+### {{ __('common.reason') }}
 
 {{ $output }}
 @endisset

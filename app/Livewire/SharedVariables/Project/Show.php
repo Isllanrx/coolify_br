@@ -29,7 +29,7 @@ class Show extends Component
 
             $found = $this->project->environment_variables()->where('key', $data['key'])->first();
             if ($found) {
-                throw new \Exception('Variable already exists.');
+                throw new \Exception(__('common.variable_already_exists'));
             }
             $this->project->environment_variables()->create([
                 'key' => $data['key'],
@@ -117,7 +117,7 @@ class Show extends Component
         });
 
         if ($changesMade) {
-            $this->dispatch('success', 'Environment variables updated.');
+            $this->dispatch('success', __('common.environment_variables_updated'));
         }
     }
 

@@ -1,0 +1,1308 @@
+1097
+# app/Livewire/Dashboard.php
+   Ready
+# app/Livewire/Forms/ApiTokenForm.php
+   Keep current (
+# app/Livewire/ImageScan/FleetVulnerabilities.php
+   Resources with
+   Security of
+# app/Livewire/ImageScan/Vulnerabilities.php
+   Vulnerabilities of
+# app/Livewire/Project/Application/General.php
+   Is static
+   Is SPA
+   Is build server enabled
+   Is container label escape enabled
+   Is container label readonly
+   Is preserve repository enabled
+# app/Livewire/Project/Application/Source.php
+   Coolify always uses the published host keys of
+# app/Livewire/Project/Service/BackupExecutions.php
+   CAST(NULLIF(size, '') AS BIGINT) as sort_size
+# app/Livewire/Project/Service/Storage.php
+   Standalone
+# app/Livewire/Project/Shared/EnvironmentVariable/All.php
+   CASE WHEN is_required = true AND (value IS NULL OR value = '') THEN 0 ELSE 1 END
+   CASE WHEN key LIKE 'SERVICE_FQDN%' OR key LIKE 'SERVICE_URL%' OR key LIKE 'SERVICE_NAME%' THEN 0 ELSE 1 END
+# app/Livewire/Project/Shared/FileBrowser.php
+   The server could not pull the Coolify helper image (
+# app/Livewire/Project/Shared/GetLogs.php
+   Unauthorized.
+# app/Livewire/Project/Shared/ResourceOperations.php
+   LOWER(name)
+# app/Livewire/Security/CloudProviderTokenForm.php
+   Authorization
+# app/Livewire/Security/PrivateKey/Show.php
+   Loading...
+# app/Livewire/Server/DockerImages.php
+   Images
+# app/Livewire/Server/New/ByHostinger.php
+   Hostinger VPS was purchased but could not be saved in Coolify
+# app/Livewire/Server/Proxy/NewDynamicConfiguration.php
+   Caddy reads global options only from the first block of the Caddyfile. Add them as labels of the proxy container on the Configuration page, for example caddy.email=you@example.com.
+   Caddy rejected the configuration, so it was not saved.
+# app/Livewire/Server/TransferFinish.php
+   Done.
+# app/Livewire/Server/ValidateAndInstall.php
+   Prerequisites
+   Vultr instance is
+   DigitalOcean droplet is
+   Hostinger VPS is
+# app/Livewire/Source/Github/Change.php
+   Accept
+# app/Livewire/Subscription/Actions.php
+   Subscription cancelled immediately by user at
+# app/Livewire/Team/InviteLink.php
+   You have been invited to
+# app/Models/Application.php
+   The application identifier in the database.
+   The application description.
+   The repository project identifier.
+   The application UUID.
+   The application name.
+   The application domains.
+   The subset of the application domains served with an X-Robots-Tag: noindex, nofollow response header.
+   Configuration hash.
+   Git repository URL.
+   SSH host keys (known_hosts lines) of self-hosted Git hosts that git over SSH accepts. Saved on the first deployment.
+   Username for HTTPS access to a private repository on a custom Git host. The password or token is never returned.
+   Docker registry image name.
+   Docker registry image tag.
+   Static image used when static site is deployed.
+   Install command.
+   Build command.
+   Start command.
+   Ports exposes.
+   Ports mappings.
+   Network aliases for Docker container.
+   Base directory for all commands.
+   Publish directory.
+   Health check enabled.
+   Health check path.
+   Health check port.
+   Health check host.
+   Health check method.
+   Health check return code.
+   Health check scheme.
+   Health check response text.
+   Health check interval in seconds.
+   Health check timeout in seconds.
+   Health check retries count.
+   Health check start period in seconds.
+   Health check type: http or cmd.
+   Health check command for CMD type.
+   Memory limit.
+   Memory swap limit.
+   Memory swappiness.
+   Memory reservation.
+   CPU limit.
+   CPU set.
+   CPU shares.
+   Maximum container restart count before stopping.
+   Destination type.
+   Destination identifier.
+   Source identifier.
+   Private key identifier.
+   Environment identifier.
+   Dockerfile content. Used for dockerfile build pack.
+   Dockerfile location.
+   Docker compose location.
+   Docker compose content. Used for docker compose build pack.
+   Docker compose raw content.
+   Docker compose domains.
+   Docker compose custom start command.
+   Docker compose custom build command.
+   Swarm replicas. Only used for swarm deployments.
+   Swarm placement constraints. Only used for swarm deployments.
+   Custom docker run options.
+   Post deployment command.
+   Post deployment command container.
+   Pre deployment command.
+   Pre deployment command container.
+   Watch paths.
+   Custom healthcheck found.
+   The date and time when the application was created.
+   The date and time when the application was last updated.
+   The date and time when the application was deleted.
+   How Coolify parse the compose file.
+   Custom Nginx configuration base64 encoded.
+   HTTP Basic Authentication enabled.
+   Username for HTTP Basic Authentication
+   Password for HTTP Basic Authentication
+   Hash algorithm for the HTTP Basic Authentication password. Argon2id needs the Caddy proxy, version 2.11 or newer.
+   Bcrypt cost for the HTTP Basic Authentication password.
+   Argon2id memory cost in KiB for the HTTP Basic Authentication password.
+   Argon2id time cost (iterations) for the HTTP Basic Authentication password.
+   Applications that use multiple servers cannot have persistent storage because volumes are not shared between servers.
+   Applications on Docker Swarm cannot use multiple servers.
+   Docker Compose applications cannot use multiple servers.
+   Applications with persistent storage cannot use multiple servers because volumes are not shared between servers.
+   Set a different Docker image name, or give the member access to that resource.
+   Another application of this team
+   A different Docker image tag does not keep the images apart, so one application can run the image of the other.
+   GIT_SSH_COMMAND=
+   GIT_SSH_COMMAND="
+   Authorization: Basic
+   Private key not found. Please add a private key to the application and try again.
+   Cloning into
+   Control socket connect(
+   Please make sure you have the correct access rights
+   RPC failed
+   The connection to the Git host broke while the server downloaded the repository. This is a network problem between the server and the Git host (for example a firewall, proxy, NAT, MTU, or a timeout of the Git host). Try again.
+   For a large repository, set Clone depth to Shallow clone on the Advanced page of the application.
+   Failed to read Git source. Please verify repository access and try again.
+   Failed to read Git source.
+   Docker Compose file exceeds the 5 MiB size limit.
+   The Docker Compose file is a symbolic link.
+   No such file
+   Your deploy key does not have access to the repository. Please check your deploy key and try again.
+   Repository does not exist. Please check your repository URL and try again.
+   Failed to read the Docker Compose file from the repository.
+   Invalid JSON format
+   Invalid data
+   Failed to update application settings
+# app/Models/ApplicationDeploymentQueue.php
+   Application deployment model
+# app/Models/ApplicationSetting.php
+   Traefik certificate resolver override. Null uses the server setting, "none" uses no resolver.
+   Use permanent (301/308) instead of temporary (302/307) proxy redirects.
+   Hide every environment variable value in logs. When false, only locked values are hidden.
+   Seconds to wait after the new container is healthy before old containers stop during a rolling update. 0 turns the wait off.
+# app/Models/EnvironmentVariable.php
+   Environment Variable model
+   If true, the saved value is hidden in the UI and API responses. A lock is permanent: false does not unlock a locked variable, but a new value can still replace the locked one. MCP never returns environment variable values.
+   HEX_32
+   HEX_64
+   HEX_128
+   The Docker Compose file has too many values after its YAML aliases are expanded.
+# app/Models/GithubApp.php
+   You cannot delete this GitHub App because it is in use by
+   You cannot delete this GitHub App because servers use it for GitHub Actions runners. Disable the runners on these servers and wait for running jobs to finish first.
+   Repository permission "Deployments": write
+   An organization (runners are registered at organization level)
+   Organization permission "Self-hosted runners": write
+   Repository permission "Actions": read
+   Webhook event "Workflow job"
+# app/Models/IntegrationToken.php
+   This token is used by one or more resources as a secret manager source. Remove those links first.
+   This token manages DNS records. Remove those domains or records first.
+   Coolify DNS and Tunnel Management
+   Coolify DNS Management
+# app/Models/LocalFileVolume.php
+   The following file is a file on the server, but you are trying to mark it as a directory. Please delete the file on the server or mark it as directory.
+   Invalid storage path: resolved path must stay inside the resource configuration directory.
+# app/Models/NotificationThrottle.php
+   While it keeps failing, you get at most one notification each day.
+# app/Models/PrivateKey.php
+   Private Key model
+   The public key of the private key.
+   The fingerprint of the private key.
+   The type of the key. Null when the key cannot be loaded.
+   The size of the key in bits. Null when the key cannot be loaded.
+   True for RSA keys with fewer than 3072 bits and for DSA keys. Rotate these keys.
+   This private key already exists.
+   Error loading private key
+   The private key is invalid. Paste an unencrypted private key, not a public key or a certificate.
+   PuTTY and other key formats are not supported. Paste the key in OpenSSH or PEM format. It starts with "-----BEGIN".
+   DSA keys are not supported. Use an Ed25519 or RSA key.
+   RSA keys must have at least 2048 bits.
+   This key type is not supported. Use an Ed25519, ECDSA (nistp256, nistp384, or nistp521), or RSA key.
+   BEGIN SSH2 PUBLIC KEY
+   SSH2 public key blocks are not supported.
+   Encrypted private keys are not supported.
+   Failed to store SSH key:
+   The private key is invalid.
+   Failed to create SSH keys storage directory
+   SSH keys storage directory is not writable. Run on the host: sudo chown -R 9999 /data/coolify/ssh && sudo chmod -R 700 /data/coolify/ssh && docker restart coolify
+# app/Models/S3Storage.php
+   The SFTP host key of this storage is not saved yet. Validate the connection in the storage settings to save it.
+   The :attribute must not contain a username or password. Enter the credentials in their own fields.
+   The :attribute path must not contain control characters.
+   The storage path must not contain control characters.
+   S3 storages use the MinIO client.
+   The private key of this storage does not exist, belongs to another team, or is a Git deploy key.
+   S3 endpoint is not allowed:
+   S3 bucket name is not allowed:
+   Storage settings are not allowed:
+   Coolify: Backup Storage Connection Error
+   Coolify cannot write to
+   The SFTP server did not present a host key.
+   The storage settings changed during the connection test. Validate the connection again.
+   MC_REGION=
+   Could not connect to the
+   Could not connect to the S3 endpoint within 15 seconds. Please verify the endpoint, bucket, credentials, region, and network/firewall settings.
+# app/Models/ScheduledTask.php
+   Scheduled Task model
+   The unique identifier of the scheduled task in the database.
+   The unique identifier of the scheduled task.
+   The flag to indicate if the scheduled task is enabled.
+   The name of the scheduled task.
+   The command to execute.
+   The frequency of the scheduled task.
+   The container where the command should be executed.
+   The timeout of the scheduled task in seconds.
+   Run the command with `sh -c` in the container. Set it to false for containers without a shell: the command is then split into arguments and run directly, without shell features such as variables, pipes, or redirects.
+   The number of failed runs since the last successful run.
+   The date and time of the first failed run since the last successful run.
+   Why Coolify disabled the task automatically. It is cleared when the task is enabled again.
+   The date and time when the scheduled task was created.
+   The date and time when the scheduled task was last updated.
+   The command is empty.
+   The command has a quote that is not closed.
+# app/Models/ScheduledTaskExecution.php
+   Scheduled Task Execution model
+   The unique identifier of the execution.
+   The status of the execution.
+   The output message of the execution.
+   The number of retries.
+   Duration in seconds.
+   When the execution started.
+   When the execution finished.
+   When the record was created.
+   When the record was last updated.
+# app/Models/ScheduledVolumeBackup.php
+   Unknown storage
+   The backup target is not a directory or persistent volume.
+   The directory backup workdir is unavailable.
+# app/Models/SecretManagerLink.php
+   The secret manager token does not belong to the team of this resource.
+# app/Models/Server.php
+   The server ID.
+   The server UUID.
+   The server name.
+   The server description.
+   The IP address.
+   The user.
+   The port number.
+   The proxy configuration.
+   The proxy type.
+   The flag to indicate if the high disk usage notification has been sent.
+   The flag to indicate if the unreachable notification has been sent.
+   The unreachable count for your server.
+   The validation logs.
+   The flag to indicate if the log drain notification has been sent.
+   The swarm cluster configuration.
+   Retry-After
+   Traffic analytics is not supported on Swarm/Build servers.
+   Traffic analytics needs the Traefik or Caddy proxy.
+   Could not stop the containers of an application on a deleted server.
+   State.Status
+   State.Health.Status
+   Server skipped.
+   SSH host key verification failed, but the server still sends the trusted host key.
+   Server is not usable. Docker Engine is not installed.
+   Server is not usable. Docker Engine is not running.
+   Server is not usable. Docker Compose is not installed.
+   Docker Swarm is not initiated. Please join the server to a swarm before continuing.
+   Invalid proxy type.
+# app/Models/ServerSetting.php
+   Server Settings model
+   Deprecated: use server_role instead. true when server_role is build.
+   Traefik certificate resolver for generated HTTPS routers. Null when the proxy uses its own certificates.
+   Public IPv4 address that DNS records of resources on this server point to. Null uses the server IP.
+   Public IPv6 address that DNS records of resources on this server point to. Null uses the server IP.
+   Pinned SSH host key(s) of the server, one "type base64" line per key.
+   Host key that the server sent when it did not match the pinned key.
+   Refuse a changed host key on this server, also when the instance only warns.
+   SHA256 fingerprints of the pinned host keys, as `ssh-keygen -lf` shows them.
+   SHA256 fingerprints of the host key that did not match.
+   Base domain of the Axiom edge deployment, for example us-east-1.aws.edge.axiom.co or eu-central-1.aws.edge.axiom.co.
+   The flag to indicate if the unused volumes should be deleted.
+   The flag to indicate if the unused networks should be deleted.
+   SSH connection timeout in seconds.
+   Detected Docker Engine version on the server.
+   When Docker Engine version was last detected.
+   Detected Docker Compose plugin version on the server.
+   When Docker Compose version was last detected.
+   Sentinel token invalid after regeneration. Allowed characters: a-z, A-Z, 0-9, dot, underscore, hyphen, plus, slash, equals.
+   Set an instance FQDN, public IP, or reachable Coolify URL before enabling Sentinel.
+# app/Models/Service.php
+   The unique identifier of the service. Only used for database identification.
+   The unique identifier of the service.
+   The name of the service.
+   The unique identifier of the environment where the service is attached to.
+   The unique identifier of the server where the service is running.
+   The description of the service.
+   The raw docker-compose.yml file of the service.
+   The docker-compose.yml file that is parsed and modified by Coolify.
+   The unique identifier of the destination where the service is running.
+   The flag to connect the service to the predefined Docker network.
+   The flag to enable the container label escape.
+   The flag to enable the container label readonly.
+   The hash of the service configuration.
+   The type of the service.
+   The date and time when the service was created.
+   The date and time when the service was last updated.
+   The date and time when the service was deleted.
+   Disable HTTPS
+   If you want to use https, set this to 0. Variable name: CP_DISABLE_HTTPS
+   Invoice Ninja
+   SERVICE_HEX_64_RPCSECRET
+   SERVICE_HEX_32_RPCSECRET
+   Metrics Token
+   Superuser Name
+   Superuser Password
+   Mail Secure
+   Signup Allowed
+   Push Enabled
+   Push Installation ID
+   Push Installation Key
+   Code Server
+   License
+   Node Environment
+   Token required to access Jean Server. Variable name: SERVICE_PASSWORD_64_JEAN
+   Allowed Origins
+   Comma-separated additional browser origins. Same-origin access is always allowed. Variable name: JEAN_ALLOWED_ORIGINS
+# app/Models/StandaloneDocker.php
+   A Docker network destination attached to a server.
+   Invalid Docker network name. Must start with alphanumeric and contain only alphanumeric characters, dots, hyphens, and underscores.
+# app/Models/StandaloneSqlite.php
+   The SQLite database file is not one of the files of this database.
+# app/Models/Team.php
+   The unique identifier of the team.
+   The name of the team.
+   The description of the team.
+   Whether the team is personal or not.
+   The date and time the team was created.
+   The date and time the team was last updated.
+   Whether to show the boarding screen or not.
+   The custom server limit.
+   Whether deployments can fall back to the deployment server when no usable dedicated build server is available.
+   Whether image scanning is turned on for servers added to the team from now on.
+   The members of the team.
+   You are not allowed to update this team.
+   Personal Team
+   Server limit reached for your subscription.
+# app/Models/User.php
+   The user identifier in the database.
+   The user name.
+   The user email.
+   The date when the user email was verified.
+   The date when the user was created.
+   The date when the user was updated.
+   The date when the user two factor was confirmed. Only returned to team admins and owners.
+   The flag to force the user to reset the password. Only returned to team admins and owners.
+   The flag to receive marketing emails.
+   User is alone in the root team, cannot delete
+   Coolify: Verify your email.
+# app/Services/Access/AuthorizeLivewireRecords.php
+   You no longer have access to this page. Reload the page.
+# app/Services/Auth/OauthLoginService.php
+   OAuth provider did not return a valid email address
+   OAuth provider did not return a valid user ID
+   Google account is not in the configured Workspace
+   OAuth provider instance is not configured
+   OAuth provider did not verify the email address
+   OAuth identity cannot be linked to this account
+   Registration is disabled
+   OIDC provider did not return issuer and subject claims
+   OIDC provider did not verify the email address
+   OIDC provider must verify the email address before linking to an existing account
+   OAuth identity cannot be linked to a used invitation account
+   Root team is not available for OAuth user provisioning
+# app/Services/AvatarStorageService.php
+   Unable to store the profile picture.
+   The configured S3 storage is not available.
+   ImageMagick or GD is required to process profile pictures that were not compressed by the browser.
+   Unable to read the uploaded profile picture.
+   Unable to compress the profile picture.
+# app/Services/ChangelogService.php
+   Failed to clear read status:
+# app/Services/CloudflareTunnelService.php
+   Cloudflare returned no tunnel token.
+   Cloudflare Tunnel request failed
+# app/Services/ComposeIncludeFlattener.php
+   A Docker Compose file can include and extend at most
+   The Docker Compose file with its included files exceeds the 5 MiB size limit.
+   The include section must be a list.
+   Each include entry needs a path.
+   Each include path must be a string or a non-empty list of strings.
+   The include section needs Docker Compose
+# app/Services/ContainerFilesystemService.php
+   File is not editable (binary or too large).
+   Could not read file.
+   Invalid permission mode. Use octal like 644 or 0755.
+   Could not create a temporary upload directory on the server.
+   File not found.
+   Could not start the download.
+   Could not read the user of the container process.
+# app/Services/DeploymentConfiguration/ApplicationConfigurationSnapshot.php
+   Domains & Proxy
+   Single-page application
+   Docker Compose location
+   Docker Compose custom build command
+   Git submodules
+   Shallow clone
+   Sort environment variables
+   Custom Docker run options
+   Use build secrets
+   Inject build args to Dockerfile
+   Include source commit in build
+   Include network hosts in build
+   Disable build cache
+   Docker image tag or hash
+   Pre-deployment command
+   Pre-deployment command container
+   Post-deployment command
+   Post-deployment command container
+   Docker Compose custom start command
+   Connect to Docker network
+   Consistent container name
+   Read-only container labels
+   Swarm worker nodes only
+   Stop grace period
+   Preserve repository
+   GPU enabled
+   GPU device IDs
+   Domain port overrides
+   Service domains
+   Force HTTPS
+   Strip prefix
+   HTTP basic auth hash algorithm
+   HTTP basic auth bcrypt cost factor
+   HTTP basic auth Argon2id memory (KiB)
+   HTTP basic auth Argon2id iterations
+   Health check enabled
+   Health check path
+   Health check port
+   Health check host
+   Health check method
+   Health check return code
+   Health check scheme
+   Health check response text
+   Health check interval
+   Health check timeout
+   Health check retries
+   Health check start period
+   Health check type
+   Health check command
+   Memory swap limit
+   Memory swappiness
+   CPU shares
+   Swarm placement constraints
+   Available at build:
+   Available at runtime:
+   Hidden
+# app/Services/DeploymentConfiguration/ConfigurationDiff.php
+   The last deployment stored no configuration snapshot
+# app/Services/DigitalOceanService.php
+   RateLimit-Reset
+   Rate limit exceeded. Please try again later.
+# app/Services/Dns/CloudflareDnsProvider.php
+   You need write access on the whole team to change a DNS record that Coolify did not create or that other resources use.
+   Cloudflare zones could not be synchronized.
+   Cloudflare DNS records could not be checked.
+   Cloudflare could not create the DNS record.
+   Cloudflare could not replace the conflicting DNS record.
+# app/Services/Dns/DnsResolver.php
+   Return buffer too small
+   DNS response transaction id mismatch
+   Response too big for UDP, retry with TCP
+   Failed to write question to socket
+   Failed to read data buffer
+   Failed to write question to TCP socket
+   Failed to read size from TCP socket
+# app/Services/Dns/ManagedDnsRecordCleanup.php
+   The resource was transferred to another Coolify instance, which uses the record now.
+   LOWER(fqdn) LIKE ?
+   LOWER(docker_compose_domains) LIKE ?
+# app/Services/Dns/ResourceDnsRecords.php
+   The address must be a public address of the server:
+# app/Services/DockerRegistryLogins.php
+   Login did not succeed, error:
+   WARNING!
+   Authenticating with existing credentials
+   Control socket connect
+# app/Services/EnvironmentCanvas.php
+   Static
+   Empty environments
+   Click to add a resource
+   Open to see this
+# app/Services/FileDownloadStorageService.php
+   Rules
+   Prefix
+   Expiration
+   Days
+   Could not add the auto-delete lifecycle rule to bucket "
+   Could not connect to "
+# app/Services/GithubRunner/GithubRunnerApi.php
+   Could not read the runner group:
+   Could not create a runner group:
+   Could not register the runner on GitHub:
+   Could not read the workflow run:
+   Could not read the workflow job:
+   Could not cancel the workflow run: the GitHub App needs the repository permission "Actions": write (
+   Could not cancel the workflow run:
+   Could not remove the runner from GitHub:
+   GitHub Actions runners need a GitHub App that belongs to an organization.
+# app/Services/HostingerService.php
+   Hostinger charged for a VPS but its setup failed
+   Hostinger VPS order did not return a virtual machine
+   Hostinger order
+   Hostinger VPS setup retry failed
+# app/Services/ImageScan/FindingsExport.php
+   Package
+   Version
+   Ignored because
+# app/Services/ImageScan/FleetExport.php
+   Resource
+# app/Services/ImageScan/ImageRef.php
+   Invalid image tag.
+   Invalid image reference.
+   Invalid image digest.
+# app/Services/ImageScan/ImageStartPin.php
+   A pin needs an image tag and a digest.
+# app/Services/ImageScan/SbomDocument.php
+   SPDXRef-Package-
+   PACKAGE-MANAGER
+   SPDXRef-DOCUMENT
+   Tool: Coolify
+# app/Services/ImageScan/ScannerCommands.php
+   Invalid scan run ID.
+   Invalid image ID.
+   No SBOM to delete.
+   The registry credentials must be a Docker config for one registry.
+   The registry credentials are not for the registry of the image.
+   Invalid platform.
+   Invalid SBOM name.
+# app/Services/ImageScan/SecurityActions.php
+   A fix exists, but it reaches this app only with a builder update in a Coolify release. To choose the base image yourself, use the Dockerfile build pack.
+   Update Coolify to get a newer version.
+   A newer build of this image fixes it. Redeploy this app to pull it.
+   Pull the newer build of
+   Rebuild without cache to get the fixed system packages.
+   This is a major version change. Check for breaking changes.
+   Rebuild the image in your CI, then redeploy.
+# app/Services/ImageScan/SecurityCard.php
+   No score
+   Used by attackers
+   Likely to be exploited
+   Rebuild without cache?
+   Redeploy the app.
+   One-click services pin versions that work together. Check the service template before you update.
+   Coolify redeploys the app with the new image. Your compose file in Git does not change: Coolify keeps using the new image until the file names another one.
+   Coolify redeploys the app with the new image.
+   Check the release notes. Some updates need a data migration.
+   Pull the images and restart the service.
+   Pull the images and restart the service:
+   Restart the database.
+# app/Services/ImageScan/SecurityGate.php
+   Deploy blocked:
+   Scan skipped:
+   This image uses
+   See the Security page for all problems.
+   Image scan: passed.
+   Coolify has no earlier scan of this app to compare with. This deploy becomes the baseline.
+   This image has
+   Already in the running image:
+   Deploy blocked: this image has
+   Deploy blocked: this image needs a security update.
+# app/Services/ImageScan/SecuritySentences.php
+   Checking
+   No action needed.
+   Coolify needs to check this image again:
+   Coolify has not checked for newer versions yet
+   This image has not been scanned yet.
+   Update now
+   Check needed
+   This app
+   A newer build
+   Needs a builder update in a Coolify release.
+   No fix released yet. Coolify checks daily.
+   No fixed version exists yet.
+   The image does not include some of the fixes yet.
+   The fixes are
+   The fix is
+   The image does not include the fixes yet.
+   The image does not include the fix yet.
+   No known attacks on
+   The current base image already has the fixed system packages.
+   No known issues
+   Coolify checked
+   The listed problems are
+   The problem is
+   The problems are
+   It has 1 other problem that attackers are not known to use.
+   Redeploy this app to pull it.
+   Update to
+   This image
+   A newer build of this image
+   A newer build of this image is available.
+   Attackers are not known to use
+   Pull it and redeploy.
+   Pull it and restart.
+# app/Services/ImageScan/TeamVulnerabilities.php
+   Check again:
+   LOWER(CAST(findings AS TEXT)) LIKE ? ESCAPE '!'
+   CASE WHEN build_pack = 'dockercompose' THEN docker_compose END AS docker_compose
+   CASE WHEN build_pack = 'dockercompose' THEN docker_compose_raw END AS docker_compose_raw
+# app/Services/InfisicalService.php
+   Infisical login failed:
+# app/Services/IntegrationTokenValidator.php
+   The token could not access the selected Cloudflare capabilities. Check its permissions and zone resources.
+   The Doppler token could not be verified. Check the token and its access.
+   Infisical login failed. Check the base URL, the client ID, and the client secret.
+   The Vault token could not be verified. Check the base URL, the namespace, and the token.
+   The token could not be verified.
+# app/Services/ProjectIconStorageService.php
+   Unable to store the project icon: the project UUID is not valid.
+   Unable to store the project icon.
+# app/Services/ProxyPortParser.php
+   The proxy configuration must contain valid YAML.
+   Proxy ports must use Docker Compose port syntax with ports from 1 through 65535.
+# app/Services/RepositoryDetector.php
+   Invalid repository base directory.
+# app/Services/ScheduledJobDeliveryService.php
+   Scheduled occurrence publishing again
+   Failed to publish pending scheduled occurrence
+   Failed to recover enqueued scheduled occurrence
+   Scheduled occurrence interrupted: its worker stopped after it claimed the occurrence
+   Scheduled occurrence skipped: its queued job was not started and a newer occurrence exists
+   Scheduled occurrence missed: its queued job was not started and it is too old to run late
+   Scheduled occurrence missed: its queued job was not started
+   Scheduled occurrence publishing again: its queued job was not started
+   Skipped: the queued job did not start within
+   Failed to report missed scheduled occurrence
+   Scheduled occurrence claimed
+   Scheduled occurrence claim rejected
+   Scheduled occurrence completed
+   Scheduled occurrence failed
+   Scheduled occurrence skipped: resource not found
+   Scheduled occurrence enqueued while the previous occurrence is still open
+   Scheduled occurrence enqueued
+# app/Services/Security/SensitiveDataRedactor.php
+   Log normalization failed.
+   Log redaction failed.
+# app/Services/SentinelMetricsClient.php
+   Metrics returned an empty response.
+   Metrics request failed.
+   Metrics returned an invalid response.
+# app/Services/SentinelTrafficClient.php
+   Invalid traffic analytics app key.
+   Invalid traffic analytics dimension.
+   Traffic analytics is temporarily unavailable on this server.
+   Traffic analytics returned an invalid response.
+   Traffic analytics request failed.
+# app/Services/ServerCanvas.php
+   Open to see this server
+   Unmanaged containers
+# app/Services/ServerTransfer/ServerTransferBundle.php
+   Missing schema_version.
+   Unsupported schema_version
+   Missing coolify_version. Export the server again with Coolify
+   Missing export_id.
+   Missing server payload.
+   Missing private_key payload.
+   Missing private_key.private_key material.
+   Missing destinations array.
+   Missing projects array.
+   The :attribute must use the http or https scheme.
+# app/Services/ServerTransfer/ServerTransferClaimer.php
+   Cannot claim the Coolify host itself.
+   Instance URL (FQDN or APP_URL) must be set before claiming a server.
+   Cannot transfer the Coolify host itself.
+   Server marked as transferred. Automations disabled on this instance.
+   Only the archive of a transferred server can be deleted this way.
+   The server was transferred to another Coolify instance. This instance stopped managing its runners.
+# app/Services/ServerTransfer/ServerTransferCoverage.php
+   The target imports into one of its own teams.
+   Runtime state: the target sets it again when it manages the server.
+   The target sets it again when it parses the Docker Compose file of the service.
+   The target enables Sentinel when it claims the server.
+   The target makes a new Sentinel token when it claims the server.
+   The target sets its own URL when it claims the server.
+   Exported as cloudflare_tunnel_integration_token_uuid.
+   The reference is part of its record in the bundle.
+   The target makes its own ID.
+   Exported as scope_kind and scope_uuid.
+   Exported as resource_kind and resource_uuid.
+   The icon file is exported as `icon` (base64 content). The target stores it in its own icon storage and sets the path.
+   The target uses its own default icon storage. See icon_path.
+   The link is part of its environment in the bundle.
+   Exported as source.kind and source.uuid.
+   Exported as target.kind and target.uuid.
+   The scope follows from the place of the variable in the bundle.
+   The target computes it from fs_path.
+   Execution history of the source.
+   Calculated again when the target starts the database.
+   Not used: SQLite has no public port.
+   Instance-wide: the target imports into one of its own teams.
+   Instance-wide: users are not moved with a server.
+   Team data, not server data.
+   Billing of the source instance.
+   Settings of the source instance.
+   User login data of the source instance.
+   API tokens of the source instance.
+   User data of the source instance.
+   User data of the source instance: users are not moved with a server.
+   Audit log of the source instance.
+   Runtime state of the source instance.
+   Scheduler state of the source instance.
+   Team notification settings, not server data.
+   Team server-creation templates, not server data.
+   Deployment history.
+   Rebuilt by the next rescan.
+   Rebuilt by the next host scan on the target.
+   Notification state restarts as a baseline after a transfer.
+   Execution history.
+   Backup history.
+   Execution history. The source stops tracking the runners of the server when it is transferred.
+# app/Services/ServerTransfer/ServerTransferExporter.php
+   Server has no private key to export.
+   The server private key does not belong to the server team. Select a private key of this team first.
+   Server transfer export requires sensitive data access (read:sensitive).
+   Some resources on this server belong to a project of another team. Move them to a project of this team first.
+   Team-wide vulnerability ignores stay on this instance.
+   A git source used on this server does not belong to the server team. Select a git source of this team first.
+   An S3 storage used by a backup on this server does not belong to the server team. Select an S3 storage of this team first.
+   Some applications use a system-wide GitHub App, which is not exported. On import, Coolify will re-link to a matching system-wide GitHub App on the target instance (by UUID) if one exists.
+   Some applications use a system-wide GitLab App, which is not exported. On import, Coolify will re-link to a matching system-wide GitLab App on the target instance (by UUID) if one exists.
+   Some applications use a system-wide Gitea App, which is not exported. On import, Coolify will re-link to a matching system-wide Gitea App on the target instance (by UUID) if one exists.
+   Deployment history is not transferred, so the target instance cannot mark the GitHub Deployments of current preview deployments as inactive when their pull requests close. Mark them as inactive on GitHub, or redeploy the previews on the target instance.
+   S3 storage credentials were exported. Confirm endpoint access from the target instance and that bucket policies still apply.
+   If a repository of these applications has a manual webhook to Coolify, change its URL to the target:
+   Enabling them stops runners that another Coolify instance started on this server.
+   This instance APP_KEY does not match the key that encrypted the data
+   This server cannot be transferred because one or more applications use additional destinations (multi-server / multi-destination deploy).
+# app/Services/ServerTransfer/ServerTransferImporter.php
+   Adopt mode keeps the running containers, so it needs the original UUIDs. Import with preserve_uuids=true.
+   Server imported, but automatic claim failed:
+   Another team of this instance has the archived copy of this server. Transfer the server into that team, or delete the archive there first.
+   Private key material is required.
+   Imported transfer key
+   The GitHub runner settings of this server were not imported, because their GitHub App was not found on this instance. Set up GitHub runners on the server again.
+   The GitHub runner settings of this server were not imported, because they are not valid:
+   Set up GitHub runners on the server again.
+   Invalid imported file storage path.
+   Invalid imported file owner.
+   Invalid imported file mode.
+   Imported GitHub App
+   Imported GitLab App
+   Imported Gitea App
+   Backup storage private key is missing.
+   Imported S3
+   Imported cloud token
+   Imported integration token
+   An imported preview UUID cannot be used on this instance.
+   An imported preview domain conflicts with a preview outside the target team.
+   Vulnerability scan rules were not imported, because their server or application is not in the bundle. Set the scan rules again.
+   The vulnerability scan rules of
+   Set the scan rules again.
+   No destination available for imported resource.
+# app/Services/ServerTransfer/ServerTransferMigrator.php
+   A transfer of this server is already running.
+   The transfer did not start, because
+   All checks passed. The transfer is queued.
+   Transfer finished. The target instance manages the server now.
+   Transfer result unknown:
+   Transfer failed:
+   The transfer job stopped before it finished. The target status confirms that the target manages the server.
+   If not, transfer again.
+   This instance cannot connect to the server over SSH:
+   This server was already transferred to another instance.
+   These applications need a new git source on the target:
+   Exporting the server configuration and its resources.
+   This instance still manages the server. Delete the imported server on the target, fix the problem, then transfer again.
+   The target imported the server and manages it now. Disabling management on this instance.
+   Server migrated to
+   Only a server that was transferred to another instance can be transferred back.
+   Enter the URL at which the other instance reaches this instance.
+   This instance cannot reach
+   The other instance does not accept the API token.
+   The API token of the other instance needs root, or read:sensitive and write, from an admin or owner.
+   The other instance does not know this server, or does not support transfers.
+   The target instance URL must use https, because the transfer sends credentials.
+   A target instance API token is required (root or write + deploy).
+   Could not reach target instance at
+   Transfer to target failed:
+   The target instance does not support server transfer. Upgrade it to Coolify
+   This instance cannot reach the target instance:
+   The target instance does not accept the API token. Create a new token on the target instance and paste it here.
+   Use a token with the root permission, or the write and deploy permissions, from an admin or owner. Target response:
+   The import request to the target timed out. The target status confirms the import.
+# app/Services/ServerTransfer/TransferFinishChecklist.php
+   Git and webhooks
+   Domains and DNS
+   Set webhook URL
+   Take ownership
+   Coolify cannot fix this step. Do it by hand, then mark it as done.
+   Sentinel restarts. The step turns OK when Sentinel sends data.
+   Marked as done by
+   This server has no transfer to finish.
+   Connection to the server
+   Sentinel sends its data to this instance
+   Open private key
+   GitHub must send webhooks to this instance.
+   Set both in the GitHub App settings. GitHub has no API for them.
+   Set the webhook URL in each GitLab project that uses it, then push once.
+   If the repository has a webhook to Coolify, change its URL, then push once.
+   GitHub runners on this server
+   Disabled after the transfer. Enable them when the GitHub App sends its webhooks here.
+   Open runners
+   System-wide git sources are not transferred. Select a source of this instance.
+   Open source
+   This instance connects to the server over SSH.
+   This instance cannot connect to the server over SSH.
+   Sentinel sent data at
+   No data from Sentinel since the transfer.
+   GitHub runners are enabled.
+   Coolify cannot check this step. Do it by hand, then mark it as done.
+   Coolify could not take ownership: the record changed at Cloudflare, or Cloudflare cannot be reached.
+   The GitHub App does not exist on this instance anymore.
+   GitHub cannot be asked with the App key.
+   GitHub sends webhooks to this instance.
+   GitHub sends webhooks to another URL.
+   Current URL:
+   A webhook arrived at
+   No webhook arrived since the transfer.
+   This instance does not track this record anymore.
+   This instance manages the record at Cloudflare.
+   Cloudflare does not confirm the record.
+   The record changed at Cloudflare, or Cloudflare cannot be reached with the token.
+   This instance does not own the record yet.
+   Until it owns the record, this instance does not change or delete it.
+   The domain does not resolve.
+   The domain points to the server.
+   The domain points to another address.
+   Resolves to
+   The S3 storage does not exist on this instance anymore.
+   This instance cannot use the S3 storage.
+   This instance can use the S3 storage.
+   GitHub answered with HTTP
+   This step is not in the list.
+   Coolify could not do this step.
+   No git source on this instance, so deployments from git fail.
+   For push-to-deploy, use a manual webhook if the system-wide App is registered on another instance.
+# app/Services/SharedVariableCanvas.php
+   Deleted shared variable
+   Using these variables
+   Other resources
+# app/Services/TagCanvas.php
+   Tagged resources
+# app/Services/TeamAvatarStorageService.php
+   Unable to store the team avatar.
+# app/Services/TerminalSessionService.php
+   Invalid or expired terminal token.
+   Terminal target is not authorized.
+   Terminal container is not authorized.
+   Terminal session is not active.
+   Terminal session is no longer authorized.
+# app/Services/TraefikAcmeService.php
+   Certificates
+   Store
+   The selected certificate could not be found.
+   The Traefik ACME file contains invalid JSON.
+# app/Support/DatabaseImport/DatabaseImportCommandBuilder.php
+   The tar backup cannot be extracted.
+   The gzip backup is corrupt or incomplete. Nothing was changed.
+   The bz2 backup cannot be decompressed.
+   The xz backup cannot be decompressed.
+   The zip backup cannot be extracted.
+   A zip backup must contain exactly one file.
+   Blocked PostgreSQL restore: awk is required to scan the backup.
+   SELECT 1
+   The temporary database names could not be checked. Nothing was changed.
+   A temporary database name is already in use. Nothing was changed.
+   The SQL restore failed. The current database was not changed.
+   The current database is in use and could not be replaced. Nothing was changed.
+   Unsupported PostgreSQL backup format. Use a pg_dump archive (custom or tar format) or an SQL file.
+   This backup contains all databases. Select "Backup contains all databases" to restore it.
+   Unsupported PostgreSQL backup format. Use a pg_dump archive (custom or tar format) or an SQL file. Nothing was changed.
+   SELECT datname FROM pg_database WHERE NOT datistemplate
+   A tar backup must contain exactly one SQL dump. Nothing was changed.
+   Unsupported backup format. Use an SQL dump. Nothing was changed.
+   This backup contains more than one database. Select "Backup contains all databases" to restore it. Nothing was changed.
+   Blocked restore: the backup changes users, passwords, or privileges outside the system databases. Turn on "Restore users and privileges" to restore them. Nothing was changed.
+   The tar backup does not contain a mongodump directory. Nothing was changed.
+   Unsupported MongoDB backup format. Use a mongodump archive or a dump directory packed as tar. Single .bson files are not supported. Nothing was changed.
+   The backup cannot be read. Nothing was changed.
+   SQLite format 3
+   The backup is not a SQLite database. Nothing was changed.
+# app/Support/DatabaseImport/UploadStorage.php
+   The backup uploads of this team use their storage limit of
+# app/Support/DomainConnect/CloudflareDomainConnect.php
+   Domain Connect is only available on Coolify Cloud when a Domain Connect private key is configured.
+   Invalid Domain Connect private key.
+   Failed to sign Domain Connect apply URL.
+# app/Support/FtpsFilesystemAdapter.php
+   FTPS storages do not support visibility.
+   FTPS storages do not return MIME types.
+   The server does not return the modification time.
+   FTPS storages do not support copies.
+# app/Support/FtpsRequestFailed.php
+   FTPS request failed:
+# app/Support/ServiceComposeUrl.php
+   The current request contains duplicate URLs:
+# app/Support/SftpConnection.php
+   The SFTP server sent more data than Coolify asked for.
+   The SFTP server sent a reply without a request ID.
+   The SFTP server sent a reply to a request that Coolify did not send.
+   The SFTP server sent a packet with an invalid length.
+   Interrupted system call
+   The SFTP server did not answer within
+   Warning: Permanently added
+   Coolify could not create a temporary directory for the SFTP connection.
+   Coolify could not write a temporary file for the SFTP connection.
+# app/Support/SftpFilesystemAdapter.php
+   Could not stage the contents in a temporary file.
+   SFTP storages do not support visibility.
+   SFTP storages do not return MIME types.
+   SFTP storages do not support copies.
+# app/Support/SftpPacketReader.php
+   The SFTP server sent a value that is too large.
+   The SFTP server sent a packet that is too short.
+# app/Support/ValidationPatterns.php
+   Invalid environment variable name
+# app/Support/WebdavFilesystemAdapter.php
+   WebDAV storages do not support visibility.
+   Overwrite
+   The file does not exist or the server does not return this value.
+   The WebDAV server returned an invalid PROPFIND response.
+# app/Traits/ExecuteRemoteCommand.php
+   Server is not set or is not an instance of Server model
+   Command is not set
+   Deployment cancelled by user
+   Deployment cancelled by user during retry
+   Command failed with no error output
+# app/Traits/HasMetrics.php
+   Unauthorized
+# app/Traits/HasS3Replicas.php
+   Content-Length
+# app/Traits/HasSecretManager.php
+   Missing secret keys:
+   Could not fetch remote secrets:
+# app/Traits/HasSecretManagerAutocomplete.php
+   Too many secret manager key requests. Try again in
+# app/Traits/SshRetryable.php
+   Connection reset by peer
+   Connection refused
+   Connection timed out
+   Connection closed by remote host
+   Bad file descriptor
+   No route to host
+   Network is unreachable
+   Host is down
+   No buffer space available
+   Connection reset by
+   Permission denied, please try again
+   Received disconnect from
+   Disconnected from
+   Connection to .* closed
+   Lost connection
+   Timeout, server not responding
+   Cannot assign requested address
+   Network is down
+   Operation timed out
+   Connection closed unexpectedly
+   Remote host closed connection
+   Authentication failed
+   Too many authentication failures
+# app/Traits/StagesCloneArchives.php
+   Could not create a clone directory on server
+   Could not create a temporary clone directory on server
+# bootstrap/helpers/api.php
+   Invalid token.
+   Environment variable already exists. Use PATCH request to update it.
+   The gpu_options must be key=value pairs or a YAML mapping.
+   The health check host must be a hostname or an IP address.
+   Validation failed.
+   This field is not allowed.
+   Target environment not found or not owned by your team.
+   Invalid request.
+   Content-Type must be application/json.
+   Invalid JSON.
+   Empty JSON.
+# bootstrap/helpers/applications.php
+   Deployment queue is full. Please wait for existing deployments to complete.
+   Deployment already queued for this commit.
+   Deployment queued.
+   StrictHostKeyChecking yes
+   StrictHostKeyChecking accept-new
+   Include ~/.ssh/config /etc/ssh/ssh_config
+# bootstrap/helpers/audit.php
+   X-GitHub-Event
+   X-Gitlab-Event
+   X-Gitea-Event
+   X-Forgejo-Event
+   X-Event-Key
+# bootstrap/helpers/auth.php
+   CF-Connecting-IP
+# bootstrap/helpers/databases.php
+   Failed to open stream for the requested file.
+   Content-Disposition
+   One or more backup files could not be deleted from the
+# bootstrap/helpers/docker.php
+   No such container:
+# bootstrap/helpers/domains.php
+   Team ID is required.
+# bootstrap/helpers/github.php
+   Date
+   X-RateLimit-Reset
+   X-RateLimit-Remaining
+   GitHub API rate limit exceeded. Try again after
+   Source is required for API calls
+   X-GitHub-Api-Version
+# bootstrap/helpers/notifications.php
+   No email settings found.
+# bootstrap/helpers/parsers.php
+   Invalid YAML format:
+   Invalid Docker Compose service name:
+   Service names must not contain shell metacharacters.
+   Invalid Docker volume definition (array syntax):
+   Please use safe path names without shell metacharacters.
+   Docker uses the same rule for container names, and Coolify uses the service name at the start of the container name.
+   Invalid Docker volume definition:
+# bootstrap/helpers/proxy.php
+   CADDY_DOCKER_POLLING_INTERVAL=5s
+   CADDY_DOCKER_CADDYFILE_PATH=/dynamic/Caddyfile
+# bootstrap/helpers/remoteProcess.php
+   User is not part of the team that owns this server
+# bootstrap/helpers/shared.php
+   Shell metacharacters are not allowed for security reasons.
+   Null bytes are not allowed in filenames for security reasons.
+   Provide a plain filename without path components.
+   Null bytes are not allowed in file mount paths for security reasons.
+   Invalid path: backslash directory separators are not allowed.
+   Total active deployments:
+   Total running scheduled jobs:
+   Started:
+   Team members:
+   Input must be an array or a Collection.
+   Rate limit not reached for
+   Rate limit reached for
+   Too many attempts. Try again in
+   Unknown,
+   Guinea-Bissau
+# resources/js/canvas-core.js
+   X-Requested-With
+# resources/js/canvas/deploy/DeployCanvas.svelte
+   On a phone, use the
+# resources/js/canvas/deploy/Field.svelte
+   Loading…
+# resources/js/canvas/environment/Panel.svelte
+   Details
+   To
+# resources/js/deploy-canvas.js
+   Deprecated
+   Infrastructure
+# resources/js/terminal-connection.js
+   Unauthorized:
+   Invalid SSH command:
+   Terminal session ended:
+# resources/js/terminal.js
+   Visibility-resume timeout
+   Heartbeat timeout
+# resources/views/components/application/configuration-sidebar.blade.php
+   Operations
+# resources/views/components/callout.blade.php
+   null, ])
+# resources/views/components/configuration-warning.blade.php
+   A rebuild is necessary.
+   A restart applies them. No build is necessary.
+   . A restart cannot apply these changes, because they change the image.
+# resources/views/components/database/configuration-sidebar.blade.php
+   Automation
+# resources/views/components/forms/domain-input.blade.php
+   'Optional path, query, or fragment appended after the domain and port.', ])
+# resources/views/components/forms/listbox.blade.php
+   String(option.value)
+   null, // with multiple: always show a count such as instead of the selected labels ])
+# resources/views/components/notification/event-grid.blade.php
+   A daily summary of new vulnerabilities with a fix, and an alert for known exploited ones.
+# resources/views/components/popup-small.blade.php
+   'bottom-right', ])
+# resources/views/components/server-timing-hud.blade.php
+   Copied AI dump
+# resources/views/components/server/remove-unused-packages-button.blade.php
+   Coolify cannot restore removed packages. Check the logs when it is done.
+# resources/views/components/server/sidebar.blade.php
+   Vulnerabilities
+# resources/views/components/table/sort-header.blade.php
+   Sort by
+# resources/views/components/top-breadcrumb.blade.php
+   Registries
+# resources/views/layouts/base.blade.php
+   GitHub Dark
+   Coolify: An open-source & self-hostable Heroku / Netlify / Vercel alternative
+   An open-source & self-hostable Heroku / Netlify / Vercel alternative.
+# resources/views/livewire/analytics.blade.php
+   'min-w-0 flex-1'])
+# resources/views/livewire/boarding/index.blade.php
+   Key Format:
+   Or
+# resources/views/livewire/dashboard/traffic-analytics.blade.php
+   Summed across
+# resources/views/livewire/destination/sidebar.blade.php
+   Back to Integrations
+# resources/views/livewire/fleet/metrics.blade.php
+   Enable metrics on
+# resources/views/livewire/image-scan/partials/finding-row.blade.php
+   Ignored
+# resources/views/livewire/image-scan/partials/scan-ignores.blade.php
+   All findings in
+# resources/views/livewire/image-scan/partials/security-image.blade.php
+   from your compose file.
+   this update fixes
+# resources/views/livewire/image-scan/server-image-scanning.blade.php
+   Database built
+   A scan used the server the whole time. Try again when the scans are complete.
+   Coolify could not pull the scanner images. Check that the server can reach
+   The vulnerability database is up to date.
+   Vulnerabilities | Coolify
+# resources/views/livewire/image-scan/vulnerabilities.blade.php
+   Ignore package
+# resources/views/livewire/profile/index.blade.php
+   JPEG compression failed
+# resources/views/livewire/project/application/general.blade.php
+   Please confirm the execution of the actions by entering the Application URL below
+   Permanently Reset Labels
+# resources/views/livewire/project/application/heading.blade.php
+   Confirm
+   This restart builds a new image, because a build setting changed:
+# resources/views/livewire/project/application/previews.blade.php
+   Stop preview deployment
+   Enter the preview deployment name to confirm deletion
+# resources/views/livewire/project/application/source.blade.php
+   The host key
+   Enter the text below to confirm changing the Git source.
+# resources/views/livewire/project/database/backup-edit/danger.blade.php
+   Enter the database name to confirm deletion.
+# resources/views/livewire/project/database/backup-executions.blade.php
+   Type cleanup deleted backups to confirm.
+   Enter the backup filename to confirm.
+# resources/views/livewire/project/database/backup/execution-history.blade.php
+   Loading executions...
+# resources/views/livewire/project/database/create-scheduled-backup.blade.php
+   No databases in this service support scheduled backups.
+# resources/views/livewire/project/database/health.blade.php
+   A failing probe marks the database unhealthy. Review the healthcheck guide before enabling it.
+# resources/views/livewire/project/database/init-script.blade.php
+   Enter the initialization script name to confirm.
+   Permanently delete
+# resources/views/livewire/project/database/sqlite/connect-application.blade.php
+   No matching applications
+# resources/views/livewire/project/delete-environment.blade.php
+   Please confirm the execution of the actions by entering the Environment Name below
+# resources/views/livewire/project/index.blade.php
+   Number(project.environmentCount) === 1 ? @js()) : @js())
+   Number(project.resourceCount) === 1 ? @js()) : @js())
+# resources/views/livewire/project/project-canvas.blade.php
+   No resources in this project yet
+   Only team admins can move cards and edit links.
+# resources/views/livewire/project/projects-canvas.blade.php
+   No resources in your projects yet
+# resources/views/livewire/project/resource/create.blade.php
+   Creating...
+# resources/views/livewire/project/service/file-storage.blade.php
+   The data stays at the saved host path. Coolify does not copy or delete it.
+   From the next deployment, the storage mounts
+   Coolify does not move the data from
+   Please confirm the execution of the actions by entering the Filepath below
+# resources/views/livewire/project/service/index.blade.php
+   Please confirm the execution of the actions by entering the Service Application Name below
+   Please confirm the execution of the actions by entering the Service Database Name below
+# resources/views/livewire/project/shared/configuration-checker.blade.php
+   change the image:
+   . Changes marked
+# resources/views/livewire/project/shared/danger.blade.php
+   Enter the database name to confirm flushing all data
+   You do not have permission to flush this database.
+   Enter the resource name to confirm permanent deletion
+# resources/views/livewire/project/shared/destination.blade.php
+   Enter the server name to confirm removal
+# resources/views/livewire/project/shared/environment-variable/all.blade.php
+   KEY=value #comment
+   # coolify: literal buildtime=false runtime=false
+# resources/views/livewire/project/shared/environment-variable/show.blade.php
+   Please confirm the execution of the actions by entering the Environment Variable Name below
+   Lock
+# resources/views/livewire/project/shared/health-checks.blade.php
+   are blocked.
+# resources/views/livewire/project/shared/scheduled-task/show.blade.php
+   Enter the scheduled task name to confirm deletion
+# resources/views/livewire/project/shared/storages/all.blade.php
+   The next deployment uses the external volume '
+   The next deployment mounts the host path '
+   This volume is still in use by:
+   Please confirm by entering the Storage Name below
+   Stop the resource first: Docker cannot delete a volume that a running container uses. If the volume contains data you need, use Backup before you delete it.
+# resources/views/livewire/project/shared/storages/volume-backups/executions.blade.php
+   Please confirm by typing 'cleanup deleted backups' below
+   Please confirm the execution of the actions by entering the Backup Filename below
+# resources/views/livewire/project/shared/webhooks.blade.php
+   Hidden (only administrators can view)
+# resources/views/livewire/security/api-tokens.blade.php
+   A new secret replaces this token. The current secret stops working at once.
+   Roll token
+# resources/views/livewire/security/partials/api-token-fields.blade.php
+   No projects or resources available.
+# resources/views/livewire/security/private-key/rotate.blade.php
+   Recommended.
+# resources/views/livewire/security/private-key/show.blade.php
+   Deleting private key...
+   Click
+   to move the servers to a new Ed25519 key.
+# resources/views/livewire/server/cloudflare-tunnel.blade.php
+   . Replace it with the tunnel record to continue.
+# resources/views/livewire/server/docker-registries/server-registries.blade.php
+   Runs docker logout on
+# resources/views/livewire/server/proxy/certificates.blade.php
+   The proxy keeps using the certificates until you restart it. If a route still uses a domain, Traefik requests a new certificate after the restart. You can restore the backup below to undo this.
+# resources/views/livewire/server/proxy/dynamic-configurations.blade.php
+   Reloading dynamic configurations...
+# resources/views/livewire/server/resources.blade.php
+   Working...
+# resources/views/livewire/server/security/host-key.blade.php
+   Trust New Key
+   Reset Host Key
+   Disabled for this instance (SSH_HOST_KEY_CHECKING=off).
+   Expected after a reinstall. Otherwise, compare the key on the server before you trust it.
+   Mode:
+# resources/views/livewire/server/security/host-vulnerabilities.blade.php
+   No relevant problems
+   The containers on this server stop until the server is back.
+   Fix installed, reboot needed
+   Kernel not running
+   Runs after the reboot
+   Coolify updates
+   Coolify cannot roll back a package update. Check the update logs when it is done.
+   The server runs kernel
+   , which has
+   . The fixed kernel
+   is installed and is the boot kernel. Reboot the server to start it.
+   . No listed vulnerability needs this reboot.
+   in installed kernels that do not run
+   . No risk now.
+   . The kernel that starts after a reboot has the fix. Reboot the server to use it.
+   No risk now: the server does not run this kernel (it runs
+# resources/views/livewire/server/security/patches.blade.php
+   Checking…
+   Confirm by entering the text below
+   Patching | Coolify
+   . Status notifications can be managed from
+# resources/views/livewire/settings/updates.blade.php
+   A pinned image, such as the build of a pull request
+# resources/views/livewire/source/gitea/change.blade.php
+   Please confirm by entering the Gitea / Forgejo App Name below
+   | Sources | Coolify
+# resources/views/livewire/source/github/change.blade.php
+   or the
+# resources/views/livewire/storage/index.blade.php
+   S3-compatible storage
+# resources/views/livewire/storage/sftp-login-fields.blade.php
+   No private keys yet. Add one under Keys & Tokens.
+# resources/views/livewire/team/member/access.blade.php
+   will not see any project, environment, or resource in this team.
+# resources/views/livewire/traffic/_breakdown-section.blade.php
+   Top
+# resources/views/livewire/traffic/_paths-list.blade.php
+   HTTP 4xx client-error responses
+   HTTP 5xx server-error responses
+# resources/views/proxy/layout.blade.php
+   Segoe UI
+# resources/views/proxy/maintenance-page.blade.php
+   Under maintenance
+# resources/views/vendor/mail/html/layout.blade.php
+   Content-Type
+# resources/views/vendor/mail/html/message.blade.php
+   All rights reserved.

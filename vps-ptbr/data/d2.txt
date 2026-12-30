@@ -1,0 +1,372 @@
+P484|O token de API '{}' expira em {}. Troque este token antes que ele expire para evitar interrupções na API.
+P485|O token de API '{}' enviou {} requisições com falha em um minuto. O Coolify agora responde às requisições dele com 429 (Too Many Requests) até as falhas pararem.
+P486|Encontre o cliente que usa este token e corrija as requisições, conceda ao token as permissões necessárias ou revogue o token.
+P487|Coolify: {}\n\nÚltima requisição com falha: {}\n\nAção necessária: {}
+P488|Última requisição com falha: 
+P489|Última requisição com falha: {}\n\n
+P490|Gerenciar tokens: {}
+P491|Deploy bloqueado pela verificação de imagem
+P492|Deploy bloqueado
+P493|Deploy bloqueado: {}
+P494|A verificação de imagem bloqueou o deploy de 
+P496|Coolify: {} parou.
+P498|O Resend não aceitou o e-mail.
+P501|Nenhuma configuração de e-mail encontrada.
+P502|Recurso reiniciado automaticamente
+P503|Coolify: o backup do banco de dados {} (db:{}) com frequência {} FALHOU.\nGatilho: {}\n\nMotivo:\n{}
+P504|Coolify: o backup do banco de dados {} (db:{}) com frequência {} foi concluído com sucesso.\nGatilho: {}
+P505|Coolify: o backup local do banco de dados {} (db:{}) com frequência {} teve sucesso, mas o envio ao armazenamento de backup falhou.\nGatilho: {}\n\nErro de armazenamento:\n{}
+P506|\n\nVerifique a configuração do armazenamento: {}
+P507|O backup do banco de dados {} (db:{}) foi criado com sucesso no armazenamento local, mas o envio ao armazenamento de backup falhou.<br/><br/><b>Frequência:</b> {}.<br/><b>Gatilho:</b> {}<br/><b>Erro de armazenamento:</b> {}
+P508|O backup do banco de dados {} (db:{}) foi criado com sucesso no armazenamento local, mas o envio ao armazenamento de backup falhou.
+P509|Backup local do banco de dados concluído, envio ao S3 falhou
+P512|Atualize agora
+P513|Verificação necessária
+P514|Uma nova verificação encontrou problemas de segurança que atacantes estão usando ou provavelmente usarão.
+P515| Usado por atacantes.
+P516| Provável exploração.
+P517|\nE mais {}.
+P518|E mais {}.
+P519|Resumo diário de segurança
+P520|Abrir status de segurança
+P521|Uma vulnerabilidade
+P522|Pacote {}
+P523|Mudanças no status de segurança dos seus recursos desde o último resumo.
+P524|Um item ignorado expira em até 7 dias.
+P525|Alguns itens ignorados expiram em até 7 dias.
+P526|As verificações de imagem falharam por 2 dias em 
+P527|Coolify: {}\n\nA última execução teve sucesso depois de execuções com falha.
+P528|Abrir no Coolify
+P529|A tarefa agendada ({}) foi desativada porque continua falhando.
+P530|A tarefa agendada ({}) falhou.
+P531|Desativada automaticamente.
+P532| Corrija a tarefa e ative-a novamente.
+P533|Ela falhou {} vezes seguidas desde {} UTC. 
+P534|Enquanto continuar falhando, você recebe no máximo uma notificação por dia. Depois de 
+P535|Coolify: {}\n\n{}\n\nSaída: {}
+P536|Tarefa agendada desativada
+P537|Tarefa agendada falhou
+P538|O servidor ({}) foi desativado por falta de pagamento! Todas as automações e integrações foram interrompidas.
+P539|O servidor ({}) foi ativado novamente!
+P540|Alterar configurações
+P541|Dicas de limpeza
+P542|A chave de host SSH do seu servidor '{}' não corresponde à chave em que o Coolify confia. 
+P543|Isso acontece quando o servidor foi reinstalado ou quando outra máquina responde no endereço dele. 
+P544|Compare a nova chave com a chave no servidor e então confie nela ou redefina-a.
+P545|Falha ao verificar atualizações
+P546|Os certificados SSL foram renovados para: {}. Estes recursos precisam ser reimplantados manualmente para que os novos certificados SSL tenham efeito.
+P547|Esta é uma notificação de webhook de teste do Coolify.
+P548|Recurso desconhecido
+P549|Falha no envio do backup de armazenamento
+P550|Backup de armazenamento concluído com um aviso
+P551|Backup de armazenamento concluído com sucesso
+P552|O backup de armazenamento de {} ({}) foi criado no servidor, mas o envio ao armazenamento de backup falhou. O arquivo local foi mantido. {}
+P553|O backup de armazenamento de {} ({}) foi concluído com sucesso.
+P554| Aviso: {}
+P555|Coolify: falha no envio do backup de armazenamento de {}
+P556|Coolify: backup de armazenamento concluído com um aviso para {}
+P557|Coolify: backup de armazenamento concluído com sucesso para {}
+P558|Armazenamento desconhecido
+P559|Você precisa ao menos de permissão de administrador ou proprietário para atualizar esta aplicação.
+P560|Você precisa ao menos de permissão de administrador ou proprietário para enviar backups desta aplicação.
+P561|Você precisa ao menos de permissão de administrador ou proprietário para atualizar este preview.
+P562|Você precisa ao menos de permissão de administrador ou proprietário para atualizar este banco de dados.
+P563|Você precisa ao menos de permissão de administrador ou proprietário para enviar backups deste banco de dados.
+P564|Somente um administrador pode usar a chave privada do servidor que executa o Coolify como chave de deploy.
+P565|Você precisa de acesso de escrita em toda a equipe para usar credenciais da equipe, como chaves privadas, origens Git e armazenamentos S3.
+P566|Você precisa de acesso de escrita em toda a equipe para fazer builds nos servidores de build da equipe.
+P567|Você precisa ao menos de permissão de administrador ou proprietário para atualizar esta tarefa agendada.
+P568|Somente um administrador pode colocar recursos no servidor que executa o Coolify.
+P569|Você precisa de acesso de escrita em toda a equipe, ou em um recurso que já roda neste servidor, para colocar recursos nele.
+P570|O formato de {} é inválido. Use o formato imagem:tag ou imagem@sha256:hash.
+P571|{} deve usar @ antes do digest sha256 (por exemplo, imagem@sha256:hash, não imagem:sha256:hash).
+P572|{} deve ser um texto.
+P573|{} deve ter no mínimo 
+P574|O host SMTP deve ser um hostname ou endereço IP válido.
+P575|Não foi possível resolver o host SMTP.
+P576|O host SMTP não pode apontar para endereços link-local.
+P577|O host SMTP aponta para um endereço local ou privado que não é permitido. Configure os destinos internos permitidos: 
+P578|O host SMTP aponta para um endereço local ou privado que não é permitido. Peça ao administrador do Coolify para permitir este host.
+P579|O host SMTP não é um hostname ou endereço IP válido.
+P580|O host SMTP não é permitido: ele aponta para um endereço local ou privado.
+P581|{} deve ser uma URL válida.
+P583|{} deve conter um host válido.
+P584|O host de {} não pode terminar com um ponto.
+P585|{} não pode apontar para endereços link-local.
+P586|Não foi possível resolver o host de {}.
+P587|{} não pode resolver para um endereço link-local.
+P588|{} aponta para um endereço local ou privado que não é permitido. Configure os destinos internos permitidos: {}
+P592|A URL do webhook é inválida.
+P593|Não foi possível resolver o host da URL do webhook.
+P594|O host da URL do webhook não pode terminar com um ponto.
+P595|O esquema da URL do webhook não é seguro.
+P596|O host da URL do webhook é inválido.
+P597|A URL do webhook resolveu para um endereço IP não seguro.
+P598|O host da URL do webhook não é seguro.
+P599|{} deve ter um formato YAML válido. Erro: 
+P600|{} deve ser um script bash válido (começando com #!) ou um YAML cloud-config válido. Erro ao interpretar o YAML: 
+P601|As seguintes entradas não são endereços IP válidos de servidores DNS: 
+P603|{} contém caracteres inválidos.
+P604|{} contém padrões inválidos.
+P605|{} não pode começar nem terminar com / ou .
+P606|{} contém caracteres inválidos. Somente letras, números, hifens, sublinhados, barras e pontos são permitidos.
+P607|{} não pode ser HEAD.
+P608|{} não pode conter pontos consecutivos.
+P609|{} não pode terminar com .lock.
+P610|URLs SSH não são permitidas.
+P611|{} não é uma URL de repositório SSH válida.
+P612|{} não é uma URL válida.
+P613|{} não pode usar endereços IP.
+P614|{} não pode apontar para hosts internos.
+P615|{} não deve conter parâmetros de consulta nem fragmentos.
+P616|O caminho de {} contém caracteres inválidos.
+P617|{} não é uma URL git:// válida.
+P618|{} deve começar com https://, http://, git://, ssh:// ou ser uma URL SSH (usuario@host:caminho).
+P619|{} não pode ter mais de 253 caracteres.
+P620|{} contém caracteres inválidos. Somente letras (a-z, A-Z), números (0-9), hifens (-) e pontos (.) são permitidos.
+P621|{} não pode começar nem terminar com um ponto.
+P622|{} contém um rótulo inválido. Cada segmento deve ter de 1 a 63 caracteres.
+P623|{} contém um rótulo inválido. Os rótulos não podem começar nem terminar com hífen.
+P624|As seguintes entradas não são endereços IP ou notações CIDR válidas: 
+P625|{} não pode ter mais de 255 caracteres.
+P626|{} não pode conter separadores de caminho.
+P627|{} não pode começar com um ponto (arquivos ocultos não são permitidos).
+P628|{} pode conter somente letras, números, hifens, sublinhados e pontos.
+P629|{} usa um nome de arquivo reservado.
+P630|{} deve ser um nome de bucket S3 válido: de 3 a 63 letras, números, pontos ou hifens; começar e terminar com letra ou número; sem pontos consecutivos, pares ponto-hífen ou formato de endereço IP.
+P631|{} deve ser um endereço IPv4, um endereço IPv6 ou um hostname válido.
+P638|A importação excedeu o tempo limite.
+P639|A conexão com o servidor foi perdida.
+P640|A importação não é suportada para este tipo de banco de dados.
+P641|Origem de importação do banco de dados inválida.
+P642|O envio é maior que o tamanho declarado.
+P643|Espaço livre em disco insuficiente para envios.
+P644|Muitos envios ao mesmo tempo. Tente novamente mais tarde.
+P645|Os envios de backup desta equipe usam todo o limite de armazenamento de 
+P646|Os envios de backup de todas as equipes usam todo o limite de armazenamento. Tente novamente mais tarde.
+P647|Espaço livre em disco insuficiente para este envio.
+P648|A inicialização ou reinicialização esperou demais na fila e não foi executada. Inicie o banco de dados novamente.
+P649|O servidor não tem endereço IP público; adicione o registro DNS manualmente.
+P651|O Cloudflare Domain Connect exige um domínio válido.
+P652|A configuração automática de DNS exige um endereço IPv4 ou IPv6 válido.
+P653|O hostname deve incluir um domínio (por exemplo, example.com ou app.example.com).
+P654|O hostname deve incluir um domínio registrável.
+P657|O servidor enviou mais dados que o tamanho do arquivo.
+P661|O servidor não retorna o tamanho do arquivo.
+P663|O caminho contém caracteres de controle.
+P664|Falha na requisição FTPS: 
+P665|Interrompido por um reinício do Coolify.
+P666|Marcado como falha: nenhum progresso foi registrado por muito tempo.
+P667|A importação foi interrompida. O banco de dados pode ter sido restaurado parcialmente.
+P668|O banco de dados pode ter sido restaurado parcialmente.
+P669|Ignorado: uma inicialização mais recente deste banco de dados foi solicitada.
+P670|Ignorado: outra inicialização deste banco de dados ainda está em execução.
+P671|Outra inicialização, reinicialização ou importação deste banco de dados já está em andamento.
+P673|A requisição atual contém URLs duplicadas: 
+P675|O Coolify não conseguiu ler o arquivo para enviar.
+P676|A chave de host SFTP salva não é válida. Redefina-a nas configurações do armazenamento.
+P677|O Coolify não conseguiu iniciar o cliente ssh.
+P678|O servidor não iniciou o subsistema SFTP.
+P679|O servidor SFTP não suporta a versão 3 do SFTP.
+P684|A conexão SFTP foi encerrada.
+P686|O servidor SFTP não respondeu em 
+P688|Falha na verificação da chave de host
+P696|O arquivo não existe.
+P697|A chave de host SSH do servidor SFTP {} mudou. Se você espera essa mudança, por exemplo, depois de reinstalar o servidor, redefina a chave de host nas configurações do armazenamento e valide a conexão novamente.
+P704|{} deve começar com uma letra ou sublinhado e pode conter somente letras, números, sublinhados e pontos.
+P706|Nome de variável de ambiente inválido 
+P707|O valor não pode conter um caractere NUL.
+P708|O nome da imagem no registro Docker deve ser um repositório de imagem válido, sem tag e sem metacaracteres de shell.
+P709|A tag da imagem no registro Docker deve ser uma tag válida ou uma referência $VARIAVEL e não pode conter metacaracteres de shell.
+P710|{} pode conter somente letras, números, pontos, hifens e sublinhados.
+P711|{} pode conter somente letras, dígitos e sublinhados e deve começar com uma letra ou sublinhado.
+P713|{} não pode conter caracteres inseguros para o shell (crase, $, ;, |, &, <, >, \, aspas, espaços ou caracteres de controle).
+P714|O nome pode conter somente letras (inclusive Unicode), números, espaços e estes caracteres: - _ . / @ & ( ) # , : +
+P717|A descrição pode conter somente letras (inclusive Unicode), números, espaços e pontuação comum: - _ . , ! ? ( ) ' " + = * / @ &
+P719|A localização de {} deve ser um caminho válido que começa com / e contém somente caracteres alfanuméricos, pontos, hifens, sublinhados, barras, @, ~ e +.
+P720|O campo de domínios deve ser um texto.
+P721|URL inválida: {}
+P722|Esquema de URL inválido: {} para a URL: {}. Somente http e https são suportados.
+P723|Porta inválida para a URL: {}. A porta deve estar entre 1 e 65535.
+P724|URL inválida: {}. O hostname deve ser um nome de domínio totalmente qualificado.
+P725|O nome do volume deve começar com um caractere alfanumérico e conter somente caracteres alfanuméricos, pontos, hifens e sublinhados.
+P726|Os mapeamentos de portas devem ser uma lista, separada por vírgula, de pares ou intervalos de portas com IP e protocolo opcionais (por exemplo, 3000:3000, 8080:80/udp, 127.0.0.1:8080:80, [::1]::80).
+P727|Cada porta exposta deve estar entre 1 e 65535.
+P728|O caminho de montagem deve ser absoluto (começar com /) e conter somente letras, números e . _ - / ~ @ +.
+P729|O caminho de montagem não pode conter segmentos '..'.
+P730|O nome da rede deve começar com um caractere alfanumérico e conter somente caracteres alfanuméricos, pontos, hifens e sublinhados.
+P732|O diretório não existe no servidor WebDAV.
+P735|O servidor WebDAV respondeu com HTTP {} {}.
+P736|Ignora a instalação das devDependencies, que muitas vezes são necessárias para o build (webpack, typescript etc.)
+P737|Desmarque "Disponível no build" ou use "development" durante o build
+P738|Força o npm a ignorar as devDependencies
+P739|Remova das variáveis de build ou defina como false
+P740|Força o yarn a ignorar as devDependencies
+P741|Ignora os pacotes require-dev, que podem incluir ferramentas de build
+P742|Defina como "Somente runtime" ou remova das variáveis de build
+P743|O modo de produção pode ignorar dependências de desenvolvimento necessárias para a compilação
+P744|Use "dev" no build ou defina como "Somente runtime"
+P746|Pode afetar a pré-compilação de assets e o tratamento de dependências
+P747|Considere usar "development" na fase de build
+P748|Pode afetar o tratamento de dependências e o comportamento do build
+P749|Exclui grupos de gems que podem conter dependências de build
+P750|Remova das variáveis de build ou ajuste os grupos
+P751|Pode afetar a disponibilidade do modo de depuração e das ferramentas de desenvolvimento
+P752|Geralmente seguro, mas considere "development" para builds complexos
+P753|As configurações de produção podem desativar ferramentas de depuração necessárias durante o build
+P754|Use configurações de desenvolvimento na fase de build
+P755|Pode afetar a instalação de dependências e as otimizações do build
+P756|Considere usar "local" ou "development" no build
+P757|Pode afetar as configurações e otimizações do build
+P758|Geralmente seguro, mas verifique os requisitos do build
+P759|Várias ferramentas
+P760|Muda o comportamento de muitas ferramentas (desativa a interatividade, altera o cache)
+P761|Geralmente benéfico para builds, mas atente para mudanças de comportamento
+P766|A variável de ambiente '{}' é usada diretamente no arquivo Docker Compose.
+P767|A variável de ambiente '{}' é referenciada no arquivo Docker Compose.
+P780|Algo não está bem. Está tudo certo com você?
+P781|Não autorizado. Verifique seu token de métricas ou reinicie o Sentinel para definir um novo token.
+P782|O armazenamento S3 usado por um backup existente não está disponível.
+P783|Chaves de segredo ausentes: 
+P784|As variáveis de ambiente referenciam segredos remotos, mas nenhuma origem de gerenciador de segredos está configurada.
+P785|Não foi possível buscar os segredos remotos: 
+P786|Muitas requisições de chaves do gerenciador de segredos. Tente novamente em 
+P787|Não foi possível buscar as chaves do gerenciador de segredos.
+P816|Coolify: as notificações de {} foram desativadas
+P827|Não foi possível iniciar o deploy: {}
+P828|O deploy falhou: o worker que o executava parou, por exemplo, porque o host do Coolify ficou sem memória. Verifique a memória livre e implante novamente.
+P829|A aplicação, o ambiente de destino e o destino devem pertencer à mesma equipe.
+P830|Não foi possível ler as chaves de host publicadas de {} (HTTP {}).
+P831|A resposta de {} não tem chaves de host válidas.
+P839|Chave privada não encontrada para este servidor.
+P842|O endpoint S3 respondeu à exclusão com um redirecionamento (HTTP {}).
+P843|Um ou mais arquivos de backup do S3 não puderam ser excluídos.
+P844|Um ou mais arquivos de backup não puderam ser excluídos do 
+P849|Chave de variável de ambiente inválida.
+P851|O domínio {} já está em uso por outro recurso desta equipe
+P852|O domínio {} já está em uso pela aplicação '{}'
+P853|O domínio {} já está em uso pelo serviço '{}'
+P854|Instância do Coolify
+P855|O domínio {} já está em uso por esta instância do Coolify
+P857|Serviço desconhecido
+P858|A origem Gitea / Forgejo não tem refresh token. Reconecte o App Gitea / Forgejo.
+P859|A renovação do token do Gitea excedeu o tempo limite. Tente novamente.
+P860|Falha ao renovar o token do Gitea: {}
+P861|Falha na chamada à API do Gitea: {}
+P862|A URL do GitHub deve incluir um esquema e um host válidos.
+P863|O horário do sistema está fora de sincronia com o horário da API do GitHub:<br>
+P864|Sincronize o relógio do sistema.
+P865|Limite de requisições da API do GitHub excedido. Tente novamente depois de 
+P867|Chave privada não encontrada para este GitHub App.
+P868|Não encontrado
+P869|A instalação {} do GitHub App não foi encontrada. Instale o GitHub App novamente ou atualize o ID de instalação.
+P870|Falha ao obter o token de instalação de {} com o erro: 
+P877|Falha ao buscar as informações do GitHub App.
+P878|Falha ao carregar os repositórios de {} com o erro: 
+P879|A origem GitLab não tem refresh token. Reconecte o app do GitLab.
+P880|A renovação do token do GitLab excedeu o tempo limite. Tente novamente.
+P881|Falha ao renovar o token do GitLab: {}
+P882|Falha na chamada à API do GitLab: {}
+P883|O endereço do remetente dos e-mails transacionais não está configurado.
+P884|Formato YAML inválido: 
+P885|O arquivo Docker Compose deve conter uma seção "services"
+P886|Nome de serviço do Docker Compose inválido: 
+P888|Definição de volume do Docker inválida (sintaxe de array)
+P889|Definição de volume do Docker inválida (sintaxe de array): 
+P892|O nome do serviço "{}" deve começar com uma letra ou um dígito e conter somente letras, dígitos, ".", "-" e "_". 
+P896|Definição de volume do Docker inválida (sintaxe de array): um volume bind com conteúdo precisa de um caminho de origem.
+P897|O armazenamento {} mantém o caminho salvo no host {}. A variável dele fornece {}. Para usar esse caminho, abra o armazenamento e clique em Usar o caminho da variável.
+P900|Origem de volume inválida: contém um caractere de controle.
+P904|Volume externo do Docker Compose inválido. Os nomes de volume devem começar com um caractere alfanumérico e conter somente caracteres alfanuméricos, pontos, hifens e sublinhados.
+P906|Definição de volume do Docker inválida: 
+P909|Definição de volume do Docker inválida
+P910|A configuração do proxy deve ser um mapeamento YAML.
+P911|Os comandos do Traefik devem ser uma lista YAML.
+P912|Os volumes do Caddy devem ser uma lista YAML.
+P915|O comando no servidor excedeu o tempo limite depois de {} segundos.
+P916|O comando SSH falhou com o código de saída: {}
+P917|Caminho de armazenamento inválido: o caminho está vazio.
+P918|Nenhum arquivo Compose encontrado ou o arquivo não é um YAML válido.
+P921|Origem de volume inválida: o caminho está vazio.
+P931|{} inválido: contém um byte nulo.
+P932|{} inválido: deve ser um caminho absoluto.
+P933|{} inválido: deve apontar para um arquivo, não para um diretório.
+P935|Caminho inválido: contém um byte nulo.
+P937|Caminho inválido: o caminho resolvido sai do diretório base.
+P941|Muitas requisições. Tente novamente em {} segundos.
+P942|Entrada duplicada encontrada. Use outro nome.
+P943|Tipo de chave inválido
+P944|Linha {}: uma linha "# coolify:" deve ficar logo acima de uma linha CHAVE=valor.
+P945|Linha {}: a linha "# coolify:" não tem flags.
+P946|Linha {}: flag desconhecida "{}". Flags permitidas: 
+P947|Linha {}: o valor de "{}" deve ser true ou false.
+P949|A validação de DNS falhou. Verifique seus registros DNS.
+P950|É necessário um registro DNS do tipo {} apontando para {}
+P959|Este campo é obrigatório.
+P963|Muitas tentativas. Tente novamente em 
+P964|Emirados Árabes Unidos
+P965|Antígua e Barbuda
+P966|Samoa Americana
+P967|Bósnia e Herzegovina
+P968|Burquina Faso
+P969|São Bartolomeu
+P970|Países Baixos Caribenhos
+P971|Ilha Bouvet
+P972|Ilhas Cocos (Keeling)
+P973|Congo - Kinshasa
+P974|República Centro-Africana
+P975|Congo - Brazzaville
+P976|Costa do Marfim
+P977|Ilhas Cook
+P979|Cabo Verde
+P980|Ilha Christmas
+P981|República Dominicana
+P982|Saara Ocidental
+P983|Ilhas Malvinas
+P984|Ilhas Faroé
+P985|Reino Unido
+P986|Guiana Francesa
+P987|Guiné Equatorial
+P988|Ilhas Geórgia do Sul e Sandwich do Sul
+P989|Hong Kong, RAE da China
+P990|Ilhas Heard e McDonald
+P991|Ilha de Man
+P992|Território Britânico do Oceano Índico
+P993|São Cristóvão e Névis
+P994|Coreia do Norte
+P995|Coreia do Sul
+P996|Ilhas Cayman
+P997|Santa Lúcia
+P999|São Martinho
+P1000|Ilhas Marshall
+P1001|Macedônia do Norte
+P1002|Mianmar (Birmânia)
+P1003|Macau, RAE da China
+P1004|Ilhas Marianas do Norte
+P1005|Nova Caledônia
+P1006|Ilha Norfolk
+P1007|Nova Zelândia
+P1008|Polinésia Francesa
+P1009|Papua-Nova Guiné
+P1010|São Pedro e Miquelão
+P1011|Ilhas Pitcairn
+P1012|Porto Rico
+P1013|Territórios Palestinos
+P1014|Arábia Saudita
+P1015|Ilhas Salomão
+P1016|Santa Helena
+P1017|Svalbard e Jan Mayen
+P1018|Serra Leoa
+P1020|Sudão do Sul
+P1021|São Tomé e Príncipe
+P1024|Ilhas Turcas e Caicos
+P1025|Territórios Franceses do Sul
+P1026|Trinidad e Tobago
+P1027|Ilhas Menores Distantes dos EUA
+P1028|Estados Unidos
+P1029|Cidade do Vaticano
+P1030|São Vicente e Granadinas
+P1031|Ilhas Virgens Britânicas
+P1032|Ilhas Virgens Americanas
+P1033|Wallis e Futuna
+P1034|África do Sul

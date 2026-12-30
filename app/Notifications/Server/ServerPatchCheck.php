@@ -46,7 +46,7 @@ class ServerPatchCheck extends CustomEmailNotification
 
         // Handle error case
         if (isset($this->patchData['error'])) {
-            $mail->subject("Coolify: [ERROR] Failed to check patches on {$this->server->name}");
+            $mail->subject(__('notifications.coolify_error_failed_to_check_patches', ['name' => $this->server->name]));
             $mail->view('emails.server-patches-error', [
                 'name' => $this->server->name,
                 'error' => $this->patchData['error'],
@@ -61,7 +61,7 @@ class ServerPatchCheck extends CustomEmailNotification
         $totalUpdates = $this->patchData['total_updates'] ?? 0;
         $securityUpdates = $this->patchData['security_updates'] ?? null;
         $securitySuffix = $securityUpdates === null ? '' : " ({$securityUpdates} security)";
-        $mail->subject("Coolify: [ACTION REQUIRED] {$totalUpdates} server patches available on {$this->server->name}{$securitySuffix}");
+        $mail->subject(__('notifications.coolify_action_required_total_updates_server', ['total_updates' => $totalUpdates, 'name' => $this->server->name, 'security_suffix' => $securitySuffix]));
         $mail->view('emails.server-patches', [
             'name' => $this->server->name,
             'total_updates' => $totalUpdates,
@@ -85,15 +85,15 @@ class ServerPatchCheck extends CustomEmailNotification
             $packageManager = $this->patchData['package_manager'] ?? 'unknown';
             $error = $this->patchData['error'];
 
-            $description = "**Failed to check for updates** on server {$this->server->name}\n\n";
-            $description .= "**Error Details:**\n";
-            $description .= '• OS: '.ucfirst($osId)."\n";
-            $description .= "• Package Manager: {$packageManager}\n";
-            $description .= "• Error: {$error}\n\n";
-            $description .= "[Manage Server]($this->serverUrl)";
+            $description = '**'.__('notifications.failed_to_check_for_updates').'** '.__('notifications.on_server_name', ['name' => $this->server->name])."\n\n";
+            $description .= '**'.__('notifications.error_details')."**\n";
+            $description .= '• '.__('notifications.os').' '.ucfirst($osId)."\n";
+            $description .= '• '.__('notifications.package_manager')." {$packageManager}\n";
+            $description .= '• '.__('common.error_2')." {$error}\n\n";
+            $description .= '['.__('notifications.manage_server')."]($this->serverUrl)";
 
             return new DiscordMessage(
-                title: ':x: Coolify: [ERROR] Failed to check patches on '.$this->server->name,
+                title: ':x: '.__('notifications.coolify_error_failed_to_check_patches', ['name' => $this->server->name]),
                 description: $description,
                 color: DiscordMessage::errorColor(),
             );
@@ -104,34 +104,34 @@ class ServerPatchCheck extends CustomEmailNotification
         $osId = $this->patchData['osId'] ?? 'unknown';
         $packageManager = $this->patchData['package_manager'] ?? 'unknown';
 
-        $description = "**{$totalUpdates} package updates** available for server {$this->server->name}\n\n";
-        $description .= "**Summary:**\n";
-        $description .= '• OS: '.ucfirst($osId)."\n";
-        $description .= "• Package Manager: {$packageManager}\n";
+        $description = '**'.__('notifications.total_package_updates', ['total' => $totalUpdates]).'** '.__('notifications.available_for_server_name', ['name' => $this->server->name])."\n\n";
+        $description .= '**'.__('notifications.summary_2')."**\n";
+        $description .= '• '.__('notifications.os').' '.ucfirst($osId)."\n";
+        $description .= '• '.__('notifications.package_manager')." {$packageManager}\n";
         $description .= "• Total Updates: {$totalUpdates}\n".$this->updateBreakdown()."\n";
 
         // Show first few packages
         if (count($updates) > 0) {
-            $description .= "**Sample Updates:**\n";
+            $description .= '**'.__('notifications.sample_updates')."**\n";
             $sampleUpdates = array_slice($updates, 0, 5);
             foreach ($sampleUpdates as $update) {
                 $description .= "• {$update['package']}: {$update['current_version']} → {$update['new_version']}\n";
             }
             if (count($updates) > 5) {
-                $description .= '• ... and '.(count($updates) - 5)." more packages\n";
+                $description .= '• '.__('notifications.and_count_more_packages', ['count' => count($updates) - 5])."\n";
             }
 
             // Check for critical packages
             $criticalPackages = $this->criticalPackages();
 
             if ($criticalPackages->count() > 0) {
-                $description .= "\n **Critical packages detected** ({$criticalPackages->count()} packages may require restarts)";
+                $description .= "\n **".__('notifications.critical_packages_detected').'** ('.__('notifications.count_packages_may_require_restarts', ['count' => $criticalPackages->count()]).')';
             }
-            $description .= "\n [Manage Server Patches]($this->serverUrl)";
+            $description .= "\n [".__('notifications.manage_server_patches')."]($this->serverUrl)";
         }
 
         return new DiscordMessage(
-            title: ':warning: Coolify: [ACTION REQUIRED] Server patches available on '.$this->server->name,
+            title: ':warning: '.__('notifications.coolify_action_required_server_patches_available_on', ['name' => $this->server->name]),
             description: $description,
             color: DiscordMessage::errorColor(),
         );
@@ -146,17 +146,17 @@ class ServerPatchCheck extends CustomEmailNotification
             $packageManager = $this->patchData['package_manager'] ?? 'unknown';
             $error = $this->patchData['error'];
 
-            $message = "❌ Coolify: [ERROR] Failed to check patches on {$this->server->name}!\n\n";
-            $message .= "📊 Error Details:\n";
-            $message .= '• OS: '.ucfirst($osId)."\n";
-            $message .= "• Package Manager: {$packageManager}\n";
-            $message .= "• Error: {$error}\n\n";
+            $message = '❌ '.__('notifications.coolify_error_failed_to_check_patches_on', ['name' => $this->server->name])."\n\n";
+            $message .= '📊 '.__('notifications.error_details')."\n";
+            $message .= '• '.__('notifications.os').' '.ucfirst($osId)."\n";
+            $message .= '• '.__('notifications.package_manager')." {$packageManager}\n";
+            $message .= '• '.__('common.error_2')." {$error}\n\n";
 
             return [
                 'message' => $message,
                 'buttons' => [
                     [
-                        'text' => 'Manage Server',
+                        'text' => __('notifications.manage_server'),
                         'url' => $this->serverUrl,
                     ],
                 ],
@@ -168,32 +168,32 @@ class ServerPatchCheck extends CustomEmailNotification
         $osId = $this->patchData['osId'] ?? 'unknown';
         $packageManager = $this->patchData['package_manager'] ?? 'unknown';
 
-        $message = "🔧 Coolify: [ACTION REQUIRED] {$totalUpdates} server patches available on {$this->server->name}!\n\n";
-        $message .= "📊 Summary:\n";
-        $message .= '• OS: '.ucfirst($osId)."\n";
-        $message .= "• Package Manager: {$packageManager}\n";
+        $message = '🔧 '.__('notifications.coolify_action_required_total_server_patches', ['total' => $totalUpdates, 'name' => $this->server->name])."\n\n";
+        $message .= '📊 '.__('notifications.summary_2')."\n";
+        $message .= '• '.__('notifications.os').' '.ucfirst($osId)."\n";
+        $message .= '• '.__('notifications.package_manager')." {$packageManager}\n";
         $message .= "• Total Updates: {$totalUpdates}\n".$this->updateBreakdown()."\n";
 
         if (count($updates) > 0) {
-            $message .= "📦 Sample Updates:\n";
+            $message .= '📦 '.__('notifications.sample_updates')."\n";
             $sampleUpdates = array_slice($updates, 0, 5);
             foreach ($sampleUpdates as $update) {
                 $message .= "• {$update['package']}: {$update['current_version']} → {$update['new_version']}\n";
             }
             if (count($updates) > 5) {
-                $message .= '• ... and '.(count($updates) - 5)." more packages\n";
+                $message .= '• '.__('notifications.and_count_more_packages', ['count' => count($updates) - 5])."\n";
             }
 
             // Check for critical packages
             $criticalPackages = $this->criticalPackages();
 
             if ($criticalPackages->count() > 0) {
-                $message .= "\n⚠️ Critical packages detected: {$criticalPackages->count()} packages may require restarts\n";
+                $message .= "\n⚠️ ".__('notifications.critical_packages_detected_count_packages_may', ['count' => $criticalPackages->count()])."\n";
                 foreach ($criticalPackages->take(3) as $package) {
                     $message .= "• {$package['package']}: {$package['current_version']} → {$package['new_version']}\n";
                 }
                 if ($criticalPackages->count() > 3) {
-                    $message .= '• ... and '.($criticalPackages->count() - 3)." more critical packages\n";
+                    $message .= '• '.__('notifications.and_count_more_critical_packages', ['count' => $criticalPackages->count() - 3])."\n";
                 }
             }
         }
@@ -202,7 +202,7 @@ class ServerPatchCheck extends CustomEmailNotification
             'message' => $message,
             'buttons' => [
                 [
-                    'text' => 'Manage Server Patches',
+                    'text' => __('notifications.manage_server_patches'),
                     'url' => $this->serverUrl,
                 ],
             ],
@@ -217,19 +217,19 @@ class ServerPatchCheck extends CustomEmailNotification
             $packageManager = $this->patchData['package_manager'] ?? 'unknown';
             $error = $this->patchData['error'];
 
-            $message = "[ERROR] Failed to check patches on {$this->server->name}!\n\n";
-            $message .= "Error Details:\n";
-            $message .= '• OS: '.ucfirst($osId)."\n";
-            $message .= "• Package Manager: {$packageManager}\n";
-            $message .= "• Error: {$error}\n\n";
+            $message = __('notifications.failed_to_check_patches_on_name', ['name' => $this->server->name])."\n\n";
+            $message .= __('notifications.error_details')."\n";
+            $message .= '• '.__('notifications.os').' '.ucfirst($osId)."\n";
+            $message .= '• '.__('notifications.package_manager')." {$packageManager}\n";
+            $message .= '• '.__('common.error_2')." {$error}\n\n";
 
             return new PushoverMessage(
-                title: 'Server patch check failed',
+                title: __('notifications.server_patch_check_failed'),
                 level: 'error',
                 message: $message,
                 buttons: [
                     [
-                        'text' => 'Manage Server',
+                        'text' => __('notifications.manage_server'),
                         'url' => $this->serverUrl,
                     ],
                 ],
@@ -241,37 +241,37 @@ class ServerPatchCheck extends CustomEmailNotification
         $osId = $this->patchData['osId'] ?? 'unknown';
         $packageManager = $this->patchData['package_manager'] ?? 'unknown';
 
-        $message = "[ACTION REQUIRED] {$totalUpdates} server patches available on {$this->server->name}!\n\n";
-        $message .= "Summary:\n";
-        $message .= '• OS: '.ucfirst($osId)."\n";
-        $message .= "• Package Manager: {$packageManager}\n";
+        $message = __('notifications.total_server_patches_available_on_name', ['total' => $totalUpdates, 'name' => $this->server->name])."\n\n";
+        $message .= __('notifications.summary_2')."\n";
+        $message .= '• '.__('notifications.os').' '.ucfirst($osId)."\n";
+        $message .= '• '.__('notifications.package_manager')." {$packageManager}\n";
         $message .= "• Total Updates: {$totalUpdates}\n".$this->updateBreakdown()."\n";
 
         if (count($updates) > 0) {
-            $message .= "Sample Updates:\n";
+            $message .= __('notifications.sample_updates')."\n";
             $sampleUpdates = array_slice($updates, 0, 3);
             foreach ($sampleUpdates as $update) {
                 $message .= "• {$update['package']}: {$update['current_version']} → {$update['new_version']}\n";
             }
             if (count($updates) > 3) {
-                $message .= '• ... and '.(count($updates) - 3)." more packages\n";
+                $message .= '• '.__('notifications.and_count_more_packages', ['count' => count($updates) - 3])."\n";
             }
 
             // Check for critical packages
             $criticalPackages = $this->criticalPackages();
 
             if ($criticalPackages->count() > 0) {
-                $message .= "\nCritical packages detected: {$criticalPackages->count()} may require restarts";
+                $message .= "\n".__('notifications.critical_packages_detected_count_may_require', ['count' => $criticalPackages->count()]);
             }
         }
 
         return new PushoverMessage(
-            title: 'Server patches available',
+            title: __('notifications.server_patches_available'),
             level: 'error',
             message: $message,
             buttons: [
                 [
-                    'text' => 'Manage Server Patches',
+                    'text' => __('notifications.manage_server_patches'),
                     'url' => $this->serverUrl,
                 ],
             ],
@@ -286,15 +286,15 @@ class ServerPatchCheck extends CustomEmailNotification
             $packageManager = $this->patchData['package_manager'] ?? 'unknown';
             $error = $this->patchData['error'];
 
-            $description = "Failed to check patches on '{$this->server->name}'!\n\n";
-            $description .= "*Error Details:*\n";
-            $description .= '• OS: '.ucfirst($osId)."\n";
-            $description .= "• Package Manager: {$packageManager}\n";
-            $description .= "• Error: `{$error}`\n\n";
-            $description .= "\n:link: <{$this->serverUrl}|Manage Server>";
+            $description = __('notifications.failed_to_check_patches_on_name_2', ['name' => $this->server->name])."\n\n";
+            $description .= '*'.__('notifications.error_details')."*\n";
+            $description .= '• '.__('notifications.os').' '.ucfirst($osId)."\n";
+            $description .= '• '.__('notifications.package_manager')." {$packageManager}\n";
+            $description .= '• '.__('common.error_2')." `{$error}`\n\n";
+            $description .= "\n:link: <{$this->serverUrl}|".__('notifications.manage_server').'>';
 
             return new SlackMessage(
-                title: 'Coolify: [ERROR] Server patch check failed',
+                title: __('notifications.coolify_error_server_patch_check_failed'),
                 description: $description,
                 color: SlackMessage::errorColor()
             );
@@ -306,39 +306,39 @@ class ServerPatchCheck extends CustomEmailNotification
         $packageManager = $this->patchData['package_manager'] ?? 'unknown';
 
         $description = "{$totalUpdates} server patches available on '{$this->server->name}'!\n\n";
-        $description .= "*Summary:*\n";
-        $description .= '• OS: '.ucfirst($osId)."\n";
-        $description .= "• Package Manager: {$packageManager}\n";
+        $description .= '*'.__('notifications.summary_2')."*\n";
+        $description .= '• '.__('notifications.os').' '.ucfirst($osId)."\n";
+        $description .= '• '.__('notifications.package_manager')." {$packageManager}\n";
         $description .= "• Total Updates: {$totalUpdates}\n".$this->updateBreakdown()."\n";
 
         if (count($updates) > 0) {
-            $description .= "*Sample Updates:*\n";
+            $description .= '*'.__('notifications.sample_updates')."*\n";
             $sampleUpdates = array_slice($updates, 0, 5);
             foreach ($sampleUpdates as $update) {
                 $description .= "• `{$update['package']}`: {$update['current_version']} → {$update['new_version']}\n";
             }
             if (count($updates) > 5) {
-                $description .= '• ... and '.(count($updates) - 5)." more packages\n";
+                $description .= '• '.__('notifications.and_count_more_packages', ['count' => count($updates) - 5])."\n";
             }
 
             // Check for critical packages
             $criticalPackages = $this->criticalPackages();
 
             if ($criticalPackages->count() > 0) {
-                $description .= "\n:warning: *Critical packages detected:* {$criticalPackages->count()} packages may require restarts\n";
+                $description .= "\n:warning: *".__('notifications.critical_packages_detected_2').'* '.__('notifications.count_packages_may_require_restarts', ['count' => $criticalPackages->count()])."\n";
                 foreach ($criticalPackages->take(3) as $package) {
                     $description .= "• `{$package['package']}`: {$package['current_version']} → {$package['new_version']}\n";
                 }
                 if ($criticalPackages->count() > 3) {
-                    $description .= '• ... and '.($criticalPackages->count() - 3)." more critical packages\n";
+                    $description .= '• '.__('notifications.and_count_more_critical_packages', ['count' => $criticalPackages->count() - 3])."\n";
                 }
             }
         }
 
-        $description .= "\n:link: <{$this->serverUrl}|Manage Server Patches>";
+        $description .= "\n:link: <{$this->serverUrl}|".__('notifications.manage_server_patches').'>';
 
         return new SlackMessage(
-            title: 'Coolify: [ACTION REQUIRED] Server patches available',
+            title: __('notifications.coolify_action_required_server_patches_available'),
             description: $description,
             color: SlackMessage::errorColor()
         );
@@ -350,7 +350,7 @@ class ServerPatchCheck extends CustomEmailNotification
         if (isset($this->patchData['error'])) {
             return [
                 'success' => false,
-                'message' => 'Failed to check patches',
+                'message' => __('Failed to check patches'),
                 'event' => 'server_patch_check_error',
                 'server_name' => $this->server->name,
                 'server_uuid' => $this->server->uuid,

@@ -1,11 +1,11 @@
 <x-emails.layout>
-You have requested to change your email address to: {{ $newEmail }}
+{{ __('emails.you_have_requested_to_change_your', ['email' => $newEmail]) }}
 
-Please use the following verification code to confirm this change:
+{{ __('emails.please_use_the_following_verification_code') }}
 
-Verification Code: {{ $verificationCode }}
+{{ __('emails.verification_code_code', ['code' => $verificationCode]) }}
 
-This code is valid for {{ $expiryMinutes }} minutes.
+{{ __('emails.this_code_is_valid_for_minutes', ['minutes' => $expiryMinutes]) }}
 
-If you did not request this change, please ignore this email and your email address will remain unchanged.
+{{ __('emails.if_you_did_not_request_this') }}
 </x-emails.layout>

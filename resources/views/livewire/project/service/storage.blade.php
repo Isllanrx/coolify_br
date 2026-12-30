@@ -19,10 +19,10 @@
             $resource->getMorphClass() == 'App\Models\StandaloneMongodb' ||
             $resource->getMorphClass() == 'App\Models\StandaloneMysql' ||
             $resource->getMorphClass() == 'App\Models\StandaloneSqlite')
-        <x-application.settings-section id="storage-mounts-section" title="Persistent storage" :flush="true"
+        <x-application.settings-section id="storage-mounts-section" :title="__('service.persistent_storage')" :flush="true"
             :helper="$resource instanceof \App\Models\Application && $resource->git_based()
-                ? 'Preview deployment volumes can use a -pr-#PRNumber suffix so each pull request receives isolated storage.'
-                : 'Mount volumes, files, or directories to preserve data between deployments.'">
+                ? __('service.preview_deployment_volumes_can_use_a')
+                : __('service.mount_volumes_files_or_directories_to')">
             <x-slot:actions>
                 @if ($resource?->build_pack !== 'dockercompose')
                     @can('update', $resource)
@@ -45,7 +45,7 @@
                                     @click="dropdownOpen = !dropdownOpen" aria-haspopup="menu"
                                     x-bind:aria-expanded="dropdownOpen">
                                     <x-reicon name="plus" class="size-3.5" />
-                                    Add mount
+                                    {{ __('service.add_mount') }}
                                     <x-reicon name="chevron-down" class="size-3 opacity-55" />
                                 </x-forms.button>
 
@@ -55,22 +55,22 @@
                                     <button type="button" class="listbox-option justify-start! gap-2.5!" role="menuitem"
                                         @click="volumeModalOpen = true; dropdownOpen = false">
                                         <x-reicon name="storages" class="size-3.5 shrink-0 opacity-70" />
-                                        Volume mount
+                                        {{ __('service.volume_mount') }}
                                     </button>
                                     <button type="button" class="listbox-option justify-start! gap-2.5!" role="menuitem"
                                         @click="fileModalOpen = true; dropdownOpen = false">
                                         <x-reicon name="file" class="size-3.5 shrink-0 opacity-70" />
-                                        File mount
+                                        {{ __('service.file_mount') }}
                                     </button>
                                     <button type="button" class="listbox-option justify-start! gap-2.5!" role="menuitem"
                                         @click="hostFileModalOpen = true; dropdownOpen = false">
                                         <x-reicon name="file-content" class="size-3.5 shrink-0 opacity-70" />
-                                        Host file mount
+                                        {{ __('service.host_file_mount') }}
                                     </button>
                                     <button type="button" class="listbox-option justify-start! gap-2.5!" role="menuitem"
                                         @click="directoryModalOpen = true; dropdownOpen = false">
                                         <x-reicon name="folder" class="size-3.5 shrink-0 opacity-70" />
-                                        Directory mount
+                                        {{ __('service.directory_mount') }}
                                     </button>
                                 </div>
                             </div>
@@ -93,7 +93,7 @@
                                         x-transition:leave-end="opacity-0 -translate-y-2 sm:scale-95"
                                         class="application-settings-form application-settings-section relative w-full min-w-full lg:min-w-[36rem] lg:max-w-2xl">
                                         <header>
-                                            <h3 id="{{ $this->getId() }}-add-volume-mount-title">Add volume mount</h3>
+                                            <h3 id="{{ $this->getId() }}-add-volume-mount-title">{{ __('service.add_volume_mount') }}</h3>
                                             <button @click="volumeModalOpen=false"
                                                 class="flex size-7 items-center justify-center rounded-md text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-black dark:text-fg-faint dark:hover:bg-white/[0.07] dark:hover:text-fg">
                                                 <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none"
@@ -113,7 +113,7 @@
                                                 }
                                             })">
                                             @if ($this->volumeUnavailableReason)
-                                                <x-callout type="warning" title="Volume mounts are unavailable" class="w-full">
+                                                <x-callout type="warning" :title="__('service.volume_mounts_are_unavailable')" class="w-full">
                                                     {{ $this->volumeUnavailableReason }}
                                                 </x-callout>
                                             @else
@@ -126,13 +126,13 @@
                                                 </p>
                                                 <div class="flex flex-col gap-4">
                                                     <x-forms.input canGate="update" :canResource="$resource" placeholder="pv-name"
-                                                        id="name" label="Name" required helper="Volume name." />
+                                                        id="name" :label="__('common.name')" required :helper="__('service.volume_name')" />
                                                     <x-forms.input canGate="update" :canResource="$resource"
-                                                        placeholder="/tmp/root" id="mount_path" label="Destination Path"
-                                                        required helper="Directory inside the container." />
+                                                        placeholder="/tmp/root" id="mount_path" :label="__('common.destination_path')"
+                                                        required :helper="__('service.directory_inside_the_container')" />
                                                     <div class="flex justify-end pt-2">
                                                         <x-forms.button canGate="update" :canResource="$resource" type="submit">
-                                                            Add volume
+                                                            {{ __('service.add_volume') }}
                                                         </x-forms.button>
                                                     </div>
                                                 </div>
@@ -161,7 +161,7 @@
                                         x-transition:leave-end="opacity-0 -translate-y-2 sm:scale-95"
                                         class="application-settings-form application-settings-section relative w-full min-w-full lg:min-w-[36rem] lg:max-w-2xl">
                                         <header>
-                                            <h3 id="{{ $this->getId() }}-add-file-mount-title">Add file mount</h3>
+                                            <h3 id="{{ $this->getId() }}-add-file-mount-title">{{ __('service.add_file_mount') }}</h3>
                                             <button @click="fileModalOpen=false"
                                                 class="flex size-7 items-center justify-center rounded-md text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-black dark:text-fg-faint dark:hover:bg-white/[0.07] dark:hover:text-fg">
                                                 <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none"
@@ -197,28 +197,28 @@
                                                 }"
                                                 wire:submit='submitFileStorage'>
                                                 <p class="text-[13px] leading-5 text-neutral-500 dark:text-fg-dim">
-                                                    Create a managed file on the host and mount it inside the container.
+                                                    {{ __('service.create_a_managed_file_on_the') }}
                                                 </p>
                                                 <div class="flex flex-col gap-4">
                                                     <div class="rounded-lg bg-neutral-100 p-3 text-xs ring-1 ring-neutral-200 dark:bg-white/[0.04] dark:ring-white/[0.07]">
-                                                        <div class="mb-1 font-medium">Host file path</div>
+                                                        <div class="mb-1 font-medium">{{ __('service.host_file_path_2') }}</div>
                                                         <code class="break-all" x-text="previewPath()">{{ $this->fileStoragePreviewPath() }}</code>
                                                     </div>
                                                     <x-forms.input canGate="update" :canResource="$resource"
                                                         placeholder="/etc/nginx/nginx.conf" id="file_storage_path"
-                                                        label="Destination Path" required
+                                                        :label="__('common.destination_path')" required
                                                         x-on:input="filePath = $event.target.value"
-                                                        helper="File location inside the container" />
+                                                        :helper="__('service.file_location_inside_the_container')" />
                                                     <x-forms.input canGate="update" :canResource="$resource"
                                                         placeholder="/srv/config/app.conf" id="file_storage_source"
-                                                        label="Source Path"
+                                                        :label="__('common.source_path')"
                                                         x-on:input="sourcePath = $event.target.value"
-                                                        helper="Optional. File location on the host: an absolute path anywhere on the host, or a path relative to the resource directory. Empty: Coolify keeps the file in the resource directory. Coolify never deletes a file outside the resource directory." />
-                                                    <x-forms.textarea canGate="update" :canResource="$resource" label="Content"
+                                                        :helper="__('service.optional_file_location_on_the_host')" />
+                                                    <x-forms.textarea canGate="update" :canResource="$resource" :label="__('common.content')"
                                                         id="file_storage_content"></x-forms.textarea>
                                                     <div class="flex justify-end pt-2">
                                                         <x-forms.button canGate="update" :canResource="$resource" type="submit">
-                                                            Add file
+                                                            {{ __('service.add_file') }}
                                                         </x-forms.button>
                                                     </div>
                                                 </div>
@@ -246,7 +246,7 @@
                                         x-transition:leave-end="opacity-0 -translate-y-2 sm:scale-95"
                                         class="application-settings-form application-settings-section relative w-full min-w-full lg:min-w-[36rem] lg:max-w-2xl">
                                         <header>
-                                            <h3 id="{{ $this->getId() }}-add-host-file-mount-title">Add host file mount</h3>
+                                            <h3 id="{{ $this->getId() }}-add-host-file-mount-title">{{ __('service.add_host_file_mount') }}</h3>
                                             <button @click="hostFileModalOpen=false"
                                                 class="flex size-7 items-center justify-center rounded-md text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-black dark:text-fg-faint dark:hover:bg-white/[0.07] dark:hover:text-fg">
                                                 <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none"
@@ -268,21 +268,20 @@
                                             <form class="flex w-full flex-col gap-4"
                                                 wire:submit='submitHostFileStorage'>
                                                 <p class="text-[13px] leading-5 text-neutral-500 dark:text-fg-dim">
-                                                    Bind an existing host file into the container. Coolify will not modify
-                                                    or delete the source file.
+                                                    {{ __('service.bind_an_existing_host_file_into') }}
                                                 </p>
                                                 <div class="flex flex-col gap-4">
                                                     <x-forms.input canGate="update" :canResource="$resource"
                                                         placeholder="/etc/nginx/nginx.conf"
-                                                        id="host_file_storage_source" label="Host File Path" required
-                                                        helper="Existing file on the host system." />
+                                                        id="host_file_storage_source" :label="__('service.host_file_path')" required
+                                                        :helper="__('service.existing_file_on_the_host_system')" />
                                                     <x-forms.input canGate="update" :canResource="$resource"
                                                         placeholder="/etc/nginx/nginx.conf"
-                                                        id="host_file_storage_destination" label="Destination Path"
-                                                        required helper="File location inside the container." />
+                                                        id="host_file_storage_destination" :label="__('common.destination_path')"
+                                                        required :helper="__('service.file_location_inside_the_container_2')" />
                                                     <div class="flex justify-end pt-2">
                                                         <x-forms.button canGate="update" :canResource="$resource" type="submit">
-                                                            Add host file
+                                                            {{ __('service.add_host_file') }}
                                                         </x-forms.button>
                                                     </div>
                                                 </div>
@@ -310,7 +309,7 @@
                                         x-transition:leave-end="opacity-0 -translate-y-2 sm:scale-95"
                                         class="application-settings-form application-settings-section relative w-full min-w-full lg:min-w-[36rem] lg:max-w-2xl">
                                         <header>
-                                            <h3 id="{{ $this->getId() }}-add-directory-mount-title">Add directory mount</h3>
+                                            <h3 id="{{ $this->getId() }}-add-directory-mount-title">{{ __('service.add_directory_mount') }}</h3>
                                             <button @click="directoryModalOpen=false"
                                                 class="flex size-7 items-center justify-center rounded-md text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-black dark:text-fg-faint dark:hover:bg-white/[0.07] dark:hover:text-fg">
                                                 <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none"
@@ -332,20 +331,20 @@
                                             <form class="flex w-full flex-col gap-4"
                                                 wire:submit='submitFileStorageDirectory'>
                                                 <p class="text-[13px] leading-5 text-neutral-500 dark:text-fg-dim">
-                                                    Bind a directory from the host system into the container.
+                                                    {{ __('service.bind_a_directory_from_the_host') }}
                                                 </p>
                                                 <div class="flex flex-col gap-4">
                                                     <x-forms.input canGate="update" :canResource="$resource"
                                                         placeholder="{{ application_configuration_dir() }}/{{ $resource->uuid }}/etc/nginx"
-                                                        id="file_storage_directory_source" label="Source Directory"
-                                                        required helper="Directory on the host: an absolute path anywhere on the host, or a path relative to the resource directory. Coolify creates it when it is missing, and never deletes a directory outside the resource directory." />
+                                                        id="file_storage_directory_source" :label="__('service.source_directory')"
+                                                        required :helper="__('service.directory_on_the_host_an_absolute')" />
                                                     <x-forms.input canGate="update" :canResource="$resource"
                                                         placeholder="/etc/nginx" id="file_storage_directory_destination"
-                                                        label="Destination Directory" required
-                                                        helper="Directory inside the container." />
+                                                        :label="__('service.destination_directory')" required
+                                                        :helper="__('service.directory_inside_the_container')" />
                                                     <div class="flex justify-end pt-2">
                                                         <x-forms.button canGate="update" :canResource="$resource" type="submit">
-                                                            Add directory
+                                                            {{ __('service.add_directory') }}
                                                         </x-forms.button>
                                                     </div>
                                                 </div>
@@ -363,33 +362,33 @@
                         <button type="button" wire:click="setActiveTab('volumes')"
                             @disabled(!$hasVolumes)
                             @class([$tabButtonBase, $activeTab === 'volumes' ? $tabButtonActive : $tabButtonInactive])>
-                            Volumes ({{ $this->volumeCount }})
+                            {{ __('service.volumes_count', ['count' => $this->volumeCount]) }}
                         </button>
                         <button type="button" wire:click="setActiveTab('files')"
                             @disabled(!$hasFiles)
                             @class([$tabButtonBase, $activeTab === 'files' ? $tabButtonActive : $tabButtonInactive])>
-                            Files ({{ $this->fileCount }})
+                            {{ __('service.files_count', ['count' => $this->fileCount]) }}
                         </button>
                         <button type="button" wire:click="setActiveTab('directories')"
                             @disabled(!$hasDirectories)
                             @class([$tabButtonBase, $activeTab === 'directories' ? $tabButtonActive : $tabButtonInactive])>
-                            Directories ({{ $this->directoryCount }})
+                            {{ __('service.directories_count', ['count' => $this->directoryCount]) }}
                         </button>
                     </div>
                 @endif
             </x-slot:actions>
 
         @if (!$hasVolumes && !$hasFiles && !$hasDirectories)
-            <x-empty size="sm" title="No persistent storage"
-                description="Add a volume, file, or directory mount to preserve data between deployments."
+            <x-empty size="sm" :title="__('service.no_persistent_storage')"
+                :description="__('service.add_a_volume_file_or_directory')"
                 icon-name="storages" />
         @elseif ($activeTab === 'volumes')
             @if ($hasVolumes)
                 <livewire:project.shared.storages.all wire:key="volumes-{{ $resource->id }}"
                     :resource="$resource" />
             @else
-                <x-empty size="sm" title="No volumes configured"
-                    description="Switch tabs or add a volume mount." icon-name="storages" />
+                <x-empty size="sm" :title="__('service.no_volumes_configured')"
+                    :description="__('service.switch_tabs_or_add_a_volume')" icon-name="storages" />
             @endif
         @elseif ($activeTab === 'files')
             <div class="flex flex-col gap-4 p-4">
@@ -399,8 +398,8 @@
                             wire:key="file-{{ $fs->id }}" />
                     @endforeach
                 @else
-                    <x-empty size="sm" title="No file mounts configured"
-                        description="Switch tabs or add a file mount." icon-name="file" />
+                    <x-empty size="sm" :title="__('service.no_file_mounts_configured')"
+                        :description="__('service.switch_tabs_or_add_a_file')" icon-name="file" />
                 @endif
             </div>
         @else
@@ -411,8 +410,8 @@
                             wire:key="directory-{{ $fs->id }}" />
                     @endforeach
                 @else
-                    <x-empty size="sm" title="No directory mounts configured"
-                        description="Switch tabs or add a directory mount." icon-name="folder" />
+                    <x-empty size="sm" :title="__('service.no_directory_mounts_configured')"
+                        :description="__('service.switch_tabs_or_add_a_directory')" icon-name="folder" />
                 @endif
             </div>
         @endif
@@ -421,7 +420,7 @@
         {{-- Service stack resources: one settings card + table per service --}}
         <x-application.settings-section :id="'storage-service-'.$resource->uuid"
             :title="Str::headline($resource->name)" :flush="true"
-            helper="Volume mounts for this compose service. Compose-managed mounts are read-only in the dashboard.">
+            :helper="__('service.volume_mounts_for_this_compose_service')">
             <x-slot:actions>
                 @if ($hasVolumes || $hasFiles || $hasDirectories)
                     <div
@@ -429,25 +428,25 @@
                         <button type="button" wire:click="setActiveTab('volumes')"
                             @disabled(!$hasVolumes)
                             @class([$tabButtonBase, $activeTab === 'volumes' ? $tabButtonActive : $tabButtonInactive])>
-                            Volumes ({{ $this->volumeCount }})
+                            {{ __('service.volumes_count', ['count' => $this->volumeCount]) }}
                         </button>
                         <button type="button" wire:click="setActiveTab('files')"
                             @disabled(!$hasFiles)
                             @class([$tabButtonBase, $activeTab === 'files' ? $tabButtonActive : $tabButtonInactive])>
-                            Files ({{ $this->fileCount }})
+                            {{ __('service.files_count', ['count' => $this->fileCount]) }}
                         </button>
                         <button type="button" wire:click="setActiveTab('directories')"
                             @disabled(!$hasDirectories)
                             @class([$tabButtonBase, $activeTab === 'directories' ? $tabButtonActive : $tabButtonInactive])>
-                            Directories ({{ $this->directoryCount }})
+                            {{ __('service.directories_count', ['count' => $this->directoryCount]) }}
                         </button>
                     </div>
                 @endif
             </x-slot:actions>
 
             @if (!$hasVolumes && !$hasFiles && !$hasDirectories)
-                <x-empty size="sm" title="No storage found"
-                    description="No volumes, files, or directories are defined for this service."
+                <x-empty size="sm" :title="__('service.no_storage_found')"
+                    :description="__('service.no_volumes_files_or_directories_are')"
                     icon-name="storages" />
             @elseif ($activeTab === 'volumes')
                 @if ($hasVolumes)
@@ -455,8 +454,8 @@
                         wire:key="svc-volumes-{{ $resource->id }}"
                         :resource="$resource" />
                 @else
-                    <x-empty size="sm" title="No volumes configured"
-                        description="This service has no volume mounts." icon-name="storages" />
+                    <x-empty size="sm" :title="__('service.no_volumes_configured')"
+                        :description="__('service.this_service_has_no_volume_mounts')" icon-name="storages" />
                 @endif
             @elseif ($activeTab === 'files')
                 <div class="flex flex-col gap-4 p-4">
@@ -466,8 +465,8 @@
                                 wire:key="file-{{ $fs->id }}" />
                         @endforeach
                     @else
-                        <x-empty size="sm" title="No file mounts configured"
-                            description="This service has no file mounts." icon-name="file" />
+                        <x-empty size="sm" :title="__('service.no_file_mounts_configured')"
+                            :description="__('service.this_service_has_no_file_mounts')" icon-name="file" />
                     @endif
                 </div>
             @else
@@ -478,8 +477,8 @@
                                 wire:key="directory-{{ $fs->id }}" />
                         @endforeach
                     @else
-                        <x-empty size="sm" title="No directory mounts configured"
-                            description="This service has no directory mounts." icon-name="folder" />
+                        <x-empty size="sm" :title="__('service.no_directory_mounts_configured')"
+                            :description="__('service.this_service_has_no_directory_mounts')" icon-name="folder" />
                     @endif
                 </div>
             @endif
@@ -488,20 +487,20 @@
 
     @if (count($externalVolumes) > 0)
         {{-- External Compose volumes: read-only, no storage entry, never removed by Coolify --}}
-        <x-application.settings-section :id="'external-volumes-'.$resource->uuid" title="External volumes"
+        <x-application.settings-section :id="'external-volumes-'.$resource->uuid" :title="__('service.external_volumes')"
             :flush="true"
-            helper="Docker volumes that the Docker Compose file declares with external: true. Coolify mounts them as written.">
+            :helper="__('service.docker_volumes_that_the_docker_compose')">
             <div class="flex w-full flex-col">
                 <div
                     class="border-b border-neutral-200 px-4 py-3 text-[13px] leading-5 text-neutral-500 dark:border-white/[0.08] dark:text-fg-dim">
-                    Managed outside Coolify. Coolify never removes these volumes.
+                    {{ __('service.managed_outside_coolify_coolify_never_removes') }}
                 </div>
                 <div class="data-table w-full">
                     <div class="data-table-header external-volumes-table-grid">
-                        <span>Volume</span>
-                        <span>Docker volume</span>
-                        <span>Mount path</span>
-                        <span>Service</span>
+                        <span>{{ __('common.volume') }}</span>
+                        <span>{{ __('service.docker_volume') }}</span>
+                        <span>{{ __('common.mount_path') }}</span>
+                        <span>{{ __('common.service') }}</span>
                     </div>
                     @foreach ($externalVolumes as $externalVolume)
                         <div class="env-table-item"
@@ -509,25 +508,25 @@
                             <div
                                 class="data-table-row external-volumes-table-grid text-[13px] text-neutral-700 dark:text-fg-dim">
                                 <div class="min-w-0">
-                                    <span class="volumes-mobile-label volumes-field-label">Volume</span>
+                                    <span class="volumes-mobile-label volumes-field-label">{{ __('common.volume') }}</span>
                                     <span class="block min-w-0 truncate font-medium text-neutral-950 dark:text-fg"
                                         title="{{ $externalVolume['key'] }}">{{ $externalVolume['key'] }}</span>
-                                    <span class="block text-xs text-neutral-500 dark:text-fg-dim">External volume</span>
+                                    <span class="block text-xs text-neutral-500 dark:text-fg-dim">{{ __('service.external_volume') }}</span>
                                 </div>
                                 <div class="min-w-0">
-                                    <span class="volumes-mobile-label volumes-field-label">Docker volume</span>
+                                    <span class="volumes-mobile-label volumes-field-label">{{ __('service.docker_volume') }}</span>
                                     <span class="block min-w-0 truncate text-neutral-950 dark:text-fg"
                                         title="{{ $externalVolume['dockerName'] }}">{{ $externalVolume['dockerName'] }}</span>
                                 </div>
                                 <div class="min-w-0">
-                                    <span class="volumes-mobile-label volumes-field-label">Mount path</span>
+                                    <span class="volumes-mobile-label volumes-field-label">{{ __('common.mount_path') }}</span>
                                     @foreach ($externalVolume['mountPaths'] as $mountPath)
                                         <span class="block min-w-0 truncate text-neutral-950 dark:text-fg"
                                             title="{{ $mountPath }}">{{ $mountPath }}</span>
                                     @endforeach
                                 </div>
                                 <div class="min-w-0">
-                                    <span class="volumes-mobile-label volumes-field-label">Service</span>
+                                    <span class="volumes-mobile-label volumes-field-label">{{ __('common.service') }}</span>
                                     <span class="block min-w-0 truncate"
                                         title="{{ $externalVolume['service'] }}">{{ $externalVolume['service'] }}</span>
                                 </div>

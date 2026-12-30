@@ -71,7 +71,7 @@ class PreviewDomains extends Component
         $this->authorize('update', $this->preview->application);
         if ($this->preview->application->build_pack === 'dockercompose'
             && ($this->newDomainService === null || ! in_array($this->newDomainService, $this->composeServices, true))) {
-            $this->addError('newDomainService', 'Select a valid Compose service.');
+            $this->addError('newDomainService', __('application.select_a_valid_compose_service'));
 
             return;
         }
@@ -84,7 +84,7 @@ class PreviewDomains extends Component
             fn (array $row): bool => DomainPortOverrides::withoutPort($row['url']) === $canonicalDomain
                 && $row['service'] === $this->newDomainService
         )) {
-            $this->addError('newDomainParts.host', 'This domain is already configured.');
+            $this->addError('newDomainParts.host', __('application.this_domain_is_already_configured'));
 
             return;
         }
@@ -97,7 +97,7 @@ class PreviewDomains extends Component
         $index = array_key_last($this->domainRows);
         $checkId = new_public_id();
         $this->domainRows[$index]['dns_status'] = 'checking';
-        $this->domainRows[$index]['dns_message'] = 'Checking DNS...';
+        $this->domainRows[$index]['dns_message'] = __('common.checking_dns_2');
         $this->domainRows[$index]['check_id'] = $checkId;
         if (! $this->persistDomains()) {
             return;
@@ -121,13 +121,13 @@ class PreviewDomains extends Component
                 $checkId,
                 $this->preview->application->additional_servers->count() > 0,
             );
-            $this->dispatch('success', 'Domain added. DNS check started.');
+            $this->dispatch('success', __('application.domain_added_dns_check_started'));
         } catch (\Throwable) {
             $this->domainRows[$index]['dns_status'] = 'skipped';
-            $this->domainRows[$index]['dns_message'] = 'DNS check could not be started.';
+            $this->domainRows[$index]['dns_message'] = __('application.dns_check_could_not_be_started');
             $this->domainRows[$index]['check_id'] = null;
             $this->persistDnsStatuses();
-            $this->dispatch('error', 'Domain added, but the DNS check could not be started. Try again from the preview domains list.');
+            $this->dispatch('error', __('application.domain_added_but_the_dns_check'));
         }
     }
 
@@ -158,7 +158,7 @@ class PreviewDomains extends Component
             $this->preview->generate_preview_fqdn(generateWithoutApplicationDomain: true);
         }
         $this->refreshDomains();
-        $this->dispatch('success', 'Domain generated.');
+        $this->dispatch('success', __('application.domain_generated'));
     }
 
     public function startEdit(int $index): void
@@ -205,7 +205,7 @@ class PreviewDomains extends Component
         $checkId = $dnsRelevantChange ? new_public_id() : null;
         if ($dnsRelevantChange) {
             $this->domainRows[$this->editingIndex]['dns_status'] = 'checking';
-            $this->domainRows[$this->editingIndex]['dns_message'] = 'Checking DNS...';
+            $this->domainRows[$this->editingIndex]['dns_message'] = __('common.checking_dns_2');
             $this->domainRows[$this->editingIndex]['check_id'] = $checkId;
         }
         $index = $this->editingIndex;
@@ -218,7 +218,7 @@ class PreviewDomains extends Component
         $this->dispatch('close-preview-domain-edit', previewId: $this->preview->id);
 
         if (! $dnsRelevantChange) {
-            $this->dispatch('success', 'Domain updated.');
+            $this->dispatch('success', __('application.domain_updated'));
 
             return;
         }
@@ -234,13 +234,13 @@ class PreviewDomains extends Component
                 $checkId,
                 $this->preview->application->additional_servers->count() > 0,
             );
-            $this->dispatch('success', 'Domain updated. DNS check started.');
+            $this->dispatch('success', __('application.domain_updated_dns_check_started'));
         } catch (\Throwable) {
             $this->domainRows[$index]['dns_status'] = 'skipped';
-            $this->domainRows[$index]['dns_message'] = 'DNS check could not be started.';
+            $this->domainRows[$index]['dns_message'] = __('application.dns_check_could_not_be_started');
             $this->domainRows[$index]['check_id'] = null;
             $this->persistDnsStatuses();
-            $this->dispatch('error', 'Domain updated, but the DNS check could not be started. Try again from the preview domains list.');
+            $this->dispatch('error', __('application.domain_updated_but_the_dns_check'));
         }
     }
 
@@ -253,7 +253,7 @@ class PreviewDomains extends Component
 
         $server = $this->preview->application->destination?->server;
         if (! $server) {
-            $this->dispatch('error', 'No server found for this preview.');
+            $this->dispatch('error', __('application.no_server_found_for_this_preview'));
 
             return;
         }
@@ -315,7 +315,7 @@ class PreviewDomains extends Component
         if (! $this->persistDomains()) {
             return;
         }
-        $this->dispatch('success', 'Domain removed.');
+        $this->dispatch('success', __('application.domain_removed'));
     }
 
     public function removeDomainByKey(string $domainKey): void
@@ -355,7 +355,7 @@ class PreviewDomains extends Component
         $statusKey = $this->statusKey($row['url'], $row['service']);
         $checkId = new_public_id();
         $this->domainRows[$index]['dns_status'] = 'checking';
-        $this->domainRows[$index]['dns_message'] = 'Checking DNS...';
+        $this->domainRows[$index]['dns_message'] = __('common.checking_dns_2');
         $this->domainRows[$index]['check_id'] = $checkId;
         $this->persistDnsStatuses([$statusKey]);
 
@@ -372,7 +372,7 @@ class PreviewDomains extends Component
             );
         } catch (\Throwable) {
             $this->domainRows[$index]['dns_status'] = 'skipped';
-            $this->domainRows[$index]['dns_message'] = 'DNS check could not be started.';
+            $this->domainRows[$index]['dns_message'] = __('application.dns_check_could_not_be_started');
             $this->domainRows[$index]['check_id'] = null;
             $this->persistDnsStatuses();
         }
@@ -404,9 +404,9 @@ class PreviewDomains extends Component
         $host = parse_url($url, PHP_URL_HOST) ?: $url;
 
         match ($status) {
-            'ok' => $this->dispatch('success', "DNS is configured correctly for {$host}."),
-            'failed' => $this->dispatch('error', "DNS is not configured for {$host}. Review the required DNS record. If you changed it recently, DNS propagation can take some time, so please try again later."),
-            default => $this->dispatch('info', "DNS check skipped for {$host}."),
+            'ok' => $this->dispatch('success', __('application.dns_is_configured_correctly_for_host', ['host' => $host])),
+            'failed' => $this->dispatch('error', __('application.dns_is_not_configured_for_host', ['host' => $host])),
+            default => $this->dispatch('info', __('application.dns_check_skipped_for_host', ['host' => $host])),
         };
     }
 
@@ -467,7 +467,7 @@ class PreviewDomains extends Component
                 $this->composeServices = $composeServices;
             } catch (\Throwable) {
                 $this->refreshDomains();
-                $this->dispatch('error', 'Compose configuration could not be parsed. Preview domains were not changed.');
+                $this->dispatch('error', __('application.compose_configuration_could_not_be_parsed'));
 
                 return false;
             }

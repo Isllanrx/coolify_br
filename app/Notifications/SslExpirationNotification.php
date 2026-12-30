@@ -40,7 +40,7 @@ class SslExpirationNotification extends CustomEmailNotification
     public function toMail(): MailMessage
     {
         $mail = new MailMessage;
-        $mail->subject('Coolify: [Action Required] SSL Certificates Renewed - Manual Redeployment Needed');
+        $mail->subject(__('notifications.coolify_action_required_ssl_certificates_renewed'));
         $mail->view('emails.ssl-certificate-renewed', [
             'resources' => $this->resources,
             'urls' => $this->urls,
@@ -54,13 +54,13 @@ class SslExpirationNotification extends CustomEmailNotification
         $resourceNames = $this->resources->pluck('name')->join(', ');
 
         $message = new DiscordMessage(
-            title: '🔒 SSL Certificates Renewed',
-            description: "SSL certificates have been renewed for: {$resourceNames}.\n\n**Action Required:** These resources need to be redeployed manually.",
+            title: '🔒 '.__('common.ssl_certificates_renewed'),
+            description: __('notifications.ssl_certificates_have_been_renewed_for_names', ['names' => $resourceNames])."\n\n**".__('notifications.action_required_2').'** '.__('notifications.these_resources_need_to_be_redeployed_manually'),
             color: DiscordMessage::warningColor(),
         );
 
         foreach ($this->urls as $name => $url) {
-            $message->addField($name, "[View Resource]({$url})");
+            $message->addField($name, '['.__('notifications.view_resource')."]({$url})");
         }
 
         return $message;
@@ -69,12 +69,12 @@ class SslExpirationNotification extends CustomEmailNotification
     public function toTelegram(): array
     {
         $resourceNames = $this->resources->pluck('name')->join(', ');
-        $message = "Coolify: SSL certificates have been renewed for: {$resourceNames}.\n\nAction Required: These resources need to be redeployed manually for the new SSL certificates to take effect.";
+        $message = __('notifications.coolify_ssl_certificates_have_been_renewed', ['names' => $resourceNames])."\n\n".__('notifications.action_required_2').' '.__('notifications.these_resources_need_to_be_redeployed');
 
         $buttons = [];
         foreach ($this->urls as $name => $url) {
             $buttons[] = [
-                'text' => "View {$name}",
+                'text' => __('notifications.view_name', ['name' => $name]),
                 'url' => $url,
             ];
         }
@@ -88,19 +88,19 @@ class SslExpirationNotification extends CustomEmailNotification
     public function toPushover(): PushoverMessage
     {
         $resourceNames = $this->resources->pluck('name')->join(', ');
-        $message = "SSL certificates have been renewed for: {$resourceNames}<br/><br/>";
-        $message .= '<b>Action Required:</b> These resources need to be redeployed manually for the new SSL certificates to take effect.';
+        $message = __('notifications.ssl_certificates_have_been_renewed_for', ['names' => $resourceNames]).'<br/><br/>';
+        $message .= '<b>'.__('notifications.action_required_2').'</b> '.__('notifications.these_resources_need_to_be_redeployed');
 
         $buttons = [];
         foreach ($this->urls as $name => $url) {
             $buttons[] = [
-                'text' => "View {$name}",
+                'text' => __('notifications.view_name', ['name' => $name]),
                 'url' => $url,
             ];
         }
 
         return new PushoverMessage(
-            title: 'SSL Certificates Renewed',
+            title: __('common.ssl_certificates_renewed'),
             level: 'warning',
             message: $message,
             buttons: $buttons,
@@ -110,18 +110,18 @@ class SslExpirationNotification extends CustomEmailNotification
     public function toSlack(): SlackMessage
     {
         $resourceNames = $this->resources->pluck('name')->join(', ');
-        $description = "SSL certificates have been renewed for: {$resourceNames}\n\n";
-        $description .= '**Action Required:** These resources need to be redeployed manually for the new SSL certificates to take effect.';
+        $description = __('notifications.ssl_certificates_have_been_renewed_for', ['names' => $resourceNames])."\n\n";
+        $description .= '**'.__('notifications.action_required_2').'** '.__('notifications.these_resources_need_to_be_redeployed');
 
         if (! empty($this->urls)) {
-            $description .= "\n\n**Resource URLs:**\n";
+            $description .= "\n\n**".__('notifications.resource_urls')."**\n";
             foreach ($this->urls as $name => $url) {
                 $description .= "• {$name}: {$url}\n";
             }
         }
 
         return new SlackMessage(
-            title: '🔒 SSL Certificates Renewed',
+            title: '🔒 '.__('common.ssl_certificates_renewed'),
             description: $description,
             color: SlackMessage::warningColor()
         );
@@ -133,7 +133,7 @@ class SslExpirationNotification extends CustomEmailNotification
 
         return [
             'success' => false,
-            'message' => "SSL certificates have been renewed for: {$resourceNames->join(', ')}. These resources need to be redeployed manually for the new SSL certificates to take effect.",
+            'message' => __('SSL certificates have been renewed for: :p1. These resources need to be redeployed manually for the new SSL certificates to take effect.', ['p1' => $resourceNames->join(', ')]),
             'event' => 'ssl_certificate_renewal',
             'resources' => $resourceNames->values()->all(),
             'urls' => $this->urls,

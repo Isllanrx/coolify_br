@@ -1,5 +1,5 @@
 <div>
     <x-forms.button class="w-full justify-center" wire:click="again" isHighlighted>
-        Resend verification email
+        {{ __('common.resend_verification_email') }}
     </x-forms.button>
 </div>

@@ -25,7 +25,7 @@ trait ManagesServerPackageUpdates
                 throw $e;
             }
             $this->auditPatchAction('reboot_requested', ['result' => 'started']);
-            $this->dispatch('success', 'Reboot started. The server is back in a few minutes, and Coolify then checks it again.');
+            $this->dispatch('success', __('common.reboot_started_the_server_is_back'));
         } catch (\Throwable $e) {
             return handleError($e, $this);
         }
@@ -69,7 +69,7 @@ trait ManagesServerPackageUpdates
         $packageManager = data_get($savedResult, 'package_manager');
         $osId = data_get($savedResult, 'osId');
         if (! $packageManager || ! $osId) {
-            $this->dispatch('error', message: 'Run "Check for updates" first.');
+            $this->dispatch('error', message: __('common.run_check_for_updates_first'));
 
             return false;
         }

@@ -172,8 +172,8 @@ class GithubPrivateRepository extends Component
         if (! filled(data_get($repository, 'owner.login')) || ! filled(data_get($repository, 'name'))) {
             $this->branches = collect();
             $this->total_branches_count = 0;
-            $this->addError('selected_repository_id', 'Select a repository first.');
-            $this->dispatch('error', 'Select a repository first.');
+            $this->addError('selected_repository_id', __('new_resource.select_a_repository_first'));
+            $this->dispatch('error', __('new_resource.select_a_repository_first'));
 
             return;
         }
@@ -258,13 +258,13 @@ class GithubPrivateRepository extends Component
             ]);
 
             if ($validator->fails()) {
-                throw new \RuntimeException('Invalid repository data: '.$validator->errors()->first());
+                throw new \RuntimeException(__('new_resource.invalid_repository_data_error', ['error' => $validator->errors()->first()]));
             }
 
             $destination_uuid = $this->query['destination'] ?? null;
             $destination = find_resource_destination_for_current_team($destination_uuid);
             if (! $destination) {
-                throw new \Exception('Destination not found.');
+                throw new \Exception(__('common.destination_not_found'));
             }
             $destination_class = $destination->getMorphClass();
 
@@ -332,6 +332,6 @@ class GithubPrivateRepository extends Component
             $this->port = 3000;
             $this->publish_directory = null;
         }
-        $this->dispatch('success', 'Application settings updated!');
+        $this->dispatch('success', __('common.application_settings_updated'));
     }
 }

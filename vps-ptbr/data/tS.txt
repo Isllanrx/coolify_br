@@ -1,0 +1,337 @@
+0|Gateway gratuito de programação com IA. Encaminha requisições do Claude Code, Codex, Cursor, Cline e Copilot para mais de 40 provedores de LLM, com alternativa automática e economia de tokens.
+1|Automação de negócios sem código, de código aberto.
+2|Um app de finanças pessoais que prioriza os dados locais.
+3|O Affine é um espaço de trabalho completo e de código aberto e um sistema para gestão do conhecimento, alternativa ao Notion/Miro.
+4|Movimentação de dados de código aberto para pipelines ELT e agentes de IA.
+5|Um poderoso espaço de trabalho Markdown projetado para velocidade, clareza e criatividade.
+6|O ALTCHA Sentinel protege sites e APIs contra spam, bots e abuso.
+7|O AnythingLLM é o aplicativo de IA completo mais fácil de usar, com RAG, agentes de IA e muito mais, sem código nem dor de cabeça com infraestrutura.
+8|O AppFlowy é o espaço de trabalho colaborativo com IA em que você faz mais sem perder o controle dos seus dados.
+9|API de notificações push
+10|Uma plataforma low-code para criar ferramentas internas.
+11|Uma plataforma de backend como serviço que simplifica o desenvolvimento de apps web e móveis.
+12|O Argilla é uma ferramenta de colaboração para engenheiros de IA e especialistas que precisam criar conjuntos de dados de alta qualidade.
+13|Servidor auto-hospedado de audiolivros, e-books e podcasts
+14|Um provedor de identidade de código aberto, focado em flexibilidade e versatilidade.
+15|O Autobase para PostgreSQL® é uma alternativa de código aberto aos bancos de dados gerenciados em nuvem (DBaaS auto-hospedado).
+16|Ajuda os pais a acompanhar com facilidade as atividades diárias, o crescimento e a saúde do bebê.
+17|O Backrest é uma interface web e um orquestrador para backups com restic.
+18|Processe PDFs inteiramente no seu navegador. Sem envios. Sem servidores. Privacidade total.
+19|Agente de monitoramento do Beszel
+20|Um hub leve de monitoramento de recursos de servidores com histórico, estatísticas do Docker e alertas.
+21|Um nó completo do Bitcoin Core auto-hospedado.
+22|Bluesky PDS (servidor de dados pessoais)
+23|O BookStack é uma plataforma simples, auto-hospedada e fácil de usar para organizar e armazenar informações
+24|Um navegador Chrome headless como serviço.
+25|Plataforma low-code para criar aplicativos e fluxos de trabalho em minutos. Compatível com PostgreSQL, MySQL, MSSQL, MongoDB, API REST, Docker, K8s e mais.
+26|Rastreamento de erros auto-hospedado.
+27|Plataforma moderna de webmail
+28|Espaço de trabalho auto-hospedável em que pessoas e agentes de IA colaboram em um relay Nostr seu.
+29|Uma interface web intuitiva para buscar e solicitar downloads de livros, integrada ao Calibre-Web-Automated.
+30|O Calibre-web é um aplicativo web com uma interface limpa para explorar, ler e baixar e-books.
+31|O CAPTCHA auto-hospedado para a web moderna.
+32|O Cap é a alternativa de código aberto ao Loom. Leve, poderoso e multiplataforma. Grave e compartilhe em segundos.
+33|O Castopod é uma plataforma de hospedagem gratuita e de código aberto para podcasters que querem interagir com o público.
+34|Durable Objects distribuídos e auto-hospedados, com Deno.
+35|Monitor de mudanças em sites com notificações.
+36|Relacionamento encantador com clientes em escala.
+37|Um aplicativo de código aberto para monitorar servidores e sites
+38|Um cofre bonito e rápido para guardar todos os seus arquivos na nuvem.
+39|O Chroma é o banco de dados de busca e recuperação de código aberto para aplicações de IA.
+40|Um sistema de gerenciamento de conteúdo gratuito e de código aberto, leve, estável e familiar, baseado no WordPress sem o editor de blocos (Gutenberg).
+41|LMS de código aberto para criar e ministrar cursos com aulas, questionários, certificados, gestão de alunos e um tutor de IA.
+42|O CloudBeaver é um aplicativo web leve para gestão completa de dados.
+43|Um atualizador de DDNS do Cloudflare pequeno, completo e robusto.
+44|Cliente do Cloudflare Tunnel, um daemon que expõe serviços privados pela borda do Cloudflare.
+45|Um sistema auto-hospedado de gestão e compartilhamento de arquivos.
+46|O Cockpit é uma plataforma de conteúdo headless leve, rápida e pronta para decolar.
+47|O Code-Server é um editor de código na web que permite programar e colaborar remotamente de qualquer dispositivo.
+48|Notas Markdown colaborativas em tempo real em todas as plataformas
+49|O Convex é o banco de dados reativo de código aberto para desenvolvedores de aplicativos.
+50|Serviço seguro de compartilhamento de notas e arquivos inspirado no PrivNote.
+51|O canivete suíço cibernético: um aplicativo web para criptografia, codificação, compressão e análise de dados
+52|Um painel pessoal auto-hospedável feito para você. Inclui verificação de status, widgets, temas, pacotes de ícones, editor visual e muito mais!
+53|O Databasus é uma ferramenta gratuita, de código aberto e auto-hospedada para backup de PostgreSQL, MySQL e MongoDB.
+54|Cliente de banco de dados leve compatível com mais de 90 bancos.
+55|O banco de dados chave-valor da Denoland
+56|O Dify é uma plataforma de código aberto para desenvolver aplicativos com LLM. A interface intuitiva combina fluxos de IA, pipeline RAG, agentes, gestão de modelos, observabilidade e mais, levando você rapidamente do protótipo à produção.
+57|O Directus envolve bancos de dados com uma API dinâmica e oferece um aplicativo intuitivo para gerenciar o conteúdo.
+58|O Docker Image Update Notifier é um aplicativo de linha de comando que avisa quando uma imagem Docker é atualizada em um registro.
+59|O Docker Registry permite distribuir imagens Docker.
+60|Converta documentos (PDF, DOCX, PPTX, imagens, HTML) em Markdown, JSON e mais com processamento por IA.
+61|Software colaborativo de wiki e documentação de código aberto
+62|Assinatura de documentos, enfim de código aberto
+63|Assinatura de documentos para todos: gratuita para sempre para pessoas, extensível para empresas e desenvolvedores. Alternativa de código aberto ao DocuSign, PandaDoc e outros.
+64|O Dograh é uma plataforma de voz com IA de código aberto e auto-hospedável (alternativa a Vapi/Retell), com editor visual de fluxos, suporte a MCP e integrações de telefonia.
+65|Uma plataforma wiki leve e fácil de usar para criar e gerenciar documentação e bases de conhecimento.
+66|O Dolibarr é um software moderno para gerir a atividade da sua organização (contatos, orçamentos, faturas, pedidos, estoques, agenda, RH, relatórios de despesas, contabilidade, documentos, produção, ...).
+67|O Dozzle é uma interface web simples e leve para logs do Docker.
+68|Drizzle Studio gratuito, auto-hospedado e turbinado
+69|O Drupal é um sistema de gerenciamento de conteúdo web gratuito e de código aberto, escrito em PHP e distribuído sob a GNU General Public License.
+70|O Duplicati é uma solução de backup que permite fazer backups agendados com criptografia.
+71|Agende qualquer coisa. Tenha hoje mesmo, no seu servidor, o melhor agendador de compromissos online gratuito.
+72|Elastic + Kibana é uma pilha gratuita e de código aberto para busca, monitoramento e visualização
+73|O Elasticsearch é um mecanismo de busca RESTful distribuído, gratuito e de código aberto.
+74|Sincronize subconjuntos dos seus dados do Postgres por HTTP.
+75|Um servidor de mídia que permite organizar, transmitir e acessar seu conteúdo multimídia sem esforço.
+76|O EmbyStat é uma ferramenta de análise web que oferece dados sobre o tráfego do site e o comportamento dos usuários.
+77|Broker MQTT de código aberto para IoT, IIoT e veículos conectados.
+78|Servidor de sincronização de memória persistente para agentes de programação com IA (MCP).
+79|O Ente Photos é uma alternativa ao Google Fotos e ao Apple Fotos, totalmente de código aberto e com criptografia de ponta a ponta.
+80|Casa inteligente simplificada.
+81|O EspoCRM é uma plataforma de CRM gratuita e de código aberto.
+82|API de integração para mensagens em várias plataformas (WhatsApp e outras)
+83|Quadro branco virtual para desenhar diagramas com aparência de feitos à mão
+84|Servidor auto-hospedado de integrações para agentes de IA e execução de código.
+85|O Faraday é uma poderosa ferramenta web de código aberto para gestão de vulnerabilidades.
+86|O Fider é uma plataforma para coletar e gerenciar feedback de usuários.
+87|O FileBrowser é um gerenciador e explorador de arquivos na web com uma interface amigável.
+88|O FileFlows pode reduzir drasticamente seus arquivos, em até 90%, economizando espaço e dinheiro. Não é preciso comprar mais discos: basta reduzir os arquivos e começar a economizar.
+89|Um gerenciador de finanças pessoais que ajuda você a economizar dinheiro.
+90|Navegador seguro, rápido, privado e auto-hospedado para navegar sem limites.
+91|Ferramenta Kanban para acompanhar tarefas e ideias, da 37signals
+92|O Flipt é uma solução de feature flags totalmente gerenciada que permite manter as flags e a configuração remota junto do seu código no Git.
+93|O Flowise é uma ferramenta low-code de código aberto para desenvolvedores criarem fluxos de orquestração de LLM e agentes de IA personalizados. Também implanta Redis, Postgres e outros serviços.
+94|O Flowise é uma ferramenta low-code de código aberto para desenvolvedores criarem fluxos de orquestração de LLM e agentes de IA personalizados.
+95|O Forgejo é uma forja de software leve e auto-hospedada. Fácil de instalar e de pouca manutenção, simplesmente funciona.
+96|Plataforma de pesquisas de código aberto
+97|O Foundry Virtual Tabletop é uma plataforma de RPG moderna e auto-hospedada
+98|O FreeScout é uma central de ajuda e caixa de entrada compartilhada, gratuita, de código aberto, superleve e poderosa, escrita em PHP (framework Laravel).
+99|Um agregador de feeds gratuito e auto-hospedável.
+100|O Garage é um serviço de armazenamento de objetos distribuído, compatível com S3 e projetado para auto-hospedagem.
+101|A base de conhecimento da sua equipe
+102|O Ghost é um sistema de gerenciamento de conteúdo (CMS) e plataforma de blogs.
+103|Runner do Gitea Actions para Docker
+104|O Gitea é um serviço Git leve e auto-hospedado, com controle de versão, colaboração e hospedagem de código.
+105|Um runner do GitHub Actions para Docker
+106|A plataforma DevOps completa para colaboração integrada e entrega contínua.
+107|Um painel auto-hospedado que reúne todos os seus feeds em um só lugar.
+108|Um olho no seu sistema
+109|O GlitchTip é um sistema de rastreamento de erros.
+110|O GLPI (Gestionnaire Libre de Parc Informatique) é uma plataforma gratuita e de código aberto de gestão de serviços de TI (ITSM), usada para gestão de ativos, central de ajuda e operações de suporte.
+111|Plataforma leve de análise web.
+112|O Gotenberg é uma API sem estado, baseada em Docker, para arquivos PDF.
+113|O Gotify é um servidor de notificações auto-hospedado e de código aberto.
+114|WhatsApp em Golang: feito em Go para uso eficiente de memória
+115|O Grafana é a solução de análise e monitoramento de código aberto para qualquer banco de dados.
+116|Sistema de genealogia online de código aberto.
+117|O Grimmory é um aplicativo auto-hospedado para gerenciar toda a sua coleção de livros em um só lugar. Organize, leia, anote, sincronize entre dispositivos e compartilhe sem depender de serviços de terceiros.
+118|O Grist é uma planilha relacional moderna. Combina a flexibilidade de uma planilha com a robustez de um banco de dados.
+119|O Grocy é um aplicativo web de gestão doméstica e lista de compras.
+120|O Hatchet permite executar tarefas em segundo plano em escala, com um serviço de computação de alta vazão e baixa latência baseado em uma fila tolerante a falhas e de código aberto.
+121|O Healthchecks é um serviço de monitoramento de cron jobs. Ele aguarda requisições HTTP e e-mails dos seus cron jobs e tarefas agendadas.
+122|O Heimdall é um painel para gerenciar e organizar os aplicativos do seu servidor.
+123|Hermes Agent: agente de IA autônomo com memória persistente, agendamento e uma interface web de chat auto-hospedada.
+124|Hermes Agent: agente de IA autônomo com memória persistente, agendamento e painel web integrado.
+125|Permite que qualquer pessoa crie formulários conversacionais envolventes para pesquisas, questionários, quizzes e enquetes. Não exige programação.
+126|Plataforma de código aberto para gestão de eventos e venda de ingressos.
+127|O Homarr é uma página inicial auto-hospedada para os seus serviços.
+128|Automação residencial de código aberto que prioriza o controle local e a privacidade.
+129|O Homebox é o sistema de inventário e organização feito para o usuário doméstico.
+130|Um painel de aplicativos moderno, totalmente estático, rápido, seguro, com proxy e altamente personalizável
+131|O Honcho é uma ferramenta para desenvolvedores criarem agentes de IA personalizados com memória pronta para produção, raciocínio dialético e diálogo com estado.
+132|A plataforma de desenvolvimento de APIs de código aberto
+133|Compressão e conversão de imagens e remoção de fundo com IA, offline, para homelabs Docker.
+134|Solução auto-hospedada para gerenciar fotos e vídeos.
+135|O Infisical é a plataforma de gestão de segredos de código aberto que os desenvolvedores usam para centralizar configurações e segredos como chaves de API e credenciais de bancos de dados.
+136|Banco de dados de séries temporais de código aberto para métricas, eventos e análises.
+137|Motor de workflows durável para jobs em segundo plano, filas e tarefas agendadas.
+138|A principal plataforma de faturamento de código aberto
+139|O IT Tools é uma solução auto-hospedada para gerenciar diversas tarefas de TI.
+140|Cliente desktop e servidor de código aberto para orquestrar agentes de programação com IA.
+141|O Jellyfin é um servidor de mídia para hospedar e transmitir sua coleção.
+142|O Jenkins é um servidor de automação de código aberto, com centenas de plugins para build, deploy e automação de qualquer projeto.
+143|Jitsi Meet auto-hospedado: plataforma de videoconferência de código aberto
+144|O Joomla! é a forma amigável e pronta para celulares de criar seu site. Escolha entre milhares de recursos e designs. O Joomla! é gratuito e de código aberto.
+145|Servidor de sincronização auto-hospedado para o Joplin
+146|O Jupyter Notebook é um aplicativo web de código aberto que permite criar e compartilhar documentos com código executável, equações, visualizações e texto narrativo.
+147|Um app auto-hospedável para salvar tudo (links, notas e imagens), com marcação automática por IA e busca em texto completo
+148|O Keycloak é uma ferramenta de gestão de identidade e acesso de código aberto.
+149|App de controle de tempo de código aberto.
+150|O Kuzzle é um backend genérico que oferece os blocos básicos comuns a toda aplicação.
+151|O Label Studio é uma ferramenta de rotulagem e anotação de vários tipos de dados com formato de saída padronizado
+152|O Langflow é um framework personalizável de código aberto, baseado em Python, para criar aplicações de IA.
+153|O Langfuse é uma plataforma de engenharia de LLM de código aberto que ajuda equipes a depurar, analisar e evoluir juntas suas aplicações com LLM.
+154|O Leantime é um sistema de gestão de projetos focado em metas para quem não é gerente de projetos.
+155|Interface de chat auto-hospedada, poderosa e focada em privacidade para vários modelos de IA
+156|O LibreOffice é um pacote de escritório gratuito e poderoso.
+157|Teste de velocidade leve e auto-hospedado.
+158|API de tradução automática gratuita e de código aberto, totalmente auto-hospedada.
+159|Ferramenta simples, rápida e anônima de pesquisas online, repleta de informações valiosas.
+160|Um gerenciador de favoritos auto-hospedado, minimalista, rápido e fácil de configurar. (Inclui arquivamento de sites como instantâneos HTML)
+161|Um gerenciador de favoritos auto-hospedado, minimalista, rápido e fácil de configurar.
+162|Um gerenciador de favoritos colaborativo e auto-hospedável para coletar, organizar e preservar páginas web.
+163|Gerenciador auto-hospedado de newsletters e listas de e-mail
+164|Chame todas as APIs de LLM usando o formato da OpenAI. Use Bedrock, Azure, OpenAI, Cohere, Anthropic, Ollama, Sagemaker, HuggingFace, Replicate, Groq (mais de 100 LLMs)
+165|Infraestrutura auto-hospedada de áudio e vídeo em tempo real
+166|O LobeHub (antigo Lobe Chat) é um espaço de trabalho de chat e agentes de IA de código aberto, para vários provedores de modelos.
+167|Uma solução completa de identidade para frontend e backend, com infraestrutura pronta e recursos de nível empresarial.
+168|O Lowcoder (fork do OpenBlocks) é uma plataforma low-code de código aberto e auto-hospedada para criar ferramentas internas.
+169|Crie, execute e gerencie pipelines de dados para integrar e transformar dados.
+170|Ferramenta de teste de e-mail e SMTP com API para desenvolvedores
+171|O Martin é um servidor de tiles capaz de gerar e servir tiles vetoriais sob demanda a partir de grandes bancos PostGIS, arquivos PMTiles (locais ou remotos) e MBTiles, combinando várias fontes dinamicamente em uma só.
+172|Converse com segurança com família, amigos e comunidade, ou crie ótimos apps com o Matrix!
+173|O Mattermost é uma alternativa ao Slack, de código aberto e auto-hospedada.
+174|O MCPHub é um hub unificado para gerenciar de forma central e orquestrar dinamicamente vários servidores MCP.
+175|Um gerenciador de receitas e planejador de refeições.
+176|O MediaWiki é uma plataforma de colaboração e documentação feita por uma comunidade ativa.
+177|O MeiliSearch é um mecanismo de busca poderoso, rápido e fácil de usar e implantar.
+178|Uma solução leve de notas de código aberto. O jeito fácil de criar suas anotações. Suas notas, do seu jeito.
+179|Análises rápidas com uma experiência amigável e ferramentas integradas para sua empresa explorar os dados por conta própria.
+180|Agregador, orquestrador, middleware e gateway MCP em um só app
+181|Uma interface web para o youtube-dl com suporte a playlists. Permite baixar vídeos do YouTube e de dezenas de outros sites sem esforço.
+182|O MindsDB é a plataforma para criar IA a partir de dados corporativos, tornando as organizações mais inteligentes.
+183|Servidor de Minecraft que baixa automaticamente a versão selecionada ao iniciar.
+184|O Miniflux é um leitor de feeds minimalista e opinativo.
+185|O Mixpost é um software robusto e versátil de gestão de redes sociais, projetado para agilizar operações e melhorar estratégias de marketing de conteúdo.
+186|O Monica é um gerenciador de relacionamentos pessoais de código aberto que ajuda a organizar sua vida social.
+187|O Mosquitto é leve e adequado para todos os dispositivos, de computadores de placa única de baixo consumo a servidores completos.
+188|O n8n é uma ferramenta extensível de automação de workflows com modo de fila e workers.
+189|n8n com modo de fila, workers e o n8n Assistant.
+190|O n8n é uma ferramenta extensível de automação de workflows.
+191|Servidor independente que permite explorar e ouvir sua coleção de música em um navegador ou em qualquer cliente compatível com Subsonic.
+192|O banco de dados que você adora, em uma plataforma serverless feita para criar aplicações confiáveis e escaláveis mais rápido.
+193|Conecte seus dispositivos em uma rede overlay segura baseada em WireGuard®, com SSO, MFA e controles de acesso granulares.
+194|Proxy reverso do NetBird. Exponha serviços da sua rede NetBird à internet com certificados TLS automáticos.
+195|Plano de controle do NetBird auto-hospedado: gerenciamento, sinalização, relay, STUN e o painel web da sua rede overlay baseada em WireGuard®.
+196|O gateway de LLM de nova geração e sistema de gestão de ativos de IA, com suporte a vários idiomas.
+197|O Pangolin cria túneis dos seus serviços para a internet, para você acessar qualquer coisa de qualquer lugar.
+198|Substituto direto do serviço de otimização de imagens Next.js da Vercel.
+199|O NextCloud é uma plataforma de código aberto e auto-hospedada com armazenamento de arquivos, colaboração e comunicação para gestão integrada de dados.
+200|Gerenciador universal de repositórios de código aberto (versão ARM, edição comunitária); a senha inicial do admin está em /nexus-data/admin.password no container
+201|Gerenciador universal de repositórios de código aberto (versão x86_64, oficial); a senha inicial do admin está em /nexus-data/admin.password no container
+202|O Nitropage é um criador visual de sites extensível, com uma biblioteca crescente de blocos versáteis, recorte de imagem por ponto focal e gestão própria de fontes.
+203|O NocoBase é a plataforma no-code/low-code com IA mais extensível.
+204|O NocoDB é uma alternativa de código aberto ao Airtable. Transforma qualquer MySQL, PostgreSQL, SQL Server, SQLite e MariaDB em uma planilha inteligente.
+205|Uma plataforma de discussão de nova geração.
+206|Plataforma auto-hospedada de e-mail marketing e automação com análise web integrada sem cookies.
+207|O ntfy é um serviço simples de notificações pub-sub por HTTP. Permite enviar notificações ao seu celular ou desktop por scripts de qualquer computador e/ou por uma API REST.
+208|Backend de sincronização auto-hospedado para o plugin LiveSync do Obsidian, usando CouchDB
+209|App de notas com links, organização e centenas de plugins: roda no navegador por área de trabalho remota
+210|O Odoo é um conjunto de aplicativos empresariais de código aberto que cobre todas as necessidades da sua empresa.
+211|O Ollama com Open WebUI integra a implantação de modelos de IA a uma interface amigável.
+212|Chat em grupo supersimples, sem assinatura.
+213|Servidor Git com CI/CD, kanban e pacotes. Integração perfeita. Experiência incomparável.
+214|Compartilhe informações sensíveis com segurança por links autodestrutivos que só podem ser vistos uma vez.
+215|Uma solução de arquivamento de e-mails de código aberto e auto-hospedada, com busca em texto completo.
+216|Interface de IA amigável (compatível com Ollama, API da OpenAI, ...)
+217|Assistente de programação com IA, com suporte a vários provedores e automação de navegador.
+218|Plataforma de observabilidade nativa da nuvem para logs, métricas, traces, RUM, erros e replays de sessão: uma alternativa 140 vezes mais barata ao Elasticsearch, Splunk e Datadog.
+219|Alternativa de código aberto ao Mixpanel e ao Plausible para análise de produtos
+220|O OpenSearch é um mecanismo de busca e análise de código aberto.
+221|OpenWA de produção com PostgreSQL, Redis e painel incluído.
+222|Gateway de API do WhatsApp gratuito, de código aberto e auto-hospedado, com painel incluído.
+223|O OpnForm é um criador de formulários de código aberto que permite criar belos formulários e compartilhá-los em qualquer lugar. É super-rápido e não exige programação
+224|Espaço de trabalho auto-hospedado para equipes, com tarefas, documentos, chat e um servidor MCP para clientes de IA.
+225|Organizador de serviços de homelab
+226|O Seerr (antigo Overseerr) é uma ferramenta de solicitações e descoberta de mídia para Jellyfin, Plex e Emby.
+227|Monitoramento auto-hospedado com verificações de disponibilidade, páginas de status, incidentes, rastreamento de erros e análise web em um só app.
+228|O Pairdrop é uma plataforma auto-hospedada de compartilhamento de arquivos e colaboração, com compartilhamento seguro para um trabalho em equipe eficiente.
+230|O Paperless-ngx é um sistema de gestão de documentos de código aberto, mantido pela comunidade, que transforma seus documentos físicos em um arquivo online pesquisável, para você guardar menos papel.
+231|API da Passbolt Community Edition (CE). A API JSON do gerenciador de senhas de código aberto para equipes!
+232|Cobrança de código aberto, feita para hospedagem
+233|Plataforma de vídeo gratuita, de código aberto e descentralizada.
+234|O Penpot é a primeira plataforma de design e prototipagem de código aberto para equipes de produto.
+235|O pgAdmin é uma ferramenta web para administrar seus bancos de dados PostgreSQL com uma interface amigável.
+236|Backups do PostgreSQL sem esforço, com uma interface web amigável!
+237|O phpMyAdmin é uma ferramenta web para administrar seus bancos de dados MySQL e MariaDB com uma interface amigável.
+238|Bloqueio de anúncios em toda a rede
+239|A ferramenta de gestão de projetos de código aberto
+240|O Plex organiza vídeos, músicas e fotos das bibliotecas pessoais e os transmite para smart TVs, aparelhos de streaming e dispositivos móveis.
+241|Plunk, a plataforma de e-mail de código aberto para a AWS
+242|Um provedor OIDC simples e seguro com autenticação por passkey
+243|Backend de código aberto para seu próximo SaaS e app móvel em 1 arquivo
+244|Plataforma auto-hospedada de backup e monitoramento de bancos de dados
+245|O Portainer é uma interface leve de gerenciamento do Docker
+246|Ferramenta de código aberto para agendar publicações em redes sociais.
+247|O Prefect é uma plataforma de orquestração e observabilidade que permite aos desenvolvedores criar e escalar workflows rapidamente.
+248|O PrivateBin é um pastebin online minimalista e de código aberto em que o servidor não tem nenhum conhecimento dos dados colados.
+249|O Prowlarr⁠ é um gerenciador/proxy de indexadores baseado na conhecida pilha arr .net/reactjs, para integrar com seus diversos apps de PVR.
+250|Um servidor de proxy simples criado para https://hoppscotch.io - proxy CORS
+251|O Pterodactyl é um painel gratuito e de código aberto para gerenciar servidores de jogos
+252|O projeto qBittorrent busca oferecer um software alternativo de código aberto ao μTorrent.
+253|O Qdrant é um mecanismo de busca por similaridade vetorial que oferece um serviço pronto para produção com uma API prática para armazenar, buscar e gerenciar pontos (vetores) com dados adicionais.
+254|Com dezenas de milhares de usuários, o RabbitMQ é um dos message brokers de código aberto mais populares.
+255|Radarr⁠: um fork do Sonarr para filmes, no estilo do Couchpotato.
+256|O Rallly é uma ferramenta de agendamento e colaboração de código aberto que facilita a organização de eventos e reuniões.
+257|Um criador de currículos único que respeita sua privacidade.
+258|Aplicativo web simples que permite salvar o conteúdo legível das páginas web de que você gosta e quer guardar para sempre.
+259|O Redis Insight permite interações por interface gráfica e por linha de comando em um cliente desktop completo.
+260|Um front-end alternativo e privado para o Reddit, com origem no Libreddit.
+261|O Redmine é um aplicativo web flexível de gestão de projetos.
+262|Crie e escale cargas de trabalho com estado usando processos de longa duração
+263|Plataforma de comunicação de código aberto, auto-hospedada, segura e altamente personalizável para organizações com requisitos avançados de segurança e privacidade.
+264|Análise web de código aberto que prioriza a privacidade.
+265|Crie seu próprio rastreador! O Ryot é uma plataforma auto-hospedada para acompanhar vários aspectos da vida, como consumo de mídia, atividades físicas e mais.
+266|Servidor dedicado de Satisfactory para hospedar suas próprias partidas.
+267|Sistema de armazenamento em nuvem de código aberto para sincronizar e compartilhar arquivos e colaborar em documentos
+268|O SearXNG é um metabuscador gratuito que reúne resultados de mais de 70 serviços de busca.
+269|O SeaweedFS é um sistema de arquivos distribuído simples e altamente escalável. Compatível com S3, com interface web de administração.
+270|A captura de alterações de dados mais rápida do Postgres
+271|Plataforma de observabilidade de e-mail para monitorar e analisar sistemas de e-mail.
+272|O SFTPGo é um servidor SFTP, FTP/S, HTTP/S e WebDAV orientado a eventos.
+273|O encurtador de URLs auto-hospedado definitivo
+274|Agendador auto-hospedado de redes sociais. Escreva uma vez e publique no X, Bluesky, LinkedIn, Facebook, Instagram, Threads e Discord.
+275|Uma plataforma de observabilidade nativa do OpenTelemetry com logs, traces e métricas.
+276|O SilverBullet é uma ferramenta para desenvolver, organizar e estruturar seu conhecimento pessoal e torná-lo acessível em todos os seus dispositivos.
+277|Plataforma de código aberto para criar e executar agentes de IA.
+278|Um software de gestão de conhecimento pessoal que prioriza a privacidade, auto-hospedado e totalmente de código aberto, escrito em TypeScript e Golang.
+279|Uma plataforma de código aberto e auto-hospedada para encurtar e compartilhar links.
+280|O Snipe-IT é uma plataforma de gestão de ativos de código aberto feita para departamentos de TI.
+281|Um bouncer de IRC fácil de usar com uma interface web moderna
+282|O Soketi é um servidor WebSockets de código aberto simples, rápido e resiliente.
+283|O Sonarr⁠ (antigo NZBdrone) é um PVR para usuários de Usenet e BitTorrent. Ele monitora vários feeds RSS em busca de novos episódios das suas séries favoritas e os obtém, organiza e renomeia. Também pode ser configurado para melhorar automaticamente a qualidade dos arquivos já baixados quando houver um formato melhor.
+284|Um sistema de IA agêntica com processos especializados para pensar, trabalhar e lembrar.
+285|O SparkyFitness é um aplicativo completo de acompanhamento e gestão fitness que ajuda a monitorar nutrição, exercícios e medidas corporais. Oferece acompanhamento diário do progresso, definição de metas e relatórios detalhados para apoiar um estilo de vida saudável.
+286|Plataforma moderna de servidor de e-mail
+287|Implante uma página de status sem esforço e comece a monitorar endpoints em minutos
+288|O Stirling é uma poderosa ferramenta web de manipulação de PDF
+289|CMS headless de código aberto para criar APIs poderosas com gestão de conteúdo integrada.
+290|A alternativa de código aberto ao Firebase.
+291|Fábrica de código aberto para engenharia em uma única tentativa
+292|Plataforma moderna de exploração e visualização de dados (imagem Docker não oficial da comunidade)
+293|Uma solução de autenticação de código aberto que simplifica a autenticação segura de usuários e a gestão de sessões em aplicações web e móveis.
+294|Uma plataforma completa de finanças pessoais.
+295|Um banco de dados de documentos e grafos escalável, distribuído e colaborativo para a web em tempo real.
+296|Alternativa europeia ao Google Analytics, sem cookies e que respeita a privacidade.
+297|O Syncthing sincroniza arquivos entre dois ou mais computadores em tempo real.
+298|O Tailscale conecta seus dispositivos com segurança pela internet usando WireGuard.
+299|O Teable é uma poderosa interface visual construída sobre bancos de dados relacionais (PostgreSQL).
+300|App completo de gestão de SSH e área de trabalho remota.
+301|Imagem Docker multiarquitetura para servidor de Terraria.
+302|O Tolgee é uma plataforma de gestão de localização para desenvolvedores e tradutores.
+303|O Traccar é um sistema moderno de rastreamento por GPS, gratuito e de código aberto.
+304|Um servidor de aplicações Rust/SQLite/Wasmtime extremamente rápido com APIs tipadas
+305|Cliente BitTorrent rápido, fácil e gratuito.
+306|A plataforma de jobs em segundo plano de código aberto para desenvolvedores
+307|Crie sua base de conhecimento pessoal com o TriliumNext Notes.
+308|O Twenty é um CRM feito para se adaptar às necessidades do seu negócio.
+309|Mecanismo de busca em memória de ponta para meros mortais. Conhecimento de foguetes é opcional.
+310|O Umami é uma plataforma de análise web que mostra o comportamento dos visitantes sem comprometer a privacidade deles.
+311|Gestão de feature flags de código aberto para empresas.
+312|O Unstructured oferece uma plataforma e ferramentas para ingerir e processar documentos não estruturados para geração aumentada por recuperação (RAG) e ajuste fino de modelos.
+313|O Uptime Kuma é uma ferramenta de monitoramento do status e do desempenho das suas aplicações em tempo real.
+314|O Usesend é uma alternativa de código aberto ao Resend, Sendgrid, Mailgun, Postmark etc.
+315|O HashiCorp Vault armazena segredos com segurança e controla o acesso a eles.
+316|O Vaultwarden é um gerenciador de senhas que permite armazenar e gerenciar suas senhas com segurança.
+317|O conversor de arquivos de nova geração. De código aberto, totalmente local e gratuito para sempre.
+318|O app de tarefas de código aberto e auto-hospedável. Organize tudo, em todas as plataformas.
+319|Um backend minimalista e auto-hospedado, compatível com WakaTime, para estatísticas de programação
+320|O Weaviate é um banco de dados vetorial de código aberto que armazena objetos e vetores, permitindo combinar busca vetorial com filtros estruturados.
+321|Ferramenta OSINT completa para analisar qualquer site
+322|O Weblate é um sistema web de localização contínua em software livre.
+323|O Whoogle é um front-end de busca auto-hospedado e focado em privacidade para acessar resultados do Google sem rastreamento nem coleta de dados.
+324|O software wiki de código aberto mais poderoso e extensível.
+325|O Windmill é uma plataforma para desenvolvedores criarem automações de várias etapas e aplicativos internos prontos para produção.
+326|O plano de controle de servidores do painel Pterodactyl. Escrito do zero com foco em segurança, velocidade e estabilidade.
+327|A forma mais fácil de executar uma VPN WireGuard com interface web de administração.
+328|O WordPress é um software de código aberto para criar um belo site, blog ou aplicativo.
+329|WordPress servido pelo OpenLiteSpeed, um servidor web de alto desempenho com LSPHP e HTTP/3 integrados.
+330|O Yamtrack é um rastreador de mídia auto-hospedado para filmes, séries, anime, mangá, videogames e livros.
+331|Uma plataforma web de código aberto para central de ajuda e suporte ao cliente.
+332|Motor de sincronização orientado a consultas para apps TypeScript com Postgres.
+333|Um servidor de envio de arquivos/ShareX fácil de usar, cheio de recursos e de configuração simples!
+334|Um conversor de arquivos online auto-hospedado. Compatível com mais de mil formatos.
+335|Lidarr: gerenciador de coleções de música para usuários de Usenet e BitTorrent
+336|Um notebook reativo de código aberto para Python: reproduzível, compatível com Git, com SQL integrado, executável como script e compartilhável como app.
+337|Compartilhamento de arquivos grandes de alto desempenho, automação nativa sem código e uma arquitetura voltada à colaboração que simplifica o controle de acesso sem comprometer a segurança ou a conformidade.

@@ -1,6 +1,6 @@
 <div>
     <x-slot:title>
-        {{ $github_app->name ?: 'GitHub App' }} | Sources | Coolify
+        {{ $github_app->name ?: __('common.github_app') }} | {{ __('common.sources') }} | Coolify
     </x-slot>
 
     @if (session('error'))
@@ -16,25 +16,25 @@
             $showSettingsSidebar = in_array($activeTab, ['general', 'permissions', 'resources', 'danger'], true);
             $settingsMenuItems = [
                 [
-                    'label' => 'General',
+                    'label' => __('common.general'),
                     'route' => 'source.github.show',
                     'active' => $activeTab === 'general',
                     'icon' => 'settings',
                 ],
                 [
-                    'label' => 'Permissions',
+                    'label' => __('common.permissions'),
                     'route' => 'source.github.permissions',
                     'active' => $activeTab === 'permissions',
                     'icon' => 'keys',
                 ],
                 [
-                    'label' => 'Resources',
+                    'label' => __('common.resources'),
                     'route' => 'source.github.resources',
                     'active' => $activeTab === 'resources',
                     'icon' => 'grid',
                 ],
                 [
-                    'label' => 'Danger Zone',
+                    'label' => __('common.danger_zone'),
                     'route' => 'source.github.danger',
                     'active' => $activeTab === 'danger',
                     'icon' => 'danger',
@@ -43,8 +43,8 @@
         @endphp
 
         <x-dashboard.navbar section="source" :parameters="$githubAppRouteParameters"
-            :title="$name ?: 'GitHub App'"
-            :subtitle="filled($organization) ? 'GitHub App for '.$organization : 'Private GitHub source'"
+            :title="$name ?: __('common.github_app')"
+            :subtitle="filled($organization) ? __('source.github_app_for_organization', ['organization' => $organization]) : __('source.private_github_source')"
             :mobileTitleOnly="true" />
 
         @if ($showSettingsSidebar)
@@ -52,10 +52,10 @@
                 <div class="grid min-w-0 gap-8 xl:grid-cols-[210px_minmax(0,1fr)] xl:gap-8">
                     <x-main-nav-menu back-label="Sources" back-title="Back to Integrations" :name="$github_app->name ?: 'GitHub App'"
                         data-settings-search-items="{{ json_encode(settingsSearchItems(['GitHub App' => $settingsMenuItems], $githubAppRouteParameters)) }}">
-                        <nav aria-label="GitHub App settings"
+                        <nav aria-label="{{ __('source.github_app_settings') }}"
                             class="grid grid-cols-1 gap-0.5">
                             @foreach ($settingsMenuItems as $menuItem)
-                                @if ($menuItem['label'] === 'Danger Zone')
+                                @if ($menuItem['label'] === __('common.danger_zone'))
                                     <div class="col-span-full my-2 border-t border-neutral-200 dark:border-white/[0.06]" aria-hidden="true"></div>
                                 @endif
                                 <a wire:key="github-app-settings-{{ str($menuItem['label'])->slug() }}"
@@ -75,8 +75,8 @@
                     <div class="min-w-0">
                         @if (!data_get($github_app, 'installation_id') && $activeTab === 'general')
                             <div class="application-settings-form">
-                                <x-application.settings-section title="Complete GitHub installation"
-                                    description="Choose which repositories this GitHub App can access before using it as a source.">
+                                <x-application.settings-section :title="__('source.complete_github_installation')"
+                                    :description="__('source.choose_which_repositories_this_github_app')">
                                     <div class="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
                                         <div class="flex items-start gap-3">
                                             <div
@@ -84,14 +84,13 @@
                                                 <x-reicon name="alert-triangle" class="size-4" />
                                             </div>
                                             <p class="max-w-xl text-[12px] leading-5 text-neutral-500 dark:text-fg-dim">
-                                                Repository access has not been installed yet. Complete this step before attaching the
-                                                source to an application.
+                                                {{ __('source.repository_access_has_not_been_installed') }}
                                             </p>
                                         </div>
                                         @can('update', $github_app)
                                         <a class="button shrink-0 button-highlighted"
                                             href="{{ getInstallationPath($github_app) }}">
-                                            Install repositories
+                                            {{ __('source.install_repositories') }}
                                             <x-external-link />
                                         </a>
                                         @endcan
@@ -102,7 +101,7 @@
                             @php
                                 $privateKeyOptions = collect([
                                     blank($github_app->private_key_id)
-                                        ? ['value' => 0, 'label' => 'Select a private key']
+                                        ? ['value' => 0, 'label' => __('common.select_a_private_key')]
                                         : null,
                                     ...$privateKeys->map(fn ($privateKey) => [
                                         'value' => $privateKey->id,
@@ -113,109 +112,107 @@
 
                             <form wire:submit="submit" class="application-settings-form">
                                 <x-unsaved-bar action="submit" />
-                                <x-application.settings-section title="General"
-                                    description="Connection and authentication settings for this private GitHub source.">
+                                <x-application.settings-section :title="__('common.general')"
+                                    :description="__('source.connection_and_authentication_settings_for_this')">
                                     <x-slot:actions>
                                         @if ($isConnected)
                                             <x-forms.button type="button" canGate="update" :canResource="$github_app"
                                                 wire:click.prevent="testConnection">
-                                                Test connection
+                                                {{ __('source.test_connection') }}
                                             </x-forms.button>
                                         @endif
                                         <x-forms.button type="button" canGate="update" :canResource="$github_app"
                                             wire:click.prevent="updateGithubAppName">
                                             <x-reicon name="refresh" class="size-3.5" />
-                                            Sync name
+                                            {{ __('source.sync_name') }}
                                         </x-forms.button>
                                         @can('update', $github_app)
                                             <a href="{{ $this->getGithubAppNameUpdatePath() }}" class="button">
-                                                Rename
+                                                {{ __('common.rename') }}
                                                 <x-external-link />
                                             </a>
                                             <a href="{{ getInstallationPath($github_app) }}" class="button">
-                                                Repositories
+                                                {{ __('source.repositories') }}
                                                 <x-external-link />
                                             </a>
                                         @endcan
                                     </x-slot:actions>
 
                                     <div class="grid gap-4 lg:grid-cols-2">
-                                        <x-forms.input canGate="update" :canResource="$github_app" id="name" label="App name" />
+                                        <x-forms.input canGate="update" :canResource="$github_app" id="name" :label="__('source.app_name')" />
                                         <x-forms.input canGate="update" :canResource="$github_app" id="organization"
-                                            label="Organization" placeholder="Personal account when empty" />
+                                            :label="__('source.organization')" :placeholder="__('source.personal_account_when_empty')" />
 
                                         @if (!isCloud())
                                             @can('makeSystemWide', \App\Models\GithubApp::class)
                                             <div class="lg:col-span-2">
-                                                <x-forms.listbox canGate="update" :canResource="$github_app" id="isSystemWide" label="Availability" :options="[
-                                                    ['value' => false, 'label' => 'Only this team'],
-                                                    ['value' => true, 'label' => 'Every team on this instance'],
+                                                <x-forms.listbox canGate="update" :canResource="$github_app" id="isSystemWide" :label="__('common.availability')" :options="[
+                                                    ['value' => false, 'label' => __('source.only_this_team')],
+                                                    ['value' => true, 'label' => __('source.every_team_on_this_instance')],
                                                 ]"
-                                                    helper="System-wide GitHub Apps can be used by every team on this Coolify instance."
+                                                    :helper="__('source.system_wide_github_apps_can_be')"
                                                     :disabled="!auth()->user()->can('update', $github_app)" />
                                             </div>
                                             @endcan
                                             @if ($isSystemWide)
                                                 <div class="lg:col-span-2">
-                                                    <x-callout type="warning" title="Shared with every team">
-                                                        Use team-specific GitHub Apps when you need repository isolation between teams.
+                                                    <x-callout type="warning" :title="__('source.shared_with_every_team')">
+                                                        {{ __('source.use_team_specific_github_apps_when') }}
                                                     </x-callout>
                                                 </div>
                                             @endif
                                         @endif
 
                                         <x-forms.input canGate="update" :canResource="$github_app" id="htmlUrl"
-                                            label="HTML URL" />
+                                            :label="__('source.html_url')" />
                                         <x-forms.input canGate="update" :canResource="$github_app" id="apiUrl"
-                                            label="API URL" />
+                                            :label="__('source.api_url')" />
                                         <x-forms.input canGate="update" :canResource="$github_app" id="customUser"
-                                            label="User" required />
+                                            :label="__('common.user')" required />
                                         <x-forms.input canGate="update" :canResource="$github_app" type="number"
-                                            id="customPort" label="Port" required />
+                                            id="customPort" :label="__('common.port')" required />
                                         <x-forms.input canGate="update" :canResource="$github_app" type="number" id="appId"
-                                            label="App ID" required />
+                                            :label="__('source.app_id')" required />
                                         <x-forms.input canGate="update" :canResource="$github_app" type="number"
-                                            id="installationId" label="Installation ID" required
+                                            id="installationId" :label="__('source.installation_id')" required
                                             helper="{{ filled($github_app->installation_account) ? 'Installed on '.$github_app->installation_account.'. ' : '' }}To use this GitHub App with another account or organization, click Repositories and install it there. Coolify adds a new source for each installation." />
                                         <x-forms.input canGate="update" :canResource="$github_app" id="clientId"
-                                            label="Client ID" type="password" required />
+                                            :label="__('common.client_id')" type="password" required />
                                         <x-forms.input canGate="update" :canResource="$github_app" id="clientSecret"
-                                            label="Client secret" type="password" required />
+                                            :label="__('common.client_secret')" type="password" required />
                                         <x-forms.input canGate="update" :canResource="$github_app" id="webhookSecret"
-                                            label="Webhook secret" type="password" required />
-                                        <x-forms.listbox canGate="update" :canResource="$github_app" id="privateKeyId" label="Private key" required
+                                            :label="__('common.webhook_secret')" type="password" required />
+                                        <x-forms.listbox canGate="update" :canResource="$github_app" id="privateKeyId" :label="__('common.private_key_2')" required
                                             :options="$privateKeyOptions" :disabled="!auth()->user()->can('update', $github_app)" />
                                     </div>
                                 </x-application.settings-section>
                             </form>
                         @elseif ($activeTab === 'danger')
                             <div class="application-settings-form">
-                                <x-application.settings-section id="github-app-danger-section" title="Danger zone"
-                                    helper="Destructive actions for this GitHub App source cannot be undone.">
-                                    <x-danger-zone title="Delete GitHub App">
+                                <x-application.settings-section id="github-app-danger-section" :title="__('common.danger_zone_2')"
+                                    :helper="__('source.destructive_actions_for_this_github_app')">
+                                    <x-danger-zone :title="__('source.delete_github_app')">
                                                 <p>
-                                                    Permanently delete
-                                                    <strong class="font-semibold text-black dark:text-fg">{{ $name ?: 'this GitHub App' }}</strong>
-                                                    from Coolify. Applications using this source will need another Git provider configured.
+                                                    {!! __('source.permanently_delete_name_from_coolify_applications', ['name' => '<strong class="font-semibold text-black dark:text-fg">'.e($name ?: __('source.this_github_app')).'</strong>']) !!}
                                                 </p>
                                                 <ul class="space-y-1 text-xs">
-                                                    <li>• The App registration on GitHub is not removed automatically.</li>
-                                                    <li>• Linked applications keep their Git settings until you change them.</li>
-                                                    <li>• This source cannot be restored from Coolify after deletion.</li>
+                                                    <li>{{ __('source.the_app_registration_on_github_is') }}</li>
+                                                    <li>{{ __('source.linked_applications_keep_their_git_settings') }}</li>
+                                                    <li>{{ __('source.this_source_cannot_be_restored_from') }}</li>
                                                 </ul>
                                             <x-slot:action>
                                                 @can('delete', $github_app)
-                                                    <x-modal-confirmation title="Confirm GitHub App Deletion?" isErrorButton
-                                                        buttonTitle="Delete" submitAction="delete"
-                                                        :actions="['The selected GitHub App will be permanently deleted.']"
+                                                    <x-modal-confirmation :title="__('source.confirm_github_app_deletion')" isErrorButton
+                                                        :buttonTitle="__('common.delete')" submitAction="delete"
+                                                        :actions="[__('source.the_selected_github_app_will_be')]"
                                                         confirmationText="{{ data_get($github_app, 'name') }}"
-                                                        confirmationLabel="Please confirm the execution of the actions by entering the GitHub App Name below"
-                                                        shortConfirmationLabel="GitHub App Name" :confirmWithPassword="false"
-                                                        step2ButtonText="Permanently Delete" />
+                                                        :confirmationLabel="__('source.please_confirm_the_execution_of_the')"
+                                                        :shortConfirmationLabel="__('source.github_app_name')" :confirmWithPassword="false"
+                                                        :step2ButtonText="__('common.permanently_delete')" />
                                                 @else
                                                     <x-forms.button isError disabled canGate="delete" :canResource="$github_app"
-                                                        tooltip="You do not have permission to delete this GitHub App.">
-                                                        Delete
+                                                        :tooltip="__('source.you_do_not_have_permission_to_delete')">
+                                                        {{ __('common.delete') }}
                                                     </x-forms.button>
                                                 @endcan
                                             </x-slot:action>
@@ -223,8 +220,8 @@
 
                                     @cannot('delete', $github_app)
                                         <div class="mt-4">
-                                            <x-callout type="danger" title="Insufficient permissions">
-                                                Contact a team administrator if this GitHub App must be deleted.
+                                            <x-callout type="danger" :title="__('common.insufficient_permissions_2')">
+                                                {{ __('source.contact_a_team_administrator_if_this') }}
                                             </x-callout>
                                         </div>
                                     @endcannot
@@ -243,21 +240,21 @@
         <header class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div class="min-w-0">
                 <h1 class="truncate text-[24px]! leading-7! font-semibold! tracking-tight!">
-                    {{ $name ?: 'GitHub App' }}
+                    {{ $name ?: __('common.github_app') }}
                 </h1>
                 <p class="mt-1 text-[13px] text-neutral-500 dark:text-fg-dim">
-                    Finish registering this GitHub App before using it as a source
+                    {{ __('source.finish_registering_this_github_app_before') }}
                 </p>
             </div>
             @can('delete', $github_app)
                 <div class="shrink-0">
-                    <x-modal-confirmation title="Confirm GitHub App Deletion?" isErrorButton
-                        buttonTitle="Delete" submitAction="delete"
-                        :actions="['The selected GitHub App will be permanently deleted.']"
+                    <x-modal-confirmation :title="__('source.confirm_github_app_deletion')" isErrorButton
+                        :buttonTitle="__('common.delete')" submitAction="delete"
+                        :actions="[__('source.the_selected_github_app_will_be')]"
                         confirmationText="{{ data_get($github_app, 'name') }}"
-                        confirmationLabel="Please confirm the execution of the actions by entering the GitHub App Name below"
-                        shortConfirmationLabel="GitHub App Name" :confirmWithPassword="false"
-                        step2ButtonText="Permanently Delete" />
+                        :confirmationLabel="__('source.please_confirm_the_execution_of_the')"
+                        :shortConfirmationLabel="__('source.github_app_name')" :confirmWithPassword="false"
+                        :step2ButtonText="__('common.permanently_delete')" />
                 </div>
             @endcan
         </header>
@@ -265,11 +262,11 @@
         @can('create', $github_app)
             @php
                 $endpointOptions = collect([
-                    $fqdn ? ['value' => $fqdn, 'label' => 'Use '.$fqdn] : null,
-                    $ipv4 ? ['value' => $ipv4, 'label' => 'Use '.$ipv4] : null,
-                    $ipv6 ? ['value' => $ipv6, 'label' => 'Use '.$ipv6] : null,
+                    $fqdn ? ['value' => $fqdn, 'label' => __('source.use_value', ['value' => $fqdn])] : null,
+                    $ipv4 ? ['value' => $ipv4, 'label' => __('source.use_value', ['value' => $ipv4])] : null,
+                    $ipv6 ? ['value' => $ipv6, 'label' => __('source.use_value', ['value' => $ipv6])] : null,
                     config('app.url')
-                        ? ['value' => config('app.url'), 'label' => 'Use '.config('app.url')]
+                        ? ['value' => config('app.url'), 'label' => __('source.use_value', ['value' => config('app.url')])]
                         : null,
                 ])->filter()->values()->all();
             @endphp
@@ -281,30 +278,30 @@
                         useCustomWebhookEndpoint: $wire.entangle('use_custom_webhook_endpoint').live,
                         customWebhookEndpoint: $wire.entangle('custom_webhook_endpoint').live,
                     }">
-                    <x-application.settings-section title="Automated installation" class="[&>.application-settings-section-body]:flex [&>.application-settings-section-body]:flex-1 [&>.application-settings-section-body]:flex-col"
-                        description="Register through GitHub's manifest flow with permissions and webhooks preconfigured.">
+                    <x-application.settings-section :title="__('source.automated_installation')" class="[&>.application-settings-section-body]:flex [&>.application-settings-section-body]:flex-1 [&>.application-settings-section-body]:flex-col"
+                        :description="__('source.register_through_githubs_manifest_flow_with')">
                         <x-slot:actions>
-                            <x-status-badge label="Recommended" type="success" />
+                            <x-status-badge :label="__('source.recommended')" type="success" />
                         </x-slot:actions>
 
                         <div class="flex min-h-[24rem] flex-1 flex-col gap-4">
                             @if (!isCloud() || isDev())
-                                <x-forms.listbox id="use_custom_webhook_endpoint" label="Webhook endpoint"
+                                <x-forms.listbox id="use_custom_webhook_endpoint" :label="__('source.webhook_endpoint')"
                                     :live="true" :options="[
-                                        ['value' => false, 'label' => 'Use an instance endpoint'],
-                                        ['value' => true, 'label' => 'Use a custom endpoint'],
+                                        ['value' => false, 'label' => __('source.use_an_instance_endpoint')],
+                                        ['value' => true, 'label' => __('source.use_a_custom_endpoint')],
                                     ]"
                                     x-model="useCustomWebhookEndpoint"
-                                    helper="Use a custom public URL when Coolify is behind a tunnel or reverse proxy." />
+                                    :helper="__('source.use_a_custom_public_url_when')" />
                                 <div x-show="!useCustomWebhookEndpoint">
-                                    <x-forms.listbox id="webhook_endpoint" label="Instance endpoint"
+                                    <x-forms.listbox id="webhook_endpoint" :label="__('source.instance_endpoint')"
                                         :options="$endpointOptions" x-model="webhookEndpoint" />
                                     @if (!$this->hasPublicWebhookEndpoint())
-                                        <x-callout type="warning" title="No public endpoint" class="mt-2">
+                                        <x-callout type="warning" :title="__('source.no_public_endpoint')" class="mt-2">
                                             This instance has no domain and no public IP, so GitHub cannot send
                                             webhooks to it. Set the <code>URL</code> or the
                                             <code>Instance public IPv4</code> in
-                                            <a href="{{ route('settings.index') }}" class="font-medium underline">Settings</a>,
+                                            <a href="{{ route('settings.index') }}" class="font-medium underline">{{ __('common.settings') }}</a>,
                                             or use a custom endpoint.
                                         </x-callout>
                                     @endif
@@ -312,59 +309,59 @@
                                 <div x-cloak x-show="useCustomWebhookEndpoint">
                                     <x-forms.input canGate="create" :canResource="$github_app"
                                         x-model="customWebhookEndpoint" id="custom_webhook_endpoint" type="url"
-                                        label="Custom endpoint" placeholder="https://coolify.example.com"
-                                        helper="Do not include /webhooks." />
+                                        :label="__('source.custom_endpoint')" placeholder="https://coolify.example.com"
+                                        :helper="__('source.do_not_include_webhooks')" />
                                 </div>
                             @else
                                 <p class="text-[12px] leading-5 text-neutral-500 dark:text-fg-dim">
-                                    Register the GitHub App before using this source.
+                                    {{ __('source.register_the_github_app_before_using') }}
                                 </p>
                             @endif
 
                             <div
                                 class="rounded-lg border border-neutral-200 bg-neutral-50 p-3 text-[12px] leading-5 text-neutral-600 dark:border-white/[0.08] dark:bg-white/[0.05] dark:text-fg-dim">
-                                <p class="font-medium text-black dark:text-fg">Mandatory permissions</p>
-                                <p class="mt-1">Contents: read · Metadata: read · Email: read</p>
+                                <p class="font-medium text-black dark:text-fg">{{ __('source.mandatory_permissions') }}</p>
+                                <p class="mt-1">{{ __('source.contents_read_metadata_read_email_read') }}</p>
                             </div>
 
                             <x-forms.listbox id="preview_deployment_permissions"
-                                label="Preview deployment access" :options="[
-                                    ['value' => false, 'label' => 'Do not update pull requests'],
-                                    ['value' => true, 'label' => 'Read and update pull requests'],
+                                :label="__('source.preview_deployment_access')" :options="[
+                                    ['value' => false, 'label' => __('source.do_not_update_pull_requests')],
+                                    ['value' => true, 'label' => __('source.read_and_update_pull_requests')],
                                 ]"
-                                helper="Write access lets Coolify post deployment status and links on pull requests." />
+                                :helper="__('source.write_access_lets_coolify_post_deployment')" />
 
                             <x-forms.listbox id="deployment_status_permissions"
-                                label="GitHub deployments" :options="[
+                                :label="__('source.github_deployments')" :options="[
                                     ['value' => false, 'label' => 'Do not create GitHub deployments'],
                                     ['value' => true, 'label' => 'Create GitHub deployments'],
                                 ]"
-                                helper="Deployments (write) access lets Coolify show each deployment and its status on GitHub, so pull requests show the preview as deployed." />
+                                :helper="__('source.deployments_write_access_lets_coolify_show')" />
 
-                            <x-forms.listbox id="github_runners" label="GitHub Actions runners"
+                            <x-forms.listbox id="github_runners" :label="__('common.github_actions_runners')"
                                 :disabled="blank($github_app->organization)"
                                 :options="[
-                                    ['value' => false, 'label' => 'Do not run workflow jobs'],
-                                    ['value' => true, 'label' => 'Run workflow jobs on your servers'],
+                                    ['value' => false, 'label' => __('source.do_not_run_workflow_jobs')],
+                                    ['value' => true, 'label' => __('source.run_workflow_jobs_on_your_servers')],
                                 ]"
                                 :helper="filled($github_app->organization)
-                                    ? 'Adds the organization Self-hosted runners (write) and Actions (read) permissions and the Workflow job webhook event.'
-                                    : 'Only GitHub Apps that belong to an organization can run workflow jobs. Delete this source and create a new one with an organization.'" />
+                                    ? __('source.adds_the_organization_self_hosted_runners')
+                                    : __('source.only_github_apps_that_belong_to')" />
 
                             <button type="button"
                                 class="button mt-auto w-full justify-center button-highlighted"
                                 x-on:click.prevent="createGithubApp(webhookEndpoint, useCustomWebhookEndpoint, customWebhookEndpoint, $wire.preview_deployment_permissions, $wire.deployment_status_permissions, {{ Illuminate\Support\Js::from($administration) }}, $wire.github_runners)">
-                                Register with GitHub
+                                {{ __('source.register_with_github') }}
                             </button>
                         </div>
                     </x-application.settings-section>
                 </div>
 
                 <div class="application-settings-form flex">
-                    <x-application.settings-section title="Manual installation" class="[&>.application-settings-section-body]:flex [&>.application-settings-section-body]:flex-1 [&>.application-settings-section-body]:flex-col"
-                        description="Enter GitHub App credentials manually for GitHub Enterprise or custom permission sets.">
+                    <x-application.settings-section :title="__('source.manual_installation')" class="[&>.application-settings-section-body]:flex [&>.application-settings-section-body]:flex-1 [&>.application-settings-section-body]:flex-col"
+                        :description="__('source.enter_github_app_credentials_manually_for')">
                         <x-slot:actions>
-                            <x-status-badge label="Advanced" type="neutral" />
+                            <x-status-badge :label="__('common.advanced')" type="neutral" />
                         </x-slot:actions>
 
                         <div class="flex min-h-[24rem] flex-1 flex-col">
@@ -373,12 +370,11 @@
                                 <x-reicon name="settings" class="size-5" />
                             </div>
                             <p class="mt-4 max-w-md text-[12px] leading-5 text-neutral-500 dark:text-fg-dim">
-                                Use this path when the automated GitHub manifest flow is unavailable or you need
-                                complete control over the App configuration.
+                                {{ __('source.use_this_path_when_the_automated') }}
                             </p>
                             <button type="button" class="button mt-auto w-fit"
                                 wire:click.prevent="createGithubAppManually">
-                                Continue manually
+                                {{ __('source.continue_manually') }}
                                 <x-reicon name="arrow-right" class="size-3.5" />
                             </button>
                         </div>
@@ -386,8 +382,8 @@
                 </div>
             </div>
         @else
-            <x-callout type="danger" title="Insufficient permissions">
-                You do not have permission to create GitHub Apps. Contact your team administrator.
+            <x-callout type="danger" :title="__('common.insufficient_permissions_2')">
+                {{ __('source.you_do_not_have_permission_to') }}
             </x-callout>
         @endcan
 
@@ -402,11 +398,11 @@
                 const selectedEndpoint = webhook_endpoint ? webhook_endpoint.trim() : '';
                 const customEndpoint = custom_webhook_endpoint ? custom_webhook_endpoint.trim() : '';
                 if (use_custom_webhook_endpoint && !customEndpoint) {
-                    window.toast('Error', { type: 'danger', description: 'Please enter a custom webhook endpoint.' });
+                    window.toast(@js(__('common.error')), { type: 'danger', description: @js(__('source.please_enter_a_custom_webhook_endpoint')) });
                     return;
                 }
                 if (!use_custom_webhook_endpoint && !selectedEndpoint) {
-                    window.toast('Error', { type: 'danger', description: 'Please enter a webhook endpoint.' });
+                    window.toast(@js(__('common.error')), { type: 'danger', description: @js(__('source.please_enter_a_webhook_endpoint')) });
                     return;
                 }
                 let baseUrl = (use_custom_webhook_endpoint ? customEndpoint : selectedEndpoint).replace(/\/+$/, '');

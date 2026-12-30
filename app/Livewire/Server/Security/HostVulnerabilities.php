@@ -143,7 +143,7 @@ class HostVulnerabilities extends Component
                 throw new \RuntimeException('This server is managed by another Coolify instance.');
             }
             if (! ImageRescanJob::canRunOn($this->server)) {
-                $this->dispatch('error', message: 'Turn on image scanning for this server first.');
+                $this->dispatch('error', message: __('server.turn_on_image_scanning_for_this'));
 
                 return null;
             }
@@ -166,7 +166,7 @@ class HostVulnerabilities extends Component
             $isFinding = collect($this->server->hostScan()->first()?->findingList() ?? [])->contains(fn ($finding) => $finding->package === $package);
             $packages = array_column(CheckUpdates::fixingUpdates($package, $this->server->settings->patch_check_result), 'package');
             if (! $isFinding || $packages === []) {
-                $this->dispatch('error', message: 'This package has no update in the last check. Run "Check for updates" on the Patching page.');
+                $this->dispatch('error', message: __('server.this_package_has_no_update_in_the'));
 
                 return null;
             }
@@ -245,7 +245,7 @@ class HostVulnerabilities extends Component
             return FindingsExport::ids($rows);
         }
 
-        $count = trans_choice('{1} 1 finding|[2,*] :count findings', count($rows), ['count' => number_format(count($rows))]);
+        $count = trans_choice('image_scan.count_findings', count($rows), ['count' => number_format(count($rows))]);
 
         return FindingsExport::markdown("Vulnerabilities of the server {$this->server->name} ({$count})", $rows, false, false);
     }

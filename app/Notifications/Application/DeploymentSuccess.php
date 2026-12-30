@@ -66,10 +66,10 @@ class DeploymentSuccess extends CustomEmailNotification
         $pull_request_id = data_get($this->preview, 'pull_request_id', 0);
         $fqdn = $this->fqdn;
         if ($pull_request_id === 0) {
-            $mail->subject("Coolify: New version is deployed of {$this->application_name}");
+            $mail->subject(__('notifications.coolify_new_version_is_deployed_of', ['name' => $this->application_name]));
         } else {
             $fqdn = $this->preview->fqdn;
-            $mail->subject("Coolify: Pull request #{$pull_request_id} of {$this->application_name} deployed successfully");
+            $mail->subject(__('notifications.coolify_pull_request_id_of_name_deployed', ['id' => $pull_request_id, 'name' => $this->application_name]));
         }
         $mail->view('emails.application-deployment-success', [
             'commit' => $this->deploymentCommitDetailsForMail($notifiable),
@@ -86,35 +86,35 @@ class DeploymentSuccess extends CustomEmailNotification
     {
         if ($this->preview) {
             $message = new DiscordMessage(
-                title: ':white_check_mark: Preview deployment successful',
-                description: 'Pull request: '.$this->preview->pull_request_id,
+                title: ':white_check_mark: '.__('notifications.preview_deployment_successful'),
+                description: __('notifications.pull_request_id', ['id' => $this->preview->pull_request_id]),
                 color: DiscordMessage::successColor(),
             );
 
             if ($this->preview->fqdn) {
-                $message->addField('Application', '[Link]('.$this->preview->fqdn.')');
+                $message->addField(__('common.application'), '['.__('common.link').']('.$this->preview->fqdn.')');
             }
 
-            $message->addField('Project', data_get($this->application, 'environment.project.name'), true);
-            $message->addField('Environment', $this->environment_name, true);
-            $message->addField('Name', $this->application_name, true);
-            $message->addField('Deployment logs', '[Link]('.$this->deployment_url.')');
+            $message->addField(__('common.project'), data_get($this->application, 'environment.project.name'), true);
+            $message->addField(__('common.environment'), $this->environment_name, true);
+            $message->addField(__('common.name'), $this->application_name, true);
+            $message->addField(__('common.deployment_logs_2'), '['.__('common.link').']('.$this->deployment_url.')');
         } else {
             if ($this->fqdn) {
-                $description = '[Open application]('.$this->fqdn.')';
+                $description = '['.__('notifications.open_application_2').']('.$this->fqdn.')';
             } else {
                 $description = '';
             }
             $message = new DiscordMessage(
-                title: ':white_check_mark: New version successfully deployed',
+                title: ':white_check_mark: '.__('notifications.new_version_successfully_deployed'),
                 description: $description,
                 color: DiscordMessage::successColor(),
             );
-            $message->addField('Project', data_get($this->application, 'environment.project.name'), true);
-            $message->addField('Environment', $this->environment_name, true);
-            $message->addField('Name', $this->application_name, true);
+            $message->addField(__('common.project'), data_get($this->application, 'environment.project.name'), true);
+            $message->addField(__('common.environment'), $this->environment_name, true);
+            $message->addField(__('common.name'), $this->application_name, true);
 
-            $message->addField('Deployment logs', '[Link]('.$this->deployment_url.')');
+            $message->addField(__('common.deployment_logs_2'), '['.__('common.link').']('.$this->deployment_url.')');
         }
 
         return $message;
@@ -123,24 +123,24 @@ class DeploymentSuccess extends CustomEmailNotification
     public function toTelegram(): array
     {
         if ($this->preview) {
-            $message = 'Coolify: New PR'.$this->preview->pull_request_id.' version successfully deployed of '.$this->application_name.'';
+            $message = __('notifications.coolify_new_pr_id_version_successfully', ['id' => $this->preview->pull_request_id, 'name' => $this->application_name]);
             if ($this->preview->fqdn) {
                 $buttons[] = [
-                    'text' => 'Open Application',
+                    'text' => __('notifications.open_application'),
                     'url' => $this->preview->fqdn,
                 ];
             }
         } else {
-            $message = '✅ New version successfully deployed of '.$this->application_name.'';
+            $message = '✅ '.__('notifications.new_version_successfully_deployed_of_name', ['name' => $this->application_name]);
             if ($this->fqdn) {
                 $buttons[] = [
-                    'text' => 'Open Application',
+                    'text' => __('notifications.open_application'),
                     'url' => $this->fqdn,
                 ];
             }
         }
         $buttons[] = [
-            'text' => 'Deployment logs',
+            'text' => __('common.deployment_logs_2'),
             'url' => $this->deployment_url,
         ];
 
@@ -155,26 +155,26 @@ class DeploymentSuccess extends CustomEmailNotification
     public function toPushover(): PushoverMessage
     {
         if ($this->preview) {
-            $title = "Pull request #{$this->preview->pull_request_id} successfully deployed";
-            $message = 'New PR'.$this->preview->pull_request_id.' version successfully deployed of '.$this->application_name.'';
+            $title = __('notifications.pull_request_id_successfully_deployed', ['id' => $this->preview->pull_request_id]);
+            $message = __('notifications.new_pr_id_version_successfully_deployed', ['id' => $this->preview->pull_request_id, 'name' => $this->application_name]);
             if ($this->preview->fqdn) {
                 $buttons[] = [
-                    'text' => 'Open Application',
+                    'text' => __('notifications.open_application'),
                     'url' => $this->preview->fqdn,
                 ];
             }
         } else {
-            $title = 'New version successfully deployed';
-            $message = 'New version successfully deployed of '.$this->application_name.'';
+            $title = __('notifications.new_version_successfully_deployed');
+            $message = __('notifications.new_version_successfully_deployed_of_name', ['name' => $this->application_name]);
             if ($this->fqdn) {
                 $buttons[] = [
-                    'text' => 'Open Application',
+                    'text' => __('notifications.open_application'),
                     'url' => $this->fqdn,
                 ];
             }
         }
         $buttons[] = [
-            'text' => 'Deployment logs',
+            'text' => __('common.deployment_logs_2'),
             'url' => $this->deployment_url,
         ];
 
@@ -191,22 +191,22 @@ class DeploymentSuccess extends CustomEmailNotification
     public function toSlack(): SlackMessage
     {
         if ($this->preview) {
-            $title = "Pull request #{$this->preview->pull_request_id} successfully deployed";
-            $description = "New version successfully deployed for {$this->application_name}";
+            $title = __('notifications.pull_request_id_successfully_deployed', ['id' => $this->preview->pull_request_id]);
+            $description = __('notifications.new_version_successfully_deployed_for_name', ['name' => $this->application_name]);
             if ($this->preview->fqdn) {
-                $description .= "\nPreview URL: {$this->preview->fqdn}";
+                $description .= "\n".__('notifications.preview_url_url', ['url' => $this->preview->fqdn]);
             }
         } else {
-            $title = 'New version successfully deployed';
-            $description = "New version successfully deployed for {$this->application_name}";
+            $title = __('notifications.new_version_successfully_deployed');
+            $description = __('notifications.new_version_successfully_deployed_for_name', ['name' => $this->application_name]);
             if ($this->fqdn) {
-                $description .= "\nApplication URL: {$this->fqdn}";
+                $description .= "\n".__('notifications.application_url_url', ['url' => $this->fqdn]);
             }
         }
 
-        $description .= "\n\n*Project:* ".data_get($this->application, 'environment.project.name');
-        $description .= "\n*Environment:* {$this->environment_name}";
-        $description .= "\n*<{$this->deployment_url}|Deployment Logs>*";
+        $description .= "\n\n*".__('notifications.project').'* '.data_get($this->application, 'environment.project.name');
+        $description .= "\n*".__('notifications.environment').'* '.$this->environment_name;
+        $description .= "\n*<{$this->deployment_url}|".__('common.deployment_logs').'>*';
 
         return new SlackMessage(
             title: $title,

@@ -45,7 +45,7 @@ class Docker extends Component
         } else {
             $foundServer = $this->servers->first();
             if (! $foundServer) {
-                throw new \Exception('Server not found.');
+                throw new \Exception(__('destination.server_not_found'));
             }
             $this->selectedServer = $foundServer;
             $this->serverId = (string) $this->selectedServer->id;
@@ -57,7 +57,7 @@ class Docker extends Component
     {
         $this->selectedServer = $this->servers->find($this->serverId);
         if (! $this->selectedServer) {
-            throw new \Exception('Server not found.');
+            throw new \Exception(__('destination.server_not_found'));
         }
         $this->generateName();
     }
@@ -77,7 +77,7 @@ class Docker extends Component
             if ($isSwarm) {
                 $found = $this->selectedServer->swarmDockers()->where('network', $this->network)->first();
                 if ($found) {
-                    throw new \Exception('Network already added to this server.');
+                    throw new \Exception(__('common.network_already_added_to_this_server'));
                 } else {
                     $docker = SwarmDocker::create([
                         'name' => $this->name,
@@ -88,7 +88,7 @@ class Docker extends Component
             } else {
                 $found = $this->selectedServer->standaloneDockers()->where('network', $this->network)->first();
                 if ($found) {
-                    throw new \Exception('Network already added to this server.');
+                    throw new \Exception(__('common.network_already_added_to_this_server'));
                 } else {
                     $docker = StandaloneDocker::create([
                         'name' => $this->name,

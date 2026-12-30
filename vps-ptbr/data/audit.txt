@@ -1,0 +1,136 @@
+Ability Denied|permissão negada
+Accepted|aceito
+Access Updated|acesso atualizado
+Account Deleted|conta excluída
+Acme Backup Deleted|backup ACME excluído
+Acme Backup Restored|backup ACME restaurado
+Api Configuration Started|configuração iniciada pela API
+Backup Created|backup criado
+Backup Deleted|backup excluído
+Backup Execution Deleted|execução de backup excluída
+Backup Schedule Created|agendamento de backup criado
+Backup Schedule Deleted|agendamento de backup excluído
+Backup Schedule Updated|agendamento de backup atualizado
+Backup Started|backup iniciado
+Backup Updated|backup atualizado
+Cancelled|cancelado
+Certificate Deleted|certificado excluído
+Clone Started|clonagem iniciada
+Cloned|clonado
+Cloud Token Assigned|token de nuvem atribuído
+Cloud Token Validated|token de nuvem validado
+Configuration Reset|configuração redefinida
+Configuration Saved|configuração salva
+Configuration Started|configuração iniciada
+Created|criado
+Defaults Restored|padrões restaurados
+Deleted|excluído
+Deployed|implantado
+Destination Added|destino adicionado
+Destination Removed|destino removido
+Destination Stopped|destino parado
+Disable Denied|desativação negada
+Disabled|desativado
+Docker Cleanup Started|limpeza do Docker iniciada
+Docker Image Deleted|imagem Docker excluída
+Email Change Requested|troca de e-mail solicitada
+Email Changed|e-mail alterado
+Email Verified|e-mail verificado
+Enable Denied|ativação negada
+Enabled|ativado
+Ended|encerrado
+Env Bulk Upserted|variáveis salvas em lote
+Env Created|variável criada
+Env Deleted|variável excluída
+Env Updated|variável atualizada
+Environment Created|ambiente criado
+Environment Deleted|ambiente excluído
+Environment Updated|ambiente atualizado
+Executed|executado
+Failed Request Rate Limit|limite de requisições com falha
+Flushed|limpo
+Forgotten|esquecido
+Ignore Added|item ignorado adicionado
+Ignore Removed|item ignorado removido
+Image Override Removed|substituição de imagem removida
+Image Scan Gate Bypassed|bloqueio da verificação de imagem ignorado
+Image Scanner Cpus Changed|CPUs do scanner alteradas
+Image Scanner Grype Timeout Changed|tempo limite do Grype alterado
+Image Scanner Memory Changed|memória do scanner alterada
+Image Scanner Syft Timeout Changed|tempo limite do Syft alterado
+Image Scanning Disabled|verificação de imagens desativada
+Image Scanning Enabled|verificação de imagens ativada
+Image Updated|imagem atualizada
+Impersonated|acesso como outro usuário
+Import Started|importação iniciada
+Imported|importado
+Logged Out|saiu
+Login Failed|falha no login
+Login Succeeded|login realizado
+Management Enabled|gerenciamento ativado
+Oauth Already Linked|OAuth já vinculado
+Oauth Email Unverified|e-mail OAuth não verificado
+Oauth Identity Linked|identidade OAuth vinculada
+Oauth Login Succeeded|login OAuth realizado
+Packages Update Finished|atualização de pacotes concluída
+Passkey Deleted|passkey excluída
+Passkey Registered|passkey registrada
+Passkey Verified|passkey verificada
+Password Changed|senha alterada
+Password Reset|senha redefinida
+Paused|pausado
+Policy Denied|negado pela política
+Preview Created|preview criado
+Preview Deleted|preview excluído
+Preview Stopped|preview parado
+Preview Updated|preview atualizado
+Profile Updated|perfil atualizado
+Queued|na fila
+Rebuild|rebuild
+Recovery Codes Regenerated|códigos de recuperação regenerados
+Recovery Retried|recuperação repetida
+Regenerated|regenerado
+Registered|registrado
+Registration Disabled|cadastro desativado
+Removed|removido
+Reset|redefinido
+Restarted|reiniciado
+Restore Started|restauração iniciada
+Resumed|retomado
+Reveal Failed|falha ao revelar
+Revealed|revelado
+Revoked|revogado
+Role Updated|função atualizada
+Rolled|renovado
+Rotated|rotacionado
+Rotation Started|rotação iniciada
+Scan Now|verificação imediata
+Schedule Deleted|agendamento excluído
+Schedule Set|agendamento definido
+Scope Denied|escopo negado
+Settings Updated|configurações atualizadas
+Signature Failed|falha na assinatura
+Ssh Host Key Changed|chave de host SSH alterada
+Ssh Key Old Removed|chave SSH antiga removida
+Ssh Key Removed|chave SSH removida
+Ssh Key Rotated|chave SSH rotacionada
+Ssl Certificate Regenerated|certificado SSL regenerado
+Started|iniciado
+Stopped|parado
+Storage Created|armazenamento criado
+Storage Deleted|armazenamento excluído
+Storage Updated|armazenamento atualizado
+Token Exceeds Access|token excede o acesso
+Token Regenerated|token regenerado
+Transfer Back|transferência de volta
+Transfer Complete|transferência concluída
+Transfer Finished|transferência finalizada
+Triggered|disparado
+Two Factor Confirmed|dois fatores confirmado
+Two Factor Disabled|dois fatores desativado
+Two Factor Enabled|dois fatores ativado
+Unauthenticated|não autenticado
+Update Started|atualização iniciada
+Updated|atualizado
+Upgrade Started|atualização do Coolify iniciada
+Validated|validado

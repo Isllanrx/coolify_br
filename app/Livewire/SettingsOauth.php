@@ -107,7 +107,7 @@ class SettingsOauth extends Component
             $oauth = OauthSetting::find($oauthData['id']);
 
             if (! $oauth) {
-                throw new \Exception('OAuth setting for '.$provider.' not found. It may have been deleted.');
+                throw new \Exception(__('common.oauth_setting_for_provider_not_found', ['provider' => $provider]));
             }
 
             $this->fillOauthSetting($oauth, $oauthData);
@@ -118,7 +118,7 @@ class SettingsOauth extends Component
 
             $this->oauth_settings_map[$provider] = $this->oauthSettingToArray($oauth);
 
-            $this->dispatch('success', 'OAuth settings for '.$oauth->provider.' updated successfully!');
+            $this->dispatch('success', __('common.oauth_settings_for_provider_updated_successfully', ['provider' => $oauth->provider]));
 
             return;
         }
@@ -128,7 +128,7 @@ class SettingsOauth extends Component
             $oauth = OauthSetting::find($settingData['id']);
 
             if (! $oauth) {
-                $errors[] = "OAuth setting for provider '{$settingData['provider']}' not found. It may have been deleted.";
+                $errors[] = __('common.oauth_setting_for_provider_provider_not', ['provider' => $settingData['provider']]);
 
                 continue;
             }
@@ -137,12 +137,12 @@ class SettingsOauth extends Component
 
             if ($oauth->enabled && ! $oauth->couldBeEnabled()) {
                 $oauth->enabled = false;
-                $errors[] = "OAuth settings are incomplete for '{$oauth->provider}'. Required fields are missing. The provider has been disabled.";
+                $errors[] = __('common.oauth_settings_are_incomplete_for_provider', ['provider' => $oauth->provider]);
             }
 
             if ($oauth->enabled && $oauth->isOidc() && ! in_array('openid', $oauth->scopeList(), true)) {
                 $oauth->enabled = false;
-                $errors[] = "OIDC scopes must include 'openid'. The provider has been disabled.";
+                $errors[] = __('common.oidc_scopes_must_include_openid_the');
             }
 
             $oauth->save();
@@ -202,12 +202,12 @@ class SettingsOauth extends Component
 
         if (! $oauth->couldBeEnabled()) {
             $oauth->update(['enabled' => false]);
-            throw new \Exception('OAuth settings are not complete for '.$oauth->provider.'.<br/>Please fill in all required fields.');
+            throw new \Exception(__('common.oauth_settings_are_not_complete_for', ['provider' => $oauth->provider]));
         }
 
         if ($oauth->isOidc() && ! in_array('openid', $oauth->scopeList(), true)) {
             $oauth->update(['enabled' => false]);
-            throw new \Exception("OIDC scopes must include 'openid'.");
+            throw new \Exception(__('common.oidc_scopes_must_include_openid'));
         }
     }
 
@@ -284,7 +284,7 @@ class SettingsOauth extends Component
 
         $oauth = OauthSetting::find($this->oauth_settings_map[$provider]['id']);
         if (! $oauth) {
-            throw new \Exception('OAuth setting for '.$provider.' not found. It may have been deleted.');
+            throw new \Exception(__('common.oauth_setting_for_provider_not_found', ['provider' => $provider]));
         }
 
         $this->fillOauthSetting($oauth, [
@@ -293,11 +293,11 @@ class SettingsOauth extends Component
         ]);
 
         if (! $oauth->couldBeEnabled()) {
-            throw new \Exception('OAuth settings are not complete for '.$oauth->provider.'.<br/>Please fill in all required fields.');
+            throw new \Exception(__('common.oauth_settings_are_not_complete_for', ['provider' => $oauth->provider]));
         }
 
         if ($oauth->isOidc() && ! in_array('openid', $oauth->scopeList(), true)) {
-            throw new \Exception("OIDC scopes must include 'openid'.");
+            throw new \Exception(__('common.oidc_scopes_must_include_openid'));
         }
     }
 
@@ -317,7 +317,7 @@ class SettingsOauth extends Component
             'changed_fields' => ['disable_registration_when_oauth_enabled'],
         ]);
 
-        $this->dispatch('success', 'Authentication settings updated successfully!');
+        $this->dispatch('success', __('common.authentication_settings_updated_successfully'));
     }
 
     public function submit(): void
@@ -328,7 +328,7 @@ class SettingsOauth extends Component
             $this->updateOauthSettings($this->selectedProvider);
 
             if ($this->selectedProvider === null) {
-                $this->dispatch('success', 'Instance settings updated successfully!');
+                $this->dispatch('success', __('common.instance_settings_updated_successfully'));
             }
         } catch (ValidationException $e) {
             throw $e;

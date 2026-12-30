@@ -1,14 +1,14 @@
 <div class="application-settings-form">
-    <x-application.settings-section title="Cloud tokens"
-        description="Provider credentials used to provision cloud servers." flush>
+    <x-application.settings-section :title="__('security.cloud_tokens_2')"
+        :description="__('security.provider_credentials_used_to_provision_cloud')" flush>
         <x-slot:actions>
             @can('create', App\Models\CloudProviderToken::class)
-                <x-modal-input title="New Cloud Token">
+                <x-modal-input :title="__('security.new_cloud_token')">
                     <x-slot:content>
                         <button type="button"
                             class="button button-highlighted">
                             <x-reicon name="plus" class="size-3.5" />
-                            New token
+                            {{ __('security.new_token') }}
                         </button>
                     </x-slot:content>
                     <livewire:security.cloud-provider-token-form :modal_mode="true" wire:key="new-cloud-provider-token" />
@@ -16,18 +16,18 @@
             @endcan
         </x-slot:actions>
         @if ($tokens->isEmpty())
-            <x-empty title="No cloud tokens"
-                description="Add a provider token to provision new cloud servers." icon-name="keys" size="sm" />
+            <x-empty :title="__('security.no_cloud_tokens')"
+                :description="__('security.add_a_provider_token_to_provision')" icon-name="keys" size="sm" />
         @else
             <div>
                 <div class="grid grid-cols-[minmax(0,1fr)_8rem_4.5rem] items-center gap-3 border-b border-neutral-200 bg-neutral-50 px-4 py-2.5 text-[13px] font-medium text-neutral-500 sm:grid-cols-[minmax(0,1fr)_8rem_minmax(0,1fr)_4.5rem] dark:border-white/[0.08] dark:bg-white/[0.05] dark:text-fg-faint">
-                    <div class="pl-11">Token</div>
-                    <div class="text-center">Provider</div>
-                    <div class="hidden sm:block">Description</div>
-                    <div class="text-right">Actions</div>
+                    <div class="pl-11">{{ __('security.token') }}</div>
+                    <div class="text-center">{{ __('common.provider') }}</div>
+                    <div class="hidden sm:block">{{ __('common.description') }}</div>
+                    <div class="text-right">{{ __('common.actions') }}</div>
                 </div>
                 @foreach ($tokens as $savedToken)
-                    <x-modal-input title="Edit Cloud Token" isFullWidth :wireIgnore="false" :contentClicks="false"
+                    <x-modal-input :title="__('security.edit_cloud_token')" isFullWidth :wireIgnore="false" :contentClicks="false"
                         wire:key="cloud-token-{{ $savedToken->id }}"
                         class="border-b border-neutral-200 last:border-b-0 dark:border-white/[0.07]">
                         <x-slot:content>
@@ -53,8 +53,8 @@
                         </div>
                         <p class="hidden truncate text-[12px] text-neutral-500 sm:block dark:text-fg-dim">{{ $savedToken->description ?: '-' }}</p>
                         <div class="flex justify-end">
-                            <button type="button" class="icon-button" title="Edit cloud token"
-                                aria-label="Edit {{ $savedToken->name }}" @click="modalOpen=true">
+                            <button type="button" class="icon-button" title="{{ __('security.edit_cloud_token_2') }}"
+                                aria-label="{{ __('security.edit_name', ['name' => $savedToken->name]) }}" @click="modalOpen=true">
                                 <x-reicon name="settings" class="size-3.5" />
                             </button>
                         </div>

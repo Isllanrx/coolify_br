@@ -1,32 +1,31 @@
 <div class="application-settings-form w-full max-w-none">
     <x-slot:title>
-        Subscribe | Coolify
+        {{ __('subscription.subscribe') }} | Coolify
     </x-slot>
 
-    <x-dashboard.navbar section="subscription" title="Subscription"
-        subtitle="Choose a plan for Coolify Cloud" />
+    <x-dashboard.navbar section="subscription" :title="__('common.subscription')"
+        :subtitle="__('subscription.choose_a_plan_for_coolify_cloud')" />
 
     @if (auth()->user()->isAdminFromSession())
         @if ($loading)
             <div wire:init="getStripeStatus">
-                <x-skeleton.settings-sections :count="2" label="Loading your subscription status" />
+                <x-skeleton.settings-sections :count="2" :label="__('subscription.loading_your_subscription_status')" />
             </div>
         @else
             @if ($isUnpaid)
-                <x-application.settings-section title="Payment failed"
-                    description="Your latest Coolify Cloud payment could not be processed.">
-                    <x-callout type="danger" title="Subscription payment is past due">
-                        Update the payment method or settle the outstanding invoice in the billing portal.
+                <x-application.settings-section :title="__('subscription.payment_failed')"
+                    :description="__('subscription.your_latest_coolify_cloud_payment_could')">
+                    <x-callout type="danger" :title="__('subscription.subscription_payment_is_past_due')">
+                        {{ __('subscription.update_the_payment_method_or_settle') }}
                     </x-callout>
                     <div class="mt-4">
-                        <x-forms.button wire:click="stripeCustomerPortal" isHighlighted>Open billing
-                            portal</x-forms.button>
+                        <x-forms.button wire:click="stripeCustomerPortal" isHighlighted>{{ __('subscription.open_billing_portal') }}</x-forms.button>
                     </div>
                 </x-application.settings-section>
             @else
                 @if ($isCancelled || ! data_get(currentTeam(), 'subscription'))
-                    <x-callout type="warning" title="No active subscription" class="mb-6">
-                        Choose a plan to continue using Coolify Cloud.
+                    <x-callout type="warning" :title="__('subscription.no_active_subscription')" class="mb-6">
+                        {{ __('subscription.choose_a_plan_to_continue_using') }}
                     </x-callout>
                 @endif
                 {{-- Stripe is the only cloud provider; always render pricing so the page is never blank. --}}
@@ -34,12 +33,12 @@
             @endif
         @endif
     @else
-        <x-application.settings-section title="Subscription"
-            description="Only team administrators can manage billing and plan limits.">
-            <x-callout type="danger" title="Insufficient Permissions">
-                You are not an admin so you cannot manage your Team's subscription. If this does not make sense, please
+        <x-application.settings-section :title="__('common.subscription')"
+            :description="__('subscription.only_team_administrators_can_manage_billing')">
+            <x-callout type="danger" :title="__('common.insufficient_permissions')">
+                {{ __('subscription.you_are_not_an_admin_so') }}
                 <a class="underline dark:text-white" href="{{ config('constants.urls.contact') }}"
-                    target="_blank">contact us</a>.
+                    target="_blank">{{ __('subscription.contact_us') }}</a>.
             </x-callout>
         </x-application.settings-section>
     @endif

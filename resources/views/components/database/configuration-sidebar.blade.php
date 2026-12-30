@@ -8,23 +8,23 @@
     ];
 
     $configurationItems = collect([
-        ['label' => 'General', 'route' => 'project.database.configuration', 'icon' => 'settings'],
-        ['label' => 'Environment Variables', 'route' => 'project.database.environment-variables', 'icon' => 'variables'],
-        ['label' => 'Persistent Storage', 'route' => 'project.database.persistent-storage', 'icon' => 'storages'],
-        ['label' => 'Backups', 'route' => 'project.database.backup.index', 'icon' => 'database', 'visible' => $database->isBackupSolutionAvailable()],
-        ['label' => 'Servers', 'route' => 'project.database.servers', 'icon' => 'servers'],
-        ['label' => 'Runtime Logs', 'route' => 'project.database.logs', 'icon' => 'unordered-list', 'navigate' => false],
-        ['label' => 'Terminal', 'route' => 'project.database.command', 'icon' => 'browser-terminal', 'navigate' => false, 'visible' => auth()->user()?->can('canAccessTerminal')],
-        ['label' => 'Files', 'route' => 'project.database.files', 'icon' => 'folder', 'visible' => auth()->user()?->can('canAccessTerminal')],
-        ['label' => 'Webhooks', 'route' => 'project.database.webhooks', 'icon' => 'webhook'],
-        ['label' => 'Healthcheck', 'route' => 'project.database.healthcheck', 'icon' => 'feedback'],
-        ['label' => 'Resource Limits', 'route' => 'project.database.resource-limits', 'icon' => 'cpu'],
-        ['label' => 'Resource Operations', 'route' => 'project.database.resource-operations', 'icon' => 'server-update'],
-        ['label' => 'Metrics', 'route' => 'project.database.metrics', 'icon' => 'graph'],
+        ['label' => __('common.general'), 'route' => 'project.database.configuration', 'icon' => 'settings'],
+        ['label' => __('common.environment_variables'), 'route' => 'project.database.environment-variables', 'icon' => 'variables'],
+        ['label' => __('common.persistent_storage'), 'route' => 'project.database.persistent-storage', 'icon' => 'storages'],
+        ['label' => __('common.backups'), 'route' => 'project.database.backup.index', 'icon' => 'database', 'visible' => $database->isBackupSolutionAvailable()],
+        ['label' => __('common.servers'), 'route' => 'project.database.servers', 'icon' => 'servers'],
+        ['label' => __('common.runtime_logs'), 'route' => 'project.database.logs', 'icon' => 'unordered-list', 'navigate' => false],
+        ['label' => __('common.terminal'), 'route' => 'project.database.command', 'icon' => 'browser-terminal', 'navigate' => false, 'visible' => auth()->user()?->can('canAccessTerminal')],
+        ['label' => __('common.files'), 'route' => 'project.database.files', 'icon' => 'folder', 'visible' => auth()->user()?->can('canAccessTerminal')],
+        ['label' => __('common.webhooks'), 'route' => 'project.database.webhooks', 'icon' => 'webhook'],
+        ['label' => __('common.healthcheck'), 'route' => 'project.database.healthcheck', 'icon' => 'feedback'],
+        ['label' => __('common.resource_limits'), 'route' => 'project.database.resource-limits', 'icon' => 'cpu'],
+        ['label' => __('common.resource_operations'), 'route' => 'project.database.resource-operations', 'icon' => 'server-update'],
+        ['label' => __('common.metrics'), 'route' => 'project.database.metrics', 'icon' => 'graph'],
         ['label' => 'Security', 'route' => 'project.database.vulnerabilities', 'icon' => 'shield-alert',
             'security' => \App\Services\ImageScan\SecurityStatus::stored($database)->status->value],
-        ['label' => 'Tags', 'route' => 'project.database.tags', 'icon' => 'tags'],
-        ['label' => 'Danger Zone', 'route' => 'project.database.danger', 'icon' => 'danger'],
+        ['label' => __('common.tags'), 'route' => 'project.database.tags', 'icon' => 'tags'],
+        ['label' => __('common.danger_zone'), 'route' => 'project.database.danger', 'icon' => 'danger'],
     ])->filter(fn (array $item): bool => $item['visible'] ?? true)
         ->map(fn (array $item): array => [
             ...$item,
@@ -34,12 +34,12 @@
         ]);
 
     $menuGroups = [
-        'Settings' => ['General', 'Environment Variables', 'Persistent Storage', 'Healthcheck'],
+        __('common.settings') => [__('common.general'), __('common.environment_variables'), __('common.persistent_storage'), __('common.healthcheck')],
         'Observe & troubleshoot' => ['Runtime Logs', 'Terminal', 'Files', 'Metrics', 'Security'],
-        'Deploy' => ['Servers'],
+        __('common.deploy') => [__('common.servers')],
         'Automation' => ['Webhooks', 'Backups'],
-        'Operations' => ['Resource Operations', 'Resource Limits', 'Tags'],
-        'Danger Zone' => ['Danger Zone'],
+        __('common.operations') => [__('common.resource_operations'), __('common.resource_limits'), __('common.tags')],
+        __('common.danger_zone') => [__('common.danger_zone')],
     ];
 
     $groupedItems = collect($menuGroups)
@@ -50,11 +50,11 @@
         ->filter(fn ($items) => $items->isNotEmpty());
 
     $pageSections = array_values(array_filter([
-        ['id' => 'database-details-section', 'label' => 'Database details'],
-        $database->type() === 'standalone-sqlite' ? null : ['id' => 'access-section', 'label' => 'Access'],
-        ['id' => 'container-section', 'label' => 'Container'],
+        ['id' => 'database-details-section', 'label' => __('common.database_details')],
+        $database->type() === 'standalone-sqlite' ? null : ['id' => 'access-section', 'label' => __('common.access')],
+        ['id' => 'container-section', 'label' => __('common.container')],
         $database->type() === 'standalone-postgresql'
-            ? ['id' => 'initialization-scripts-section', 'label' => 'Initialization scripts']
+            ? ['id' => 'initialization-scripts-section', 'label' => __('common.initialization_scripts')]
             : null,
     ]));
 @endphp
@@ -74,7 +74,7 @@
 <aside class="application-settings-navigation in-main-nav min-w-0"
     data-settings-search-items="{{ json_encode(settingsSearchItems($groupedItems, $databaseRouteParameters, ['project.database.configuration' => $pageSections])) }}">
 @endif
-    <nav aria-label="Database settings"
+    <nav aria-label="{{ __('common.database_settings') }}"
         class="grid grid-cols-1 gap-0.5">
         @foreach ($groupedItems as $groupLabel => $groupItems)
             @unless ($loop->first)
@@ -86,7 +86,7 @@
                     href="{{ route($menuItem['route'], $databaseRouteParameters) }}">
                     <x-reicon :name="$menuItem['icon']" class="menu-item-icon" />
                     <span class="menu-item-label">{{ $menuItem['label'] }}</span>
-                    @if ($menuItem['label'] === 'Files')
+                    @if ($menuItem['label'] === __('common.files'))
                         <x-beta-badge class="ml-auto shrink-0" />
                     @endif
                     <x-image-scan.security-dot :status="$menuItem['security'] ?? null" />

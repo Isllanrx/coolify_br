@@ -1,6 +1,6 @@
 <div>
     <x-slot:title>
-        Instance Backup | Coolify
+        {{ __('settings.instance_backup') }} | Coolify
     </x-slot>
 
     <x-settings.layout>
@@ -11,52 +11,52 @@
                     {{-- Exclude is_backup_before_update_enabled (instantSave) so the bar does not flash. --}}
                     <x-unsaved-bar action="submit" targets="description" />
 
-                    <x-application.settings-section title="Instance database">
+                    <x-application.settings-section :title="__('settings.instance_database')">
                         <div class="grid gap-4 lg:grid-cols-2">
-                            <x-forms.input label="Name" readonly :value="$database->name" />
-                            <x-forms.input label="Description" id="description" />
+                            <x-forms.input :label="__('common.name')" readonly :value="$database->name" />
+                            <x-forms.input :label="__('common.description')" id="description" />
                             <div class="lg:col-span-2">
-                                <x-forms.input label="UUID" readonly :value="$database->uuid" />
+                                <x-forms.input :label="__('common.uuid')" readonly :value="$database->uuid" />
                             </div>
-                            <x-forms.input label="User" readonly :value="$database->postgres_user" />
+                            <x-forms.input :label="__('common.user')" readonly :value="$database->postgres_user" />
                         </div>
                     </x-application.settings-section>
                 </form>
 
                 <livewire:project.database.backup-edit :backup="$backup" :available-s3-storages="$s3s" />
 
-                <x-application.settings-section title="Backup before update"
-                    description="Back up the Coolify database before an update is installed. If the backup fails, the update is not installed.">
+                <x-application.settings-section :title="__('settings.backup_before_update')"
+                    :description="__('settings.back_up_the_coolify_database_before')">
                     <div class="max-w-md">
-                        <x-forms.listbox id="is_backup_before_update_enabled" label="Database backup"
+                        <x-forms.listbox id="is_backup_before_update_enabled" :label="__('common.database_backup')"
                             onChange="instantSave" :options="[
-                                ['value' => true, 'label' => 'Enabled'],
-                                ['value' => false, 'label' => 'Disabled'],
+                                ['value' => true, 'label' => __('common.enabled')],
+                                ['value' => false, 'label' => __('common.disabled')],
                             ]"
-                            helper="Runs this backup once before every manual or automatic update, in addition to the schedule. It does not run when the backup schedule is disabled." />
+                            :helper="__('settings.runs_this_backup_once_before_every')" />
                     </div>
                 </x-application.settings-section>
 
                 <livewire:project.database.backup-executions :backup="$backup" />
             @else
-                <x-application.settings-section title="Instance backup">
-                    <x-empty title="Backup is not configured"
-                        description="Coolify needs an internal database resource to create automatic backups."
+                <x-application.settings-section :title="__('settings.instance_backup_2')">
+                    <x-empty :title="__('settings.backup_is_not_configured')"
+                        :description="__('settings.coolify_needs_an_internal_database_resource')"
                         icon-name="database" size="sm">
                         <x-slot:actions>
                             <x-forms.button wire:click="addCoolifyDatabase" isHighlighted>
-                                Configure backup
+                                {{ __('common.configure_backup') }}
                             </x-forms.button>
                         </x-slot:actions>
                     </x-empty>
                 </x-application.settings-section>
             @endif
         @else
-            <x-application.settings-section title="Instance backup">
-                <x-callout type="danger" title="Localhost is not ready">
-                    Validate the localhost connection before configuring instance backups.
+            <x-application.settings-section :title="__('settings.instance_backup_2')">
+                <x-callout type="danger" :title="__('settings.localhost_is_not_ready')">
+                    {{ __('settings.validate_the_localhost_connection_before_configuring') }}
                     <a href="{{ route('server.show', [$server->uuid]) }}" class="font-medium underline"
-                        {{ wireNavigate() }}>Open server settings</a>
+                        {{ wireNavigate() }}>{{ __('settings.open_server_settings') }}</a>
                 </x-callout>
             </x-application.settings-section>
         @endif

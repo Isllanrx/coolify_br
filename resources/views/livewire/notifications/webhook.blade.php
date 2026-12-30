@@ -1,14 +1,14 @@
 <div>
     <x-slot:title>
-        Webhook Notifications | Coolify
+        {{ __('notification_settings.webhook_notifications') }} | Coolify
     </x-slot>
 
     <x-notification.settings-layout>
     <div class="application-settings-form flex flex-col gap-6">
         <form wire:submit="submit">
             <x-unsaved-bar action="submit" />
-            <x-application.settings-section title="Webhook"
-                description="Send JSON event payloads to your own HTTP endpoint.">
+            <x-application.settings-section :title="__('common.webhook')"
+                :description="__('notification_settings.send_json_event_payloads_to_your')">
                 <x-slot:actions>
                     <x-notification.channel-actions :enabled="$webhookEnabled" enabledProperty="webhookEnabled"
                         toggleMethod="instantSaveWebhookEnabled" :canUpdate="auth()->user()->can('update', $settings)"
@@ -18,10 +18,10 @@
                 <div class="grid gap-4 lg:grid-cols-2">
                     <div class="lg:col-span-2">
                         @can('update', $settings)
-                            <x-forms.input type="password" :required="$webhookEnabled" id="webhookUrl" label="Webhook URL"
-                                helper="Coolify sends POST requests to this HTTP or HTTPS endpoint." />
+                            <x-forms.input type="password" :required="$webhookEnabled" id="webhookUrl" :label="__('common.webhook_url')"
+                                :helper="__('notification_settings.coolify_sends_post_requests_to_this')" />
                         @else
-                            <x-forms.input disabled label="Webhook URL" value="Hidden (only admins can view)" />
+                            <x-forms.input disabled :label="__('common.webhook_url')" value="Hidden (only admins can view)" />
                         @endcan
                     </div>
                 </div>

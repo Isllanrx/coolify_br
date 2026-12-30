@@ -1,4 +1,4 @@
 <div>
-    <x-slot:title>Appearance | Coolify</x-slot>
+    <x-slot:title>{{ __('common.appearance') }} | Coolify</x-slot>
     <x-theme-controls />
 </div>

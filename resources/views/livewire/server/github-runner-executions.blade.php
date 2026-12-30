@@ -10,7 +10,7 @@
             }" />
             <div class="min-w-0 flex-1">
                 <p class="truncate text-sm font-medium text-neutral-950 dark:text-fg">
-                    {{ $execution->repository_full_name ?? 'Unknown repository' }}
+                    {{ $execution->repository_full_name ?? __('server.unknown_repository') }}
                     @if ($execution->workflow_name || $execution->job_name)
                         <span class="font-normal text-neutral-500 dark:text-fg-dim">
                             · {{ collect([$execution->workflow_name, $execution->job_name])->filter()->implode(' / ') }}
@@ -20,7 +20,7 @@
                 <p class="mt-0.5 truncate text-xs text-neutral-500 dark:text-fg-dim">
                     {{ $execution->created_at->diffForHumans() }}
                     @if ($execution->duration())
-                        · ran {{ $execution->duration() }}
+                        {{ __('server.ran') }} {{ $execution->duration() }}
                     @endif
                     @if ($execution->conclusion)
                         · {{ $execution->conclusion }}
@@ -34,25 +34,25 @@
                 @if ($execution->workflowJobUrl())
                     <a href="{{ $execution->workflowJobUrl() }}" target="_blank" rel="noopener noreferrer"
                         class="button">
-                        Open
+                        {{ __('server.open') }}
                         <x-external-link />
                     </a>
                 @endif
                 @if ($execution->isActive())
                     @can('update', $server)
-                        <x-modal-confirmation title="Cancel this runner?" buttonTitle="Cancel"
+                        <x-modal-confirmation :title="__('server.cancel_this_runner')" :buttonTitle="__('common.cancel')"
                             submitAction="cancel({{ $execution->id }})" :actions="[
-                                'The runner will be stopped and removed.',
-                                'A running workflow job fails.',
+                                __('server.the_runner_will_be_stopped_and'),
+                                __('server.a_running_workflow_job_fails'),
                             ]"
                             :confirmWithText="false" :confirmWithPassword="false"
-                            step2ButtonText="Cancel Runner" isErrorButton />
+                            :step2ButtonText="__('server.cancel_runner')" isErrorButton />
                     @endcan
                 @endif
             </div>
         </div>
     @empty
-        <x-empty size="sm" title="No runners yet"
-            description="Workflow jobs that ask for this server's labels appear here." icon-name="servers" />
+        <x-empty size="sm" :title="__('server.no_runners_yet')"
+            :description="__('server.workflow_jobs_that_ask_for_this')" icon-name="servers" />
     @endforelse
 </div>

@@ -1,7 +1,7 @@
 <form wire:submit="submit">
     <x-unsaved-bar action="submit" targets="maintenancePage" />
-    <x-application.settings-section id="maintenance-section" title="Maintenance mode"
-        helper="Show a maintenance page with a 503 status on all domains of this resource. The containers keep running, and the change applies without a redeploy.">
+    <x-application.settings-section id="maintenance-section" :title="__('project.maintenance_mode')"
+        :helper="__('project.show_a_maintenance_page_with_a')">
         @if ($this->isSupported)
             <x-slot:badges>
                 {{-- The inline wrapper puts the badge text on the same line as the title text. --}}
@@ -9,7 +9,7 @@
                     @if ($isMaintenanceEnabled)
                         <x-status-badge label="On" type="success" />
                     @else
-                        <x-status-badge label="Off" type="neutral" />
+                        <x-status-badge :label="__('common.off')" type="neutral" />
                     @endif
                 </span>
             </x-slot:badges>
@@ -31,19 +31,17 @@
             @endcan
             <div class="flex flex-col gap-4">
                 <x-forms.textarea canGate="update" :canResource="$resource" id="maintenancePage" rows="10" monospace
-                    label="Custom maintenance page (HTML)"
-                    placeholder="Leave empty to use the Coolify default maintenance page."
-                    helper="One self-contained HTML file (max {{ \App\Models\Server::PROXY_ERROR_PAGE_MAX_BYTES / 1024 }} KB) with inline CSS and images." />
+                    :label="__('project.custom_maintenance_page_html')"
+                    :placeholder="__('project.leave_empty_to_use_the_coolify')"
+                    :helper="__('project.one_self_contained_html_file_max', ['value' => \App\Models\Server::PROXY_ERROR_PAGE_MAX_BYTES / 1024])" />
                 @can('update', $resource)
                     <div class="flex gap-2">
-                        <x-forms.button type="button" wire:click="resetMaintenancePage">Reset to
-                            default</x-forms.button>
+                        <x-forms.button type="button" wire:click="resetMaintenancePage">{{ __('common.reset_to_default') }}</x-forms.button>
                     </div>
                 @endcan
             </div>
         @else
-            <p class="text-sm text-neutral-500 dark:text-neutral-400">Maintenance mode needs a Traefik or Caddy proxy on a
-                server that is not part of a Docker Swarm.</p>
+            <p class="text-sm text-neutral-500 dark:text-neutral-400">{{ __('project.maintenance_mode_needs_a_traefik_or') }}</p>
         @endif
     </x-application.settings-section>
 </form>

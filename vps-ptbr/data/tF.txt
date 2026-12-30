@@ -1,0 +1,766 @@
+0|O servidor não está funcional
+1|O comando desta tarefa já foi removido.
+3|Atividade incompatível para executar um comando remoto.
+4|O servidor está indisponível, portanto os arquivos locais de backup não podem ser excluídos.
+5|Falha ao limpar o banco de dados.
+6|Iniciando o banco de dados.
+7|O backup está vazio ou não pôde ser lido.
+8|O banco de dados precisa estar em execução para iniciar uma importação.
+9|O servidor ou o container do banco de dados é inválido.
+10|Já há uma importação de banco de dados em execução.
+11|O envio concluído não foi encontrado.
+12|O backup enviado contém diretivas de restauração do PostgreSQL não permitidas.
+13|Não foi possível proteger o backup enviado antes da cópia para o servidor.
+14|O arquivo de backup está vazio ou excede o limite de 10 GiB.
+15|O armazenamento S3 não foi encontrado ou tem um bucket inválido.
+16|O backup do S3 não foi encontrado ou excede o limite de 10 GiB.
+17|Não foi possível iniciar o auxiliar de restauração.
+19|O caminho no servidor é inválido.
+20|O caminho no S3 é inválido.
+21|Não foi possível iniciar o auxiliar de descompactação do backup.
+22|Você só pode importar backups deste banco de dados. Importar outros arquivos exige acesso de escrita em toda a equipe.
+23|Não foi possível iniciar o auxiliar de restauração do S3.
+24|a porta já está alocada
+25|o endereço já está em uso
+26|O nome do banco de dados não é um nome de container válido.
+27|Criando diretórios.
+28|Diretórios criados com sucesso.
+29|Configurando o SSL deste banco de dados.
+30|Nenhum certificado SSL encontrado, gerando um novo certificado SSL para este banco de dados.
+32|Réplicas
+33|o servidor
+34|O Coolify não consegue comparar as versões desta imagem. Consulte a página da imagem para ver se há uma versão mais nova.
+35|a etapa packages-size terminou com o código {}
+36|a etapa copy terminou com o código {}
+37|os pacotes do host
+38|referência de imagem inválida '{}' de {}: {}
+39|a etapa db-status terminou com o código {} (tempo esgotado)
+40|a etapa pull terminou com o código {}
+41|a etapa inspect terminou com o código {}
+42|eram necessários {} bytes, livres: {} e {} bytes
+43|não foi possível salvar o registro da verificação da imagem {}
+45|a etapa {} foi encerrada porque ficou sem memória
+46|a etapa {} terminou com o código {} (tempo esgotado)
+49|nenhum banco de vulnerabilidades válido após a atualização
+51|Esta atualização não tem imagens.
+52|Uma imagem desta atualização não pertence a este serviço.
+53|O Coolify não altera as imagens dos próprios recursos.
+54|Esta versão não é uma que corrige vulnerabilidades da imagem atual.
+55|O arquivo Compose define esta imagem de um modo que o Coolify não consegue alterar. Altere a versão no arquivo Compose.
+56|A imagem em execução não é a imagem verificada. Verifique-a novamente para procurar versões mais novas.
+57|O Coolify não conhece o digest do build mais novo. Procure versões mais novas novamente.
+58|A implantação não pôde iniciar. O Coolify manteve a imagem antiga.
+59|Já há uma implantação desta aplicação na fila. Tente novamente quando ela terminar.
+60|Não foi possível colocar a implantação na fila.
+61|A reinicialização falhou. O Coolify manteve a imagem antiga.
+62|Este serviço está sendo iniciado. Tente novamente quando terminar.
+63|Nenhuma aplicação ou banco de dados deste serviço executa esta imagem.
+64|Esta aplicação implanta o arquivo Compose exatamente como foi escrito. Altere a versão no arquivo Compose e depois reimplante.
+65|Altere a versão no arquivo Compose desta aplicação e depois reimplante.
+66|Esta aplicação usa um comando de build personalizado, portanto o Coolify não pode escolher a imagem. Altere a imagem no seu arquivo Compose.
+67|Esta aplicação usa um comando de inicialização personalizado, portanto o Coolify não pode escolher a imagem. Altere a imagem no seu arquivo Compose.
+68|Nenhum serviço do arquivo Compose executa esta imagem de um modo que o Coolify possa alterar. Altere a versão no arquivo Compose.
+69|O arquivo Compose não é válido.
+70|O arquivo Compose desta aplicação não é válido.
+71|O Coolify faz o build da imagem desta aplicação, portanto não há imagem para atualizar.
+72|O Coolify não pode atualizar a imagem deste recurso.
+73|O arquivo Compose deste serviço não é válido.
+74|O Cloudflare Tunnel também precisa da permissão de DNS.
+75|Informe o client secret novamente ao alterar a URL base ou o client ID.
+76|Informe o token novamente ao alterar a URL base ou o namespace.
+77|Informe o token novamente ao alterar as configurações de conexão.
+78|A porta {} está em uso.
+79|Você precisa parar o processo que usa esta porta.
+81|O proxy não deve ser executado. Você selecionou o proxy personalizado.
+82|Certificados TLS só podem ser gerenciados em proxies Traefik.
+83|O arquivo ACME do Traefik não foi encontrado.
+84|Não foi possível obter ou gerar a configuração do proxy
+85|O arquivo ACME do Traefik excede o limite de 10 MiB.
+86|O arquivo ACME do Traefik não pôde ser lido com segurança.
+88|O backup de acme.json selecionado não foi encontrado.
+89|A configuração não está sincronizada
+90|Criando o arquivo Docker Compose necessário.
+91|coolify-proxy iniciado com sucesso.
+95|Outra edição do authorized_keys está em andamento; tente novamente mais tarde.
+96|O Coolify não executa comandos neste servidor.
+101|Reinicia o Docker e os containers em execução
+102|Precisa de uma reinicialização para ser aplicado
+103|Reinicia serviços essenciais do sistema
+104|Distribuição em fases
+105|O servidor não está acessível ou não está pronto.
+106|Gerenciador de pacotes não suportado
+107|Falha ao interpretar a saída XML
+112|Imagens removidas ou que estavam em uso
+116|A hora deve estar no formato HH:MM (00:00 a 23:59).
+120|Nenhum token da Hetzner encontrado para a equipe do servidor.
+121|Nenhum token da Vultr encontrado para a equipe do servidor.
+122|Nenhum token da DigitalOcean encontrado para a equipe do servidor.
+123|Nenhum token da Hostinger encontrado para a equipe do servidor.
+124|A VPS da Hostinger não tem assinatura.
+129|Instalando o Docker Engine...
+130|Configurando o Docker Engine (mesclando a configuração existente com a necessária)...
+131|Reiniciando o Docker Engine...
+132|O sistema operacional do servidor não é suportado na instalação automática. Instale os pré-requisitos manualmente.
+133|Instalando os pré-requisitos...
+134|Instalando os pré-requisitos para Arch Linux...
+135|Sistema operacional não suportado para a instalação dos pré-requisitos
+136|Pré-requisitos instalados com sucesso.
+137|Instalando os pré-requisitos para Alpine Linux...
+139|Instalando o Sysbox {}.
+140|Não foi possível ler o endereço da rede bridge padrão do Docker.
+142|Baixando o pacote do Sysbox.
+143|Instalando o pacote do Sysbox. O Docker recarrega a configuração; os containers em execução não são reiniciados.
+144|O Sysbox está instalado.
+145|A instalação automática do Sysbox só está disponível em servidores Debian e Ubuntu. Instale o Sysbox manualmente: https://github.com/nestybox/sysbox/blob/master/docs/user-guide/install-package.md
+149|Não foi possível iniciar a reinicialização.
+150|O Coolify não pode remover pacotes sem uso neste sistema operacional.
+152|O envio de logs para a Axiom não está ativado.
+153|O envio de logs personalizado não está ativado.
+154|Salvando a configuração
+155|Baixando o Fluent Bit
+156|Iniciando o Fluent Bit
+157|O Amazon CloudWatch Logs usa o driver awslogs integrado do Docker.
+158|Nenhum envio de logs está ativado.
+159|O envio de logs para a New Relic não está ativado.
+160|A configuração do cloudflared não foi encontrada no servidor. Configure o túnel novamente com a configuração automática.
+163|Se precisar fazer downgrade, faça-o manualmente com comandos do Docker.
+164|O backup do banco de dados falhou, portanto a atualização não foi iniciada.
+165|Você pode desativar "Backup antes da atualização" em Configurações > Backup para atualizar sem backup.
+168|O nome do pacote é obrigatório quando 'all' é falso.
+169|Nome de pacote inválido. Os nomes de pacote só podem conter caracteres alfanuméricos, hífens, sublinhados, pontos, sinais de mais e dois-pontos.
+170|Este sistema operacional só suporta a atualização completa do sistema. Use "Atualizar todos os pacotes".
+171|Sistema operacional não suportado
+173|não está em execução
+175|Verificando se todas as imagens estão no servidor.
+176|Parando o serviço.
+177|Baixando as imagens.
+178|Criando a rede Docker.
+179|O envio de logs não está ativado no servidor para este serviço.
+180|Conflitos de domínio detectados. Use force_domain_override=true para prosseguir.
+181|Usar o mesmo domínio em vários recursos pode causar conflitos de roteamento e comportamento imprevisível.
+182|Os redirecionamentos www e não-www precisam de um domínio www e um não-www na URL.
+183|A Cloudflare envia {} para outro servidor.
+184|Não foi possível validar o DNS deste domínio.
+185|O Coolify copiou os dados do volume de '{}' para o clone, mas não conseguiu iniciar '{}' novamente. Inicie-o manualmente. Erro:
+189|A implantação não foi colocada na fila.
+190|Aguarde o término do backup de armazenamento na fila ou em execução antes de excluir este agendamento.
+191|Aguarde o término das operações de backup e recuperação de armazenamento antes de excluir este agendamento.
+192|O servidor está indisponível, portanto os arquivos locais de backup não podem ser excluídos.
+194|Gravando 1 arquivo de configuração ausente.
+195|O servidor de origem não está funcional. Não é possível migrar os dados do volume.
+196|Migração iniciada. O recurso foi parado e os dados do volume estão sendo transferidos. O destino será atualizado quando a transferência terminar. Reimplante depois disso.
+197|Recurso migrado para o novo servidor. Reimplante quando estiver pronto.
+198|Recurso migrado para o novo servidor. Os dados do volume não foram transferidos. Reimplante quando estiver pronto.
+199|A migração de recursos só está disponível no modo de desenvolvimento.
+200|O recurso não tem um destino de onde migrar.
+201|O recurso já está no destino selecionado.
+202|O destino selecionado não tem servidor.
+203|O servidor de destino não está validado e acessível.
+204|O proxy do servidor de destino não está em execução. Inicie-o na página do servidor antes de migrar um recurso com domínios.
+205|A migração exige um servidor diferente. Escolha outro destino.
+206|Somente proprietários da equipe podem excluir uma equipe.
+207|Pare todas as aplicações em execução antes de excluir esta equipe.
+208|A equipe raiz (id 0) nunca é excluída.
+209|Autorização
+210|Falha ao obter o documento de descoberta: {}
+211|O endpoint de descoberta retornou HTTP {}
+212|Falha ao obter o JWKS: {}
+213|A URL do emissor deve ser uma URL HTTPS absoluta.
+214|O endpoint de descoberta retornou um JSON inválido.
+215|O emissor da descoberta não corresponde à URL do emissor configurada.
+216|A URI do JWKS deve ser uma URL HTTPS absoluta.
+217|O endpoint do JWKS retornou um conteúdo inválido, sem 'keys'.
+218|O id_token usa um algoritmo não permitido.
+219|O cabeçalho do id_token não tem o kid.
+220|Valor base64url inválido no cabeçalho do id_token.
+221|O id_token não tem a claim exp.
+222|O subject do id_token está ausente ou é inválido.
+223|O emissor do id_token não corresponde ao emissor da descoberta.
+224|A audiência do id_token não inclui o client ID configurado.
+225|O azp do id_token é obrigatório quando aud contém vários valores e deve corresponder ao client ID configurado.
+226|O azp do id_token não corresponde ao client ID configurado.
+227|O nonce do id_token não corresponde.
+228|Nenhuma chave JWKS correspondente ao kid do id_token foi encontrada.
+229|id_token malformado.
+230|O endpoint de token OIDC não retornou os tokens necessários.
+231|O subject do userinfo OIDC não corresponde ao subject do id_token.
+232|A configuração do provedor OIDC não está definida.
+233|{} rejeitou a solicitação como inválida. Confira os valores selecionados e os limites da sua conta.
+236|Outra atualização do Coolify já está em execução. Aguarde o término.
+241|A chave de host SSH deste servidor mudou, portanto o Coolify não se conectou. Um administrador deve conferir a nova chave na página Segurança do servidor.
+242|O usuário SSH e o IP do servidor não podem começar com "-".
+245|O tempo de conexão esgotou.
+246|Nome alternativo inválido (subject alternative name).
+252|Nome comum do certificado inválido.
+303|Este token de API está limitado a projetos, ambientes ou recursos selecionados, portanto não pode usar este endpoint.
+305|Você não tem permissão para acessar a API.
+306|Este token de API tem mais acesso do que você tem nesta equipe. Revogue-o e crie um novo token.
+308|Encerrando o container de build: {}
+309|O servidor de implantação ({}) está definido como somente implantações, portanto esta aplicação é construída em um servidor de build. Defina um nome de imagem Docker nas configurações gerais da aplicação para que o servidor de implantação possa baixar a imagem construída.
+310|O servidor de implantação ({}) está definido como somente implantações, e nenhum servidor de build utilizável foi encontrado. Adicione um servidor de build ou altere a função do servidor.
+311|Servidor de build adequado encontrado ({}).
+312|O Docker {} em {} não suporta BuildKit (requer 18.09+).
+313|Docker {} com BuildKit e Buildx detectado em {}.
+314|Docker {} com suporte a BuildKit detectado em {}.
+315|O Docker {} em {} não suporta BuildKit. O progresso do build será exibido de forma limitada.
+316|O Docker em {} não suporta segredos de build. Usando argumentos de build tradicionais.
+317|Não foi possível detectar os recursos do BuildKit em {}: {}
+318|Build pack não suportado: {}
+319|Iniciando a implantação de {} em {}.
+320|Baixando a imagem ({}) enviada pelo servidor principal. Etapa de build ignorada.
+321|Imagem ({}) não encontrada no registro; o servidor principal precisa enviá-la primeiro.
+322|O servidor ({}) está definido como somente implantações e não pode fazer o build dela.
+323|Iniciando a implantação do pull request (#{}) de {}:{} em {}.
+325|O comando de build personalizado falhou por erro de sintaxe do shell. Verifique se há caracteres especiais no comando (como aspas sem fechamento): {}
+327|O arquivo Docker Compose não tem serviços ou o Coolify não conseguiu interpretá-lo. Verifique se {} é um YAML válido e tem uma seção services.
+328|O comando de inicialização personalizado falhou por erro de sintaxe do shell. Verifique se há caracteres especiais no comando (como aspas sem fechamento): {}
+329|Marcando e enviando a imagem com a tag {}.
+330|Reiniciando {}:{} em {}.
+331|Imagem encontrada ({}) com o mesmo SHA de commit do Git. Etapa de build ignorada.
+332|Nenhuma configuração de build mudou e a imagem foi encontrada ({}){}. Etapa de build ignorada.
+333|Imagem não encontrada ({}). Fazendo o build de uma nova imagem.
+334|Imagem ({}) não encontrada no servidor. Baixando-a do registro Docker.
+335|Falha ao obter os segredos de {} ({}, {}): {}
+336|Não foi possível obter os segredos de {}. A implantação foi interrompida para que a aplicação não inicie com segredos ausentes.
+338|Esta prévia usa o arquivo Docker Compose da branch {}, porque {}.
+339|o serviço {} no arquivo Docker Compose da branch {} usa {}. O Docker Compose leria esse arquivo do pull request, que pode vir de um fork. Defina o serviço e seus rótulos no próprio arquivo Docker Compose.
+340|o {} não é um único comando docker compose sem -f, --file, --env-file ou --project-directory. Ele leria arquivos do pull request, que pode vir de um fork. Apague o comando ou desative as implantações públicas de PR.
+341|Usando o arquivo Docker Compose em {} do pull request #{}.
+342|tem um include que o Coolify não pode usar, portanto o Coolify não o carregou. {}
+343|não é seguro para uso, portanto o Coolify não o carregou. {}
+344|não foi carregado. {}
+347|[DEBUG] Nomes de variáveis em {}: {}
+348|Aviso: {} Os domínios desta aplicação não funcionarão pelo proxy em {}.
+350|⚠️ A variável de build {} usa um nome que novas variáveis não podem usar. Esta implantação não faz build de imagem, portanto ela não é usada como variável de build. Renomeie-a antes de usá-la em um build.
+351|⚠️ A variável de execução {} usa um nome que novas variáveis não podem usar. Ela ainda é passada ao container, mas scripts de shell não conseguem lê-la.
+352|⚠️ A variável {} usa um nome que novas variáveis não podem usar. Esta implantação não a utiliza.
+353|⚠️ Nome de variável de ambiente inválido de {}: {}
+354|Nome sugerido: {}
+356|Aguardando {} segundos para o proxy enviar tráfego ao novo container.
+357|{} (dentro do container): {}
+358|Tentativa {} ({} de {} segundos{}) | Status do healthcheck: {}
+359|Logs do healthcheck: {} | Código de retorno: {}
+360|Iniciando a implantação do pull request (#{}) de {}:{}.
+361|O arquivo de configuração do Docker (~/.docker/config.json) do usuário SSH ({}) não foi encontrado no servidor de build ({}). Faça login no seu registro em Servidor → Registros Docker no servidor de build.
+362|Preparando o container com a imagem auxiliar: {}
+363|Ignorando a implantação em {}. Não está na mesma equipe?
+364|O Coolify não encontra o commit do pull request #{} do Bitbucket, porque o Bitbucket Cloud não tem refs de pull request no git. Envie um commit ao pull request para implantá-lo pelo webhook ou implante a prévia com um SHA de commit pela API.
+365|Usando o commit {} da implantação mais recente do pull request #{} do Bitbucket.
+366|Fazendo checkout da tag pull/{}/head.
+369|O container auxiliar de implantação {} não consegue se conectar ao host Git. O container auxiliar pode alcançar hosts diferentes dos do próprio servidor; por isso um arquivo Docker Compose pode carregar (o Coolify o lê no servidor) enquanto o clone falha. Verifique se o firewall do servidor e o do host Git aceitam conexões das redes Docker para o host e a porta do Git, e se o nome do host Git resolve para um endereço que o container alcança (containers Docker não usam o arquivo /etc/hosts do servidor).
+370|Chave de host SSH de {} salva ({}). As próximas implantações aceitam somente esta chave. Você pode vê-la ou removê-la em Origem.
+371|O Coolify não salvou a chave de host SSH de {} ({}). Outra implantação salvou uma chave diferente deste tipo ao mesmo tempo. As próximas implantações aceitam somente a chave salva.
+372|Gerando a configuração do Nixpacks com: {}
+373|Tipo de aplicação encontrado: {}.
+374|Se precisar de mais personalização, consulte a documentação do Nixpacks: https://nixpacks.com/docs/providers/{}
+375|Plano final do Nixpacks: {}
+376|{} inválido: {}
+377|{} inválido: esperado um objeto JSON.
+378|Falha ao codificar a configuração gerada do Railpack: {}
+379|Plano final do Railpack: {}
+381|(ou HTTP {})
+382|A imagem estática '{}' não é suportada. Selecione um servidor web suportado ({}) nas configurações da aplicação e implante novamente.
+383|Baixando a imagem mais recente ({}) do registro.
+395|Aviso: a remoção do container {} esgotou o tempo após 60 segundos. A implantação continuará e a limpeza será tentada novamente em 5 minutos.
+396|Aviso: não foi possível remover o container antigo: {}
+397|Falha ao iniciar o container: {}
+398|Não foi possível baixar a imagem ({}) do registro. Usando a imagem que já está no servidor.
+399|Dockerfile não encontrado para o serviço {} em {}, ignorando a injeção de ARG.
+400|Nenhuma instrução FROM encontrada no Dockerfile do serviço {}, ignorando.
+401|{} declarações ARG adicionadas ao Dockerfile do serviço {}{}.
+402|Dockerfile do serviço {} modificado para usar segredos de build.
+403|O contexto de build "{}" do serviço "{}" está fora do repositório. O Coolify executa o Docker Compose no diretório base ({}), não no diretório do arquivo Compose, portanto os caminhos relativos partem do diretório base.
+404|Se os caminhos no arquivo forem relativos ao arquivo Compose, defina o Diretório base como {} e o Local do Docker Compose como {}.
+407|{}: {} e mais {}.
+408|{} inválido: contém caracteres proibidos.
+409|{} inválido: travessia de caminho detectada.
+410|{} inválido: contém caracteres de shell proibidos.
+411|Comando de {}: vários containers encontrados, mas nenhum nome de container foi especificado. Disponíveis: {}
+412|Comando de {}: container '{}' não encontrado. Disponíveis: {}
+413|Falha nas ações pós-{}
+414|Iniciando a nova aplicação.
+415|Novo container iniciado.
+417|Baixando e construindo as imagens necessárias.
+418|Adicionando argumentos de build ao comando de build personalizado do Docker Compose.
+419|Adicionando argumentos de build ao comando de build do Docker Compose.
+420|Ignorando o download da imagem antes de parar a implantação atual, porque o comando de build personalizado pode construir imagens fora do Docker Compose.
+421|Baixando os serviços baseados em imagem antes de parar a implantação atual.
+423|Falha ao enviar a imagem ao registro Docker. Consulte os logs de depuração para mais informações.
+424|O nome da imagem do registro Docker contém caracteres inválidos.
+425|A tag da imagem do registro Docker contém caracteres inválidos.
+426|A tag da imagem de prévia do registro Docker contém caracteres inválidos.
+427|Há segredos remotos de build configurados. Executando o build para verificar valores atualizados.
+428|com o mesmo SHA de commit do Git
+429|A última implantação não armazenou uma cópia da configuração. Refazendo o build da imagem.
+430|A configuração de build mudou. Refazendo o build da imagem.
+431|Servidores adicionais não fazem build, portanto executam a mesma imagem do servidor principal.
+432|Imagens encontradas com o mesmo SHA de commit do Git e as mesmas entradas de build. Etapa de build ignorada.
+433|Variáveis de ambiente referenciam segredos remotos ({{vault.KEY}}), mas nenhuma origem de gerenciador de segredos está configurada para esta aplicação.
+435|as implantações de Compose bruto estão ativadas
+436|as implantações públicas de PR estão ativadas, e um pull request de um fork poderia adicionar montagens do host a ele
+437|O Coolify não sabe se a branch do pull request está neste repositório. Um pull request de um fork poderia adicionar montagens do host a ele
+438|Comando de inicialização personalizado
+439|é um link simbólico. O Coolify lê somente arquivos comuns do repositório. Faça commit do próprio arquivo em vez de um link para ele.
+440|excede o limite de 5 MiB.
+444|Criando um arquivo .env vazio (nenhuma variável de ambiente definida).
+445|Criando o arquivo .env com as variáveis de execução do container.
+447|o plano do Nixpacks
+448|o ambiente de build
+449|Chave de variável de ambiente de build inválida.
+450|Aviso: esta aplicação usa vários servidores e tem armazenamento persistente. Os volumes não são compartilhados entre servidores, portanto cada servidor tem os próprios dados.
+451|Antes de implantar em vários servidores, você precisa definir uma imagem Docker na aba Geral. Mais informações: https://coolify.io/docs/knowledge-base/server/multiple-servers
+452|o ambiente de implantação
+455|As implantações de prévia foram desativadas depois que o webhook colocou esta implantação na fila, portanto ela não iniciou.
+456|As implantações públicas de PR foram desativadas depois que o webhook colocou esta prévia de um fork na fila, portanto ela não iniciou.
+458|Para usá-las, dê a elas um valor de prévia em Variáveis de ambiente > Implantações de prévia.
+460|Para usá-las, adicione-as em Variáveis de ambiente > Implantações de prévia.
+461|Os nomes de variáveis de build devem começar com uma letra ou sublinhado e conter apenas letras, números, sublinhados e pontos.
+462|💡 Como corrigir:
+463|2. Renomeie a chave para um nome simples como MY_VARIABLE (sem espaços, sintaxe de shell ou substituições de comando).
+464|3. Faça commit, push e reimplante.
+465|Renomeie a variável de ambiente usando apenas letras, números e sublinhados e depois reimplante.
+466|Se o build precisa do valor, renomeie a variável. Caso contrário, desative "Disponível no build" para ela.
+467|Criando o arquivo .env de build em /artifacts (fora do contexto do Docker).
+468|Criando um arquivo .env de build vazio em /artifacts (nenhuma variável de build definida).
+469|Criando os arquivos de ambiente de build em /artifacts (fora do contexto do Docker).
+470|Variável de ambiente MIX_ENV não encontrada.
+471|Adicione a variável de ambiente MIX_ENV e defina-a como variável de build se tiver problemas com a implantação.
+472|Variável de ambiente SECRET_KEY_BASE não encontrada.
+473|Adicione a variável de ambiente SECRET_KEY_BASE e defina-a como variável de build se tiver problemas com a implantação.
+474|Variável de ambiente DATABASE_URL não encontrada.
+475|Adicione a variável de ambiente DATABASE_URL e defina-a como variável de build se tiver problemas com a implantação.
+478|Atualização gradual iniciada.
+479|Atualização gradual concluída.
+480|O recurso de nome de container consistente está ativado; a atualização gradual não é suportada.
+481|Há um nome interno personalizado definido; a atualização gradual não é suportada.
+482|Implantação de pull request; a atualização gradual não é suportada.
+483|Há um endereço IP personalizado definido; a atualização gradual não é suportada.
+485|Os rótulos do proxy mudaram, portanto os containers antigos param sem espera.
+486|Usando o healthcheck personalizado do Dockerfile.
+487|Aguardando o healthcheck do novo container ser aprovado.
+488|, período inicial, falhas não contam
+489|(sem código de retorno)
+490|O novo container não está saudável.
+492|Preparando o container com a imagem auxiliar e as variáveis atualizadas.
+493|Destinos adicionais não são suportados no modo Swarm.
+494|Reiniciando o container auxiliar com o valor real de SOURCE_COMMIT.
+497|⚠️ NIXPACKS_NODE_VERSION não definida. O Nixpacks usará o Node.js 18 por padrão, que está em fim de vida.
+498|Você pode mudar isso definindo NIXPACKS_NODE_VERSION=22 nas variáveis de ambiente.
+500|o ambiente do Railpack
+501|O railpack.json do repositório é um link simbólico para um arquivo fora do repositório. Faça commit do próprio arquivo em vez de um link para ele.
+503|Implantações com Railpack exigem o plugin Docker buildx no servidor de build. Instale ou ative o docker buildx e tente a implantação novamente.
+504|Implantações com Railpack exigem o plugin Docker buildx dentro do container auxiliar do Coolify. O auxiliar não encontrou o buildx em /root/.docker/cli-plugins/docker-buildx. Baixe a imagem auxiliar mais recente e tente a implantação novamente.
+505|Gerando o plano de build do Railpack.
+507|Construindo a imagem Docker com o Railpack.
+508|Para ver o progresso atual, clique em Mostrar logs de depuração.
+509|dockerfile_target_build inválido: contém caracteres proibidos.
+510|As opções de GPU não são uma lista chave=valor nem um mapeamento YAML válido. Elas são ignoradas.
+511|O acesso à GPU está ativado nas configurações de GPU, portanto --gpus nas Opções Docker personalizadas é ignorado.
+513|Aviso: o comando de healthcheck contém caracteres inválidos ou excede o tamanho máximo. Usando o healthcheck HTTP.
+514|, e a resposta deve conter o texto esperado
+515|Aviso: uma resposta HEAD não tem corpo, portanto o healthcheck não verifica o texto de resposta esperado.
+516|Aviso: o texto de resposta esperado do healthcheck contém caracteres de controle ou tem mais de 255 caracteres, portanto o healthcheck não o verifica.
+518|Implantação estática. Copiando os arquivos estáticos para a imagem.
+519|Build da imagem Docker concluído.
+520|o ambiente de build do Coolify
+521|O cache de build do Docker está desativado. Ele não será usado durante o build.
+522|Build da imagem Docker iniciado.
+523|Continuando o processo de build.
+524|Servidor adicional: baixa a imagem do registro, sem necessidade de servidor de build.
+525|AVISO: implantação baseada em Dockerfile ou imagem Docker detectada. O healthcheck precisa do comando curl ou wget para verificar a aplicação. Verifique se ele está disponível na imagem ou desative o healthcheck na interface do Coolify.
+526|O novo container não está saudável; voltando para o container antigo.
+527|Removendo os containers antigos.
+528|Nenhum servidor de build dedicado disponível foi encontrado. Ative um servidor de build utilizável para esta equipe ou permita usar o servidor de implantação nas configurações da equipe.
+529|Baixando as imagens mais recentes do registro.
+530|Nenhum servidor de build adequado encontrado. Usando o servidor de implantação.
+531|💡 Dicas para resolver problemas de build:
+532|1. Defina estas variáveis como "Somente em execução" nas configurações de variáveis de ambiente
+533|2. Use valores diferentes para o build (por exemplo, NODE_ENV=development no build)
+534|3. Considere usar builds Docker em vários estágios para separar os ambientes de build e de execução
+535|o ambiente de segredos de build
+536|O host Git enviou uma chave de host SSH que não é a chave salva nem a publicada. Isso pode ser um ataque. Pergunte ao administrador do host Git se a chave mudou. Depois abra Origem > Chaves de host SSH, clique em Buscar chave de host atual e aceite a chave somente se a impressão digital for igual à informada pelo administrador. Para GitHub e Bitbucket Cloud, Buscar chave de host atual também lê as chaves que eles publicam. Para GitLab.com, compare a impressão digital com as chaves em docs.gitlab.com.
+537|Ignorando a injeção de ARG no Dockerfile (desativada nas configurações).
+538|o Dockerfile gerado
+540|Ignorando a injeção de ARG nos Dockerfiles do Docker Compose (desativada nas configurações).
+541|Nenhuma variável de build para adicionar aos Dockerfiles.
+543|Altere o contexto de build para que fique dentro do repositório.
+544|o serviço usa um Dockerfile embutido (dockerfile_inline)
+545|o contexto de build é uma URL Git remota
+546|O Coolify não consegue ler a definição de build
+547|o ambiente de segredos de build do Compose
+548|Os segredos de build estão ativados e serão usados para maior segurança.
+549|Configuração de segredos de build adicionada ao arquivo docker-compose (usando variáveis de ambiente).
+550|Nome de container inválido: contém caracteres proibidos.
+551|Comando pré-implantação: nenhum container em execução encontrado. Ignorando.
+552|Executando o comando pré-implantação (veja a saída e os erros no log de depuração).
+553|Comando pré-implantação: não foi possível encontrar um container válido. O nome do container está correto?
+554|Executando o comando pós-implantação (veja a saída no log de depuração).
+555|Comando pós-implantação: nenhum container em execução encontrado. Ignorando.
+556|Comando pós-implantação: não foi possível encontrar um container válido. O nome do container está correto?
+557|O comando pós-implantação falhou.
+558|Falha ao iniciar a próxima implantação da fila
+559|Falha ao colocar na fila a limpeza do container auxiliar
+560|Falha ao colocar na fila a sincronização de implantação do GitHub
+561|Ocorreu um erro desconhecido
+562|Causado por:
+563|Há segredos de build configurados. Verifique se o seu arquivo docker-compose inclui a configuração build.secrets nos serviços que precisam deles.
+573|O Sentinel não consegue enviar dados ao Coolify:
+574|O container do Sentinel não estava saudável. O Coolify o reiniciou.
+577|Registro DNS adicionado para {}.
+578|Registro DNS substituído para {}. Ele apontava para {}, que nenhum outro recurso usa.
+579|A zona DNS não está mais disponível.
+580|Outra alteração de DNS para este nome de host ainda está em andamento. Tente novamente mais tarde.
+581|A tarefa falhou definitivamente
+582|Nome de arquivo de banco de dados inválido: {}
+583|Nenhum banco de dados para fazer backup: o container não define {}. Selecione "Todos os bancos de dados" ou informe os bancos nas configurações de backup.
+584|Marcado como falha: a execução do backup excedeu o tempo máximo permitido
+586|Servidor não encontrado
+587|Ignorado: havia um início, uma reinicialização ou uma importação deste banco de dados em andamento. Um backup feito agora poderia conter um banco parcialmente restaurado.
+588|Nome de container de banco de dados inválido.
+589|MARIADB_DATABASE ou MYSQL_DATABASE
+590|Não foi possível gerar um UUID único para a execução do backup após 3 tentativas
+591|Tipo de banco de dados não suportado
+592|O arquivo local de backup está vazio ou não foi criado
+597|Credenciais do MongoDB não encontradas. Verifique se as variáveis de ambiente MONGO_INITDB_ROOT_USERNAME e MONGO_INITDB_ROOT_PASSWORD estão disponíveis no container.
+599|O tempo limite vale para a execução completa: os dumps e os envios ao S3 de todos os bancos de dados. Aumente o tempo limite nas configurações de backup.
+600|O backup parou com o código de saída 137: o processo de dump ou o container do banco de dados foi encerrado (SIGKILL).
+601|Geralmente a causa é a falta de memória: o dump roda dentro do container do banco de dados e compartilha o limite de memória dele.
+602|Verifique o limite de memória do banco de dados e o log do kernel (dmesg) no servidor.
+603|O backup parou com o código de saída 143: o processo de dump ou o container do banco de dados foi finalizado (SIGTERM),
+604|O backup parou com o código de saída 255: a conexão SSH com o servidor foi fechada.
+605|Verifique a conexão de rede e o log do servidor SSH no servidor.
+608|'{}' foi removido do Coolify, mas os recursos Docker não puderam ser removidos do servidor '{}' e ainda podem existir lá. Erro:
+609|'{}' foi removido do Coolify, mas não pôde ser parado no servidor '{}', e os containers ainda podem existir lá. Erro:
+610|'{}' foi removido do Coolify, mas alguns arquivos de backup não puderam ser excluídos e ainda podem existir no servidor ou no S3. O Coolify não os gerencia mais. Erro:
+611|A limpeza do Docker voltou a funcionar em {}.
+612|O servidor não está funcional (inacessível, inutilizável ou desativado)
+613|Forçada
+615|Limpeza do Docker executada com sucesso, mas não foi possível determinar o uso de disco.
+619|A limpeza do Docker falhou sem uma exceção.
+620|A limpeza do Docker foi interrompida: o processo parou antes do término da limpeza.
+624|A tarefa de transferência parou antes de terminar.
+625|O armazenamento de download de arquivos não está disponível.
+626|O download falhou. O arquivo não pôde ser enviado ao armazenamento de downloads. Tente novamente ou peça ao administrador que confira as configurações de armazenamento.
+627|Implantação de prévia ignorada: o título do pull request ou a mensagem do último commit contém um marcador para ignorar ([skip ci] ou [skip cd]).
+628|Implantação de prévia ignorada: o pull request vem de um fork e as implantações públicas de PR estão desativadas.
+629|Implantação de prévia ignorada: nenhum arquivo alterado corresponde aos caminhos monitorados.
+630|Caminhos monitorados:
+632|Não foi possível iniciar um runner após {} tentativas: {}
+635|O servidor foi transferido para outra instância do Coolify.
+637|Nenhuma nota de versão disponível.
+638|Nenhum dado fornecido
+639|Nenhum job foi atribuído ao runner em {} minutos.
+640|O job durou mais de {} minutos.
+641|Nenhum servidor de runners teve capacidade livre em {} minutos.
+643|O container do runner parou antes que o GitHub informasse o resultado do job.
+644|A chave antiga permanece no servidor, porque o servidor voltou a usá-la.
+645|A chave antiga permanece no servidor, porque o Coolify não executa comandos nele.
+646|A chave antiga permanece no servidor, porque outro servidor deste host a utiliza.
+647|Migrado para a nova chave. A chave antiga foi removida.
+648|A tarefa parou.
+650|A rotação parou. Inicie-a novamente.
+651|O servidor está desativado ou não tem endereço IP.
+652|A chave antiga não está no ~/.ssh/authorized_keys do usuário SSH, portanto o Coolify não pode substituí-la. Adicione a nova chave no servidor manualmente.
+655|A nova chave não conseguiu fazer login. Verifique a configuração AuthorizedKeysFile do sshd.
+658|A nova chave não existe mais.
+659|Tipo de tarefa agendada desconhecido [{}].
+663|A tarefa agendada ({}) voltou a funcionar.
+664|Falha na tarefa agendada: nenhum recurso encontrado.
+665|O processo parou enquanto esta tarefa estava em execução. A tarefa não é executada novamente com atraso.
+666|Ignorado: o recurso não tem container em execução.
+667|Falha na tarefa agendada: existe mais de um container, mas nenhum nome de container foi informado.
+668|Falha na tarefa agendada: nenhum container válido foi encontrado. O nome do container está correto?
+669|Notificação do Coolify
+671|Nenhum container encontrado.
+673|Não foi possível obter a porcentagem.
+674|Implantando com o Coolify.
+675|Implantado com o Coolify.
+676|A implantação do Coolify falhou.
+677|A implantação do Coolify foi cancelada.
+678|O pull request foi fechado.
+679|Os pré-requisitos ({}) não puderam ser instalados após {} tentativas. Instale-os manualmente antes de continuar.
+684|O arquivo de backup do armazenamento está vazio ou não foi criado.
+685|Falha no envio ao armazenamento: o armazenamento de backup selecionado não existe mais.
+692|O backup do volume esgotou o tempo ou foi encerrado.
+694|O armazenamento de backup selecionado não existe mais.
+697|O recurso, a equipe ou o servidor do backup de armazenamento não existe mais.
+698|A recuperação do container foi ignorada porque o servidor ou recurso não existe mais.
+702|A limpeza do envio ao S3 foi ignorada porque o armazenamento S3 ou o nome do arquivo de backup não existe mais.
+703|a conexão ssh falhou
+704|sem rota para o host
+705|a rede está inacessível
+706|não foi possível resolver o nome do host
+707|a verificação da chave de host falhou
+708|O volume {} tem um nome de opção de driver inválido.
+709|Opções
+710|O ID da operação de importação do banco de dados é inválido.
+711|1 recurso precisa de uma atualização de segurança agora.
+717|não verificados, portanto o Coolify não sabe dizer.
+718|(mais do que este servidor tem)
+719|este servidor
+729|Recuperável
+731|O Caddy rejeitou a configuração, portanto ela não foi salva.
+736|{} já é membro de
+738|Um recurso que um membro com acesso a esta aplicação não pode alterar usa a imagem Docker {}.
+739|{} também faz o build da imagem Docker {}.
+740|Defina um nome de imagem Docker diferente para cada aplicação nas configurações gerais, por exemplo {}-staging.
+745|Fazendo checkout de {}
+748|em andamento
+757|Arquivo inexistente
+758|não existe
+759|excede o limite de 5 MiB
+760|Alguns valores de variáveis de ambiente estão ocultos neste log. Para mostrar os valores que não estão bloqueados, vá em Variáveis de ambiente > Valores de ambiente nos logs e selecione "Ocultar somente valores bloqueados".
+762|[arquivo grande demais para exibir]
+763|O arquivo a seguir é um diretório no servidor, mas você está tentando marcá-lo como arquivo.
+772|o diretório de login
+778|O servidor foi excluído.
+784|A fixação de DNS da URL do webhook não está disponível.
+797|ou posterior no servidor. O servidor tem {}.
+798|O submódulo Git $sub não foi baixado.
+804|Réplicas do Swarm
+805|Disponível no build:
+806|Disponível em execução:
+814|Vários provedores de DNS gerenciam {}. Defina integration_token_uuid como um destes:
+831|está aguardando pagamento. Conclua a configuração da VPS no hPanel.
+832|Baixando a imagem ({}) para verificá-la antes do início.
+833|Não foi possível baixar a imagem ({}) do registro. Verificando a imagem que já está no servidor.
+834|Outra verificação de imagem está em execução em {}. Aguardando até mais {} minutos para ela terminar.
+835|Verificação de imagem: a implantação inicia a imagem bloqueada {}.
+836|Verificação de imagem: a implantação inicia {}.
+837|Implantar mesmo assim, por {}.
+838|Reversão para uma imagem que já foi executada. A verificação de imagem não a bloqueia.
+839|Baixando os builds verificados da atualização de segurança.
+840|Severidade
+841|A imagem do verificador {} não está fixada em um digest sha256.
+851|Atualize {} para {} ou posterior e depois reimplante.
+853|esta imagem
+854|e reimplante.
+855|e reinicie.
+856|esta aplicação
+857|este serviço
+858|este banco de dados
+859|não recebe mais correções de segurança.
+860|Baixe as imagens e reinicie o serviço:
+861|que invasores {}.
+862|Esta imagem usa
+863|estão usando
+864|provavelmente usarão
+865|Esta imagem tem
+866|Implantação bloqueada: esta imagem tem
+867|usadas por invasores
+868|Implantação bloqueada:
+869|Verificação ignorada:
+870|{} tem
+871|ainda não está na imagem mais nova de {}.
+872|{} O Coolify a verificou
+873|{} é a versão mais nova da sua imagem base. O Coolify a verificou
+874|{}: você já executa a mais nova
+875|{}, uma nova versão principal, corrige
+876|em {}
+877|{}, e nenhuma versão corrigida de
+878|{} tem {}.
+879|{} tem um build mais novo que corrige {}.
+880|para corrigir {}.
+881|{} tem {}. {}
+882|e mais 1 problema que esta atualização corrige
+883|que invasores
+884|As correções estão
+885|A correção está
+886|Nenhum ataque conhecido em
+887|este problema
+888|o registro
+889|uma atualização
+890|O Coolify verificou
+891|mais nova, mas não melhor.
+892|O Coolify precisa verificar esta imagem novamente:
+893|Os problemas listados estão
+894|O problema está
+895|Os problemas estão
+896|a última verificação está incompleta
+897|Não há indícios de que invasores usem
+898|ignore os problemas se as partes afetadas não forem usadas
+899|ignore o problema se a parte afetada não for usada
+900|há algum tempo
+901|o resultado da verificação era grande demais para ser lido por completo
+902|a última verificação foi
+903|o banco de vulnerabilidades está desatualizado
+904|a imagem em execução não é a imagem verificada
+905|Verifique novamente:
+909|Publicando novamente a execução agendada: a tarefa na fila não foi iniciada
+914|a execução anterior deste agendamento ainda está em andamento
+915|A execução agendada falhou
+920|O pacote tem {} {}. Um pacote pode ter no máximo
+921|O ssl_certificates.{}.{} deve ser conteúdo PEM, não um caminho de arquivo.
+922|O ssl_certificates.{}.common_name não é um nome de certificado válido.
+923|O ssl_certificates.{}.common_name deve ser um nome DNS válido para um certificado de servidor.
+924|O ssl_certificates.{}.subject_alternative_names deve ser uma lista.
+925|O ssl_certificates.{}.subject_alternative_names.{} não é um nome alternativo válido.
+926|O pacote não tem destinos; um destino padrão será usado.
+928|ou mais nova.
+929|O servidor '{}' agora é gerenciado por
+983|Não é possível descriptografar a chave privada "{}" (uuid={}).
+984|entre recursos no quadro do ambiente
+985|não transferida, porque um dos recursos ligados permanece nesta instância.
+992|A APP_KEY desta instância não corresponde à chave que criptografou os dados
+993|Restaure a APP_KEY original ou salve novamente o conteúdo da chave privada.
+994|O servidor '{}' foi transferido para esta instância. Abra o servidor para concluir a transferência:
+996|As configurações de runner do GitHub deste servidor não foram importadas, porque não são válidas:
+999|uma entrada desconhecida
+1000|o recurso não está no pacote
+1001|não é válido:
+1003|a equipe pode ter mais um servidor
+1004|a cópia arquivada deste servidor nesta instância é substituída
+1005|não existe servidor com o mesmo UUID
+1006|não existe servidor com o mesmo IP e porta SSH
+1008|O túnel da Cloudflare deste servidor: o token da API da Cloudflare não foi encontrado nesta instância; selecione-o novamente nas configurações do túnel da Cloudflare.
+1009|o conteúdo não é válido
+1010|é maior que 2 MB
+1011|não é uma imagem JPEG
+1012|o armazenamento de ícones desta instância não está disponível
+1013|FALHOU: {}. {}
+1014|NÃO VERIFICADO: {}. {}
+1015|{} O destino gerencia o servidor, mas esta instância não conseguiu marcá-lo como transferido. Chame POST /api/v1/servers/{}/transfer/complete nesta instância.
+1016|{} Esta instância não conseguiu perguntar a {} se ele importou o servidor.
+1017|Verifique o servidor no destino. Se o destino o gerencia, chame POST /api/v1/servers/{}/transfer/complete nesta instância.
+1018|NOTA: {} '{}', de uso global nesta instância, não é transferido, e o destino não tem um correspondente.
+1019|NOTA: o projeto '{}' também tem {}
+1020|O servidor foi importado em {}, mas o destino não conseguiu assumir o gerenciamento dele.
+1021|O servidor foi importado em {}, mas esta instância não conseguiu marcá-lo como transferido: {}.
+1022|o destino respondeu com HTTP {}
+1030|Caso contrário, transfira novamente.
+1031|esta instância consegue se conectar ao servidor por SSH
+1033|o servidor não é o host do Coolify
+1034|esta instância gerencia o servidor
+1035|nenhuma implantação está na fila ou em execução no servidor
+1036|Estas aplicações precisam de uma nova origem Git no destino:
+1037|em outros servidores. Eles permanecem nesta instância; somente os recursos deste servidor são transferidos.
+1038|Avisos do destino:
+1039|Chame POST /api/v1/servers/{uuid}/transfer/complete nesta instância para que as automações continuem desativadas aqui. Não importe novamente no destino.
+1042|sem detalhes
+1043|a solicitação não alcançou o destino ou esgotou o tempo
+1048|pode ser alcançada
+1049|as verificações na instância de destino
+1051|a instância de destino suporta a transferência de servidores
+1052|a instância de destino aceita o token de API
+1053|o token de API pode criar servidores na instância de destino
+1054|Use um token com a permissão root, ou com as permissões de escrita e implantação, de um administrador ou proprietário. Resposta do destino:
+1055|a instância de destino respondeu às verificações
+1059|O GitHub não pode ser consultado com a chave do App.
+1062|Reiniciar o Sentinel
+1068|Restauração do PostgreSQL bloqueada: o backup contém um padrão COPY ... PROGRAM, comando de shell do psql, lo_import/lo_export ou ALTER SYSTEM. Se você confia neste dump, restaure-o pelo terminal do container do banco de dados.
+1069|Restauração do PostgreSQL bloqueada: não foi possível inspecionar o arquivo personalizado.
+1074|O awk é necessário para ignorar os bancos de dados de sistema do backup. Nada foi alterado.
+1083|Nome de variável de ambiente inválido
+1084|Disponível no build
+1085|Somente em execução
+1086|O registro recusou o acesso à imagem. As implantações usam os logins de registro Docker do usuário SSH ({}) no servidor {}. Faça login no registro na página Registros deste servidor e implante novamente. Se um 'docker pull' da imagem no servidor também falhar, o token não pode ler a imagem: verifique os escopos dele.
+1087|[comando oculto porque contém dados sensíveis]
+1094|Conexão reiniciada pelo par
+1095|Conexão recusada
+1096|O tempo de conexão esgotou
+1097|Conexão fechada pelo host remoto
+1099|Sem rota para o host
+1100|A rede está inacessível
+1101|O host está fora do ar
+1104|Permissão negada, tente novamente
+1108|Conexão perdida
+1109|Tempo esgotado, o servidor não responde
+1111|A rede está fora do ar
+1112|O tempo da operação esgotou
+1113|Conexão fechada inesperadamente
+1114|O host remoto fechou a conexão
+1115|A autenticação falhou
+1116|Falhas de autenticação em excesso
+1122|O gpu_options deve ser composto de pares chave=valor ou um mapeamento YAML.
+1127|{} deve ser uma data e hora como 2026-12-17T19:15:00Z, um timestamp Unix ou uma duração anterior a agora, como 2h ou 1h30m.
+1132|A origem é obrigatória em chamadas à API
+1138|O Docker usa a mesma regra para nomes de container, e o Coolify usa o nome do serviço no início do nome do container.
+1143|coolify-proxy conectado com sucesso à rede {}.
+1144|Garantindo que a rede {} exista...
+1147|{} inválido: separadores de diretório ('/' ou '\') não são permitidos.
+1148|{}=(Oculto, somente administradores podem ver)
+1149|{}=(Segredo bloqueado, exclua e adicione novamente para alterar)
+1150|{}=(Variável de ambiente multilinha, edite na visualização normal)
+1151|{}=(O valor não pode ser exibido nesta visualização, edite na visualização normal)
+1152|Linha {}: flag desconhecida "{}". Flags permitidas:
+1153|substituição de variável com possível injeção de comando
+1163|Mais informações sobre
+1164|Voltar para
+1168|Implantação bloqueada
+1170|Vulnerabilidades
+1173|Esta aplicação está em "modo de manutenção". As tarefas na fila podem não ser processadas, a menos que o worker use a flag "force".
+1174|Carregar novas entradas automaticamente
+1175|Monitoramento
+1176|Tarefas concluídas
+1177|Tarefas com falha
+1181|Ative as métricas para coletar o histórico de CPU, memória, disco e rede. Isso inicia o Sentinel; suas aplicações continuam em execução.
+1182|Ativar métricas em
+1186|esta atualização corrige
+1190|O servidor SMTP
+1191|é excluído. O Coolify então usa o próximo servidor da lista.
+1192|Por padrão, um recurso Compose recebe apenas a própria rede interna. Conectar-se a uma rede predefinida do Coolify pode exigir nomes DNS internos diferentes.
+1196|Filtrar por
+1197|Você também pode definir uma porta interna diferente para cada domínio na página
+1198|Escapar caracteres especiais ($ vira $$)
+1199|Faça o build da sua aplicação em um servidor de build dedicado. Somente servidores com a função
+1200|são usados. Servidores com a função
+1201|não são usados. Se houver vários servidores de build conectados, o Coolify escolhe automaticamente um disponível.
+1202|Mais informações na
+1203|Esta reinicialização constrói uma nova imagem, porque uma configuração de build mudou:
+1205|Use {{ random }} para um subdomínio aleatório, {{ pr_id }} para o número do pull request ou {{ domain }} para o domínio da aplicação.
+1206|A chave de host
+1207|será removida.
+1208|não enviado
+1211|A partir da próxima implantação, o armazenamento é montado em
+1212|O Coolify não move os dados de
+1215|Literal (mantém os caracteres $ como estão)
+1216|Se o healthcheck falhar, sua aplicação ficará inacessível. Consulte o
+1217|Guia de healthchecks
+1218|Dev
+1223|Este volume ainda está em uso por:
+1224|Informe o
+1225|identificador para confirmar.
+1226|o comando remoto falhou
+1227|Deve corresponder exatamente ao segredo configurado em
+1229|Acesso de
+1232|(dp.st.*). Ele é fixado em um projeto e uma configuração. Crie-o no Doppler em Project &gt; Config &gt; Access.
+1233|Permissões selecionadas:
+1236|em horário desconhecido
+1237|novamente. Os novos valores substituem o login antigo.
+1238|Executa docker logout em
+1239|e remove as credenciais salvas.
+1241|· Sem estoque
+1242|certificados que nenhuma rota e nenhum recurso deste servidor usa:
+1243|(definido para este servidor)
+1244|A verificação de imagens está desativada para
+1245|corrigido por uma atualização
+1247|Atualização disponível:
+1248|o kernel
+1249|podem reiniciar o Docker, os containers em execução ou serviços essenciais do sistema, ou exigir uma reinicialização.
+1250|O Coolify não consegue acessar
+1251|está disponível
+1252|; este servidor usa
+1253|delas de segurança
+1254|a transferência
+1255|etapas são
+1256|Uma verificação falhou. A transferência não iniciou.
+1258|usado por backups de bancos de dados e volumes.
+1259|O caminho do diretório de backup no servidor WebDAV, por exemplo /remote.php/dav/files/USER/backups no Nextcloud.
+1260|agendamento(s) de backup deixarão de salvar no S3. Os objetos existentes neste armazenamento não serão excluídos.
+1262|O link de convite de
+1265|dados do período selecionado.
+1266|por número de requisições no período selecionado.
+1268|{}–{} de {}
+1269|95% das requisições foram concluídas dentro deste tempo de resposta
+1270|Ordenar por
+1272|Cancelar
+1273|Autorizar MCP
+1274|Autorizar
+1275|Esta aplicação poderá:
+1276|Usar as funções MCP disponíveis.
+1277|Você será redirecionado para
+1278|Conectado como:
+1281|escolha a opção ativa
+1287|latest, ou a tag na imagem
+1289|Domínios salvos{}: {}.
+1304|Tempo de resposta da conexão esgotado

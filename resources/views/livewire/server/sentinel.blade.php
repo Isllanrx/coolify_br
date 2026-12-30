@@ -1,9 +1,9 @@
 @php
     $sentinelStatusLabel = match ($sentinelStatus) {
-        'restarting' => 'Restarting',
-        'waiting' => 'Waiting for first report',
-        'in_sync' => 'In sync',
-        default => 'Out of sync',
+        'restarting' => __('server.restarting'),
+        'waiting' => __('server.waiting_for_first_report'),
+        'in_sync' => __('server.in_sync'),
+        default => __('server.out_of_sync'),
     };
     $sentinelStatusType = match ($sentinelStatus) {
         'in_sync' => 'success',
@@ -21,116 +21,111 @@
         <x-unsaved-bar action="submit"
             targets="sentinelCustomUrl,sentinelToken" />
 
-        <x-application.settings-section id="server-sentinel-overview-section" title="Sentinel"
-            helper="Monitor server and container health while collecting historical metrics.">
+        <x-application.settings-section id="server-sentinel-overview-section" :title="__('server.sentinel')"
+            :helper="__('server.monitor_server_and_container_health_while')">
             <x-slot:actions>
                 <div class="flex items-center gap-2">
                     <x-status-badge :status="$sentinelStatusLabel" :type="$sentinelStatusType" />
                     <x-forms.button wire:click="restartSentinel" canGate="update"
                         :canResource="$server">
                         <x-reicon name="refresh" class="size-3.5" />
-                        {{ $sentinelStatus === 'in_sync' ? 'Restart' : 'Sync' }}
+                        {{ $sentinelStatus === 'in_sync' ? __('common.restart') : __('server.sync') }}
                     </x-forms.button>
                 </div>
             </x-slot:actions>
 
             @if ($sentinelStatus === 'out_of_sync')
-                <x-callout type="warning" title="Sentinel is out of sync">
+                <x-callout type="warning" :title="__('server.sentinel_is_out_of_sync')">
                     <div class="space-y-3">
-                        <p>Sentinel has not reported within the expected interval. Check these items before syncing again:</p>
+                        <p>{{ __('server.sentinel_has_not_reported_within_the') }}</p>
                         @if ($sentinelPushProblem = $server->sentinelPushProblem())
-                            <p><span class="font-medium">Last error:</span> <code class="break-all">{{ $sentinelPushProblem }}</code></p>
+                            <p><span class="font-medium">{{ __('common.last_error') }}</span> <code class="break-all">{{ $sentinelPushProblem }}</code></p>
                         @endif
                         <ul class="list-disc space-y-1 pl-4">
-                            <li>Confirm that the <code>coolify-sentinel</code> container is running.</li>
+                            <li>{!! __('server.confirm_that_the_name_container_is', ['name' => '<code>coolify-sentinel</code>']) !!}</li>
                             <li>
-                                <a class="font-medium underline underline-offset-2"
-                                    href="{{ route('server.sentinel.logs', ['server_uuid' => $server->uuid]) }}"
-                                    wire:navigate>Open Sentinel logs</a>
-                                and review recent connection or push errors.
+                                {!! __('server.link_and_review_recent_connection_or', ['link' => '<a class="font-medium underline underline-offset-2" href="'.e(route('server.sentinel.logs', ['server_uuid' => $server->uuid])).'" wire:navigate>'.e(__('server.open_sentinel_logs')).'</a>']) !!}
                             </li>
-                            <li>Confirm that the Coolify URL and Sentinel token match this configuration.</li>
+                            <li>{{ __('server.confirm_that_the_coolify_url_and') }}</li>
                         </ul>
 
                         @if ($server->isLocalhost())
-                            <p>Sync Sentinel to recreate it on the Coolify Docker network.</p>
+                            <p>{{ __('server.sync_sentinel_to_recreate_it_on') }}</p>
                         @else
                             <div class="space-y-2">
-                                <p>The remote server needs outbound access to this Coolify URL. Sentinel reporting does not require an inbound listening port.</p>
+                                <p>{{ __('server.the_remote_server_needs_outbound_access') }}</p>
                                 @if (filled($sentinelCustomUrl))
                                     <p>
-                                        From the remote server, test
-                                        <code class="break-all">curl -fsS {{ escapeshellarg(rtrim($sentinelCustomUrl, '/') . '/api/health') }}</code>.
+                                        {!! __('server.from_the_remote_server_test_command', ['command' => '<code class="break-all">curl -fsS '.e(escapeshellarg(rtrim($sentinelCustomUrl, '/') . '/api/health')).'</code>']) !!}
                                     </p>
                                 @else
-                                    <p>Set a reachable Coolify URL before syncing Sentinel.</p>
+                                    <p>{{ __('server.set_a_reachable_coolify_url_before') }}</p>
                                 @endif
-                                <p>Check DNS, TLS certificates, outbound firewall rules, and proxy settings.</p>
+                                <p>{{ __('server.check_dns_tls_certificates_outbound_firewall') }}</p>
                             </div>
                         @endif
                     </div>
                 </x-callout>
             @elseif ($sentinelStatus === 'in_sync')
                 <p class="text-sm text-neutral-500 dark:text-fg-dim">
-                    Sentinel is connected and reporting server health to this Coolify instance.
+                    {{ __('server.sentinel_is_connected_and_reporting_server') }}
                 </p>
             @elseif ($sentinelStatus === 'restarting')
-                <p class="text-sm text-neutral-500 dark:text-fg-dim">Sentinel is restarting.</p>
+                <p class="text-sm text-neutral-500 dark:text-fg-dim">{{ __('server.sentinel_is_restarting') }}</p>
             @else
-                <p class="text-sm text-neutral-500 dark:text-fg-dim">Sentinel started and is waiting for its first authenticated report.</p>
+                <p class="text-sm text-neutral-500 dark:text-fg-dim">{{ __('server.sentinel_started_and_is_waiting_for') }}</p>
             @endif
         </x-application.settings-section>
 
         @if ($server->isSentinelEnabled())
-            <x-application.settings-section id="server-sentinel-connection-section" title="Connection"
-                helper="Configure how Sentinel authenticates with and reports to Coolify.">
+            <x-application.settings-section id="server-sentinel-connection-section" :title="__('common.connection')"
+                :helper="__('server.configure_how_sentinel_authenticates_with_and')">
                 <x-slot:actions>
                     <div class="flex items-center gap-2">
                         @can('manageSentinel', $server)
-                            <x-modal-confirmation title="Restore default Sentinel configuration?"
-                                buttonTitle="Restore defaults" submitAction="restoreDefaultConfiguration"
+                            <x-modal-confirmation :title="__('server.restore_default_sentinel_configuration')"
+                                :buttonTitle="__('server.restore_defaults')" submitAction="restoreDefaultConfiguration"
                                 :actions="[
-                                    'Restore the generated Coolify URL and default collection settings.',
-                                    'Clear debug logging and the development image override.',
-                                    'The Sentinel token and metrics setting will be preserved.',
-                                    'Restart Sentinel to apply the restored configuration.',
-                                ]" warningMessage="Your custom Sentinel configuration will be replaced with Coolify defaults."
+                                    __('server.restore_the_generated_coolify_url_and'),
+                                    __('server.clear_debug_logging_and_the_development'),
+                                    __('server.the_sentinel_token_and_metrics_setting'),
+                                    __('server.restart_sentinel_to_apply_the_restored'),
+                                ]" :warningMessage="__('server.your_custom_sentinel_configuration_will_be')"
                                 :confirmWithText="false" :confirmWithPassword="false"
-                                step2ButtonText="Restore defaults" />
+                                :step2ButtonText="__('server.restore_defaults')" />
                         @endcan
                         <x-forms.button canGate="update" :canResource="$server"
                             wire:click="regenerateSentinelToken">
-                            Regenerate token
+                            {{ __('server.regenerate_token') }}
                         </x-forms.button>
                     </div>
                 </x-slot:actions>
                 <div class="flex flex-col gap-4">
                     @if ($this->isPushUrlInsecure())
-                        <x-callout type="warning" title="Sentinel reports over plain HTTP">
-                            Sentinel sends its token with every report. Over HTTP, the token and the server data are not
-                            encrypted on the network. Set an HTTPS Coolify URL.
+                        <x-callout type="warning" :title="__('server.sentinel_reports_over_plain_http')">
+                            {{ __('server.sentinel_sends_its_token_with_every') }}
                         </x-callout>
                     @endif
                     <div class="grid gap-4 lg:grid-cols-2">
                         <x-forms.input canGate="update" :canResource="$server" id="sentinelCustomUrl"
-                            required label="Coolify URL"
-                            helper="Public URL used by Sentinel to reach this Coolify instance." />
+                            required :label="__('server.coolify_url')"
+                            :helper="__('server.public_url_used_by_sentinel_to')" />
                         <x-forms.input canGate="update" :canResource="$server" type="password"
-                            id="sentinelToken" label="Sentinel token" required
-                            helper="Authentication token used by Sentinel." />
+                            id="sentinelToken" :label="__('server.sentinel_token')" required
+                            :helper="__('server.authentication_token_used_by_sentinel')" />
                     </div>
                 </div>
             </x-application.settings-section>
 
             @if (isDev())
                 <x-application.settings-section id="server-sentinel-development-section"
-                    title="Development overrides"
-                    helper="Local testing controls that are unavailable in production.">
+                    :title="__('server.development_overrides')"
+                    :helper="__('server.local_testing_controls_that_are_unavailable')">
                     <div class="grid gap-4 lg:grid-cols-2">
-                        <x-forms.listbox id="isSentinelDebugEnabled" label="Debug logging"
+                        <x-forms.listbox id="isSentinelDebugEnabled" :label="__('server.debug_logging')"
                             onChange="instantSave" :options="[
-                                ['value' => false, 'label' => 'Standard logging'],
-                                ['value' => true, 'label' => 'Enable debug logging'],
+                                ['value' => false, 'label' => __('server.standard_logging')],
+                                ['value' => true, 'label' => __('server.enable_debug_logging')],
                             ]" />
                         <div x-data="{
                             customImage: localStorage.getItem('sentinel_custom_docker_image_{{ $server->uuid }}') || '',
@@ -148,12 +143,12 @@
                             <div class="flex items-end gap-2">
                                 <div class="min-w-0 flex-1">
                                     <x-forms.input canGate="update" :canResource="$server" x-model="customImage"
-                                        placeholder="sentinel:latest" label="Custom Docker image"
-                                        helper="Leave empty to use the default Sentinel image." />
+                                        :placeholder="__('server.sentinel_latest')" :label="__('server.custom_docker_image')"
+                                        :helper="__('server.leave_empty_to_use_the_default')" />
                                 </div>
                                 <x-forms.button canGate="update" :canResource="$server"
                                     x-on:click="applyCustomImage()">
-                                    Apply and restart
+                                    {{ __('server.apply_and_restart') }}
                                 </x-forms.button>
                             </div>
                         </div>

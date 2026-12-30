@@ -1,5 +1,5 @@
 <x-emails.layout>
-Your trial ended. All automations and integrations are disabled for all of your servers.
+{{ __('emails.your_trial_ended_all_automations_and') }}
 
-Please update payment details [here]({{ $stripeCustomerPortal }}) or in [Coolify Cloud](https://app.coolify.io) to continue using our services.
+{{ __('emails.please_update_payment_details_here_url', ['url' => $stripeCustomerPortal]) }}
 </x-emails.layout>

@@ -1,3 +1,3 @@
 <x-emails.layout>
-Your server ({{ $name }}) was offline for a while, but it is back online now. All automations & integrations are turned on again.
+{{ __('emails.your_server_name_was_offline_for', ['name' => $name]) }}
 </x-emails.layout>

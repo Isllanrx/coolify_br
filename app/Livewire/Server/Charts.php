@@ -59,7 +59,7 @@ class Charts extends Component
             $this->server->settings->save();
             $this->auditSentinelUpdate($changedFields);
 
-            $this->dispatch('success', 'Metrics settings updated. Restarting Sentinel.');
+            $this->dispatch('success', __('server.metrics_settings_updated_restarting_sentinel'));
         } catch (\Throwable $e) {
             handleError($e, $this);
         }
@@ -77,18 +77,18 @@ class Charts extends Component
 
             if ($this->server->isMetricsEnabled()) {
                 StartSentinel::run($this->server, true);
-                $this->dispatch('success', 'Metrics enabled. Starting Sentinel.');
+                $this->dispatch('success', __('server.metrics_enabled_starting_sentinel'));
                 $this->dispatch('refreshServerShow');
                 $this->redirect(route('server.metrics', ['server_uuid' => $this->server->uuid]), navigate: true);
             } elseif ($this->server->isBuildServer()) {
                 // Build servers cannot run Sentinel: the settings model turns it off and stops the container.
                 $this->server->settings->is_sentinel_enabled = false;
                 $this->server->settings->save();
-                $this->dispatch('success', 'Metrics disabled. Sentinel stopped, as build servers cannot run Sentinel.');
+                $this->dispatch('success', __('server.metrics_disabled_sentinel_stopped_as_build'));
                 $this->dispatch('refreshServerShow');
             } else {
                 $this->server->restartSentinel();
-                $this->dispatch('success', 'Metrics disabled. Restarting Sentinel.');
+                $this->dispatch('success', __('server.metrics_disabled_restarting_sentinel'));
                 $this->dispatch('refreshServerShow');
             }
         } catch (\Throwable $e) {

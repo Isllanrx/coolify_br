@@ -5,13 +5,13 @@
 
 <div style="color:red">
 
-"{{ $database_name }}" backups: There were some failed backups. Please login and check the logs for more details.
+{{ __('emails.name_backups_there_were_some_failed', ['name' => $database_name]) }}
 
 </div>
 
 @else
 
-"{{ $database_name }}" backups: All backups were successful.
+{{ __('emails.name_backups_all_backups_were_successful', ['name' => $database_name]) }}
 
 @endif
 

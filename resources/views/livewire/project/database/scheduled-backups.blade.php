@@ -37,17 +37,17 @@
     @if ($database->is_migrated && blank($database->custom_type))
         <form wire:submit="setCustomType" class="grid gap-4 p-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
             <div>
-                <x-forms.listbox id="custom_type" label="Database type" :options="[
+                <x-forms.listbox id="custom_type" :label="__('database.database_type')" :options="[
                     ['value' => 'mysql', 'label' => 'MySQL'],
                     ['value' => 'mariadb', 'label' => 'MariaDB'],
                     ['value' => 'postgresql', 'label' => 'PostgreSQL'],
                     ['value' => 'mongodb', 'label' => 'MongoDB'],
                 ]" />
                 <p class="mt-2 text-xs text-neutral-500 dark:text-fg-dim">
-                    Select the database engine before enabling automated backups.
+                    {{ __('database.select_the_database_engine_before_enabling') }}
                 </p>
             </div>
-            <x-forms.button type="submit">Set database type</x-forms.button>
+            <x-forms.button type="submit">{{ __('database.set_database_type') }}</x-forms.button>
         </form>
     @else
         @if ($database->scheduledBackups->isNotEmpty())
@@ -55,32 +55,32 @@
                 <div class="relative max-w-sm">
                     <x-reicon name="search"
                         class="pointer-events-none absolute top-1/2 left-2.5 z-10 size-3.5 -translate-y-1/2 text-neutral-400 dark:text-fg-faint" />
-                    <input type="search" x-model="search" aria-label="Search backups"
-                        class="input h-8! w-full pl-8! text-[13px]!" placeholder="Search backups" />
+                    <input type="search" x-model="search" aria-label="{{ __('common.search_backups') }}"
+                        class="input h-8! w-full pl-8! text-[13px]!" placeholder="{{ __('common.search_backups') }}" />
                 </div>
             </div>
         @endif
 
-        <x-application.settings-section title="Schedules"
-            helper="Backup schedules of this database." :flush="$database->scheduledBackups->isNotEmpty()">
+        <x-application.settings-section :title="__('common.schedules')"
+            :helper="__('database.backup_schedules_of_this_database')" :flush="$database->scheduledBackups->isNotEmpty()">
             @if ($database->scheduledBackups->isEmpty())
-                <x-empty size="sm" title="No scheduled backups"
-                    description="Create a schedule to start protecting this database."
+                <x-empty size="sm" :title="__('common.no_scheduled_backups')"
+                    :description="__('database.create_a_schedule_to_start_protecting')"
                     icon-name="storages" />
             @else
                 <div x-cloak x-show="search !== '' && !hasMatches()">
-                    <x-empty size="sm" title="No matching backup schedules"
-                        description="Try another database name, frequency, or storage name." />
+                    <x-empty size="sm" :title="__('database.no_matching_backup_schedules')"
+                        :description="__('database.try_another_database_name_frequency_or')" />
                 </div>
                 <div class="data-table w-full overflow-x-auto" x-show="search === '' || hasMatches()">
                     <div class="flex min-w-[48rem] flex-col">
                         <div class="data-table-header database-backup-table-grid">
-                            <span>Schedule</span>
-                            <span>Status</span>
+                            <span>{{ __('common.schedule') }}</span>
+                            <span>{{ __('common.status') }}</span>
                             <span>S3</span>
-                            <span>Last run</span>
-                            <span>Executions</span>
-                            <span class="text-right">Actions</span>
+                            <span>{{ __('common.last_run') }}</span>
+                            <span>{{ __('common.executions') }}</span>
+                            <span class="text-right">{{ __('common.actions') }}</span>
                         </div>
                         @php
                             $canManageBackups = auth()->user()?->can('manageBackups', $database) ?? false;
@@ -124,15 +124,15 @@
                                 <span>{{ $latestExecution?->finished_at?->diffForHumans() ?? ($latestStatus === 'running' ? 'Running now' : 'Never') }}</span>
                                 <span>{{ $backup->executions_count }}</span>
                                 <span class="flex justify-end" x-on:click.stop x-on:keydown.enter.stop>
-                                    <x-table.row-actions label="Backup schedule actions">
+                                    <x-table.row-actions :label="__('common.backup_schedule_actions')">
                                         @if ($canManageBackups)
                                             <x-table.row-action
                                                 :disabled="! str($database->status)->startsWith('running')"
                                                 :title="! str($database->status)->startsWith('running') ? 'The database must be running to start a backup.' : null"
-                                                wire:click="backupNow('{{ $backup->uuid }}')">Back up now</x-table.row-action>
+                                                wire:click="backupNow('{{ $backup->uuid }}')">{{ __('common.back_up_now') }}</x-table.row-action>
                                         @endif
                                         <x-table.row-action
-                                            wire:click="openSchedule('{{ $backup->uuid }}')">Edit</x-table.row-action>
+                                            wire:click="openSchedule('{{ $backup->uuid }}')">{{ __('common.edit') }}</x-table.row-action>
                                     </x-table.row-actions>
                                 </span>
                             </div>

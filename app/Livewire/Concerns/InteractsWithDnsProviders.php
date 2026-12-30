@@ -33,7 +33,7 @@ trait InteractsWithDnsProviders
         $this->authorizeDnsProviderChange();
         $this->loadDnsProviderProposals();
         if ($this->dnsProviderProposals === []) {
-            $this->dispatch('error', 'No connected DNS provider can manage the configured domains.');
+            $this->dispatch('error', __('common.no_connected_dns_provider_can_manage'));
 
             return;
         }
@@ -58,7 +58,7 @@ trait InteractsWithDnsProviders
         $zone = $this->findTeamZone($zoneId, $hostname);
         $content = $this->dnsRecordContent($content);
         if ($zone === null || $content === null || ! $this->isDnsHostnameOfResource($hostname)) {
-            $this->dispatch('error', 'No connected DNS provider or public server IP is available for this domain.');
+            $this->dispatch('error', __('common.no_connected_dns_provider_or_public'));
 
             return;
         }
@@ -78,7 +78,7 @@ trait InteractsWithDnsProviders
                 onlyUnusedHostname: ! $dns->canUseTeamDns($this->dnsResource()),
             );
             $this->markDnsManaged($hostname, $zone->integrationToken->name);
-            $this->dispatch('success', "DNS record created for {$hostname}.");
+            $this->dispatch('success', __('common.dns_record_created_for_hostname', ['hostname' => $hostname]));
             $this->loadDnsProviderProposals();
         } catch (DnsRecordConflictException $e) {
             $this->dnsProviderConflicts[$hostname.'|'.$zoneId] = [
@@ -159,7 +159,7 @@ trait InteractsWithDnsProviders
                 $content,
                 $onlyUnusedHostname,
             );
-            $this->dispatch('info', "Adding DNS record for {$proposal['hostname']}.");
+            $this->dispatch('info', __('common.adding_dns_record_for_value', ['value' => $proposal['hostname']]));
         }
 
         return true;
@@ -208,7 +208,7 @@ trait InteractsWithDnsProviders
         $zone = $this->findTeamZone($zoneId, $hostname);
         $content = $this->dnsRecordContent($conflict['proposed'] ?? null);
         if ($conflict === null || $zone === null || $content === null || ! $this->isDnsHostnameOfResource($hostname)) {
-            $this->dispatch('error', 'The DNS conflict is no longer available. Check the record again.');
+            $this->dispatch('error', __('common.the_dns_conflict_is_no_longer'));
 
             return;
         }
@@ -230,7 +230,7 @@ trait InteractsWithDnsProviders
                 onlyUnusedCoolifyRecord: ! $dns->canUseTeamDns($this->dnsResource()),
             );
             unset($this->dnsProviderConflicts[$key]);
-            $this->dispatch('success', "DNS record replaced for {$hostname}.");
+            $this->dispatch('success', __('common.dns_record_replaced_for_hostname', ['hostname' => $hostname]));
             $this->loadDnsProviderProposals();
         } catch (LockTimeoutException) {
             $this->dispatch('error', $this->dnsHostnameBusyMessage($hostname));
@@ -328,7 +328,7 @@ trait InteractsWithDnsProviders
         }
 
         $this->markDnsStatus($event['hostname'], 'failed', $event['message']);
-        $this->dispatch('error', "DNS record could not be added for {$event['hostname']}: {$event['message']}");
+        $this->dispatch('error', __('common.dns_record_could_not_be_added', ['value' => $event['hostname'], 'value_2' => $event['message']]));
     }
 
     /**
@@ -377,11 +377,11 @@ trait InteractsWithDnsProviders
     private function reportManagedDnsRelease(?ManagedDnsDeletionResult $result, string $change): void
     {
         if ($result === ManagedDnsDeletionResult::ChangedExternally) {
-            $this->dispatch('warning', "The domain was {$change}, but its DNS record changed externally and was left untouched.");
+            $this->dispatch('warning', __('common.the_domain_was_change_but_its', ['change' => $change]));
         } elseif ($result === ManagedDnsDeletionResult::Failed) {
-            $this->dispatch('warning', "The domain was {$change}, but its DNS record could not be deleted because Cloudflare did not respond. It was left untouched.");
+            $this->dispatch('warning', __('common.the_domain_was_change_but_its_dns', ['change' => $change]));
         } elseif ($result === ManagedDnsDeletionResult::Busy) {
-            $this->dispatch('warning', "The domain was {$change}, but another DNS change for the same hostname was in progress. Its DNS record was left untouched.");
+            $this->dispatch('warning', __('common.the_domain_was_change_but_another', ['change' => $change]));
         }
     }
 

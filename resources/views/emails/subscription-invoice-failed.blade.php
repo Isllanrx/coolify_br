@@ -1,5 +1,5 @@
 <x-emails.layout>
-Your last invoice has failed to be paid for Coolify Cloud.
+{{ __('emails.your_last_invoice_has_failed_to') }}
 
-Please update payment details [here]({{ $stripeCustomerPortal }}).
+{{ __('emails.please_update_payment_details_here_url_2', ['url' => $stripeCustomerPortal]) }}
 </x-emails.layout>

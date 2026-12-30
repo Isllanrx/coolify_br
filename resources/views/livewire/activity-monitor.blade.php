@@ -67,7 +67,7 @@
     @else
         @if ($showWaiting)
             <div class="flex justify-start">
-                <x-loading text="Waiting for the process to start..." />
+                <x-loading :text="__('common.waiting_for_the_process_to_start')" />
             </div>
         @endif
     @endif

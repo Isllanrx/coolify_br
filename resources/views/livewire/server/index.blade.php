@@ -1,16 +1,16 @@
 <div class="application-settings-form w-full">
     <x-slot:title>
-        Servers | Coolify
+        {{ __('nav.servers') }} | Coolify
     </x-slot>
 
     <div class="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <h1 class="min-w-0 text-[24px]! leading-7! font-semibold! tracking-tight!">Servers</h1>
+        <h1 class="min-w-0 text-[24px]! leading-7! font-semibold! tracking-tight!">{{ __('nav.servers') }}</h1>
         <div class="flex flex-wrap items-center gap-2">
             @can('createAnyResource')
                 <a href="{{ route('server.create') }}" {{ wireNavigate() }}
                     class="button w-fit shrink-0 whitespace-nowrap button-highlighted">
                     <x-reicon name="plus" class="size-3.5" />
-                    New server
+                    {{ __('server.new_server_2') }}
                 </a>
             @endcan
         </div>
@@ -29,11 +29,11 @@
             $sentinelNeedsAttention = $isReady && $server->isSentinelEnabled() && $server->sentinelStatus() === 'out_of_sync';
 
             $status = match (true) {
-                $isTransferredAway => 'Transferred away',
-                $server->settings->force_disabled => 'Disabled',
-                $proxyNeedsAttention || $sentinelNeedsAttention => 'Attention required',
-                $isReady => 'Ready',
-                default => 'Validation required',
+                $isTransferredAway => __('server.status_transferred_away'),
+                $server->settings->force_disabled => __('server.status_disabled'),
+                $proxyNeedsAttention || $sentinelNeedsAttention => __('server.status_attention_required'),
+                $isReady => __('server.status_ready'),
+                default => __('server.status_validation_required'),
             };
 
             $statusType = match (true) {
@@ -47,13 +47,13 @@
             $patchBadges = [];
             if ($patchStatus !== null) {
                 $patchBadges[] = match (true) {
-                    $patchStatus['error'] !== null => ['label' => 'Patch check failed', 'type' => 'error'],
-                    $patchStatus['security'] > 0 => ['label' => $patchStatus['security'].' security '.str('update')->plural($patchStatus['security']), 'type' => 'error'],
-                    $patchStatus['updates'] > 0 => ['label' => $patchStatus['updates'].' '.str('update')->plural($patchStatus['updates']), 'type' => 'warning'],
-                    default => ['label' => 'Up to date', 'type' => 'success'],
+                    $patchStatus['error'] !== null => ['label' => __('server.patch_check_failed'), 'type' => 'error'],
+                    $patchStatus['security'] > 0 => ['label' => trans_choice('server.count_security_update_count_security_updates', $patchStatus['security']), 'type' => 'error'],
+                    $patchStatus['updates'] > 0 => ['label' => trans_choice('server.count_update_count_updates', $patchStatus['updates']), 'type' => 'warning'],
+                    default => ['label' => __('common.up_to_date'), 'type' => 'success'],
                 };
                 if ($patchStatus['error'] === null && $patchStatus['reboot_required']) {
-                    $patchBadges[] = ['label' => 'Reboot required', 'type' => 'warning'];
+                    $patchBadges[] = ['label' => __('server.reboot_required'), 'type' => 'warning'];
                 }
             }
 
@@ -73,7 +73,7 @@
                     'rebootRequired' => $patchStatus['error'] === null && $patchStatus['reboot_required'],
                 ],
                 'patchBadges' => $patchBadges,
-                'patchCheckedAt' => $patchStatus === null ? null : 'Patches checked '.$patchStatus['checked_at']->diffForHumans(),
+                'patchCheckedAt' => $patchStatus === null ? null : __('server.patches_checked_time', ['time' => $patchStatus['checked_at']->diffForHumans()]),
             ];
         })->values();
 
@@ -102,19 +102,19 @@
         }
     }">
         @if ($servers->isEmpty())
-            <x-empty title="No servers yet"
-                description="Add a server to deploy applications, databases, and services."
+            <x-empty :title="__('common.no_servers_yet')"
+                :description="__('server.add_a_server_to_deploy_applications')"
                 icon-name="servers" />
         @else
             <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div class="relative w-full sm:max-w-sm">
                     <x-reicon name="search"
                         class="pointer-events-none absolute top-1/2 left-2.5 z-10 size-3.5 -translate-y-1/2 text-neutral-400 dark:text-fg-faint" />
-                    <input x-model.debounce.150ms="search" type="search" placeholder="Search servers"
+                    <input x-model.debounce.150ms="search" type="search" placeholder="{{ __('server.search_servers') }}"
                         class="h-8! w-full rounded-lg! border-neutral-200! bg-white! py-0! pr-8! pl-8! text-[12px]! shadow-none! placeholder:text-neutral-400 focus:border-accent! focus:ring-0! dark:border-white/[0.08]! dark:bg-white/[0.035]! dark:text-fg! dark:placeholder:text-fg-faint">
                     <button x-cloak x-show="search" x-on:click="search = ''" type="button"
                         class="absolute top-1/2 right-2 flex size-5 -translate-y-1/2 items-center justify-center rounded text-neutral-400 transition-colors hover:bg-neutral-100 hover:text-black dark:text-fg-faint dark:hover:bg-white/[0.07] dark:hover:text-fg"
-                        aria-label="Clear search">
+                        aria-label="{{ __('common.clear_search') }}">
                         <x-reicon name="x" class="size-3" />
                     </button>
                 </div>
@@ -157,7 +157,7 @@
                             </div>
                             @if ($serverRow['statusType'] !== 'success')
                                 <span data-tooltip="{{ $serverRow['status'] }}"
-                                    aria-label="Server status: {{ $serverRow['status'] }}"
+                                    aria-label="{{ __('common.server_status_status', ['status' => $serverRow['status']]) }}"
                                     @class([
                                         'ml-auto flex size-6 shrink-0 items-center justify-center rounded-md',
                                         'text-orange-500 dark:text-warning' => $serverRow['statusType'] === 'warning',
@@ -173,7 +173,7 @@
                         @endphp
                         @if ($cardPatchBadges !== [])
                             <div class="relative z-10 mt-auto flex cursor-pointer flex-wrap gap-1.5 pt-3"
-                                role="link" tabindex="0" aria-label="Open patches"
+                                role="link" tabindex="0" aria-label="{{ __('server.open_patches') }}"
                                 @click.prevent.stop="openPatches(@js($serverRow['patchesHref']))"
                                 @keydown.enter.prevent.stop="openPatches(@js($serverRow['patchesHref']))"
                                 data-tooltip="{{ $serverRow['patchCheckedAt'] }}">
@@ -192,12 +192,12 @@
                     'grid min-w-[480px] grid-cols-[minmax(0,1fr)_9.5rem] border-b border-neutral-200 bg-neutral-50 px-4 py-2.5 text-[11px] font-medium text-neutral-500 md:min-w-[560px] md:grid-cols-[minmax(0,1fr)_6rem_9.5rem] dark:border-white/[0.08] dark:bg-white/[0.05] dark:text-fg-faint',
                     'lg:min-w-[760px] lg:grid-cols-[minmax(0,1fr)_6rem_12rem_9.5rem]' => $showPatches,
                 ])>
-                    <div>Server</div>
-                    <div class="hidden md:block">Resources</div>
+                    <div>{{ __('common.server') }}</div>
+                    <div class="hidden md:block">{{ __('common.resources') }}</div>
                     @if ($showPatches)
-                        <div class="hidden lg:block">Patches</div>
+                        <div class="hidden lg:block">{{ __('server.patches') }}</div>
                     @endif
-                    <div>Status</div>
+                    <div>{{ __('common.status') }}</div>
                 </div>
                 <template x-for="server in filteredServers" :key="server.uuid">
                     <a :href="server.href" {{ wireNavigate() }}
@@ -231,7 +231,7 @@
                         </div>
                         @if ($showPatches)
                             <div class="hidden cursor-pointer flex-wrap gap-1 lg:flex" :data-tooltip="server.patchCheckedAt"
-                                role="link" tabindex="0" aria-label="Open patches"
+                                role="link" tabindex="0" aria-label="{{ __('server.open_patches') }}"
                                 @click.prevent.stop="openPatches(server.patchesHref)"
                                 @keydown.enter.prevent.stop="openPatches(server.patchesHref)">
                                 <template x-for="badge in server.patchBadges" :key="badge.label">
@@ -259,8 +259,8 @@
             <div x-show="filteredServers.length === 0"
                 class="flex min-h-52 flex-col items-center justify-center rounded-xl border border-neutral-200 bg-white px-6 text-center dark:border-white/[0.08] dark:bg-white/[0.05]">
                 <x-reicon name="search" class="mb-3 size-6 text-neutral-300 dark:text-fg-faint" />
-                <p class="text-[13px] font-medium">No matching servers</p>
-                <p class="mt-1 text-[12px] text-neutral-500 dark:text-fg-dim">Try a different search.</p>
+                <p class="text-[13px] font-medium">{{ __('common.no_matching_servers') }}</p>
+                <p class="mt-1 text-[12px] text-neutral-500 dark:text-fg-dim">{{ __('common.try_a_different_search') }}</p>
             </div>
         @endif
 

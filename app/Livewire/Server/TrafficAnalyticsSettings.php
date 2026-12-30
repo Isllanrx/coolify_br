@@ -107,7 +107,7 @@ class TrafficAnalyticsSettings extends Component
             auditLog('ui.server.traffic_analytics.updated', $this->auditContext([
                 'changed_fields' => ['traffic_topn', 'traffic_sample_threshold', 'traffic_retention_1h_days', 'traffic_retention_1d_days', 'is_geoip_enabled', 'geoip_refresh_days', 'geoip_maxmind_license_key', 'traffic_ip_mode'],
             ]));
-            $this->dispatch('success', 'Traffic analytics settings updated. Restarting Sentinel.');
+            $this->dispatch('success', __('server.traffic_analytics_settings_updated_restarting_sentinel'));
         } catch (\Throwable $e) {
             handleError($e, $this);
         }
@@ -128,7 +128,7 @@ class TrafficAnalyticsSettings extends Component
     private function caddyRedeployNote(): ?string
     {
         return $this->server->proxyType() === ProxyTypes::CADDY->value
-            ? 'Caddy logs a resource only after you redeploy it.'
+            ? __('server.caddy_logs_a_resource_only_after')
             : null;
     }
 
@@ -142,17 +142,17 @@ class TrafficAnalyticsSettings extends Component
 
     private function proxyToggleMessage(bool $enabled, bool $proxyRestarted): string
     {
-        $state = $enabled ? 'enabled' : 'disabled';
+        $state = $enabled ? __('server.enabled') : __('server.disabled');
 
         if ($proxyRestarted) {
-            return "Traffic analytics {$state}. Restarting proxy and Sentinel.";
+            return __('server.traffic_analytics_state_restarting_proxy_and', ['state' => $state]);
         }
 
         if ($this->server->hasTrafficAnalyticsProxy()) {
-            return "Traffic analytics {$state}. The proxy is stopped, so the new configuration applies the next time you start it.";
+            return __('server.traffic_analytics_state_the_proxy_is', ['state' => $state]);
         }
 
-        return "Traffic analytics {$state}.";
+        return __('server.traffic_analytics_state', ['state' => $state]);
     }
 
     private function auditContext(array $context = []): array

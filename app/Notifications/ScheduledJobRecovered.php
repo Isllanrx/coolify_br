@@ -47,7 +47,7 @@ class ScheduledJobRecovered extends CustomEmailNotification
     public function toMail(): MailMessage
     {
         $mail = new MailMessage;
-        $mail->subject("Coolify: {$this->title}");
+        $mail->subject(__('notifications.coolify_title', ['title' => $this->title]));
         $mail->view('emails.scheduled-job-recovered', [
             'title' => $this->title,
             'url' => $this->url,
@@ -60,12 +60,12 @@ class ScheduledJobRecovered extends CustomEmailNotification
     {
         $message = new DiscordMessage(
             title: ':white_check_mark: '.$this->title,
-            description: 'The last run succeeded after failed runs.',
+            description: __('notifications.the_last_run_succeeded_after_failed'),
             color: DiscordMessage::successColor(),
         );
 
         if ($this->url) {
-            $message->addField('Link', '[Open in Coolify]('.$this->url.')');
+            $message->addField(__('common.link'), '[Open in Coolify]('.$this->url.')');
         }
 
         return $message;
@@ -74,7 +74,7 @@ class ScheduledJobRecovered extends CustomEmailNotification
     public function toTelegram(): array
     {
         return [
-            'message' => "Coolify: {$this->title}\n\nThe last run succeeded after failed runs.",
+            'message' => __("Coolify: :p1\n\nThe last run succeeded after failed runs.", ['p1' => $this->title]),
         ];
     }
 
@@ -83,8 +83,8 @@ class ScheduledJobRecovered extends CustomEmailNotification
         return new PushoverMessage(
             title: $this->title,
             level: 'success',
-            message: 'The last run succeeded after failed runs.',
-            buttons: $this->url ? [['text' => 'Open in Coolify', 'url' => $this->url]] : [],
+            message: __('notifications.the_last_run_succeeded_after_failed'),
+            buttons: $this->url ? [['text' => __('Open in Coolify'), 'url' => $this->url]] : [],
         );
     }
 

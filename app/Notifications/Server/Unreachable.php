@@ -39,7 +39,7 @@ class Unreachable extends CustomEmailNotification
     public function toMail(): ?MailMessage
     {
         $mail = new MailMessage;
-        $mail->subject("Coolify: Your server ({$this->server->name}) is unreachable.");
+        $mail->subject(__('notifications.coolify_your_server_name_is_unreachable_2', ['name' => $this->server->name]));
         $mail->view('emails.server-lost-connection', [
             'name' => $this->server->name,
         ]);
@@ -50,12 +50,12 @@ class Unreachable extends CustomEmailNotification
     public function toDiscord(): ?DiscordMessage
     {
         $message = new DiscordMessage(
-            title: ':cross_mark: Server unreachable',
-            description: "Your server '{$this->server->name}' is unreachable.",
+            title: ':cross_mark: '.__('common.server_unreachable'),
+            description: __('notifications.your_server_name_is_unreachable', ['name' => $this->server->name]),
             color: DiscordMessage::errorColor(),
         );
 
-        $message->addField('IMPORTANT', 'We automatically try to revive your server and turn on all automations & integrations.');
+        $message->addField(__('notifications.important'), __('notifications.we_automatically_try_to_revive_your'));
 
         return $message;
     }
@@ -63,27 +63,27 @@ class Unreachable extends CustomEmailNotification
     public function toTelegram(): ?array
     {
         return [
-            'message' => "Coolify: Your server '{$this->server->name}' is unreachable. All automations & integrations are turned off! Please check your server! IMPORTANT: We automatically try to revive your server and turn on all automations & integrations.",
+            'message' => __('notifications.coolify_your_server_name_is_unreachable', ['name' => $this->server->name]),
         ];
     }
 
     public function toPushover(): PushoverMessage
     {
         return new PushoverMessage(
-            title: 'Server unreachable',
+            title: __('common.server_unreachable'),
             level: 'error',
-            message: "Your server '{$this->server->name}' is unreachable.<br/>All automations & integrations are turned off!<br/><br/><b>IMPORTANT:</b> We automatically try to revive your server and turn on all automations & integrations.",
+            message: __('notifications.your_server_name_is_unreachable', ['name' => $this->server->name]).'<br/>'.__('common.all_automations_integrations_are_turned_off').'<br/><br/><b>'.__('notifications.important_2').'</b> '.__('notifications.we_automatically_try_to_revive_your'),
         );
     }
 
     public function toSlack(): SlackMessage
     {
-        $description = "Your server '{$this->server->name}' is unreachable.\n";
-        $description .= "All automations & integrations are turned off!\n\n";
-        $description .= '*IMPORTANT:* We automatically try to revive your server and turn on all automations & integrations.';
+        $description = __('notifications.your_server_name_is_unreachable', ['name' => $this->server->name])."\n";
+        $description .= __('common.all_automations_integrations_are_turned_off')."\n\n";
+        $description .= '*'.__('notifications.important_2').'* '.__('notifications.we_automatically_try_to_revive_your');
 
         return new SlackMessage(
-            title: 'Server unreachable',
+            title: __('common.server_unreachable'),
             description: $description,
             color: SlackMessage::errorColor()
         );

@@ -104,7 +104,7 @@ class Transfer extends Component
         try {
             $this->authorize('transfer', $this->server);
             if ($this->isLocalhost) {
-                throw new \RuntimeException('The Coolify host (localhost) cannot be transferred.');
+                throw new \RuntimeException(__('server.the_coolify_host_localhost_cannot_be_transferred'));
             }
 
             $migrator->start(
@@ -121,7 +121,7 @@ class Transfer extends Component
 
             $this->server->refresh();
             $this->lastWarnings = [];
-            $this->dispatch('success', 'All checks passed. The transfer started.');
+            $this->dispatch('success', __('server.all_checks_passed_the_transfer_started'));
         } catch (Throwable $e) {
             // A failed check is saved in the transfer log, so show it.
             $this->server->refresh();
@@ -145,7 +145,7 @@ class Transfer extends Component
             ]);
 
             $this->server->refresh();
-            $this->dispatch('success', 'The other instance started the transfer back.');
+            $this->dispatch('success', __('server.the_other_instance_started_the_transfer'));
         } catch (Throwable $e) {
             handleError($e, $this);
         } finally {

@@ -90,7 +90,7 @@ class Index extends Component
     {
         $this->authorize('canAccessTerminal');
         if ($this->selected_uuid === 'default') {
-            $this->dispatch('error', 'Please select a server or a container.');
+            $this->dispatch('error', __('common.please_select_a_server_or_a'));
 
             return;
         }

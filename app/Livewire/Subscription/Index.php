@@ -110,7 +110,7 @@ class Index extends Component
             // Log the error
             logger()->error('Stripe API error: '.$e->getMessage());
             // Set a flag to show an error message to the user
-            $this->addError('stripe', 'Could not retrieve subscription information. Please try again later.');
+            $this->addError('stripe', __('subscription.could_not_retrieve_subscription_information_please'));
         } finally {
             $this->loading = false;
         }

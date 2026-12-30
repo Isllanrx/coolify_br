@@ -1,13 +1,13 @@
 @if ($ignores->isEmpty())
-    <x-empty size="sm" title="No ignored findings." />
+    <x-empty size="sm" :title="__('image_scan.no_ignored_findings')" />
 @else
     <div class="data-table">
         <div class="data-table-header image-scan-ignores-table-grid">
-            <span>Finding or package</span>
-            <span>Reason</span>
-            <span>Expires</span>
-            <span>Set for</span>
-            <span class="text-right">Actions</span>
+            <span>{{ __('image_scan.finding_or_package') }}</span>
+            <span>{{ __('common.reason') }}</span>
+            <span>{{ __('common.expires') }}</span>
+            <span>{{ __('image_scan.set_for') }}</span>
+            <span class="text-right">{{ __('common.actions') }}</span>
         </div>
         @foreach ($ignores as $ignore)
             @php($isTeamWide = $ignore->resource_id === null)
@@ -33,11 +33,11 @@
                         @if ($showsTeamSettingsLink)
                             <a href="{{ route('team.image-scanning') }}" wire:navigate
                                 class="inline-flex h-7 items-center rounded-md px-2 text-[11px] font-medium text-neutral-600 hover:bg-neutral-100 dark:text-fg-dim dark:hover:bg-white/[0.06]">
-                                Team settings
+                                {{ __('image_scan.team_settings') }}
                             </a>
                         @endif
                     @elseif ($canEdit)
-                        <x-modal-confirmation title="Remove this ignore?"
+                        <x-modal-confirmation :title="__('image_scan.remove_this_ignore')"
                             submitAction="removeIgnore('{{ $ignore->uuid }}')" :actions="[
                                 'The finding counts again for the status, alerts, and Block deploys.',
                             ]"
@@ -46,7 +46,7 @@
                             <x-slot:trigger>
                                 <button type="button"
                                     class="inline-flex h-7 items-center rounded-md px-2 text-[11px] font-medium text-error transition-colors hover:bg-error/10">
-                                    Remove
+                                    {{ __('common.remove') }}
                                 </button>
                             </x-slot:trigger>
                         </x-modal-confirmation>

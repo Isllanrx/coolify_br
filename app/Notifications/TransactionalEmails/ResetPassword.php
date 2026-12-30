@@ -37,7 +37,7 @@ class ResetPassword extends Notification
     {
         $type = set_transanctional_email_settings();
         if (blank($type)) {
-            throw new Exception('No email settings found.');
+            throw new Exception(__('No email settings found.'));
         }
 
         return ['mail'];
@@ -58,7 +58,7 @@ class ResetPassword extends Notification
         $mail = new MailMessage;
         $mail->from($from['address'], $from['name']);
         $mail->withSymfonyMessage(fn ($message) => prevent_mail_from_header_folding($message, $this->settings));
-        $mail->subject('Coolify: Reset Password');
+        $mail->subject(__('notifications.coolify_reset_password'));
         $mail->view('emails.reset-password', ['url' => $url, 'count' => config('auth.passwords.'.config('auth.defaults.passwords').'.expire')]);
 
         return $mail;

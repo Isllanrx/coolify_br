@@ -1,5 +1,3 @@
 <x-emails.layout>
-{{ $text }}
-
-[Check the new key]({{ $url }})
+{{ __('emails.text_check_the_new_key_url', ['text' => $text, 'url' => $url]) }}
 </x-emails.layout>

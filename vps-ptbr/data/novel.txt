@@ -1,0 +1,992 @@
+765
+# 0250002af37eb98caa260d68da5e5b44.php
+Summed across {} servers; visitors seen on multiple servers may be double-counted.
+# 06942f63434962ece672593a71ab680b.php
+{}To use this GitHub App with another account or organization, click Repositories and install it there. Coolify adds a new source for each installation.
+Installed on {}.
+# 0807df0a4322260acf0a816bfc657bc2.php
+Enable metrics on {}
+Enable metrics on {} servers
+# 0acbaf2a216f7163a29113b2507d2854.php
+Edit login for {}
+Delete the login for {}?
+# 0c5b7bfedc1e5f0c531d5e12a9aaf2a5.php
+The invitation link for {} stops working.
+# 0f693db5508d72db193f92bfde84f5d7.php
+flex items-start gap-3 rounded-lg border px-3 py-2.5 text-sm {}
+# 11c4fbaaac650122fe78b3994ea68046.php
+{} · {} schedule
+# 11d82d9e138dc000f9d9b6cbb3505e92.php
+This restart builds a new image, because a build setting changed: {}.
+# 18189660f6de9d61545388fe705c00ad.php
+{} · Out of stock
+# 1a9d26192fb6430277111f577f20fdc5.php
+Current access: {}
+# 1dad4a7607fbbe0621ec90109cf63cec.php
+my-1 h-3 {} rounded-full
+# 1e4ac6d7e49ea25f5e58197a1d056980.php
+Export ID: {}
+# 1e6c33d209d3a7d357ea6df7c3f20dc7.php
+{} selected
+# 23326ceef1cd1c060509914cc4055a1d.php
+More information about {}
+# 2b674c3be2c5c1282e5636749f338ddf.php
+Delete unused ({})
+Delete {} certificates that no route and no resource on this server uses: {}.
+# 2bd4cd37eab9dd7fd82f9da12820c849.php
+Top {} by request count for the selected range.
+No {} data for the selected range.
+# 2beb64855ad138510f2337fffdaaf485.php
+{}#server-host-key-section
+# 32b42fbbec6fc8cb067ac4d8802736fc.php
+Trusted, {} mode
+# 35addbf65d747dbbcb6917a68c8258f1.php
+{} exploited
+Image scanning is off for {}.
+{} fixed by an update
+Update available: {}
+Update {}?
+Coolify updates {}.
+# 37d4a6986506f1c5469eed99f4be4021.php
+inline-flex max-w-full items-center whitespace-nowrap text-neutral-700 dark:text-fg {}
+# 384b7d50b1f8b99b3c40208c1fe32342.php
+Gitea · {}
+# 42f582cebbb81aded7e833e2aa7cd033.php
+Gitea / Forgejo App for {}
+# 505f926534dd6bac60253ebf61943621.php
+Sort by {}
+# 56dc5b584378520633e2957f346c8240.php
+if ($event.detail.envId === {}) modalOpen = false
+# 5803a10fd98a5adc4f280727314aa925.php
+No {} tokens
+# 5ec35618ff04d8aa60d26dea0af6e6d7.php
+{} servers do not scan images.
+localStorage.setItem({}, '1'); hidden = true
+# 688195cbfa1ff8e58fb2e0e5c535c13d.php
+{} used by database and volume backups.
+{} destination
+# 743efd8d3a7e0f20548527a7febbdefd.php
+Application {} will be removed from this server and will keep running on {}.
+# 76d18d01ade1b5ccace6a6be1be87e3c.php
+No account matches {}.
+# 7e99abdcad98298b53cee659af1e7822.php
+absolute top-1/2 z-10 -translate-y-1/2 {}
+# 84b966a6cbd6848050a6248b26c2a014.php
+Must exactly match the secret configured in {}. New secrets need at least 16 characters. Secrets shorter than 32 characters are locked for a minute after 30 failed deliveries, also for valid deliveries. Leave empty to disable this webhook.
+# 8a4350d1196bb5a8d83001f20ce44c8f.php
+The host key {} of {} will be removed.
+# 92552630ec7a10e25b33dcf91d7688e4.php
+From the next deployment, the storage mounts {}.
+Coolify does not move the data from {}. Copy it yourself if you need it.
+# 99deb3eb2df3361488152996b382c4c1.php
+if ($event.detail.previewId === {}) modalOpen = false
+# 9bc1e532dd4534c44135076617059158.php
+New SMTP server: {}
+The SMTP server {} is deleted. Coolify then uses the next server in the list.
+# 9cb52b37857831415a3b45413366e8c7.php
+{} storage
+# 9d6e2029551212f13694091d5faad6f2.php
+close(); if (! navigator.clipboard) { Livewire.dispatch('error', ['The clipboard needs HTTPS or localhost.']); return; } window.copyTextToClipboard($wire.copyList('{}')) .then(() => Livewire.dispatch('success', [{}])) .catch(() => Livewire.dispatch('error', ['Could not copy the list.']))
+Copied {} as Markdown.
+Copied the IDs of {}.
+# Actions.php
+Subscription cancelled immediately by user at {}
+# All.php
+# Compose default: {}
+Preview deployments: {}
+# ApiAbility.php
+Missing required permissions: {}
+# ApiTokenForm.php
+Keep current ({})
+# Application.php
+The primary server uses {} and {} uses {}. All servers of an application must use the same proxy, because they share the same proxy labels.
+A resource that a member with access to this application cannot change uses the Docker image {}. Set a different Docker image name, or give the member access to that resource.
+A resource that you cannot change uses the Docker image {}. Set a different Docker image name.
+The application {}
+{} also builds the Docker image {}. Coolify tags each build with the commit SHA (latest for a Dockerfile set in Coolify, pr-<id>-<commit> for previews) and pushes the Docker image tag only in addition. A different Docker image tag does not keep the images apart, so one application can run the image of the other. Set a different Docker image name for each application in the General settings, for example {}-staging.
+The Git source of this application ({} with ID {}) does not exist. Select a Git source on the Source page of the application, then deploy again.
+{}://x-access-token:{}@{}/{}.git
+{}://oauth2:{}@{}/{}.git
+{} -o IdentityFile=none -o IdentitiesOnly=yes
+git {} clone
+git {} fetch
+echo 'Checking out {}'
+{} git
+{} clone
+This preview shares a network with production. The variable {} uses the service name "{}" as a hostname, which can reach the production container. Use ${{}} as the hostname instead.
+else {} cat-file blob "$object" </dev/null; fi;
+Failed to read Git source. Please verify repository access and try again.{}
+The Docker Compose file at {} (branch: {}) has an include that Coolify cannot use, so Coolify did not load it. {}
+Docker Compose file at {} (branch: {}) is a symbolic link. Coolify reads only regular files from the repository. Commit the file itself instead of a link to it.
+Docker Compose file not found at: {} (branch: {})<br><br>Check if you used the right extension (.yaml or .yml) in the compose file name.
+Failed to read the Docker Compose file from the repository.{}
+Coolify did not load the Docker Compose file at {} (branch: {}). {}
+The Docker Compose file at {} (branch: {}) is not safe to use, so Coolify did not load it. {}
+Docker Compose file at {} (branch: {}) is empty.<br><br>Check that the file in the repository has content and that your changes are committed and pushed.
+# ApplicationConfigurationSnapshot.php
+Available at build: {}
+Available at runtime: {}
+Hidden ({})
+# AtomicFilesystem.php
+Could not create a temporary file to write [{}].
+Could not write [{}].
+Could not replace [{}].
+# AuthorizedKeys.php
+{ echo "The old key is not in ~/.ssh/authorized_keys of the SSH user." >&2; exit {}; }
+# AutoUpdateNotifier.php
+Automatic update started: Coolify {} to {}.
+Automatic update finished: Coolify is now on {}.
+Automatic update failed: {} Fix the cause, then start the update again: {}/settings/updates
+# BackupNowButton.php
+echo-private:user.{},DatabaseStatusChanged
+# ByHetzner.php
+Hetzner API error: {}
+# CancelSubscription.php
+Status in Stripe: {}
+Error verifying subscription {}: {}
+Failed to cancel subscription {}: {}
+Subscription cancelled due to user account deletion at {}
+# CancelSubscriptionAtPeriodEnd.php
+Stripe error: {}
+# ChangelogService.php
+Successfully cleared {} read status records
+Failed to clear read status: {}
+# CheckDomainDns.php
+Cloudflare sends {} to another server. {}
+DNS points to {} ({}) (or Cloudflare).
+DNS points to {} (or Cloudflare).
+# CheckUpdates.php
+Error parsing zypper output: {}
+# CleanupDocker.php
+Skipped: the build cache was not pruned because deployment {} is queued or running on this server.
+Docker cleanup did not finish within {} seconds. The remaining cleanup commands were not run.
+# CloneVolumeDataWithSourceStopped.php
+Could not check that the containers stopped: {}
+These containers still run: {}
+Coolify copied the volume data of '{}' to its clone, but could not start '{}' again. Start it manually. Error: {}
+Copying the volume data of '{}' to its clone failed. The clone may have no or partial data.
+Coolify started '{}' again.
+Coolify could not start '{}' again. Start it manually.
+Coolify did not copy the volume data of '{}' to its clone, because stopping '{}' failed. The clone has no copied data.
+Some containers of '{}' were still running, so Coolify started its stopped containers again.
+Some containers of '{}' are still running. Coolify could not start its stopped containers again. Start '{}' manually.
+'{}' is still running.
+Some containers of '{}' stopped and others are still running. Coolify could not queue a redeploy of '{}' to bring back its stopped containers. Redeploy it manually.
+Some containers of '{}' stopped and others were still running, so Coolify started a redeploy of '{}' to bring back its stopped containers
+{}. Coolify could not find the commit that ran before, so the redeploy uses the configured commit or image tag.
+{} with the commit that ran before ({}).
+# CloudProviderApiException.php
+{} cannot process the request now. Try again later.
+{} could not find a requested resource, for example the location, server type, image, or SSH key.
+{} rejected the request because of a conflict with an existing resource.
+{} rejected the request as invalid. Check the selected values and your account limits.{}
+Invalid fields: {}.
+(error code: {})
+# CloudflareDnsProvider.php
+The Cloudflare token needs the {} permission.
+Several DNS records already exist for {}. Update them in Cloudflare.
+# CloudflareTunnelService.php
+Cloudflare returned no account for the zone {}.
+The Cloudflare token of the tunnel no longer exists. Delete the tunnel {} in Cloudflare.
+{} Delete the tunnel {} in Cloudflare.
+Cloudflare did not respond. Delete the tunnel {} in Cloudflare.
+Cloudflare could not delete the tunnel {}. Delete it in Cloudflare.
+No Cloudflare zone of the token {} manages {}.
+The DNS record {} changed outside Coolify and was left untouched.
+The DNS record {} could not be deleted. Delete it in Cloudflare.
+Cloudflare Tunnel request failed{}
+# ComposeIncludeFlattener.php
+A Docker Compose file can include and extend at most {} files.
+{} is not a Docker Compose file.
+Each {} must be a non-empty string.
+Remote includes are not supported ({}). Add the file to the repository instead.
+The {} {} cannot use variables.
+The {} {} contains characters that are not allowed.
+The {} {} must be a relative path inside the repository.
+The {} {} must stay inside the repository.
+Docker Compose {}
+The include section needs Docker Compose {} or later on the server. The server has {}.
+{} exceeds the 5 MiB size limit.
+# ConfigurationDiff.php
+{} (build-time variable)
+# ConfigureAutomaticSecurityUpdates.php
+Automatic security updates are not supported for the package manager {}.
+rm -f {} {}/coolify.conf {}/coolify.conf
+# ConfigureCloudflared.php
+echo '{}' | base64 -d | tee docker-compose.yml > /dev/null
+# ConfigureDevelopmentQemuHost.php
+virsh net-info {}
+virsh net-define {}
+virsh net-start {}
+<network> <name>{}</name> <forward mode="nat"/> <bridge name="{}" stp="on" delay="0"/> <ip address="{}" netmask="{}"> <dhcp> <range start="{}" end="{}"/> </dhcp> </ip> </network>
+Command failed: {}
+Invalid DEVELOPMENT_QEMU_INSTANCE: {}. Use [a-z0-9_-] without leading, trailing, or repeated dashes.
+# ContainerFilesystemService.php
+tar czf - -C {} .
+# CoolifyUpgradeStatus.php
+Waiting for Coolify {} to come online...
+# Create.php
+{}#endpoint-section
+# Dashboard.php
+{} resources need a security update now.
+# DatabaseStartException.php
+This ClickHouse database keeps its current data in the unnamed Docker volume {}, not in its data volume. A start or restart would use the data volume, and the current data would seem lost. On the database's General page, click "Keep current data" first.
+# Delete.php
+Delete all resources ({} total): {}
+# DeleteService.php
+Could not remove these volumes: {}
+# DeleteUserAccount.php
+Delete all projects, servers, and Git sources of the team "{}".
+Make another member of the team "{}" an admin or owner.
+the team "{}"
+Could not cancel the subscription of {}. Your account was not deleted. Please try again.
+The servers, projects, and Git sources of the team "{}" will be removed from Coolify. Nothing is stopped on the servers.
+# DeployServiceApplication.php
+Saved configuration files to {}.
+{} < /dev/null
+# DnsResolver.php
+Failed to open socket (code {}: {})
+# DockerRegistryLogins.php
+There is no saved login for {} on this server.
+The command failed with exit code {}.
+# DopplerService.php
+Doppler API error: {}
+# EnsureContentFilesOnServer.php
+Warning: A directory that is not empty is at {} on the server. Coolify did not write the configuration file for {}. Remove the directory on the server, then start the resource again.
+Warning: A symbolic link or a special file is at {} on the server. Coolify did not write the configuration file for {}.
+Warning: Coolify cannot check the configuration file {} on the server.
+Writing {} missing configuration files.
+Warning: Coolify cannot write the configuration file {}: {}
+# EnvVarInput.php
+{} input-with-password-toggle
+# EnvironmentCanvas.php
+Open to see this {}
+# EnvironmentVariable.php
+Environment variable {} already exists.
+It adds a reference to the shared variable {}.{}. Check the Docker Compose file, then load it with the Load compose button.
+It adds a reference to the shared variable {}.{}, and no user is logged in to check that the reference is allowed. Load the Docker Compose file in Coolify as a user who can read the variable, then deploy again.
+This API token is limited to selected projects, environments, or resources, so it cannot reference the {} shared variable {}. Use a token for the whole team.
+You cannot reference the shared variable {}, because you cannot read its value.
+The resource references the shared variable {}.{}, and you cannot read the {} variables of the target environment.
+# EnvironmentVariableAnalyzer.php
+⚠️ Build-time environment variable warning: {}={}
+Setting {} to {} as a build-time variable may cause issues. {} Consider: {}
+# ExecuteRemoteCommand.php
+Command execution failed (exit code {}): {} Error: {}
+SSH connection failed. Retrying... (Attempt {}/{}, waiting {}s) Error: {}
+# FileBrowser.php
+The server could not pull the Coolify helper image ({}:{}). Check that the server can reach the registry.
+# FileDownloadStorageService.php
+Could not add the auto-delete lifecycle rule to bucket "{}". The S3 provider must support lifecycle rules, and the key must be allowed to change them. Error: {}
+"{}" uses an internal Docker host name. Your servers and browsers cannot reach it. Use an S3 endpoint with a public or LAN address.
+Could not connect to "{}". Check the endpoint. Your servers and browsers must reach it too. Error: {}
+Bucket "{}" allows anonymous listing. Make the bucket private before you use it for file downloads.
+if [ -f {} ]; then stat -L -c %s {}; fi
+# FleetExport.php
+, +{} more
+# FleetVulnerabilities.php
+Resources with {} ({})
+Security of {} ({})
+{} not scanned, so Coolify cannot tell.
+# FtpsRequestFailed.php
+FTPS request failed: {}
+# GetLogs.php
+Pull Request: {}
+[... Output truncated at {} limit ...]
+# GithubApp.php
+You cannot delete this GitHub App because it is in use by {} application(s). Delete them first.
+# GithubPrivateRepository.php
+Failed to load branches of {}/{} with error: {}
+# GithubRunnerApi.php
+Could not read the runner group: {}
+Coolify {}
+Could not create a runner group: {}
+Could not register the runner on GitHub: {}
+Could not read the workflow run: {}
+Could not read the workflow job: {}
+Could not cancel the workflow run: the GitHub App needs the repository permission "Actions": write ({}).
+Could not cancel the workflow run: {}
+Could not remove the runner from GitHub: {}
+# GithubRunnerContainer.php
+-v {}-sock:/var/run -v {}-work:/home/runner/_work -v {}-externals:/home/runner/externals
+# GlobalSearch.php
+{} {} {} {} {} application applications app apps
+{} {} {} {} {} {} service services
+{} {} postgresql {} database databases db
+{} {} mysql {} database databases db
+{} {} mariadb {} database databases db
+{} {} mongodb {} database databases db
+{} {} redis valkey {} database databases db
+{} {} keydb {} database databases db
+{} {} dragonfly {} database databases db
+{} {} clickhouse {} database databases db
+{} {} sqlite {} database databases db
+{} {} {} server servers
+{} {} project projects
+{} {} {} environment
+# HandlesNotificationResponse.php
+{} notification failed with {} status code.
+# HasSecretManager.php
+Missing secret keys: {} (referenced by {}).
+Could not fetch remote secrets: {}
+# HasSecretManagerAutocomplete.php
+Too many secret manager key requests. Try again in {} seconds.
+# Help.php
+User: `{}` with subject: `{}` has the following problem: `{}`
+# HostingerService.php
+Hostinger API error: {}
+Hostinger order {} is waiting for payment. Finish the VPS setup in hPanel.
+# ImageStartPin.php
+Pulling the scanned build of {}.
+# Index.php
+Pull request #{}
+Stripe API error: {}
+# InfisicalService.php
+Infisical API error: {}
+Infisical login failed: {}
+# Input.php
+{} input-with-stepper
+# InstallDocker.php
+echo '{}' | base64 -d | tee /etc/docker/daemon.json.coolify > /dev/null
+# InstallSysbox.php
+Sysbox packages are not available for the {} architecture.
+Sysbox needs Linux kernel {} or newer. This server runs {}.
+{} is not a valid JSON object. Fix it, then install Sysbox again.
+echo 'Saving the current Docker network settings in {} so that Docker does not restart.'
+echo {} | base64 -d | tee {} > /dev/null
+{} update
+# IntegrationTokenValidator.php
+Could not connect to the {} API. Check the network connection of Coolify and try again.
+# InvalidWebhookPayloadException.php
+Nothing to do. Invalid '{}' in the request.
+# InviteLink.php
+{} is already a member of {}.
+You have been invited to {} on {}.
+# LivewireRequestFailurePreview.php
+<!doctype html><html><body><h1>Gateway time-out</h1><p>cloudflare proxy error {}</p></body></html>
+# LocalFileVolume.php
+Coolify cannot check the file {} on the server.
+A symbolic link or a special file is at {} on the server. Coolify did not write the file.
+The following file is a directory on the server, but you are trying to mark it as a file: {}<br><br>Please delete the directory on the server or mark it as directory.
+Invalid {}: the path is empty.
+Invalid {}: use an absolute path instead of ~.
+Invalid {}: a relative path must stay inside the resource directory.
+Invalid {}: '.' and '..' segments are not allowed.
+Invalid {}: the root directory cannot be mounted.
+{} is a symbolic link on the server. Coolify does not write a file through a symbolic link. Remove the link or use another path.
+# ManualWebhookSecret.php
+The :attribute must be at least {} characters.
+# NewDynamicConfiguration.php
+Caddy rejected the configuration, so it was not saved. {}
+# OidcDiscoveryDocument.php
+Discovery document is missing required field: {}
+# OidcTokenValidator.php
+Unable to parse JWKS: {}
+id_token validation failed: {}
+# PreventHtmlTransform.php
+{}, no-transform
+# PrivateKey.php
+openssh-key-v1 {}none
+Failed to generate new {} key: {}
+Failed to open lock file for SSH key: {}
+Failed to acquire lock for SSH key: {}
+Failed to write SSH key to filesystem. Check disk space and permissions for: {}
+SSH key file was not created: {}
+SSH key file content verification failed: {}
+# RefreshCandidates.php
+No newer version of {} is better yet. Coolify checks again every day.
+Cannot read the tags of {}. Log in to {} on {}.
+Daily limit of version checks reached on {}. Coolify checks again tomorrow.
+Untrusted certificate on {}. Install its CA on {}.
+Coolify could not check for newer versions of {}. It tries again tomorrow.
+# RefundSubscription.php
+Subscription status is '{}'.
+Full refund processed within 30-day window at {}
+CRITICAL: Refund succeeded but cancel failed for subscription {}, team {}. Manual intervention required.
+# Reicons.php
+<symbol id="{}" viewBox="0 0 24 24" fill="none">{}</symbol>
+# ResourceDnsRecords.php
+The resource still uses {}. Remove the domain first; its DNS record is then released.
+{} is not a domain of this resource.
+The address must be a public address of the server: {}.
+No connected DNS provider of the team manages {}.
+Several DNS providers manage {}. Set integration_token_uuid to one of: {}.
+# ResourceOperations.php
+{}#resource-operations
+# ResourceSecretManager.php
+{} is not a valid variable name.
+A variable with the key {} already exists.
+# RuntimeLogTargets.php
+{} containers
+# S3Storage.php
+The storage {} must not contain control characters.
+S3 endpoint is not allowed: {}
+S3 bucket name is not allowed: {}
+Storage settings are not allowed: {}
+Coolify cannot write to {} on the storage: {}
+Could not connect to the {} server: {}
+Could not connect to the {} server within 15 seconds. Please verify the host, port, credentials, and network/firewall settings.
+# SafeSmtpHost.php
+The SMTP host points to a local or private address that is not allowed. Configure allowed internal targets: {}#endpoint-section
+# SafeWebhookUrl.php
+The :attribute must use the {} scheme.
+Refused the request to {}: {}
+Refused a redirect to another host ({}://{}).
+# SaveProxyConfiguration.php
+The {} container_name must be coolify-proxy. Coolify uses this name to manage the proxy.
+# ScanHostPackages.php
+step packages-size exited with code {}
+step copy exited with code {}
+# ScanImage.php
+invalid image reference '{}' of {}: {}
+step db-status exited with code {} (timeout)
+step pull exited with code {}
+step inspect exited with code {}
+could not read the free disk space: {}
+needed {} bytes, free {} and {} bytes
+could not save the scan row of image {}
+step {} did not report an exit code (the command did not run or the SSH connection failed), output: {}
+step {} was killed because it ran out of memory
+step {} exited with code {} (timeout)
+step {} exited with code {}, all exit codes: {}
+# ScanSettings.php
+Use {} default ({})
+# ScannerCommands.php
+type=bind,src={}/in,dst=/in,readonly
+found=0; for p in {}; do if [ -e "$p" ]; then found=1; fi; done; if [ $failed -eq 1 ]; then echo '{} copy 2'; elif [ $found -eq 1 ]; then echo '{} copy 0'; else echo '{} copy 1'; fi
+type=bind,src={}/tpl,dst=/tpl,readonly
+The {} scanner image is not pinned to a sha256 digest.
+if {}; then echo '{} {} 0'; else echo "{} {} $?"; fi
+type=bind,src={}/scratch,dst=/scratch
+type=bind,src={}/ca,dst={},readonly
+type=volume,src={},dst=/db,readonly
+type=bind,src={},dst=/sbom/sbom.json,readonly
+echo {} | base64 -d | tee {} >/dev/null
+type=bind,src={}/auth,dst=/auth,readonly
+# ScannerText.php
+{}: {} vulnerability
+{} vulnerability
+# ScheduledJobDeliveryService.php
+Skipped: the queued job did not start within {} minutes.
+Docker cleanup job failed with the following error: {}
+Scheduled occurrence skipped: {}
+# ScheduledTask.php
+Disabled automatically after {} failed runs in a row since {} UTC.
+# SecretManagerLink.php
+Unsupported secret manager provider [{}].
+# SecurityActions.php
+Change the version to {} in the compose file of this app, then redeploy.
+Update to {}.
+Pull the newer build of {} and redeploy.
+Pull the newer build of {} and restart.
+Change the base image to {} in your Dockerfile, then redeploy.
+Upgrade {} to {} or later in your Dockerfile.
+Upgrade {} to {} or later, then redeploy.{}
+# SecurityCard.php
+{} no longer gets security fixes.
+Rebuild commit {} without cache.
+Coolify rebuilds commit {} without cache and redeploys it.
+Pull the newest build of {}?
+Pull the build of {} that Coolify scanned.
+Coolify pulls exactly the build that it scanned, not a build pushed after the check. The settings keep {}, so later restarts pull its newest build as usual.
+Update to {}
+Update to {}?
+Pull the images and restart the service: {}.
+# SecurityGate.php
+{}, which no longer gets security fixes.
+This image uses {} {}
+{} that attackers {}.
+Deploy blocked: this image has {} that attackers {}.
+Deploy blocked: this image has security problems that attackers {}.
+Deploy blocked: this image has {} that {} a security update.
+{} security problems
+fixed in {}
+and {} more
+# SecuritySentences.php
+Coolify needs to check this image again: {}.
+{} more problems that attackers {} have no fix yet.
+One more problem that attackers {} has no fix yet.
+{} of {} images were checked
+the last check was {}
+and {} more problems that this update fixes
+This is a patch release of {}. Your data stays as it is. The database restarts and is unavailable for a few seconds.
+{} has {} that attackers {}. {}
+{} needs no action.
+{} needs another check: {}.
+{} has not been checked yet.
+Coolify is checking for newer versions of {}.
+{} not in the newest {} image yet.
+No known attacks on {}.
+Until then, limit access to {}, or ignore problems in unused parts.
+Until then, limit access to {}, or ignore the problem if the part is not used.
+{} has a newer build of {}.
+{} is the newest release of this line on {}.
+{} is the newest {} release on {}.
+{} Coolify scanned it{}
+{} is the newest release of your base image. Coolify scanned it{}
+The advisory lists {} {} as the first fixed version.
+The current {} image already has the fixed system packages.
+{} of {} images {} an update
+{} known issues
+Coolify checked {}
+a newer build of {}
+{}: you already run the newest {}.
+build of {}
+{} version
+{}: {} newer, but not better.
+{}, a new major version, fixes {}. Coolify does not change major versions for you, because they can need a data migration or code changes: read its upgrade notes first.
+The newest major version, {}, is not better either.
+{}, and no fixed version of {} exists yet.
+{}. Fixed versions exist, but the image does not include them yet.
+{}. Some of them have a fixed version that the image does not include yet.
+It has {} other problems that attackers are not known to use.
+a {} problem
+{} {} problems
+{} has a newer build that fixes {}.{}
+{} has {}. {} to fix {}.
+{} has {} that attackers {}.
+{} of them
+{} to fix {}.
+This fixes {} {}.
+A newer build of this image is available. {}
+Attackers are not known to use {}.
+{} critical
+{} high
+{} medium
+{} has {} that attackers {}, and no fixed version exists yet. Coolify checks every day and tells you when a fix is out. Until then, limit who can reach this app, or {}.
+It moves off {} {}
+# SecurityStatus.php
+Update {} and {} to {}.
+# SeedDevelopmentQemuServer.php
+Unknown development QEMU profile: {}
+# SeedDevelopmentTraefikCertificates.php
+Server {} does not use Traefik.
+# Sentinel.php
+echo-private:team.{},SentinelRestarted
+echo-private:team.{},SentinelSynchronized
+# Server.php
+:80, :443 { reverse_proxy {}:80 { rewrite /503.html handle_response { copy_response 503 } } }
+# This file is generated by Coolify, do not edit it manually. {}
+# This file is automatically generated by Coolify. # Do not edit it manually (only if you know what are you doing). {}
+{} { encode zstd gzip handle /app/* { reverse_proxy coolify:6001 { stream_close_delay {} } } handle /terminal/ws { reverse_proxy coolify:6002 { stream_close_delay {} } } reverse_proxy coolify:8080 }
+Too many server validations. Please try again in {} seconds.
+Coolify could not read the Docker Engine version. Run "{}" on the server as the {} user. It must exit without an error and print only JSON. Text from shell startup files (for example ~/.bashrc) breaks the output.
+Docker Engine {} is installed, but Coolify needs version {} or newer. Please upgrade Docker: {}.
+# ServerImageScanning.php
+{} minutes
+# ServerTransferBundle.php
+Unsupported schema_version {}. Expected {}.
+Missing coolify_version. Export the server again with Coolify {} or newer.
+This bundle was exported from Coolify {}. Upgrade this instance (Coolify {}) to {} or newer before you import it.
+Missing server.{}.
+The bundle has {} {}. A bundle can have at most {} {}.
+The ssl_certificates.{}.{} must be PEM content, not a file path.
+The ssl_certificates.{}.common_name is not a valid certificate name.
+The ssl_certificates.{}.common_name must be a valid DNS name for a server certificate.
+The ssl_certificates.{}.subject_alternative_names must be a list.
+The ssl_certificates.{}.subject_alternative_names.{} is not a valid subject alternative name.
+{} is not a valid id. An id may only contain letters, digits, hyphens, and underscores (at most 64 characters).
+{} must be a string.
+{} is not a valid cron expression or frequency.
+{}.ports_mappings must be a string.
+{}.ports_mappings must be a comma-separated list of port mappings (e.g. 5432:5432,127.0.0.1:8080:80/udp).
+# ServerTransferClaimer.php
+Server '{}' is now managed by {}. This instance stopped managing it.
+# ServerTransferCoverage.php
+Exported as cloudflare_tunnel_integration_token_uuid. {}
+Exported as scope_kind and scope_uuid. {}
+Exported as resource_kind and resource_uuid. {}
+Exported as github_app_uuid. {}
+Exported as source.kind and source.uuid. {}
+Exported as target.kind and target.uuid. {}
+# ServerTransferExporter.php
+{} {} between resources on the environment canvas {} not transferred, because one of the linked resources stays on this instance.
+A {} used on this server does not belong to the server team. Select a {} of this team first.
+SSH key {}: {} The key moves unchanged. Rotate it to an Ed25519 key after the transfer.
+DNS record {} is not transferred, because its DNS provider token belongs to another team. The target instance does not manage it.
+DNS record {} stays managed by this instance, because a resource that is not transferred also uses it. The target instance does not update or delete it.
+If a repository of these applications has a manual webhook to Coolify, change its URL to the target: {}. Use {target_url}/webhooks/source/github/events/manual, {target_url}/webhooks/source/gitlab/events/manual, {target_url}/webhooks/source/bitbucket/events/manual, or {target_url}/webhooks/source/gitea/events/manual.
+On GitHub, open the settings of GitHub App {}. Set the Webhook URL to {target_url}/webhooks/source/github/events, the Setup URL to {target_url}/webhooks/source/github/install, and the Callback URL to {target_url}/login/github/app.
+In GitLab, open Settings > Webhooks of every project that uses GitLab App {}, and set the webhook URL to {target_url}/webhooks/source/gitlab/events.
+In Gitea, open the OAuth2 application of Gitea App {} and set the redirect URI to {target_url}/webhooks/source/gitea/redirect. Then set the webhook URL of every repository that uses it to {target_url}/webhooks/source/gitea/events.
+Cannot decrypt private key "{}" (uuid={}). This instance APP_KEY does not match the key that encrypted the data (common after regenerating .dev-instances/*.env). Restore the original APP_KEY or re-save the private key material. Original error: {}
+The icon of project {} cannot be read, so it is not transferred. Upload it again on the target instance.
+The icon of project {} is larger than 2 MB, so it is not transferred. Upload it again on the target instance.
+# ServerTransferImporter.php
+A server with UUID {} already exists on this instance.
+A server with IP/domain {} and SSH port {} already exists on this instance.
+Server imported, but automatic claim failed: {}
+The server with UUID {} is still being deleted on this instance. Wait a minute, then transfer again.
+A server with UUID {} already exists on this instance. Delete/transfer it first, or import with preserve_uuids=false.
+A server with IP/domain {} and SSH port {} already exists on this instance. Remove it first.
+Server '{}' was transferred to this instance. Open the server to finish the transfer: {} steps to check.
+The {} UUID {} cannot be used on this instance. Adopt mode needs the same UUID to keep the running containers. If you deleted the {} on this instance, delete it permanently first.
+Team shared variable {} already exists on this instance. It keeps its value here, which can differ from the value on the source instance.
+The icon of project {} was not imported, because {}. Upload it again in the project settings.
+The GitHub runner settings of this server were not imported, because they are not valid: {} Set up GitHub runners on the server again.
+A link between resources on the canvas of environment {} was not imported, because one of its resources was not imported.
+Application {}: its {} was not found on this instance; set the source again.
+Application {}: its private key was not found on this instance; select the private key again.
+Application {}
+Database {}
+Service {}
+Volume {} mounts a SQLite database that is not part of this transfer. Coolify does not protect it when that database or its applications are deleted.
+Backup of {}: S3 upload was turned off because its S3 storage was not found.
+Backup of {}: its S3 storage was not found; select it again.
+{}: its secret manager token was not found on this instance; link the secret manager source again.
+DNS record {}: its DNS zone or resources were not imported, so this instance does not manage it.
+DNS record {}: this instance could not take ownership; it will not change or delete it.
+The vulnerability scan rules of {} were not imported, because they are not valid: {} Set the scan rules again.
+The vulnerability ignore for {} was not imported, because {}.
+it is not valid: {}
+# ServerTransferMigrator.php
+Running checks before the transfer to {}.
+{} of {} checks failed: {}
+The transfer did not start, because {} check(s) failed. Fix them, then transfer again.
+Transfer result unknown: {}
+Transfer failed: {}
+{} The target manages the server, but this instance could not mark it as transferred. Call POST /api/v1/servers/{}/transfer/complete on this instance.
+{} This instance could not ask {} whether it imported the server. Check the server on the target. If the target manages it, call POST /api/v1/servers/{}/transfer/complete on this instance. If not, transfer again.
+This instance cannot connect to the server over SSH: {}. Fix the connection, then transfer again.
+{} deployment(s) on this server are queued or running. Wait until they finish or cancel them, then transfer the server.
+no {} is running on the server
+{} {}(s) on this server are running. Wait until they finish, then transfer the server.
+NOTE: the system-wide {} '{}' of this instance is not transferred, and the target has no matching one. These applications need a new git source on the target: {}. The finish list on the target shows them.
+NOTE: project '{}' also has {} {} on other servers. They stay on this instance; only the resources of this server are transferred.
+Export {} created. Sending it to {}. The target imports the server and takes over management.
+Server was imported on {}, but the target could not take management of it. This instance still manages the server. Delete the imported server on the target, fix the problem, then transfer again. Target warnings: {}
+Server was imported on {}, but this instance could not mark it as transferred: {}. Call POST /api/v1/servers/{uuid}/transfer/complete on this instance so automations stay disabled here. Do not re-import on the target.
+Server migrated to {}. Automations disabled on this instance.
+This instance cannot reach {}: {}
+The API token of the other instance needs root, or read:sensitive and write, from an admin or owner. {}
+The other instance does not know this server, or does not support transfers. {}
+The other instance did not start the transfer back (HTTP {}): {}
+transfer back {}
+Could not reach target instance at {}: {}
+Transfer to target failed: {}
+The target instance does not support server transfer. Upgrade it to Coolify {} or newer.
+the target answered with HTTP {}
+Target import failed (HTTP {}): {}
+the target instance at {} can be reached
+They did not run, because "{}" failed.
+This instance cannot reach the target instance: {}
+Use a token with the root permission, or the write and deploy permissions, from an admin or owner. Target response: {}
+The target instance answered with HTTP {}: {}
+on the target: {}
+The import request did not finish ({}). The target can still finish the import, so this instance asks the target for the result.
+Asking the target for the import result (attempt {} of {}).
+# Service.php
+Docker Compose rejected the file, so Coolify did not save it. {}
+# ServiceComposeUrl.php
+The current request contains duplicate URLs: {}. Use force_domain_override=true to proceed.
+# SftpConnection.php
+The SFTP server sent an unexpected reply (type {}).
+The SFTP server did not answer within {} seconds.
+# SftpFilesystemAdapter.php
+The server does not return the type of "{}".
+"{}" exists and is not a directory.
+# SharedVariableCanvas.php
+{} variables
+{} variable
+{} / {} variables
+# Show.php
+{} token is valid.
+{} token validation failed. Please check the token.
+echo-private:team.{},ServerValidated
+# Source.php
+Coolify always uses the published host keys of {}. Remove the lines of these hosts.
+# SshMultiplexingHelper.php
+timeout {} scp
+timeout {} ssh
+ssh -F /dev/null -O {} -o ControlPath={} localhost
+SSH connection failed: Coolify could not read the SSH host key of the server{}
+# SshRetryable.php
+to server {}
+after {} attempts
+SSH connection failed{}
+# SslHelper.php
+Failed to generate private key: {}
+Failed to export private key: {}
+[ req ] prompt = no distinguished_name = distinguished_name req_extensions = req_ext [ distinguished_name ] CN = {} [ req_ext ] basicConstraints = {} keyUsage = {} {} [ v3_req ] basicConstraints = {} keyUsage = {} {} subjectKeyIdentifier = hash {}
+Failed to generate CSR: {}
+Failed to sign certificate: {}
+Failed to export certificate: {}
+SSL Certificate generation failed: {}
+find {} -mindepth 1 -maxdepth 1 -name coolify-ca.crt -type d -exec rm -rf {} +
+# StagesCloneArchives.php
+Could not create a clone directory on server {}: the name is not a valid directory name.
+Could not create a temporary clone directory on server {}.
+# StandaloneClickhouse.php
+{{range .Mounts}}{{if eq .Destination "{}"}}{{.Type}} {{.Name}}{{end}}{{end}}
+# StandaloneMongodb.php
+mongodb://{}:{}@{}:27017/?directConnection=true
+mongodb://{}:{}@{}:{}/?directConnection=true
+# StartClickhouse.php
+echo '{}' | base64 -d | tee {}/docker-compose.yml > /dev/null
+echo '{}' | tee {}/README.md > /dev/null
+Pulling {} image.
+# StartDatabaseProxy.php
+Unsupported database type: {}
+user nginx; worker_processes 2; error_log /var/log/nginx/error.log; events { worker_connections 1024; } stream { resolver 127.0.0.11 valid=10s; server { {} {} {} } }
+TCP Proxy for {} database has been disabled due to error: {}
+# StartDevelopmentQemuVm.php
+virsh resume {}
+virsh start {}
+virsh shutdown {}
+addgroup {} docker
+version: 2 ethernets: default: match: macaddress: "{}" dhcp4: true
+# StartDragonfly.php
+rm -rf {}/ssl
+chown -R 999:999 {}/ssl/server.key {}/ssl/server.crt
+# StartKeydb.php
+chown 999:999 {}/keydb.conf
+echo '{}' | base64 -d | tee {}/{} > /dev/null
+# StartLogDrain.php
+[FILTER] Name modify Match * Set coolify.server_name {} Rename COOLIFY_APP_NAME coolify.app_name Rename COOLIFY_PROJECT_NAME coolify.project_name Rename COOLIFY_SERVER_IP coolify.server_ip Rename COOLIFY_ENVIRONMENT_NAME coolify.environment_name Rename coolify.resourceName coolify.app_name Rename coolify.projectName coolify.project_name Rename coolify.environmentName coolify.environment_name Rename coolify.serviceNam
+Custom log drain config is not allowed: {}
+Custom log drain parser config is not allowed: {}
+services: coolify-log-drain: image: cr.fluentbit.io/fluent/fluent-bit:5.1 container_name: coolify-log-drain command: -c /fluent-bit.conf env_file: - .env volumes: - ./fluent-bit.conf:/fluent-bit.conf:ro - ./parsers.conf:/parsers.conf:ro - ./files:/files:ro ports: - 127.0.0.1:24224:24224 labels: - coolify.managed=true - {}={} restart: unless-stopped
+echo '{}' | base64 -d | tee {}/.env > /dev/null
+# StartMongodb.php
+echo '{}' | base64 -d | tee {}/docker-entrypoint-initdb.d/01-default-database.js > /dev/null
+# StartPostgresql.php
+echo '{}' | base64 -d | tee {} > /dev/null
+# StartProxy.php
+echo '{}' | base64 -d | tee {}/dynamic/Caddyfile > /dev/null
+# StartRedis.php
+chown 999:999 {}/redis.conf
+# StartSentinel.php
+The Sentinel setting {} must not contain a line break.
+# StartService.php
+echo 'Saved configuration files to {}.'
+touch {}/.env
+{} pull < /dev/null
+{} start < /dev/null
+Warning: Could not connect {} to the {} network.
+Removing container {}, so that it does not keep the deleted volume {}.
+# StopApplication.php
+Server {} is not functional.
+# StopDatabase.php
+Database stop failed: {}
+# Team.php
+{} Team
+# TeamVulnerabilities.php
+{} of {} images
+Check again: {}.
+# TerminalSessionService.php
+Terminal session {} on {} ({})
+# ThrottleFailedApiRequests.php
+Too many failed API requests. Retry after {} seconds.
+# TracksDeliveryFailures.php
+{} notifications were disabled after {} failed deliveries in a row. Reason: {} Please fix the settings and enable {} notifications again: {}/notifications/{}
+# TransferFinish.php
+echo-private:team.{},TransferFinishChanged
+# TransferFinishChecklist.php
+Marked as done by {}.
+The previous instance keeps a copy of the SSH key. Open the SSH key of this server in Security > Private Keys and use Rotate key. It moves the server to a new key and removes the old public key from ~/.ssh/authorized_keys on the server.{}
+The key is also weak: {} Rotate key replaces it with an Ed25519 key.
+Webhook URL of GitHub App {}
+Setup and Callback URL of GitHub App {}
+GitLab webhooks of GitLab App {}
+Manual webhook of {}
+Domain {} points to the server
+S3 storage {} works from this instance
+Git source of {}
+Sentinel sent data at {}.
+GitHub cannot be asked with the App key. {}
+Current URL: {}
+A webhook arrived at {}.
+Resolves to {}; the server is {}. If a proxy or load balancer is in front, mark it as done.
+GitHub answered with HTTP {}: {}
+GitHub App {} cannot read the repository.
+Uses {}.
+# UpdateCoolify.php
+Cannot determine latest version: CDN unavailable and cache version ({}) is older than running version ({})
+Cannot downgrade from {} to {}. If you need to downgrade, please do so manually via Docker commands.
+The database backup failed, so the update was not started.{} You can turn off "Backup before update" in Settings > Backup to update without a backup.
+# UpdatePackage.php
+dnf upgrade -y {}
+apk upgrade {}
+# UpdateResourceImage.php
+The variable {} also sets the image of {}. Change the versions in the compose file.
+The compose file uses the variable {} in another place too. Change the version in the compose file.
+The variable {} sets more than one of these images. Change the versions in the compose file.
+The variable {} is locked, so Coolify does not change it.
+The variable {} refers to another variable. Change the version there.
+The compose file sets the image of {} in another way. Change it in the compose file.
+# UpdateSubscriptionQuantity.php
+Minimum server limit is {}.
+CRITICAL: Stripe quantity revert failed for subscription {}, team {}. Manual reconciliation required.
+# UpgradeAlreadyRunningException.php
+Another Coolify upgrade is already running. Wait for it to finish. If it has stopped, you can upgrade again {} minutes after its last status update.
+# UploadController.php
+Unsupported file type. Allowed extensions: {}
+File exceeds maximum allowed size of {}.
+# UploadStorage.php
+The backup uploads of this team use their storage limit of {}. Import the uploaded backups, or wait until unfinished uploads expire, then try again.
+# ValidCloudInitYaml.php
+The :attribute must be valid YAML format. Error: {}
+The :attribute must be either a valid bash script (starting with #!) or valid cloud-config YAML. YAML parse error: {}
+# ValidDnsServers.php
+The following entries are not valid DNS server IP addresses: {}
+# ValidFluentBitConfig.php
+The :attribute is not allowed: {}
+line {} uses the {} directive.
+line {} is not a valid section header.
+line {} uses the [{}] section. Allowed sections: {}.
+line {} is outside a section.
+line {} has an invalid key.
+line {} uses the {} key.
+line {} must name a plugin literally.
+line {} uses the {} plugin.
+# ValidIpOrCidr.php
+The following entries are not valid IP addresses or CIDR notations: {}
+# ValidateAndInstall.php
+{} Installation Logs
+# ValidateServer.php
+Vultr instance is {}. Power it on before validating.
+DigitalOcean droplet is {}. Power it on before validating.
+Hostinger VPS is {}. Power it on before validating.
+Prerequisites ({}) are not installed. Please install them before continuing or use the validation with installation endpoint.
+# ValidationPatterns.php
+Invalid environment variable name {}. Names must start with a letter or underscore and contain only letters, numbers, and underscores.
+The {} must be at least :min character.
+# VaultService.php
+Vault API error: {}
+# Vulnerabilities.php
+Vulnerabilities of {} ({}, {})
+# a070af53287e120ec1b3a49ae7af7c2a.php
+Scans use up to {} CPU and {} of memory while they run. The vulnerability database and scanner images use about 4.5 GB of disk space. Allow extra space for saved package lists and temporary space for one image.
+Scanner tools: {}.
+Coolify downloads the latest vulnerability database every day, between 02:00 and 05:00 server time.{}
+Database built {}.
+Disk used by scanner data: {}.
+Coolify could not pull the scanner images. Check that the server can reach {}.
+# ac72c38e2774b88dc63435cc5b70fb69.php
+Unavailable {}
+Access of {}
+Actions for {}
+# ae5a86e204cf97854fb3b0ac7e40cb1f.php
+{ // Storage can be blocked (sandboxed iframe, privacy mode, full quota); the switch then works without saving. view: (() => { try { return localStorage.getItem('traffic-geo-view') === 'cities' ? 'cities' : 'countries'; } catch (e) { return 'countries'; } })(), setView(next) { this.view = next; try { localStorage.setItem('traffic-geo-view', next); } catch (e) {} }, globe() { const canvas = document.getElementById('{}
+# api.php
+{} is already in this environment.
+{} moved successfully.
+# applications.php
+Host {}
+# b353e47c41e24c3be9dfbb5967e11cdb.php
+{} backup schedule(s) will stop saving to S3. Existing objects in this storage will not be deleted.
+# b6ab6c4d0092e9d56fc3004965e17578.php
+{} (build server)
+# b96f6b84af145deb1b9c2f82dab6830b.php
+h-2.5 {} rounded-full
+# c3c29e066fbeb8705f295afe4228e9c1.php
+if ($event.detail.id === {}) modalOpen = true
+# cb62e51aa1f8a67ec7889324463318be.php
+relative rounded-lg border px-3 py-2.5 {} {}
+# ceae0d0b2f87a45c80db50f8cea2e376.php
+Copy {}
+# d15af77cb5d12e88619dfd9692d68fd4.php
+Back to the {} menu
+# d28ced65d061728dea9e023dd224e089.php
+h-3 {} rounded-full
+# d8e2e7e038a9234ab412d93af1ce79b8.php
+The next deployment uses the external volume '{}' instead of this volume.
+The next deployment mounts the host path '{}' instead of this volume. Coolify does not copy the data.
+This volume is still in use by: {}. After you delete this entry, the next deployment starts the resource without the data in this volume. Back up the data first if you need it.
+# databases.php
+Backup download of {} failed after {} of {} bytes (exit code {}): {}
+{} could not be deleted.
+One or more backup files could not be deleted from the {} storage.
+# docker.php
+type=bind,source={},target={},readonly
+caddy_{}.header=-Server
+caddy_{}.try_files={path} /index.html /index.php
+caddy_{}.encode=zstd gzip
+caddy_{}.log.output=file /traffic/access.log
+caddy_{}.log.format=json
+caddy_{}.handle_path.{}_redir-ghost-{}.handler=rewrite
+traefik.http.middlewares.{}.headers.customresponseheaders.X-Robots-Tag=noindex, nofollow
+traefik.http.routers.{}.entryPoints=https
+traefik.http.routers.{}.tls=true
+traefik.http.routers.{}.entryPoints=http
+{} must be a timestamp such as 2026-12-17T19:15:00Z, a Unix timestamp, or a duration before now such as 2h or 1h30m.
+# domains.php
+Domain {} is already in use by application '{}'{}
+# e3eb180c046fbe55e7baee70f7b20c25.php
+{} channel
+# ecfc98b42ac0cd38938ab7a911c3dd94.php
+All findings ({})
+# f70a433dd5c80be1530d21353de7572f.php
+Coolify cannot reach {}.
+Amazon Linux {} is available
+, {} of them security {}
+Update {} selected
+{} of them can restart Docker, the running containers, or core system services, or need a reboot.
+{} {} can restart Docker, the running containers, or core system services, or need a reboot.
+{} held
+# fa1fc481b056eedb529505a04f304fb1.php
+Enter the {} identifier to confirm.
+{} identifier
+# fd66d92eb97cbf62e9f987c754658642.php
+{} installation logs
+# github.php
+System time is out of sync with GitHub API time:<br>- System time: {} UTC<br>- GitHub time: {} UTC<br>- Difference: {} seconds<br>Please synchronize your system clock.
+{} GitHub request ID: {}.
+Failed to get installation token for {} with error: {}
+Unsupported token type: {}
+Unsupported source type: {}
+GitHub API call failed:<br>Error: {}<br>Rate Limit Status:<br>- Remaining Calls: {}<br>- Reset Time: {} UTC
+Failed to load repositories for {} with error: {}
+# parsers.php
+Invalid YAML format: {}
+Invalid Docker Compose service name: {} Service names must not contain shell metacharacters.
+Invalid Docker volume definition (array syntax): {} Please use safe path names without shell metacharacters.
+Service {}: {}
+Service name "{}" must start with a letter or a digit and contain only letters, digits, ".", "-", and "_". Docker uses the same rule for container names, and Coolify uses the service name at the start of the container name.
+Service "{}" sets {} to {}. Coolify sets a container_name for each service, and Docker Compose cannot run more than one container with the same container_name. Remove {}, or define each instance as a separate service.
+The volume {} stays in use, so its data does not move. Its variable gives the host path {}. To use that path, copy the data, delete the storage entry {} in Persistent Storage, and redeploy.
+Invalid Docker volume definition (array syntax): the value of {} is not a safe path. {}
+in service {}
+Invalid Docker Compose {} "{}"{}. Network names must start with an alphanumeric character and contain only alphanumeric characters, dots, hyphens, and underscores{}
+external (Docker volume '{}')
+Volume '{}' is declared as {}, but this application uses an old Compose parser, so Coolify uses '{}'. To use the external volume, copy your data into it, then clone this application or create it again.
+Volume '{}' is declared as {}, but Coolify still uses '{}' because this resource used it before. To use the external volume, copy your data into it and delete the storage entry '{}', then redeploy.
+Invalid external Docker Compose volume {}. The name must be a Docker volume name (alphanumeric characters, dots, hyphens, and underscores) and can contain variables such as ${NAME} or ${NAME:-default}.
+{}: the container path {} contains a variable. Coolify does not support variables in the container path of a volume. Write the path without variables, for example /app/data.
+Invalid Docker volume definition: {} Please use safe path names without shell metacharacters.
+Invalid Docker volume definition: the host path {} uses the variable {}, which has no value. Set {} in the environment variables of the resource, or add a default, for example ${{}:-/data}.
+# proxy.php
+echo 'Successfully connected coolify-proxy to {} network.'
+echo 'Ensuring network {} exists...'
+The {} must not be larger than {} KB.
+# remoteProcess.php
+{}tee {} > /dev/null
+# shared.php
+Invalid {}: contains forbidden character '{}' ({}). Shell metacharacters are not allowed for security reasons.
+Invalid {}: contains null byte. Null bytes are not allowed in filenames for security reasons.
+Invalid {}: parent directory sequence ('..') is not allowed.
+Invalid {}: contains forbidden character '{}' ({}).
+Invalid {}: contains null byte. Null bytes are not allowed in file mount paths for security reasons.
+Invalid {}: backslash directory separators are not allowed.
+Invalid {}: relative path segments ('.' or '..') are not allowed.
+Invalid {}: resolved path must stay inside the resource configuration directory.
+Invalid {}: must not start with a hyphen.
+Invalid {}: contains disallowed characters. Only alphanumeric characters, dots, hyphens, underscores, and slashes are allowed.
+Resource name: {} Latest Deployment Date: {}
+{}=(Hidden, only admins can view)
+{}=(Locked Secret, delete and add again to change)
+{}=(Multiline environment variable, edit in normal view)
+{}=(Value cannot be shown in this view, edit in normal view)
+{}=false
+Line {}: unknown flag "{}". Allowed flags: {}.
+{}?uuid={}&force=false
+Volume source {} resolves to a path above /. Remove some ../ segments.
+Total active deployments: {}
+Total running scheduled jobs: {}
+Deployment #{}:
+Team members: {}
+Horizon Job ID: {}
+Rate limit not reached for {}
+Rate limit reached for {}. Rate limiter will be disabled for {} seconds.
+{} min
+Too many attempts. Try again in {} seconds.

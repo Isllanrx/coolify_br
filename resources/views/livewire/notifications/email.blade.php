@@ -1,13 +1,13 @@
 <div>
     <x-slot:title>
-        Notifications | Coolify
+        {{ __('common.notifications') }} | Coolify
     </x-slot>
 
     <x-notification.settings-layout>
     <div class="flex flex-col gap-6">
         <form wire:submit="submit" class="application-settings-form">
             <x-unsaved-bar action="submit" />
-            <x-application.settings-section title="Email delivery">
+            <x-application.settings-section :title="__('common.email_delivery')">
                 <x-slot:actions>
                     @php
                         $canSendTest = auth()->user()->isAdminFromSession() && auth()->user()->can('sendTest', $settings);
@@ -18,20 +18,20 @@
                         };
                     @endphp
                     @if ($sendTestReason === null)
-                        <x-modal-input title="Send Test Email">
+                        <x-modal-input :title="__('common.send_test_email')">
                             <x-slot:content>
                                 <button type="button" class="button">
                                     <x-reicon name="notifications" class="size-3.5" />
-                                    Send test
+                                    {{ __('common.send_test') }}
                                 </button>
                             </x-slot:content>
                             <form wire:submit.prevent="sendTestEmail" class="flex w-full flex-col gap-4">
-                                <x-forms.input wire:model="testEmailAddress" placeholder="test@example.com"
-                                    id="testEmailAddress" label="Recipient" required />
+                                <x-forms.input wire:model="testEmailAddress" :placeholder="__('common.test_example_com')"
+                                    id="testEmailAddress" :label="__('common.recipient')" required />
                                 <div class="flex justify-end border-t border-neutral-200 pt-4 dark:border-white/[0.08]">
                                     <button type="submit" @click="modalOpen=false"
                                         class="button button-highlighted">
-                                        Send email
+                                        {{ __('common.send_email') }}
                                     </button>
                                 </div>
                             </form>
@@ -39,7 +39,7 @@
                     @else
                         <button type="button" class="button" disabled title="{{ $sendTestReason }}">
                             <x-reicon name="notifications" class="size-3.5" />
-                            Send test
+                            {{ __('common.send_test') }}
                         </button>
                     @endif
                 </x-slot:actions>
@@ -48,20 +48,20 @@
                     <div class="lg:col-span-2">
                         @if (isCloud())
                             <div class="w-full sm:w-72">
-                                <x-forms.listbox canGate="update" :canResource="$settings" id="useInstanceEmailSettings" label="Email service"
+                                <x-forms.listbox canGate="update" :canResource="$settings" id="useInstanceEmailSettings" :label="__('notification_settings.email_service')"
                                     onChange="instantSave"
                                     :disabled="!auth()->user()->can('update', $settings)" :options="[
-                                        ['value' => true, 'label' => 'Use hosted email service'],
-                                        ['value' => false, 'label' => 'Use team email settings'],
+                                        ['value' => true, 'label' => __('notification_settings.use_hosted_email_service')],
+                                        ['value' => false, 'label' => __('notification_settings.use_team_email_settings')],
                                     ]" />
                             </div>
                         @else
                             <div class="w-full sm:w-72">
-                                <x-forms.listbox canGate="update" :canResource="$settings" id="useInstanceEmailSettings" label="Email service"
+                                <x-forms.listbox canGate="update" :canResource="$settings" id="useInstanceEmailSettings" :label="__('notification_settings.email_service')"
                                     onChange="instantSave"
                                     :disabled="!auth()->user()->can('update', $settings)" :options="[
-                                        ['value' => true, 'label' => 'Use system-wide settings'],
-                                        ['value' => false, 'label' => 'Use team email settings'],
+                                        ['value' => true, 'label' => __('notification_settings.use_system_wide_settings')],
+                                        ['value' => false, 'label' => __('notification_settings.use_team_email_settings')],
                                     ]" />
                             </div>
                         @endif
@@ -72,8 +72,8 @@
 
         @if (!$useInstanceEmailSettings)
             <div class="application-settings-form">
-                <x-application.settings-section title="Email provider"
-                    description="Only one provider sends email. Select a provider to see its settings.">
+                <x-application.settings-section :title="__('notification_settings.email_provider')"
+                    :description="__('common.only_one_provider_sends_email_select')">
                     <x-slot:badges>
                         <div class="w-40">
                             <x-forms.listbox canGate="update" :canResource="$settings" id="emailProvider"
@@ -88,19 +88,18 @@
                     <div class="grid gap-4 lg:grid-cols-3">
                         @if ($emailProvider === 'none')
                             <p class="text-sm text-neutral-500 lg:col-span-3 dark:text-neutral-400">
-                                The team does not get email notifications. Select a provider next to the title to set it up.
+                                {{ __('notification_settings.the_team_does_not_get_email') }}
                             </p>
                         @endif
 
                         @if ($emailProvider !== $this->activeEmailProvider)
                             <div class="lg:col-span-3">
-                                <x-callout type="warning" title="Not active yet">
-                                    Enter the {{ email_provider_labels()[$emailProvider] }} settings and save.
+                                <x-callout type="warning" :title="__('common.not_active_yet')">
+                                    {{ __('common.enter_the_email_provider_settings_and', ['email_provider' => email_provider_labels()[$emailProvider]]) }}
                                     @if ($this->activeEmailProvider === 'none')
-                                        Until then, the team does not get email notifications.
+                                        {{ __('notification_settings.until_then_the_team_does_not') }}
                                     @else
-                                        Until then, Coolify sends email with
-                                        {{ email_provider_labels()[$this->activeEmailProvider] }}.
+                                        {{ __('common.until_then_coolify_sends_email_with', ['active_email_provider' => email_provider_labels()[$this->activeEmailProvider]]) }}
                                     @endif
                                 </x-callout>
                             </div>
@@ -112,17 +111,17 @@
                             <div>
                                 @can('update', $settings)
                                     <x-forms.input canGate="update" :canResource="$settings" required type="password"
-                                        id="resendApiKey" placeholder="API key" label="Resend API key"
+                                        id="resendApiKey" :placeholder="__('common.api_key')" :label="__('common.resend_api_key')"
                                         autocomplete="new-password" />
                                 @else
-                                    <x-forms.input disabled label="Resend API key" value="Hidden (only admins can view)" />
+                                    <x-forms.input disabled :label="__('common.resend_api_key')" value="Hidden (only admins can view)" />
                                 @endcan
                             </div>
                             <x-forms.input canGate="update" :canResource="$settings" required id="resendFromName"
-                                helper="Name shown in email from Resend." label="From name" />
+                                :helper="__('common.name_shown_in_email_from_resend')" :label="__('common.from_name')" />
                             <x-forms.input canGate="update" :canResource="$settings" required id="resendFromAddress"
-                                helper="Address used in email from Resend. It must be on a domain verified in Resend."
-                                label="From address" />
+                                :helper="__('common.address_used_in_email_from_resend')"
+                                :label="__('common.from_address')" />
                         @endif
                     </div>
                 </x-application.settings-section>
@@ -130,45 +129,45 @@
         @endif
 
         <div class="application-settings-form">
-            <x-application.settings-section title="Notification events">
+            <x-application.settings-section :title="__('common.notification_events')">
                 <div class="grid gap-4 lg:grid-cols-2">
-                    <x-notification.event-multiselect :settings="$settings" id="deployment-email-events" label="Deployments"
+                    <x-notification.event-multiselect :settings="$settings" id="deployment-email-events" :label="__('common.deployments')"
                         :events="[
-                            ['property' => 'deploymentSuccessEmailNotifications', 'label' => 'Deployment success', 'enabled' => $deploymentSuccessEmailNotifications],
-                            ['property' => 'deploymentFailureEmailNotifications', 'label' => 'Deployment failure', 'enabled' => $deploymentFailureEmailNotifications],
+                            ['property' => 'deploymentSuccessEmailNotifications', 'label' => __('common.deployment_success'), 'enabled' => $deploymentSuccessEmailNotifications],
+                            ['property' => 'deploymentFailureEmailNotifications', 'label' => __('common.deployment_failure'), 'enabled' => $deploymentFailureEmailNotifications],
                         ]" />
-                    <x-notification.event-multiselect :settings="$settings" id="resource-email-events" label="Resources"
+                    <x-notification.event-multiselect :settings="$settings" id="resource-email-events" :label="__('common.resources')"
                         :events="[
-                            ['property' => 'statusChangeEmailNotifications', 'label' => 'Resource status changes', 'enabled' => $statusChangeEmailNotifications],
-                            ['property' => 'restartLimitReachedEmailNotifications', 'label' => 'Restart limit reached', 'enabled' => $restartLimitReachedEmailNotifications],
+                            ['property' => 'statusChangeEmailNotifications', 'label' => __('common.resource_status_changes'), 'enabled' => $statusChangeEmailNotifications],
+                            ['property' => 'restartLimitReachedEmailNotifications', 'label' => __('common.restart_limit_reached'), 'enabled' => $restartLimitReachedEmailNotifications],
                             ['property' => 'imageVulnerabilitiesEmailNotifications', 'label' => 'Image vulnerabilities', 'enabled' => $imageVulnerabilitiesEmailNotifications],
                         ]" />
-                    <x-notification.event-multiselect :settings="$settings" id="backup-email-events" label="Backups"
+                    <x-notification.event-multiselect :settings="$settings" id="backup-email-events" :label="__('common.backups')"
                         :events="[
-                            ['property' => 'backupSuccessEmailNotifications', 'label' => 'Backup success', 'enabled' => $backupSuccessEmailNotifications],
-                            ['property' => 'backupFailureEmailNotifications', 'label' => 'Backup failure', 'enabled' => $backupFailureEmailNotifications],
+                            ['property' => 'backupSuccessEmailNotifications', 'label' => __('common.backup_success'), 'enabled' => $backupSuccessEmailNotifications],
+                            ['property' => 'backupFailureEmailNotifications', 'label' => __('common.backup_failure'), 'enabled' => $backupFailureEmailNotifications],
                         ]" />
                     <x-notification.event-multiselect :settings="$settings" id="scheduled-task-email-events"
-                        label="Scheduled tasks" :events="[
-                            ['property' => 'scheduledTaskSuccessEmailNotifications', 'label' => 'Scheduled task success', 'enabled' => $scheduledTaskSuccessEmailNotifications],
-                            ['property' => 'scheduledTaskFailureEmailNotifications', 'label' => 'Scheduled task failure', 'enabled' => $scheduledTaskFailureEmailNotifications],
+                        :label="__('common.scheduled_tasks_2')" :events="[
+                            ['property' => 'scheduledTaskSuccessEmailNotifications', 'label' => __('common.scheduled_task_success'), 'enabled' => $scheduledTaskSuccessEmailNotifications],
+                            ['property' => 'scheduledTaskFailureEmailNotifications', 'label' => __('common.scheduled_task_failure'), 'enabled' => $scheduledTaskFailureEmailNotifications],
                         ]" />
-                    <x-notification.event-multiselect :settings="$settings" id="server-email-events" label="Server"
+                    <x-notification.event-multiselect :settings="$settings" id="server-email-events" :label="__('common.server')"
                         :events="[
-                            ['property' => 'dockerCleanupSuccessEmailNotifications', 'label' => 'Docker cleanup success', 'enabled' => $dockerCleanupSuccessEmailNotifications],
-                            ['property' => 'dockerCleanupFailureEmailNotifications', 'label' => 'Docker cleanup failure', 'enabled' => $dockerCleanupFailureEmailNotifications],
-                            ['property' => 'serverDiskUsageEmailNotifications', 'label' => 'Server disk usage', 'enabled' => $serverDiskUsageEmailNotifications],
-                            ['property' => 'serverReachableEmailNotifications', 'label' => 'Server reachable', 'enabled' => $serverReachableEmailNotifications],
-                            ['property' => 'serverUnreachableEmailNotifications', 'label' => 'Server unreachable', 'enabled' => $serverUnreachableEmailNotifications],
-                            ['property' => 'serverPatchEmailNotifications', 'label' => 'Server patching', 'enabled' => $serverPatchEmailNotifications],
-                            ['property' => 'traefikOutdatedEmailNotifications', 'label' => 'Traefik proxy outdated', 'enabled' => $traefikOutdatedEmailNotifications],
+                            ['property' => 'dockerCleanupSuccessEmailNotifications', 'label' => __('common.docker_cleanup_success'), 'enabled' => $dockerCleanupSuccessEmailNotifications],
+                            ['property' => 'dockerCleanupFailureEmailNotifications', 'label' => __('common.docker_cleanup_failure'), 'enabled' => $dockerCleanupFailureEmailNotifications],
+                            ['property' => 'serverDiskUsageEmailNotifications', 'label' => __('notification_settings.server_disk_usage'), 'enabled' => $serverDiskUsageEmailNotifications],
+                            ['property' => 'serverReachableEmailNotifications', 'label' => __('common.server_reachable'), 'enabled' => $serverReachableEmailNotifications],
+                            ['property' => 'serverUnreachableEmailNotifications', 'label' => __('common.server_unreachable'), 'enabled' => $serverUnreachableEmailNotifications],
+                            ['property' => 'serverPatchEmailNotifications', 'label' => __('common.server_patching'), 'enabled' => $serverPatchEmailNotifications],
+                            ['property' => 'traefikOutdatedEmailNotifications', 'label' => __('common.traefik_proxy_outdated'), 'enabled' => $traefikOutdatedEmailNotifications],
                         ]" />
                 </div>
                 <div class="mt-4">
                     <x-forms.checkbox canGate="update" :canResource="$settings" instantSave="instantSaveDeploymentCommitDetails"
                         id="deploymentCommitDetailsEmailNotifications"
-                        label="Include commit details in deployment emails"
-                        helper="Adds the commit SHA, branch, and commit message to deployment success and failure emails." />
+                        :label="__('notification_settings.include_commit_details_in_deployment_emails')"
+                        :helper="__('notification_settings.adds_the_commit_sha_branch_and')" />
                 </div>
             </x-application.settings-section>
         </div>

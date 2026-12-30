@@ -1,5 +1,5 @@
 <x-emails.layout>
-Your trial ends soon. Please update payment details [here]({{ $stripeCustomerPortal }}),
+{{ __('emails.your_trial_ends_soon_please_update', ['url' => $stripeCustomerPortal]) }}
 
-Your servers & deployed resources will be untouched, but you won't be able to deploy new resources and lose all automations and integrations.
+{{ __('emails.your_servers_deployed_resources_will_be') }}
 </x-emails.layout>

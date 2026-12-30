@@ -45,18 +45,18 @@ class Tags extends Component
             foreach ($tags as $tag) {
                 $tag = strtolower(strip_tags($tag));
                 if (strlen($tag) < 2) {
-                    $this->dispatch('error', 'Invalid tag.', "Tag <span class='dark:text-warning'>$tag</span> is invalid. Min length is 2.");
+                    $this->dispatch('error', __('project.invalid_tag'), __('project.tag_tag_is_invalid_min_length', ['tag' => $tag]));
 
                     continue;
                 }
                 if ($this->resource->tags()->where('name', $tag)->exists()) {
-                    $this->dispatch('error', 'Duplicate tags.', "Tag <span class='dark:text-warning'>$tag</span> already added.");
+                    $this->dispatch('error', __('project.duplicate_tags'), __('project.tag_tag_already_added', ['tag' => $tag]));
 
                     continue;
                 }
                 $found = $this->resourceTags()->where('name', $tag)->first();
                 if (! $found && ! $canCreateTags) {
-                    $this->dispatch('error', 'Insufficient permissions.', "Tag <span class='dark:text-warning'>".e($tag).'</span> does not exist, and you do not have permission to create team tags.');
+                    $this->dispatch('error', __('project.insufficient_permissions'), __('project.tag_tag_does_not_exist_and', ['tag' => e($tag)]));
 
                     continue;
                 }
@@ -78,13 +78,13 @@ class Tags extends Component
             $this->authorize('update', $this->resource);
             $tag = $this->resourceTags()->findOrFail($id);
             if ($this->resource->tags()->whereKey($tag->id)->exists()) {
-                $this->dispatch('error', 'Duplicate tags.', 'Tag <span class=\'dark:text-warning\'>'.e($tag->name).'</span> already added.');
+                $this->dispatch('error', __('project.duplicate_tags'), __('project.tag_name_already_added', ['name' => e($tag->name)]));
 
                 return;
             }
             $this->resource->tags()->attach($tag->id);
             $this->refresh();
-            $this->dispatch('success', 'Tag added.');
+            $this->dispatch('success', __('project.tag_added'));
         } catch (\Exception $e) {
             return handleError($e, $this);
         }
@@ -97,7 +97,7 @@ class Tags extends Component
             // The tag stays, also without resources. Delete it on the Tags page.
             $this->resource->tags()->detach($id);
             $this->refresh();
-            $this->dispatch('success', 'Tag removed.');
+            $this->dispatch('success', __('project.tag_removed'));
         } catch (\Exception $e) {
             return handleError($e, $this);
         }

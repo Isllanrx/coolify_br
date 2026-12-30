@@ -1,1 +1,1 @@
-Hello,
+{{ __('common.hello') }}

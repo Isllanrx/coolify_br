@@ -31,7 +31,7 @@ class Show extends Component
     protected function messages(): array
     {
         return [
-            'name.required' => 'Token name is required.',
+            'name.required' => __('security.token_name_is_required'),
         ];
     }
 
@@ -48,7 +48,7 @@ class Show extends Component
             $this->name = $this->cloudProviderToken->name;
             $this->description = $this->cloudProviderToken->description;
         } catch (AuthorizationException) {
-            abort(403, 'You do not have permission to view this cloud token.');
+            abort(403, __('security.you_do_not_have_permission_to'));
         } catch (\Throwable) {
             abort(404);
         }
@@ -73,7 +73,7 @@ class Show extends Component
             'provider' => $this->cloudProviderToken->provider,
         ]);
 
-        $this->dispatch('success', 'Cloud provider token updated.');
+        $this->dispatch('success', __('security.cloud_provider_token_updated'));
         $this->dispatch('securityResourceChanged');
     }
 
@@ -113,7 +113,7 @@ class Show extends Component
 
         if ($this->cloudProviderToken->hasServers()) {
             $serverCount = $this->cloudProviderToken->serverCount();
-            $this->dispatch('error', "Cannot delete this token. It is used by {$serverCount} server(s), or a server delete that uses it is still running. Reassign those servers to a different token, or try again when the delete is done.");
+            $this->dispatch('error', __('security.cannot_delete_this_token_it_is', ['server_count' => $serverCount]));
 
             return null;
         }

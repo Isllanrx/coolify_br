@@ -50,9 +50,9 @@ class CloudInitScriptForm extends Component
     protected function messages(): array
     {
         return [
-            'name.required' => 'Script name is required.',
-            'name.max' => 'Script name cannot exceed 255 characters.',
-            'script.required' => 'Cloud-init script content is required.',
+            'name.required' => __('security.script_name_is_required'),
+            'name.max' => __('security.script_name_cannot_exceed_255_characters'),
+            'script.required' => __('security.cloud_init_script_content_is_required'),
         ];
     }
 
@@ -77,7 +77,7 @@ class CloudInitScriptForm extends Component
                     'cloud_init_script_name' => $cloudInitScript->name,
                 ]);
 
-                $message = 'Cloud-init script updated successfully.';
+                $message = __('security.cloud_init_script_updated_successfully');
             } else {
                 // Create new script
                 $this->authorize('create', CloudInitScript::class);
@@ -95,7 +95,7 @@ class CloudInitScriptForm extends Component
                     'cloud_init_script_name' => $cloudInitScript->name,
                 ]);
 
-                $message = 'Cloud-init script created successfully.';
+                $message = __('security.cloud_init_script_created_successfully');
             }
 
             // Only reset fields if creating (not editing)

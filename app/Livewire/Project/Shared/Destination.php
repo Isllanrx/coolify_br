@@ -93,13 +93,13 @@ class Destination extends Component
         $settings = $server->settings;
 
         if (! $settings->is_reachable || ! $settings->is_usable) {
-            $this->dispatch('error', $title, "The server {$server->name} is not reachable. Check the connection on the server page and try again.");
+            $this->dispatch('error', $title, __('project.the_server_name_is_not_reachable', ['name' => $server->name]));
 
             return null;
         }
 
         if ($settings->force_disabled || $settings->is_swarm_worker || ! $server->canHostResources()) {
-            $this->dispatch('error', $title, "The server {$server->name} cannot host resources.");
+            $this->dispatch('error', $title, __('project.the_server_name_cannot_host_resources', ['name' => $server->name]));
 
             return null;
         }
@@ -159,7 +159,7 @@ class Destination extends Component
         try {
             $this->authorize('deploy', $this->resource);
             if ($this->resource->additional_servers->count() > 0 && str($this->resource->docker_registry_image_name)->isEmpty()) {
-                $this->dispatch('error', 'Failed to deploy.', 'Before deploying to multiple servers, you must first set a Docker image in the General tab.<br>More information here: <a target="_blank" class="underline" href="https://coolify.io/docs/knowledge-base/server/multiple-servers">documentation</a>');
+                $this->dispatch('error', __('application.failed_to_deploy_2'), __('application.before_deploying_to_multiple_servers_you'));
 
                 return;
             }
@@ -181,12 +181,12 @@ class Destination extends Component
                 no_questions_asked: true,
             );
             if ($result['status'] === 'queue_full') {
-                $this->dispatch('error', 'Deployment queue full', $result['message']);
+                $this->dispatch('error', __('application.deployment_queue_full'), $result['message']);
 
                 return;
             }
             if ($result['status'] === 'skipped') {
-                $this->dispatch('success', 'Deployment skipped', $result['message']);
+                $this->dispatch('success', __('application.deployment_skipped'), $result['message']);
 
                 return;
             }
@@ -212,7 +212,7 @@ class Destination extends Component
             }
             // The primary destination becomes an additional network, and those are standalone Docker networks only.
             if ($this->resource->destination_type !== StandaloneDocker::class) {
-                $this->dispatch('error', 'Failed to promote.', 'The primary server uses Docker Swarm, so it cannot become an additional server.');
+                $this->dispatch('error', __('project.failed_to_promote'), __('project.the_primary_server_uses_docker_swarm'));
 
                 return;
             }
@@ -259,7 +259,7 @@ class Destination extends Component
                 ? $this->resource->additionalServersUnavailableReason($server)
                 : 'Only applications can use multiple servers.';
             if ($reason) {
-                $this->dispatch('error', 'Failed to add server.', $reason);
+                $this->dispatch('error', __('project.failed_to_add_server'), $reason);
 
                 return;
             }
@@ -278,11 +278,11 @@ class Destination extends Component
         try {
             $this->authorize('update', $this->resource);
             if (! verifyPasswordConfirmation($password, $this)) {
-                return 'The provided password is incorrect.';
+                return __('common.the_provided_password_is_incorrect');
             }
 
             if ($this->resource->destination->server->id == $server_id && $this->resource->destination->id == $network_id) {
-                $this->dispatch('error', 'You are trying to remove the main server.');
+                $this->dispatch('error', __('project.you_are_trying_to_remove_the'));
 
                 return;
             }
@@ -291,7 +291,7 @@ class Destination extends Component
             if ($server->isFunctional()) {
                 StopApplicationOneServer::run($this->resource, $server);
             } else {
-                $this->dispatch('warning', "Server {$server->name} does not respond, so the containers of this application may still run there.");
+                $this->dispatch('warning', __('project.server_name_does_not_respond_so', ['name' => $server->name]));
             }
             $this->resource->additional_networks()
                 ->wherePivot('server_id', $server_id)

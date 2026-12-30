@@ -1,0 +1,11 @@
+[Unit]
+Description=Verifica e reaplica o portugues do Coolify
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/data/coolify-ptbr/coolify-ptbr auto
+Nice=15
+IOSchedulingClass=idle
+TimeoutStartSec=1800

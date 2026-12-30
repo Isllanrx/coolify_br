@@ -24,13 +24,13 @@ trait InteractsWithCloudflareDomainConnect
         $this->authorizeUpdateForDomainConnect();
 
         if (! $this->domainConnectAvailable()) {
-            $this->dispatch('error', 'Automated DNS configuration is only available on Coolify Cloud when Domain Connect is configured.');
+            $this->dispatch('error', __('common.automated_dns_configuration_is_only_available_on'));
 
             return;
         }
 
         if ($this->allDomainHostnames() === []) {
-            $this->dispatch('error', 'Add at least one domain before configuring DNS on Cloudflare.');
+            $this->dispatch('error', __('common.add_at_least_one_domain_before'));
 
             return;
         }
@@ -58,7 +58,7 @@ trait InteractsWithCloudflareDomainConnect
         if (! $domainConnect->isAvailable()) {
             $this->dispatch(
                 'error',
-                'Automated DNS configuration is only available on Coolify Cloud when a Domain Connect private key is configured.'
+                __('common.automated_dns_configuration_is_only_available')
             );
 
             return;
@@ -68,7 +68,7 @@ trait InteractsWithCloudflareDomainConnect
         if (blank($ip) || filter_var($ip, FILTER_VALIDATE_IP) === false) {
             $this->dispatch(
                 'error',
-                'A resolvable server IP is required before autoconfiguring DNS. Set a public IP on the server (or instance settings for localhost).'
+                __('common.a_resolvable_server_ip_is_required')
             );
 
             return;
@@ -84,7 +84,7 @@ trait InteractsWithCloudflareDomainConnect
 
         $hostnames = $this->allDomainHostnames();
         if ($hostnames === []) {
-            $this->dispatch('error', 'Add at least one domain before configuring DNS on Cloudflare.');
+            $this->dispatch('error', __('common.add_at_least_one_domain_before'));
 
             return;
         }

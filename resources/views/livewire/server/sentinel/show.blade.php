@@ -1,6 +1,6 @@
 <div>
     <x-slot:title>
-        Sentinel Configuration | Coolify
+        {{ __('server.sentinel_configuration') }} | Coolify
     </x-slot>
     <livewire:server.navbar :server="$server" />
     <div
@@ -12,10 +12,10 @@
             </div>
         @else
             <div class="application-settings-form w-full">
-                <x-application.settings-section title="Sentinel"
-                    helper="Monitor server and container health while collecting metrics.">
-                    <x-empty size="sm" title="Server validation required"
-                        description="Validate this server before enabling Sentinel."
+                <x-application.settings-section :title="__('server.sentinel')"
+                    :helper="__('server.monitor_server_and_container_health_while_collecting')">
+                    <x-empty size="sm" :title="__('server.server_validation_required')"
+                        :description="__('server.validate_this_server_before_enabling_sentinel')"
                         icon-name="dashboard" />
                 </x-application.settings-section>
             </div>

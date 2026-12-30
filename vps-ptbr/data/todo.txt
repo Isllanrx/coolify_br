@@ -1,0 +1,1305 @@
+0	app/Actions/Application/CleanupPreviewDeployment.php:54	s:	Server is not functional
+1	app/Actions/CoolifyTask/RunRemoteProcess.php:227	s:\RuntimeException	The command of this task was already removed.
+2	app/Actions/CoolifyTask/RunRemoteProcess.php:34	s:	/-----BEGIN [A-Z ]*PRIVATE KEY-----(?![sS]*-----END [A-Z ]*PRIVATE KEY-----)[sS]*/
+3	app/Actions/CoolifyTask/RunRemoteProcess.php:77	s:\RuntimeException	Incompatible Activity to run a remote command.
+4	app/Actions/Database/DeleteScheduledDatabaseBackup.php:33	s:\RuntimeException	The server is unavailable, so local backup files cannot be deleted.
+5	app/Actions/Database/FlushDatabase.php:28	s:RuntimeException	Failed to flush the database.
+6	app/Actions/Database/StartClickhouse.php:34	j	Starting database.
+7	app/Actions/Database/StartDatabaseImport.php:0	j	The backup is empty or could not be read.
+8	app/Actions/Database/StartDatabaseImport.php:101	s:DatabaseImportException	The database must be running before an import can start.
+9	app/Actions/Database/StartDatabaseImport.php:111	s:DatabaseImportException	The database server or container is invalid.
+10	app/Actions/Database/StartDatabaseImport.php:117	s:DatabaseImportException	A database import is already running.
+11	app/Actions/Database/StartDatabaseImport.php:159	s:DatabaseImportException	The completed upload was not found.
+12	app/Actions/Database/StartDatabaseImport.php:164	s:DatabaseImportException	The uploaded backup contains disallowed PostgreSQL restore directives.
+13	app/Actions/Database/StartDatabaseImport.php:171	s:DatabaseImportException	Could not protect the uploaded backup before the copy to the server.
+14	app/Actions/Database/StartDatabaseImport.php:185	s:DatabaseImportException	The backup file is empty or exceeds the 10 GiB limit.
+15	app/Actions/Database/StartDatabaseImport.php:195	s:DatabaseImportException	S3 storage was not found or has an invalid bucket.
+16	app/Actions/Database/StartDatabaseImport.php:205	s:DatabaseImportException	The S3 backup was not found or exceeds the 10 GiB limit.
+17	app/Actions/Database/StartDatabaseImport.php:219	s:DatabaseImportException	Unable to start the restore helper.
+18	app/Actions/Database/StartDatabaseImport.php:281	s:sprintf	The database server has %.1f GiB free disk space, but the import needs about %.1f GiB: two copies of the backup and 1 GiB that stays free.
+19	app/Actions/Database/StartDatabaseImport.php:322	s:DatabaseImportException	The server path is invalid.
+20	app/Actions/Database/StartDatabaseImport.php:329	s:DatabaseImportException	The S3 path is invalid.
+21	app/Actions/Database/StartDatabaseImport.php:358	s:DatabaseImportException	Unable to start the backup decompression helper.
+22	app/Actions/Database/StartDatabaseImport.php:41	s:	You can import only backups of this database. Importing other files needs write access on the whole team.
+23	app/Actions/Database/StartDatabaseImport.php:415	s:DatabaseImportException	Unable to start the S3 restore helper.
+24	app/Actions/Database/StartDatabaseProxy.php:194	s:	port is already allocated
+25	app/Actions/Database/StartDatabaseProxy.php:195	s:	address already in use
+26	app/Actions/Database/StartDatabaseProxy.php:74	s:\Exception	The database name is not a valid container name.
+27	app/Actions/Database/StartDragonfly.php:40	j	Creating directories.
+28	app/Actions/Database/StartDragonfly.php:43	j	Directories created successfully.
+29	app/Actions/Database/StartDragonfly.php:63	j	Setting up SSL for this database.
+30	app/Actions/Database/StartDragonfly.php:73	j	No SSL certificate found, generating new SSL certificate for this database.
+31	app/Actions/Database/StopDatabase.php:43	s:dockerCommandIgnoringError	No such container:
+32	app/Actions/Docker/GetContainersStatus.php:110	s:data_get	Replicas
+33	app/Actions/ImageScan/RefreshCandidates.php:306	s:	the server
+34	app/Actions/ImageScan/RefreshCandidates.php:310	s:	Coolify cannot compare versions of this image. Check the image page for a newer version.
+35	app/Actions/ImageScan/ScanHostPackages.php:0	s:ScanFailed	step packages-size exited with code {}
+36	app/Actions/ImageScan/ScanHostPackages.php:0	s:ScanFailed	step copy exited with code {}
+37	app/Actions/ImageScan/ScanHostPackages.php:71	s:log	the host packages
+38	app/Actions/ImageScan/ScanImage.php:0	s:ScanFailed	invalid image reference '{}' of {}: {}
+39	app/Actions/ImageScan/ScanImage.php:0	s:ScanFailed	step db-status exited with code {} (timeout)
+40	app/Actions/ImageScan/ScanImage.php:0	s:ScanFailed	step pull exited with code {}
+41	app/Actions/ImageScan/ScanImage.php:0	s:ScanFailed	step inspect exited with code {}
+42	app/Actions/ImageScan/ScanImage.php:0	s:ScanFailed	needed {} bytes, free {} and {} bytes
+43	app/Actions/ImageScan/ScanImage.php:0	s:ScanFailed	could not save the scan row of image {}
+44	app/Actions/ImageScan/ScanImage.php:0	s:ScanFailed	step {} did not report an exit code (the command did not run or the SSH connection failed), output:
+45	app/Actions/ImageScan/ScanImage.php:0	s:ScanFailed	step {} was killed because it ran out of memory
+46	app/Actions/ImageScan/ScanImage.php:0	s:ScanFailed	step {} exited with code {} (timeout)
+47	app/Actions/ImageScan/ScanImage.php:0	s:ScanFailed	, all exit codes: {}
+48	app/Actions/ImageScan/ScanImage.php:1026	s:ScanFailed	exited with code
+49	app/Actions/ImageScan/ScanImage.php:493	s:ScanFailed	no valid vulnerability database after the update
+50	app/Actions/ImageScan/ScanImage.php:612	s:ScanFailed	could not read the free disk space:
+51	app/Actions/ImageScan/UpdateResourceImage.php:111	s:ImageUpdateRefused	This update has no images.
+52	app/Actions/ImageScan/UpdateResourceImage.php:121	s:ImageUpdateRefused	An image of this update does not belong to this service.
+53	app/Actions/ImageScan/UpdateResourceImage.php:143	s:AuthorizationException	Coolify does not change the images of its own resources.
+54	app/Actions/ImageScan/UpdateResourceImage.php:200	s:ImageUpdateRefused	This version is not one that fixes vulnerabilities of the current image.
+55	app/Actions/ImageScan/UpdateResourceImage.php:225	s:	The compose file sets this image in a way Coolify cannot change. Change the version in the compose file.
+56	app/Actions/ImageScan/UpdateResourceImage.php:229	s:	The running image is not the scanned image. Scan it again to check for newer versions.
+57	app/Actions/ImageScan/UpdateResourceImage.php:260	s:ImageUpdateRefused	Coolify does not know the digest of the newer build. Check for newer versions again.
+58	app/Actions/ImageScan/UpdateResourceImage.php:370	s:ImageUpdateRefused	The deploy could not start. Coolify kept the old image.
+59	app/Actions/ImageScan/UpdateResourceImage.php:378	s:ImageUpdateRefused	A deploy of this app is already queued. Try again when it is done.
+60	app/Actions/ImageScan/UpdateResourceImage.php:379	s:	The deploy could not be queued.
+61	app/Actions/ImageScan/UpdateResourceImage.php:411	s:ImageUpdateRefused	The restart failed. Coolify kept the old image.
+62	app/Actions/ImageScan/UpdateResourceImage.php:434	s:ImageUpdateRefused	A start of this service is running. Try again when it is done.
+63	app/Actions/ImageScan/UpdateResourceImage.php:468	s:ImageUpdateRefused	No application or database of this service runs this image.
+64	app/Actions/ImageScan/UpdateResourceImage.php:527	s:	This app deploys its compose file as written. Change the version in the compose file, then redeploy.
+65	app/Actions/ImageScan/UpdateResourceImage.php:530	s:	Change the version in the compose file of this app, then redeploy.
+66	app/Actions/ImageScan/UpdateResourceImage.php:534	s:	This app uses a custom build command, so Coolify cannot choose the image. Change the image in your compose file.
+67	app/Actions/ImageScan/UpdateResourceImage.php:537	s:	This app uses a custom start command, so Coolify cannot choose the image. Change the image in your compose file.
+68	app/Actions/ImageScan/UpdateResourceImage.php:54	s:	No service of the compose file runs this image in a way Coolify can change. Change the version in the compose file.
+69	app/Actions/ImageScan/UpdateResourceImage.php:588	s:ImageUpdateRefused	The compose file is not valid.
+70	app/Actions/ImageScan/UpdateResourceImage.php:618	s:ImageUpdateRefused	The compose file of this app is not valid.
+71	app/Actions/ImageScan/UpdateResourceImage.php:71	s:ImageUpdateRefused	Coolify builds the image of this app, so there is no image to update.
+72	app/Actions/ImageScan/UpdateResourceImage.php:74	s:ImageUpdateRefused	Coolify cannot update the image of this resource.
+73	app/Actions/ImageScan/UpdateResourceImage.php:772	s:ImageUpdateRefused	The compose file of this service is not valid.
+74	app/Actions/IntegrationToken/CreateIntegrationToken.php:38	s:	Cloudflare Tunnel also needs the DNS capability.
+75	app/Actions/IntegrationToken/UpdateIntegrationToken.php:152	s:	Enter the client secret again when you change the base URL or the client ID.
+76	app/Actions/IntegrationToken/UpdateIntegrationToken.php:153	s:	Enter the token again when you change the base URL or the namespace.
+77	app/Actions/IntegrationToken/UpdateIntegrationToken.php:154	s:	Enter the token again when you change the connection settings.
+78	app/Actions/Proxy/CheckProxy.php:0	s	Port {} is in use.
+79	app/Actions/Proxy/CheckProxy.php:0	s	You must stop the process using this port.
+80	app/Actions/Proxy/CheckProxy.php:373	s:	&& echo 'in-use' || echo 'free'
+81	app/Actions/Proxy/CheckProxy.php:49	s:\Exception	Proxy should not run. You selected the Custom Proxy.
+82	app/Actions/Proxy/DeleteTraefikCertificate.php:29	s:RuntimeException	TLS certificates can only be managed for Traefik proxies.
+83	app/Actions/Proxy/DeleteTraefikCertificate.php:34	s:RuntimeException	The Traefik ACME file could not be found.
+84	app/Actions/Proxy/GetProxyConfiguration.php:74	s:\Exception	Could not get or generate proxy configuration
+85	app/Actions/Proxy/GetTraefikCertificates.php:93	s:RuntimeException	The Traefik ACME file exceeds the 10 MiB size limit.
+86	app/Actions/Proxy/GetTraefikCertificates.php:98	s:RuntimeException	The Traefik ACME file could not be read safely.
+87	app/Actions/Proxy/ListTraefikAcmeBackups.php:0	s:	if [ -f {} ]; then cp -- {} {}; chmod 600 {}; mv -- {} {}; fi
+88	app/Actions/Proxy/ListTraefikAcmeBackups.php:65	s:RuntimeException	The selected acme.json backup could not be found.
+89	app/Actions/Proxy/StartProxy.php:32	s:\Exception	Configuration is not synced
+90	app/Actions/Proxy/StartProxy.php:76	j	Creating required Docker Compose file.
+91	app/Actions/Proxy/StartProxy.php:79	j	Successfully started coolify-proxy.
+92	app/Actions/Proxy/StartProxy.php:90	s:merge	if docker ps -a --format "{{.Names}}" | grep -q "^coolify-proxy$"; then
+93	app/Actions/Proxy/StartProxy.php:96	s:merge	if ! docker ps -a --format "{{.Names}}" | grep -q "^coolify-proxy$"; then
+94	app/Actions/Server/AuthorizedKeys.php:189	j	Cannot create the lock file in ~/.ssh of the SSH user: $err
+95	app/Actions/Server/AuthorizedKeys.php:193	j	Another authorized_keys edit is running; try again later.
+96	app/Actions/Server/AuthorizedKeys.php:285	s:\RuntimeException	Coolify does not run commands on this server.
+97	app/Actions/Server/AuthorizedKeys.php:55	s:runLocked	if [ ! -f "$f" ]; then exit 0; fi
+98	app/Actions/Server/AuthorizedKeys.php:62	s:runLocked	if [ "$rc" -gt 1 ]; then exit 1; fi
+99	app/Actions/Server/CheckUpdates.php:108	j	in */vmlinuz-*) echo
+100	app/Actions/Server/CheckUpdates.php:108	j	| head -n 1); if [ -n
+101	app/Actions/Server/CheckUpdates.php:148	s:	Restarts Docker and the running containers
+102	app/Actions/Server/CheckUpdates.php:149	s:	Needs a reboot to apply
+103	app/Actions/Server/CheckUpdates.php:150	s:	Restarts core system services
+104	app/Actions/Server/CheckUpdates.php:154	s:	Phased rollout
+105	app/Actions/Server/CheckUpdates.php:166	s:	Server is not reachable or not ready.
+106	app/Actions/Server/CheckUpdates.php:254	s:	Unsupported package manager
+107	app/Actions/Server/CheckUpdates.php:583	s:	Failed to parse XML output
+108	app/Actions/Server/CleanupDocker.php:204	s:	Skipped: the build cache was not pruned because deployment
+109	app/Actions/Server/CleanupDocker.php:204	s:	is queued or running on this server.
+110	app/Actions/Server/CleanupDocker.php:242	s:RuntimeException	Docker cleanup did not finish within
+111	app/Actions/Server/CleanupDocker.php:242	s:RuntimeException	seconds. The remaining cleanup commands were not run.
+112	app/Actions/Server/CleanupDocker.php:462	s:remove_iip	Images removed or were in use
+113	app/Actions/Server/ConfigureAutomaticSecurityUpdates.php:119	s:	// Managed by Coolify: install security updates only. APT::Periodic::Update-Package-Lists "1"; APT::Periodic::Unattended-Upgrade "1"; #clear Unattended-Upgrade::Allowed-Origins; #clear Unattended-Upgrade::Origins-Pattern; Unattended-Upgrade::Origins-Pattern { "origin=Debian,codename=${distro_codename}-security,label=Debian-Security"; "origin=Debian,codename=${distro_codename},label=Debian-Security"; "origin=Ubuntu,archive=${distro_codename}-security"; "origin=UbuntuESMApps,archive=${distro_codename}-apps-security"; "origin=UbuntuESM,archive=${distro_codename}-infra-security"; };
+114	app/Actions/Server/ConfigureAutomaticSecurityUpdates.php:197	s:	sed -i -e "/^[commands]/a upgrade_type = security" -e "/^[commands]/a apply_updates = yes" $f;
+115	app/Actions/Server/ConfigureAutomaticSecurityUpdates.php:197	j	/^[commands]/a apply_updates = yes
+116	app/Actions/Server/ConfigureAutomaticSecurityUpdates.php:51	s:InvalidArgumentException	The time must be in HH:MM format (00:00 to 23:59).
+117	app/Actions/Server/ConfigureAutomaticSecurityUpdates.php:90	s:	&& systemctl is-enabled --quiet apt-daily.timer && systemctl is-enabled --quiet apt-daily-upgrade.timer; then echo CONFIGURED=yes; else echo CONFIGURED=no; fi'
+118	app/Actions/Server/ConfigureAutomaticSecurityUpdates.php:92	s:	if grep -qx "upgrade_type = security"
+119	app/Actions/Server/ConfigureAutomaticSecurityUpdates.php:95	s:	&& systemctl is-enabled --quiet $t; then echo CONFIGURED=yes; else echo CONFIGURED=no; fi'
+120	app/Actions/Server/DeleteServer.php:162	s:\RuntimeException	No Hetzner token found for the server team.
+121	app/Actions/Server/DeleteServer.php:202	s:\RuntimeException	No Vultr token found for the server team.
+122	app/Actions/Server/DeleteServer.php:242	s:\RuntimeException	No DigitalOcean token found for the server team.
+123	app/Actions/Server/DeleteServer.php:282	s:\RuntimeException	No Hostinger token found for the server team.
+124	app/Actions/Server/DeleteServer.php:289	s:\RuntimeException	The Hostinger VPS has no subscription.
+125	app/Actions/Server/InstallDocker.php:112	s:	case "$ID:$DOCKER_CODENAME: $ID_LIKE " in raspbian:trixie:*) DOCKER_REPO=debian ;; *" ubuntu "*) DOCKER_REPO=ubuntu ;; *) DOCKER_REPO=$ID ;; esac &&
+126	app/Actions/Server/InstallDocker.php:163	s:	apk add docker docker-cli-buildx docker-cli-compose &&
+127	app/Actions/Server/InstallDocker.php:171	s:	rc-update add docker default
+128	app/Actions/Server/InstallDocker.php:18	s	Server OS type is not supported for automated installation. Please install Docker manually before continuing:
+129	app/Actions/Server/InstallDocker.php:50	j	Installing Docker Engine...
+130	app/Actions/Server/InstallDocker.php:51	j	Configuring Docker Engine (merging existing configuration with the required)...
+131	app/Actions/Server/InstallDocker.php:53	j	Restarting Docker Engine...
+132	app/Actions/Server/InstallPrerequisites.php:18	s:\Exception	Server OS type is not supported for automated installation. Please install prerequisites manually.
+133	app/Actions/Server/InstallPrerequisites.php:25	j	Installing Prerequisites...
+134	app/Actions/Server/InstallPrerequisites.php:55	j	Installing Prerequisites for Arch Linux...
+135	app/Actions/Server/InstallPrerequisites.php:61	s:\Exception	Unsupported OS type for prerequisites installation
+136	app/Actions/Server/InstallPrerequisites.php:64	j	Prerequisites installed successfully.
+137	app/Actions/Server/InstallPrerequisites.php:72	j	Installing Prerequisites for Alpine Linux...
+138	app/Actions/Server/InstallSysbox.php:0	s:RuntimeException	or newer. This server runs {}.
+139	app/Actions/Server/InstallSysbox.php:0	j	Installing Sysbox {}.
+140	app/Actions/Server/InstallSysbox.php:101	s:RuntimeException	Could not read the address of the default Docker bridge network.
+141	app/Actions/Server/InstallSysbox.php:127	s:	so that Docker does not restart.'
+142	app/Actions/Server/InstallSysbox.php:135	j	Downloading the Sysbox package.
+143	app/Actions/Server/InstallSysbox.php:138	j	Installing the Sysbox package. Docker reloads its configuration, running containers are not restarted.
+144	app/Actions/Server/InstallSysbox.php:146	j	Sysbox is installed.
+145	app/Actions/Server/InstallSysbox.php:32	s:RuntimeException	Automatic Sysbox installation is only available on Debian and Ubuntu servers. Install Sysbox manually: https://github.com/nestybox/sysbox/blob/master/docs/user-guide/install-package.md
+146	app/Actions/Server/InstallSysbox.php:42	s:RuntimeException	Sysbox needs Linux kernel
+147	app/Actions/Server/InstallSysbox.php:68	s:	systemctl is-active --quiet sysbox-mgr sysbox-fs && test -x /usr/bin/fusermount3 && docker info --format '{{range $name, $runtime := .Runtimes}}{{$name}} {{end}}'
+148	app/Actions/Server/InstallSysbox.php:90	s:RuntimeException	is not a valid JSON object. Fix it, then install Sysbox again.
+149	app/Actions/Server/RebootServer.php:30	s:\RuntimeException	The reboot could not be started.
+150	app/Actions/Server/RemoveUnusedPackages.php:23	s:	Coolify cannot remove unused packages on this operating system.
+151	app/Actions/Server/StartLogDrain.php:0	s:base64_encode	[SERVICE] Flush 5 Daemon off Log_Level warn Parsers_File parsers.conf [INPUT] Name forward Buffer_Chunk_Size 1M Buffer_Max_Size 6M [FILTER] Name grep Match * Exclude log ^127.0.0.1s {}[OUTPUT] Name http Match * Host ${AXIOM_DOMAIN} Port 443 URI /v1/ingest/${AXIOM_DATASET_NAME} # Authorization Bearer should be an API token Header Authorization Bearer ${AXIOM_API_KEY} compress gzip format json json_date_key _time json_date_format iso8601 tls On
+152	app/Actions/Server/StartLogDrain.php:108	s:\Exception	Axiom log drain is not enabled.
+153	app/Actions/Server/StartLogDrain.php:140	s:\Exception	Custom log drain is not enabled.
+154	app/Actions/Server/StartLogDrain.php:220	j	Saving configuration
+155	app/Actions/Server/StartLogDrain.php:229	j	Pulling Fluent Bit
+156	app/Actions/Server/StartLogDrain.php:231	j	Starting Fluent Bit
+157	app/Actions/Server/StartLogDrain.php:56	s:	Amazon CloudWatch Logs uses the built-in Docker awslogs driver.
+158	app/Actions/Server/StartLogDrain.php:79	s:	No log drain is enabled.
+159	app/Actions/Server/StartLogDrain.php:82	s:\Exception	New Relic log drain is not enabled.
+160	app/Actions/Server/UpdateCloudflared.php:43	s:RuntimeException	The cloudflared configuration was not found on the server. Configure the tunnel again with the automated setup.
+161	app/Actions/Server/UpdateCoolify.php:0	s:\Exception	({}) is older than running version (
+162	app/Actions/Server/UpdateCoolify.php:0	s:\Exception	Cannot downgrade from {} to {}.
+163	app/Actions/Server/UpdateCoolify.php:128	s:\Exception	If you need to downgrade, please do so manually via Docker commands.
+164	app/Actions/Server/UpdateCoolify.php:160	s:\Exception	The database backup failed, so the update was not started.
+165	app/Actions/Server/UpdateCoolify.php:160	s:\Exception	You can turn off "Backup before update" in Settings > Backup to update without a backup.
+166	app/Actions/Server/UpdatePackage.php:0	s:	env DEBIAN_FRONTEND=noninteractive apt-get {} --with-new-pkgs upgrade
+167	app/Actions/Server/UpdatePackage.php:0	s:	env DEBIAN_FRONTEND=noninteractive apt-get {} install --only-upgrade {}
+168	app/Actions/Server/UpdatePackage.php:30	s:	Package name required when 'all' is false.
+169	app/Actions/Server/UpdatePackage.php:39	s:	Invalid package name. Package names can only contain alphanumeric characters, hyphens, underscores, periods, plus signs, and colons.
+170	app/Actions/Server/UpdatePackage.php:47	s:	This operating system supports only a full system upgrade. Use "Update all packages".
+171	app/Actions/Server/UpdatePackage.php:54	s:	OS not supported
+172	app/Actions/Server/ValidateServer.php:126	s	Docker Engine is not installed. Please install Docker manually before continuing:
+173	app/Actions/Server/ValidateServer.php:65	s:	not running
+174	app/Actions/Service/DeleteService.php:41	s:RuntimeException	Could not remove these volumes:
+175	app/Actions/Service/StartService.php:144	j	Checking that all images are on the server.
+176	app/Actions/Service/StartService.php:146	j	Stopping service.
+177	app/Actions/Service/StartService.php:59	j	Pulling images.
+178	app/Actions/Service/StartService.php:65	j	Creating Docker network.
+179	app/Actions/Service/UpdateServiceApplicationFromApi.php:130	s:json	Log drain is not enabled on the server for this service.
+180	app/Actions/Service/UpdateServiceApplicationFromApi.php:57	s:json	Domain conflicts detected. Use force_domain_override=true to proceed.
+181	app/Actions/Service/UpdateServiceApplicationFromApi.php:59	s:json	Using the same domain for multiple resources can cause routing conflicts and unpredictable behavior.
+182	app/Actions/Service/UpdateServiceApplicationFromApi.php:76	s:json	The www and non-www redirects need both a www and a non-www domain in url.
+183	app/Actions/Shared/CheckDomainDns.php:0	s:result	Cloudflare sends {} to another server.
+184	app/Actions/Shared/CheckDomainDns.php:63	s:result	Could not validate DNS for this domain.
+185	app/Actions/Shared/CloneVolumeDataWithSourceStopped.php:0	s:GeneralNotification	Coolify copied the volume data of '{}' to its clone, but could not start '{}' again. Start it manually. Error:
+186	app/Actions/Shared/CloneVolumeDataWithSourceStopped.php:0	s:	with the commit that ran before ({}).
+187	app/Actions/Shared/CloneVolumeDataWithSourceStopped.php:110	s:RuntimeException	Could not check that the containers stopped:
+188	app/Actions/Shared/CloneVolumeDataWithSourceStopped.php:113	s:RuntimeException	These containers still run:
+189	app/Actions/Shared/CloneVolumeDataWithSourceStopped.php:194	s:	The deployment was not queued.
+190	app/Actions/Shared/DeleteScheduledVolumeBackup.php:64	s:\RuntimeException	Wait for the queued or running storage backup to finish before deleting this schedule.
+191	app/Actions/Shared/DeleteScheduledVolumeBackup.php:74	s:\RuntimeException	Wait for the running storage backup and recovery operations to finish before deleting this schedule.
+192	app/Actions/Shared/DeleteScheduledVolumeBackup.php:87	s:\RuntimeException	The server is unavailable, so local backup archives cannot be deleted.
+193	app/Actions/Shared/EnsureContentFilesOnServer.php:0	s:	Warning: Coolify cannot write the configuration file {}:
+194	app/Actions/Shared/EnsureContentFilesOnServer.php:65	s:	Writing 1 missing configuration file.
+195	app/Actions/Shared/MigrateResourceToDestination.php:106	s:withMessages	Source server is not functional. Cannot migrate volume data.
+196	app/Actions/Shared/MigrateResourceToDestination.php:127	s:	Migration started. The resource was stopped and volume data is being transferred. Destination will update when transfer completes. Redeploy afterwards.
+197	app/Actions/Shared/MigrateResourceToDestination.php:137	s:	Resource migrated to the new server. Redeploy when ready.
+198	app/Actions/Shared/MigrateResourceToDestination.php:138	s:	Resource migrated to the new server. Volume data was not transferred. Redeploy when ready.
+199	app/Actions/Shared/MigrateResourceToDestination.php:45	s:withMessages	Resource migration is only available in development mode.
+200	app/Actions/Shared/MigrateResourceToDestination.php:54	s:withMessages	Resource has no destination to migrate from.
+201	app/Actions/Shared/MigrateResourceToDestination.php:63	s:withMessages	Resource is already on the selected destination.
+202	app/Actions/Shared/MigrateResourceToDestination.php:72	s:withMessages	Target destination has no server.
+203	app/Actions/Shared/MigrateResourceToDestination.php:85	s:withMessages	Target server is not validated and reachable.
+204	app/Actions/Shared/MigrateResourceToDestination.php:91	s:withMessages	The proxy of the target server is not running. Start it on the server page before you migrate a resource with domains.
+205	app/Actions/Shared/MigrateResourceToDestination.php:99	s:withMessages	Migration requires a different server. Choose another server destination.
+206	app/Actions/Team/DeleteTeam.php:27	s:AuthorizationException	Only team owners can delete a team.
+207	app/Actions/Team/DeleteTeam.php:37	s:RuntimeException	Stop all running applications before deleting this team.
+208	app/Actions/Team/DeleteTeamData.php:108	s:LogicException	The root team (id 0) is never deleted or purged.
+209	app/Auth/GitlabProvider.php:21	s:get	Authorization
+210	app/Auth/Oidc/OidcDiscoveryService.php:0	s:OidcDiscoveryException	Failed to fetch discovery document: {}
+211	app/Auth/Oidc/OidcDiscoveryService.php:0	s:OidcDiscoveryException	Discovery endpoint returned HTTP {}
+212	app/Auth/Oidc/OidcDiscoveryService.php:0	s:OidcJwksException	Failed to fetch JWKS: {}
+213	app/Auth/Oidc/OidcDiscoveryService.php:15	s:OidcDiscoveryException	Issuer URL must be an absolute HTTPS URL.
+214	app/Auth/Oidc/OidcDiscoveryService.php:35	s:OidcDiscoveryException	Discovery endpoint returned invalid JSON.
+215	app/Auth/Oidc/OidcDiscoveryService.php:40	s:OidcDiscoveryException	Discovery issuer does not match the configured issuer URL.
+216	app/Auth/Oidc/OidcDiscoveryService.php:58	s:OidcJwksException	JWKS URI must be an absolute HTTPS URL.
+217	app/Auth/Oidc/OidcDiscoveryService.php:82	s:OidcJwksException	JWKS endpoint returned an invalid payload without 'keys'.
+218	app/Auth/Oidc/OidcTokenValidator.php:105	s:OidcTokenException	id_token uses a disallowed algorithm.
+219	app/Auth/Oidc/OidcTokenValidator.php:110	s:OidcTokenException	id_token header is missing kid.
+220	app/Auth/Oidc/OidcTokenValidator.php:125	s:OidcTokenException	Invalid base64url value in id_token header.
+221	app/Auth/Oidc/OidcTokenValidator.php:138	s:OidcTokenException	id_token is missing the exp claim.
+222	app/Auth/Oidc/OidcTokenValidator.php:149	s:OidcTokenException	id_token subject is missing or invalid.
+223	app/Auth/Oidc/OidcTokenValidator.php:159	s:OidcTokenException	id_token issuer does not match discovery issuer.
+224	app/Auth/Oidc/OidcTokenValidator.php:174	s:OidcTokenException	id_token audience does not include configured client id.
+225	app/Auth/Oidc/OidcTokenValidator.php:178	s:OidcTokenException	id_token azp is required when aud contains multiple values and must match configured client id.
+226	app/Auth/Oidc/OidcTokenValidator.php:182	s:OidcTokenException	id_token azp does not match configured client id.
+227	app/Auth/Oidc/OidcTokenValidator.php:196	s:OidcTokenException	id_token nonce does not match.
+228	app/Auth/Oidc/OidcTokenValidator.php:43	s:OidcSigningKeyNotFoundException	No matching JWKS key found for id_token kid.
+229	app/Auth/Oidc/OidcTokenValidator.php:96	s:OidcTokenException	Malformed id_token.
+230	app/Auth/Oidc/Socialite/OidcProvider.php:141	s:OidcException	OIDC token endpoint did not return required tokens.
+231	app/Auth/Oidc/Socialite/OidcProvider.php:159	s:OidcException	OIDC userinfo subject does not match the id_token subject.
+232	app/Auth/Oidc/Socialite/OidcProvider.php:61	s:OidcException	OIDC provider config is not set.
+233	app/Exceptions/CloudProviderApiException.php:0	s:	{} rejected the request as invalid. Check the selected values and your account limits.
+234	app/Exceptions/CloudProviderApiException.php:57	s:	Invalid fields:
+235	app/Exceptions/InvalidWebhookPayloadException.php:0	s:self	Nothing to do. Invalid '{}' in the request.
+236	app/Exceptions/UpgradeAlreadyRunningException.php:17	s:__construct	Another Coolify upgrade is already running. Wait for it to finish.
+237	app/Exceptions/UpgradeAlreadyRunningException.php:18	s:__construct	If it has stopped, you can upgrade again
+238	app/Helpers/SshMultiplexingHelper.php:36	s:	/A@+r?n@s+WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!s+@r?n@+r?n
+239	app/Helpers/SshMultiplexingHelper.php:37	s:	(?:[^@rn].*r?n){0,20}?Offending .+ key in .+r?n(?: remove with:r?n ssh-keygen .+r?n)?
+240	app/Helpers/SshMultiplexingHelper.php:38	s:	(?:(?:.+ is disabled to avoid man-in-the-middle attacks.|UpdateHostkeys is disabled because the host key is not trusted.)r?n)*/
+241	app/Helpers/SshMultiplexingHelper.php:46	s:	The SSH host key of this server changed, so Coolify did not connect. An admin must check the new key on the Security page of the server.
+242	app/Helpers/SshMultiplexingHelper.php:508	s:\RuntimeException	The SSH user and the server IP must not start with "-".
+243	app/Helpers/SshMultiplexingHelper.php:610	s:str_contains	REMOTE HOST IDENTIFICATION HAS CHANGED
+244	app/Helpers/SshMultiplexingHelper.php:705	s:	-o StrictHostKeyChecking=accept-new -o BatchMode=yes
+245	app/Helpers/SshMultiplexingHelper.php:717	s:	The connection timed out.
+246	app/Helpers/SslHelper.php:130	s:\InvalidArgumentException	Invalid subject alternative name.
+247	app/Helpers/SslHelper.php:148	s:	[ req ] prompt = no distinguished_name = distinguished_name req_extensions = req_ext [ distinguished_name ] CN = {} [ req_ext ] basicConstraints = {} keyUsage = {} {} [ v3_req ] basicConstraints = {} keyUsage = {} {} subjectKeyIdentifier = hash {}
+248	app/Helpers/SslHelper.php:186	s:\RuntimeException	Failed to generate CSR:
+249	app/Helpers/SslHelper.php:203	s:\RuntimeException	Failed to sign certificate:
+250	app/Helpers/SslHelper.php:207	s:\RuntimeException	Failed to export certificate:
+251	app/Helpers/SslHelper.php:286	s:\RuntimeException	SSL Certificate generation failed:
+252	app/Helpers/SslHelper.php:81	s:\InvalidArgumentException	Invalid certificate common name.
+253	app/Helpers/SslHelper.php:91	s:\RuntimeException	Failed to generate private key:
+254	app/Helpers/SslHelper.php:95	s:\RuntimeException	Failed to export private key:
+255	app/Http/Controllers/UploadController.php:40	s:json	Unsupported file type. Allowed extensions:
+256	app/Http/Controllers/UploadController.php:47	s:json	File exceeds maximum allowed size of
+257	app/Http/Controllers/Webhook/Bitbucket.php:154	s:push	All commits contain [skip cd] or [skip ci]. Skipping deployment.
+258	app/Http/Controllers/Webhook/Bitbucket.php:216	s:push	PR title contains [skip cd] or [skip ci]. Skipping preview deployment.
+259	app/Http/Controllers/Webhook/Bitbucket.php:268	s:push	Preview deployment queued.
+260	app/Http/Controllers/Webhook/Bitbucket.php:289	s:push	Preview deployment closed.
+261	app/Http/Controllers/Webhook/Bitbucket.php:295	s:push	No preview deployment found.
+262	app/Http/Controllers/Webhook/Bitbucket.php:38	s:response	Nothing to do. Event not handled.
+263	app/Http/Controllers/Webhook/Bitbucket.php:46	s:response	Nothing to do. No branch found in the request.
+264	app/Http/Controllers/Webhook/Bitbucket.php:72	s:response	Nothing to do. Invalid repository.
+265	app/Http/Controllers/Webhook/Concerns/MatchesManualWebhookApplications.php:93	s:	No matching application or invalid signature.
+266	app/Http/Controllers/Webhook/Concerns/ThrottlesManualWebhookFailures.php:130	s:response	Too many failed webhook authentication attempts. Try again later.
+267	app/Http/Controllers/Webhook/Gitea.php:0	s:response	Nothing to do. Event '{}' is not supported.
+268	app/Http/Controllers/Webhook/Gitea.php:100	s:response	Event not allowed. Only push and pull_request events are allowed.
+269	app/Http/Controllers/Webhook/Gitea.php:116	s:response	Missing webhook signature.
+270	app/Http/Controllers/Webhook/Gitea.php:128	s:response	Invalid webhook signature.
+271	app/Http/Controllers/Webhook/Gitea.php:144	s:response	No branch found in the request.
+272	app/Http/Controllers/Webhook/Gitea.php:150	s:response	Nothing to do. Branch deleted.
+273	app/Http/Controllers/Webhook/Gitea.php:184	s:push	Changed files do not match watch paths.
+274	app/Http/Controllers/Webhook/Gitea.php:194	s:push	All commits contain [skip cd] or [skip ci].
+275	app/Http/Controllers/Webhook/Gitea.php:284	s:push	PR title contains [skip cd] or [skip ci].
+276	app/Http/Controllers/Webhook/Gitea.php:526	s:push	Changed files do not match watch paths. Ignoring deployment.
+277	app/Http/Controllers/Webhook/Github.php:0	s:response	Nothing to do. No applications found with branch '{}'.
+278	app/Http/Controllers/Webhook/Github.php:0	s:	GitHub registered this GitHub App on your {}, not on the organization {}.
+279	app/Http/Controllers/Webhook/Github.php:0	s:	It can only be installed on {}. Make sure that your GitHub user is an owner or a GitHub App manager of {},
+280	app/Http/Controllers/Webhook/Github.php:286	s:response	Nothing to do. No workflow job found.
+281	app/Http/Controllers/Webhook/Github.php:291	s:response	Nothing to do. The job belongs to another installation of the GitHub App.
+282	app/Http/Controllers/Webhook/Github.php:311	s:response	Nothing to do. No runner configuration matches the job labels.
+283	app/Http/Controllers/Webhook/Github.php:316	s:response	Nothing to do. The runner configuration does not allow pull request jobs.
+284	app/Http/Controllers/Webhook/Github.php:327	s:response	Runner queued.
+285	app/Http/Controllers/Webhook/Github.php:341	s:response	Runner marked running.
+286	app/Http/Controllers/Webhook/Github.php:354	s:response	Runner cleanup queued.
+287	app/Http/Controllers/Webhook/Github.php:363	s:finish	The job ended before a runner started.
+288	app/Http/Controllers/Webhook/Github.php:365	s:response	Queued runner cancelled.
+289	app/Http/Controllers/Webhook/Github.php:368	s:response	Nothing to do.
+290	app/Http/Controllers/Webhook/Github.php:418	s:response	Invalid signature.
+291	app/Http/Controllers/Webhook/Github.php:485	s:response	Nothing to do. No id or branch found.
+292	app/Http/Controllers/Webhook/Github.php:807	s:	then delete this GitHub App on GitHub and in Coolify, and create it again.
+293	app/Http/Controllers/Webhook/Github.php:965	s:data_get	no error message found
+294	app/Http/Controllers/Webhook/Gitlab.php:102	s:response	Event not allowed. Only push and merge_request events are allowed.
+295	app/Http/Controllers/Webhook/Gitlab.php:113	s:response	Missing X-Gitlab-Token header.
+296	app/Http/Controllers/Webhook/Gitlab.php:125	s:response	Invalid webhook token.
+297	app/Http/Controllers/Webhook/Gitlab.php:283	s:push	PR title or latest commit contains [skip cd] or [skip ci].
+298	app/Http/Controllers/Webhook/Gitlab.php:336	s:push	Preview Deployment queued
+299	app/Http/Controllers/Webhook/Gitlab.php:594	s:push	PR title or latest commit contains [skip cd] or [skip ci]. Skipping preview deployment.
+300	app/Http/Controllers/Webhook/Gitlab.php:677	s:push	No action found. Contact us for debugging.
+301	app/Http/Middleware/AddServerTimingHeaders.php:91	j	Response bytes
+302	app/Http/Middleware/AddServerTimingHeaders.php:92	j	Peak memory (MB)
+303	app/Http/Middleware/ApiAbility.php:28	s:	This API token is limited to selected projects, environments, or resources, so it cannot use this endpoint.
+304	app/Http/Middleware/ApiAbility.php:70	s:json	Missing required permissions:
+305	app/Http/Middleware/ApiIpAllowed.php:26	s:json	You are not allowed to access the API.
+306	app/Http/Middleware/EnsureTokenBelongsToCurrentTeamMember.php:17	s:	This API token has more access than you have in this team. Revoke it and create a new token.
+307	app/Jobs/ApplicationDeploymentJob.php:0	s:map	--add-host {}:{}
+308	app/Jobs/ApplicationDeploymentJob.php:0	s:addLogEntry	Gracefully shutting down build container: {}
+309	app/Jobs/ApplicationDeploymentJob.php:0	s:DeploymentException	The deployment server ({}) is set to deployments only, so this application is built on a build server. Set a Docker image name in the application's General settings so the deployment server can pull the built image.
+310	app/Jobs/ApplicationDeploymentJob.php:0	s:DeploymentException	The deployment server ({}) is set to deployments only, and no usable build server was found. Add a build server or change the server role.
+311	app/Jobs/ApplicationDeploymentJob.php:0	s:addLogEntry	Found a suitable build server ({}).
+312	app/Jobs/ApplicationDeploymentJob.php:0	s:addLogEntry	Docker {} on {} does not support BuildKit (requires 18.09+).
+313	app/Jobs/ApplicationDeploymentJob.php:0	s:addLogEntry	Docker {} with BuildKit and Buildx detected on {}.
+314	app/Jobs/ApplicationDeploymentJob.php:0	s:addLogEntry	Docker {} with BuildKit support detected on {}.
+315	app/Jobs/ApplicationDeploymentJob.php:0	s:addLogEntry	Docker {} on {} does not support BuildKit. Build output progress will be limited.
+316	app/Jobs/ApplicationDeploymentJob.php:0	s:addLogEntry	Docker on {} does not support build secrets. Using traditional build arguments.
+317	app/Jobs/ApplicationDeploymentJob.php:0	s:addLogEntry	Could not detect BuildKit capabilities on {}: {}
+318	app/Jobs/ApplicationDeploymentJob.php:0	s:DeploymentException	Unsupported build pack: {}
+319	app/Jobs/ApplicationDeploymentJob.php:0	s:addLogEntry	Starting deployment of {} to {}.
+320	app/Jobs/ApplicationDeploymentJob.php:0	s:addLogEntry	Pulling image ({}) that the main server pushed. Build step skipped.
+321	app/Jobs/ApplicationDeploymentJob.php:0	s:	Image ({}) not found in the registry; the main server must push it first.
+322	app/Jobs/ApplicationDeploymentJob.php:0	s:	The server ({}) is set to deployments only and cannot build it.
+323	app/Jobs/ApplicationDeploymentJob.php:0	s:addLogEntry	Starting pull request (#{}) deployment of {}:{} to {}.
+324	app/Jobs/ApplicationDeploymentJob.php:0	s:addLogEntry	of service {} is not a file in the repository. Coolify skips it.
+325	app/Jobs/ApplicationDeploymentJob.php:0	s:DeploymentException	Custom build command failed due to shell syntax error. Please check your command for special characters (like unmatched quotes): {}
+326	app/Jobs/ApplicationDeploymentJob.php:0	s:	--project-name {} --project-directory {} -f {}{} build --pull --no-cache
+327	app/Jobs/ApplicationDeploymentJob.php:0	s:DeploymentException	The Docker Compose file has no services, or Coolify could not parse it. Check that {} is valid YAML and has a services section.
+328	app/Jobs/ApplicationDeploymentJob.php:0	s:DeploymentException	Custom start command failed due to shell syntax error. Please check your command for special characters (like unmatched quotes): {}
+329	app/Jobs/ApplicationDeploymentJob.php:0	s:addLogEntry	Tagging and pushing image with {} tag.
+330	app/Jobs/ApplicationDeploymentJob.php:0	s:addLogEntry	Restarting {}:{} on {}.
+331	app/Jobs/ApplicationDeploymentJob.php:0	s:addLogEntry	Image found ({}) with the same Git Commit SHA. Build step skipped.
+332	app/Jobs/ApplicationDeploymentJob.php:0	s:addLogEntry	No build configuration changed & image found ({}){}. Build step skipped.
+333	app/Jobs/ApplicationDeploymentJob.php:0	s:addLogEntry	Image not found ({}). Building new image.
+334	app/Jobs/ApplicationDeploymentJob.php:0	s:addLogEntry	Image ({}) not found on the server. Pulling it from the Docker registry.
+335	app/Jobs/ApplicationDeploymentJob.php:0	s:addLogEntry	Failed to fetch secrets from {} ({}, {}): {}
+336	app/Jobs/ApplicationDeploymentJob.php:0	s:DeploymentException	Could not fetch secrets from {}. The deployment was stopped so the application does not start with missing secrets.
+337	app/Jobs/ApplicationDeploymentJob.php:0	s:addLogEntry	secrets from {} ({}, {}).
+338	app/Jobs/ApplicationDeploymentJob.php:0	s:addLogEntry	This preview uses the Docker Compose file of the {} branch, because {}.
+339	app/Jobs/ApplicationDeploymentJob.php:0	s:stopComposeDeployment	the service {} in the Docker Compose file of the {} branch uses {}. Docker Compose would read that file from the pull request, which can come from a fork. Define the service and its labels in the Docker Compose file itself.
+340	app/Jobs/ApplicationDeploymentJob.php:0	s:stopComposeDeployment	the {} is not one docker compose command without -f, --file, --env-file, or --project-directory. It would read files from the pull request, which can come from a fork. Clear the command, or turn off public PR deployments.
+341	app/Jobs/ApplicationDeploymentJob.php:0	s:addLogEntry	Using the Docker Compose file at {} of pull request #{}.
+342	app/Jobs/ApplicationDeploymentJob.php:0	s:	has an include that Coolify cannot use, so Coolify did not load it. {}
+343	app/Jobs/ApplicationDeploymentJob.php:0	s:	is not safe to use, so Coolify did not load it. {}
+344	app/Jobs/ApplicationDeploymentJob.php:0	s:	was not loaded. {}
+345	app/Jobs/ApplicationDeploymentJob.php:0	s:	(referenced by {}). Check the secret manager source of this application.
+346	app/Jobs/ApplicationDeploymentJob.php:0	s:addLogEntry	Warning: PORT environment variable ({}) does not match configured ports_exposes:
+347	app/Jobs/ApplicationDeploymentJob.php:0	s:addLogEntry	[DEBUG] Variable names in {}: {}
+348	app/Jobs/ApplicationDeploymentJob.php:0	s:addLogEntry	Warning: {} The domains of this application will not work through the proxy on {}.
+349	app/Jobs/ApplicationDeploymentJob.php:0	s:addLogEntry	⚠️ Build-time variable {} uses a name that new variables cannot use. It is skipped during the build
+350	app/Jobs/ApplicationDeploymentJob.php:0	s:addLogEntry	⚠️ Build-time variable {} uses a name that new variables cannot use. This deployment does not build an image, so it is not used as a build-time variable. Rename it before you use it in a build.
+351	app/Jobs/ApplicationDeploymentJob.php:0	s:addLogEntry	⚠️ Runtime variable {} uses a name that new variables cannot use. It is still passed to the container, but shell scripts cannot read it.
+352	app/Jobs/ApplicationDeploymentJob.php:0	s:addLogEntry	⚠️ Variable {} uses a name that new variables cannot use. This deployment does not use it.
+353	app/Jobs/ApplicationDeploymentJob.php:0	s:addLogEntry	⚠️ Invalid environment variable name from {}: {}
+354	app/Jobs/ApplicationDeploymentJob.php:0	s:addLogEntry	Suggested name: {}
+355	app/Jobs/ApplicationDeploymentJob.php:0	s:addLogEntry	has a dot in its name, which {} cannot pass to the build. It is skipped during the build, but is still passed to the container.
+356	app/Jobs/ApplicationDeploymentJob.php:0	s:addLogEntry	Waiting {} seconds for the proxy to send traffic to the new container.
+357	app/Jobs/ApplicationDeploymentJob.php:0	s:addLogEntry	{} (inside the container): {}
+358	app/Jobs/ApplicationDeploymentJob.php:0	s:addLogEntry	Attempt {} ({} of {} seconds{}) | Healthcheck status: {}
+359	app/Jobs/ApplicationDeploymentJob.php:0	s:addLogEntry	Healthcheck logs: {} | Return code: {}
+360	app/Jobs/ApplicationDeploymentJob.php:0	s:addLogEntry	Starting pull request (#{}) deployment of {}:{}.
+361	app/Jobs/ApplicationDeploymentJob.php:0	s:DeploymentException	Docker config file (~/.docker/config.json) of the SSH user ({}) not found on the build server ({}). Log in to your registry under Server → Docker Registries on the build server.
+362	app/Jobs/ApplicationDeploymentJob.php:0	s:addLogEntry	Preparing container with helper image: {}
+363	app/Jobs/ApplicationDeploymentJob.php:0	s:addLogEntry	Skipping deployment to {}. Not in the same team?!
+364	app/Jobs/ApplicationDeploymentJob.php:0	s:DeploymentException	Coolify cannot find the commit of Bitbucket pull request #{}, because Bitbucket Cloud has no pull request refs over git. Push a commit to the pull request to deploy it with the webhook, or deploy the preview with a commit SHA through the API.
+365	app/Jobs/ApplicationDeploymentJob.php:0	s:addLogEntry	Using commit {} of the latest deployment of Bitbucket pull request #{}.
+366	app/Jobs/ApplicationDeploymentJob.php:0	s:addLogEntry	Checking out tag pull/{}/head.
+367	app/Jobs/ApplicationDeploymentJob.php:0	s:	on the build server {}
+368	app/Jobs/ApplicationDeploymentJob.php:0	s:	in the Docker network {} on the server {}
+369	app/Jobs/ApplicationDeploymentJob.php:0	s:	The deployment helper container {} cannot connect to the Git host. The helper container can reach different hosts than the server itself, so a Docker Compose file can load (Coolify reads it on the server) while the clone fails. Check that the firewall of the server and of the Git host accept connections from Docker networks to the Git host and port, and that the Git host name resolves to an address that the container can reach (Docker containers do not use the /etc/hosts file of the server).
+370	app/Jobs/ApplicationDeploymentJob.php:0	s:addLogEntry	Saved the SSH host key of {} ({}). Later deployments accept only this key. You can see or remove it under Source.
+371	app/Jobs/ApplicationDeploymentJob.php:0	s:addLogEntry	Coolify did not save the SSH host key of {} ({}). Another deployment saved a different key of this type at the same time. Later deployments accept only the saved key.
+372	app/Jobs/ApplicationDeploymentJob.php:0	s:addLogEntry	Generating nixpacks configuration with: {}
+373	app/Jobs/ApplicationDeploymentJob.php:0	s:addLogEntry	Found application type: {}.
+374	app/Jobs/ApplicationDeploymentJob.php:0	s:addLogEntry	If you need further customization, please check the documentation of Nixpacks: https://nixpacks.com/docs/providers/{}
+375	app/Jobs/ApplicationDeploymentJob.php:0	s:addLogEntry	Final Nixpacks plan: {}
+376	app/Jobs/ApplicationDeploymentJob.php:0	s:DeploymentException	Invalid {}: {}
+377	app/Jobs/ApplicationDeploymentJob.php:0	s:DeploymentException	Invalid {}: expected a JSON object.
+378	app/Jobs/ApplicationDeploymentJob.php:0	s:DeploymentException	Failed to encode generated Railpack config: {}
+379	app/Jobs/ApplicationDeploymentJob.php:0	s:addLogEntry	Final Railpack plan: {}
+380	app/Jobs/ApplicationDeploymentJob.php:0	s:base64_encode	FROM {} WORKDIR /usr/share/nginx/html/ LABEL coolify.deploymentId={} COPY --from={} /app{} . COPY ./nginx.conf /etc/nginx/conf.d/default.conf
+381	app/Jobs/ApplicationDeploymentJob.php:0	s:	(or HTTP {})
+382	app/Jobs/ApplicationDeploymentJob.php:0	s:DeploymentException	The static image '{}' is not supported. Select a supported web server ({}) in the application settings and deploy again.
+383	app/Jobs/ApplicationDeploymentJob.php:0	s:addLogEntry	Pulling latest image ({}) from the registry.
+384	app/Jobs/ApplicationDeploymentJob.php:0	s:base64_encode	FROM {} WORKDIR /usr/share/nginx/html/ LABEL coolify.deploymentId={} COPY . . RUN rm -f /usr/share/nginx/html/nginx.conf RUN rm -f /usr/share/nginx/html/Dockerfile RUN rm -f /usr/share/nginx/html/docker-compose.yaml RUN rm -f /usr/share/nginx/html/.env COPY ./nginx.conf /etc/nginx/conf.d/default.conf
+385	app/Jobs/ApplicationDeploymentJob.php:0	s:	&& set +a && {}
+386	app/Jobs/ApplicationDeploymentJob.php:0	s:executeInDocker	--no-cache --no-error-without-start -n {} {} -o {}
+387	app/Jobs/ApplicationDeploymentJob.php:0	s:wrap_build_command_with_env_export	DOCKER_BUILDKIT=1 docker build --no-cache {} --network host -f {}/.nixpacks/Dockerfile{} --progress plain -t {} {}
+388	app/Jobs/ApplicationDeploymentJob.php:0	s:wrap_build_command_with_env_export	DOCKER_BUILDKIT=1 docker build --no-cache {} --network host -f {}/.nixpacks/Dockerfile --progress plain -t {} {} {}
+389	app/Jobs/ApplicationDeploymentJob.php:0	s:executeInDocker	--cache-key '{}' --no-error-without-start -n {} {} -o {}
+390	app/Jobs/ApplicationDeploymentJob.php:0	s:wrap_build_command_with_env_export	DOCKER_BUILDKIT=1 docker build --no-cache {} {} --network host -f {}{}{} --progress plain -t {} {}
+391	app/Jobs/ApplicationDeploymentJob.php:0	s:wrap_build_command_with_env_export	DOCKER_BUILDKIT=1 docker build --no-cache {} {} --network host -f {}{} --progress plain -t {} {} {}
+392	app/Jobs/ApplicationDeploymentJob.php:0	s:	DOCKER_BUILDKIT=1 docker build --no-cache --pull {} {} --network host -f {}{}{} --progress plain -t {} {}
+393	app/Jobs/ApplicationDeploymentJob.php:0	s:wrap_build_command_with_env_export	DOCKER_BUILDKIT=1 docker build --no-cache --pull {} {} --network host -f {}{} --progress plain -t {} {} {}
+394	app/Jobs/ApplicationDeploymentJob.php:0	s:addLogEntry	Error stopping container {}:
+395	app/Jobs/ApplicationDeploymentJob.php:0	s:addLogEntry	Warning: Removing container {} timed out after 60 seconds. The deployment will continue and cleanup will be retried in 5 minutes.
+396	app/Jobs/ApplicationDeploymentJob.php:0	s:addLogEntry	Warning: Could not remove old container: {}
+397	app/Jobs/ApplicationDeploymentJob.php:0	s:DeploymentException	Failed to start container: {}
+398	app/Jobs/ApplicationDeploymentJob.php:0	s:addLogEntry	Could not pull the image ({}) from the registry. Using the image that is already on the server.
+399	app/Jobs/ApplicationDeploymentJob.php:0	s:addLogEntry	Dockerfile not found for service {} at {}, skipping ARG injection.
+400	app/Jobs/ApplicationDeploymentJob.php:0	s:addLogEntry	No FROM instruction found in Dockerfile for service {}, skipping.
+401	app/Jobs/ApplicationDeploymentJob.php:0	s:addLogEntry	Added {} ARG declarations to Dockerfile for service {}{}.
+402	app/Jobs/ApplicationDeploymentJob.php:0	s:addLogEntry	Modified Dockerfile for service {} to use build secrets.
+403	app/Jobs/ApplicationDeploymentJob.php:0	s:	The build context "{}" of service "{}" is outside the repository. Coolify runs Docker Compose in the base directory ({}), not in the directory of the Compose file, so relative paths resolve from the base directory.
+404	app/Jobs/ApplicationDeploymentJob.php:0	s:	If the paths in the file are relative to the Compose file, set Base Directory to {} and Docker Compose Location to {}.
+405	app/Jobs/ApplicationDeploymentJob.php:0	s	Skipping ARG injection for service {}: {}. Docker ignores build-time variables that the Dockerfile does not declare, so add 'ARG
+406	app/Jobs/ApplicationDeploymentJob.php:0	s	' lines to the Dockerfile for the ones you need
+407	app/Jobs/ApplicationDeploymentJob.php:0	s:	{}: {} and {} more.
+408	app/Jobs/ApplicationDeploymentJob.php:0	s:\RuntimeException	Invalid {}: contains forbidden characters.
+409	app/Jobs/ApplicationDeploymentJob.php:0	s:\RuntimeException	Invalid {}: path traversal detected.
+410	app/Jobs/ApplicationDeploymentJob.php:0	s:\RuntimeException	Invalid {}: contains forbidden shell characters.
+411	app/Jobs/ApplicationDeploymentJob.php:0	s:addLogEntry	{} command: Multiple containers found but no container name specified. Available: {}
+412	app/Jobs/ApplicationDeploymentJob.php:0	s:addLogEntry	{} command: Container '{}' not found. Available: {}
+413	app/Jobs/ApplicationDeploymentJob.php:0	s:logStatusTransitionSideEffectFailure	Post-{} actions failed
+414	app/Jobs/ApplicationDeploymentJob.php:1035	s:addLogEntry	Starting new application.
+415	app/Jobs/ApplicationDeploymentJob.php:1056	s:addLogEntry	New container started.
+416	app/Jobs/ApplicationDeploymentJob.php:1095	s:addLogEntry	Warning: the env_file
+417	app/Jobs/ApplicationDeploymentJob.php:1150	s:addLogEntry	Pulling & building required images.
+418	app/Jobs/ApplicationDeploymentJob.php:1179	s:addLogEntry	Adding build arguments to custom Docker Compose build command.
+419	app/Jobs/ApplicationDeploymentJob.php:1215	s:addLogEntry	Adding build arguments to Docker Compose build command.
+420	app/Jobs/ApplicationDeploymentJob.php:1306	s:addLogEntry	Skipping the image pull before stopping the current deployment, because the custom build command can build images outside of Docker Compose.
+421	app/Jobs/ApplicationDeploymentJob.php:1316	s:addLogEntry	Pulling image-based services before stopping the current deployment.
+422	app/Jobs/ApplicationDeploymentJob.php:1523	s:addLogEntry	Starting deployment of
+423	app/Jobs/ApplicationDeploymentJob.php:1814	s:addLogEntry	Failed to push image to docker registry. Please check debug logs for more information.
+424	app/Jobs/ApplicationDeploymentJob.php:1831	s:DeploymentException	Docker registry image name contains invalid characters.
+425	app/Jobs/ApplicationDeploymentJob.php:1835	s:DeploymentException	Docker registry image tag contains invalid characters.
+426	app/Jobs/ApplicationDeploymentJob.php:1839	s:DeploymentException	Docker registry preview image tag contains invalid characters.
+427	app/Jobs/ApplicationDeploymentJob.php:1948	s:addLogEntry	Remote build-time secrets are configured. Running the build to check for updated values.
+428	app/Jobs/ApplicationDeploymentJob.php:1954	s:	with the same Git Commit SHA
+429	app/Jobs/ApplicationDeploymentJob.php:1967	s:addLogEntry	The last deployment stored no configuration snapshot. Rebuilding image.
+430	app/Jobs/ApplicationDeploymentJob.php:1969	s:addLogEntry	Build configuration changed. Rebuilding image.
+431	app/Jobs/ApplicationDeploymentJob.php:1975	s:	Additional servers do not build, so they run the same image as the main server.
+432	app/Jobs/ApplicationDeploymentJob.php:2075	s:addLogEntry	Images found with the same Git Commit SHA and build inputs. Build step skipped.
+433	app/Jobs/ApplicationDeploymentJob.php:2132	s:DeploymentException	Environment variables reference remote secrets ({{vault.KEY}}), but no secret manager source is configured for this application.
+434	app/Jobs/ApplicationDeploymentJob.php:2147	s:addLogEntry	Fetched
+435	app/Jobs/ApplicationDeploymentJob.php:2171	s:	raw Compose deployments are on
+436	app/Jobs/ApplicationDeploymentJob.php:2172	s:	public PR deployments are on, and a pull request from a fork could add host mounts to it
+437	app/Jobs/ApplicationDeploymentJob.php:2173	s:	Coolify does not know that the branch of the pull request is in this repository. A pull request from a fork could add host mounts to it
+438	app/Jobs/ApplicationDeploymentJob.php:2226	s:	Custom Start Command
+439	app/Jobs/ApplicationDeploymentJob.php:2297	s:	is a symbolic link. Coolify reads only regular files from the repository. Commit the file itself instead of a link to it.
+440	app/Jobs/ApplicationDeploymentJob.php:2298	s:	exceeds the 5 MiB size limit.
+441	app/Jobs/ApplicationDeploymentJob.php:2334	s:implode	if [ -L "$file" ]; then echo __COOLIFY_COMPOSE_SYMLINK__;
+442	app/Jobs/ApplicationDeploymentJob.php:238	s:	case "$real" in "$root"/*) ;; *) exit 0 ;; esac;
+443	app/Jobs/ApplicationDeploymentJob.php:240	s:	if [ -d "$src" ]; then
+444	app/Jobs/ApplicationDeploymentJob.php:2675	s:addLogEntry	Creating empty .env file (no environment variables defined).
+445	app/Jobs/ApplicationDeploymentJob.php:2745	s:addLogEntry	Creating .env file with runtime variables for container.
+446	app/Jobs/ApplicationDeploymentJob.php:2821	s:addLogEntry	nixpacks plan variables to buildtime.env
+447	app/Jobs/ApplicationDeploymentJob.php:2832	s:validatedBuildtimeEnvironmentVariableKey	the Nixpacks plan
+448	app/Jobs/ApplicationDeploymentJob.php:3017	s:validatedBuildtimeEnvironmentVariableKey	the build-time environment
+449	app/Jobs/ApplicationDeploymentJob.php:3036	s:InvalidArgumentException	Invalid build-time environment variable key.
+450	app/Jobs/ApplicationDeploymentJob.php:3065	s:addLogEntry	Warning: This application uses multiple servers and has persistent storage. Volumes are not shared between servers, so each server has its own data.
+451	app/Jobs/ApplicationDeploymentJob.php:3100	s:DeploymentException	Before deploying to multiple servers, you must set a Docker image in the General tab. More information: https://coolify.io/docs/knowledge-base/server/multiple-servers
+452	app/Jobs/ApplicationDeploymentJob.php:3143	s:validatedBuildtimeEnvironmentVariableKey	the deployment environment
+453	app/Jobs/ApplicationDeploymentJob.php:3169	s:	, but is still passed to the container.
+454	app/Jobs/ApplicationDeploymentJob.php:3181	s:addLogEntry	Suggested name:
+455	app/Jobs/ApplicationDeploymentJob.php:3195	s:DeploymentException	Preview deployments were disabled after the webhook queued this deployment, so it did not start.
+456	app/Jobs/ApplicationDeploymentJob.php:3198	s:DeploymentException	Public PR deployments were disabled after the webhook queued this preview of a fork, so it did not start.
+457	app/Jobs/ApplicationDeploymentJob.php:3237	s:addLogEntry	⚠️ Public PR deployments are on, so this preview does not get the preview variables that have the same value as in production:
+458	app/Jobs/ApplicationDeploymentJob.php:3238	s:addLogEntry	To use them, give them a preview value in Environment Variables > Preview Deployments.
+459	app/Jobs/ApplicationDeploymentJob.php:3257	s:addLogEntry	⚠️ These production variables have no preview variable, so this preview does not get them:
+460	app/Jobs/ApplicationDeploymentJob.php:3258	s:addLogEntry	To use them, add them in Environment Variables > Preview Deployments.
+461	app/Jobs/ApplicationDeploymentJob.php:3312	s:addLogEntry	Build-time variable names must start with a letter or underscore and contain only letters, numbers, underscores, and dots.
+462	app/Jobs/ApplicationDeploymentJob.php:3313	s:addLogEntry	💡 How to fix:
+463	app/Jobs/ApplicationDeploymentJob.php:3317	s:addLogEntry	2. Rename the key to a plain name like MY_VARIABLE (no spaces, shell syntax, or command substitutions).
+464	app/Jobs/ApplicationDeploymentJob.php:3319	s:addLogEntry	3. Commit, push, and redeploy.
+465	app/Jobs/ApplicationDeploymentJob.php:3322	s:addLogEntry	Rename the environment variable to use only letters, numbers, and underscores, then redeploy.
+466	app/Jobs/ApplicationDeploymentJob.php:3363	s:addLogEntry	If the build needs the value, rename the variable. Otherwise, disable "Available at Buildtime" for it.
+467	app/Jobs/ApplicationDeploymentJob.php:3383	s:addLogEntry	Creating build-time .env file in /artifacts (outside Docker context).
+468	app/Jobs/ApplicationDeploymentJob.php:3393	s:addLogEntry	Creating empty build-time .env file in /artifacts (no build-time variables defined).
+469	app/Jobs/ApplicationDeploymentJob.php:3423	s:addLogEntry	Creating build-time environment files in /artifacts (outside Docker context).
+470	app/Jobs/ApplicationDeploymentJob.php:3447	s:addLogEntry	MIX_ENV environment variable not found.
+471	app/Jobs/ApplicationDeploymentJob.php:3448	s:addLogEntry	Please add MIX_ENV environment variable and set it to be build time variable if you facing any issues with the deployment.
+472	app/Jobs/ApplicationDeploymentJob.php:3452	s:addLogEntry	SECRET_KEY_BASE environment variable not found.
+473	app/Jobs/ApplicationDeploymentJob.php:3453	s:addLogEntry	Please add SECRET_KEY_BASE environment variable and set it to be build time variable if you facing any issues with the deployment.
+474	app/Jobs/ApplicationDeploymentJob.php:3457	s:addLogEntry	DATABASE_URL environment variable not found.
+475	app/Jobs/ApplicationDeploymentJob.php:3458	s:addLogEntry	Please add DATABASE_URL environment variable and set it to be build time variable if you facing any issues with the deployment.
+476	app/Jobs/ApplicationDeploymentJob.php:3536	s:	Coolify could not read the labels of the images that this preview starts (
+477	app/Jobs/ApplicationDeploymentJob.php:3536	s:	), so it cannot check them.
+478	app/Jobs/ApplicationDeploymentJob.php:3575	s:addLogEntry	Rolling update started.
+479	app/Jobs/ApplicationDeploymentJob.php:3581	s:addLogEntry	Rolling update completed.
+480	app/Jobs/ApplicationDeploymentJob.php:3593	s:addLogEntry	Consistent container name feature enabled, rolling update is not supported.
+481	app/Jobs/ApplicationDeploymentJob.php:3596	s:addLogEntry	Custom internal name is set, rolling update is not supported.
+482	app/Jobs/ApplicationDeploymentJob.php:3600	s:addLogEntry	Pull request deployment, rolling update is not supported.
+483	app/Jobs/ApplicationDeploymentJob.php:3603	s:addLogEntry	Custom IP address is set, rolling update is not supported.
+484	app/Jobs/ApplicationDeploymentJob.php:3624	s:DeploymentException	Rolling update failed (
+485	app/Jobs/ApplicationDeploymentJob.php:3673	s:addLogEntry	The proxy labels changed, so the old containers stop without waiting.
+486	app/Jobs/ApplicationDeploymentJob.php:3707	s:addLogEntry	Using the custom healthcheck from the Dockerfile.
+487	app/Jobs/ApplicationDeploymentJob.php:3712	s:addLogEntry	Waiting for healthcheck to pass on the new container.
+488	app/Jobs/ApplicationDeploymentJob.php:3743	s:	, start period, failures do not count
+489	app/Jobs/ApplicationDeploymentJob.php:3749	s:data_get	(no return code)
+490	app/Jobs/ApplicationDeploymentJob.php:3762	s:addLogEntry	New container is unhealthy.
+491	app/Jobs/ApplicationDeploymentJob.php:3780	s:DeploymentException	Health check failed (
+492	app/Jobs/ApplicationDeploymentJob.php:3987	s:addLogEntry	Preparing container with helper image with updated envs.
+493	app/Jobs/ApplicationDeploymentJob.php:4054	s:addLogEntry	Additional destinations are not supported in swarm mode.
+494	app/Jobs/ApplicationDeploymentJob.php:4298	s:addLogEntry	Restarting helper container with actual SOURCE_COMMIT value.
+495	app/Jobs/ApplicationDeploymentJob.php:4534	s:addLogEntry	Lost the SSH connection while importing the repository. Retrying in
+496	app/Jobs/ApplicationDeploymentJob.php:4659	s:DeploymentException	Nixpacks failed to detect the application type. Please check the documentation of Nixpacks: https://nixpacks.com/docs/providers
+497	app/Jobs/ApplicationDeploymentJob.php:4705	s:addLogEntry	⚠️ NIXPACKS_NODE_VERSION not set. Nixpacks will use Node.js 18 by default, which is EOL.
+498	app/Jobs/ApplicationDeploymentJob.php:4706	s:addLogEntry	You can override this by setting NIXPACKS_NODE_VERSION=22 in your environment variables.
+499	app/Jobs/ApplicationDeploymentJob.php:4717	s:addLogEntry	Final Nixpacks plan:
+500	app/Jobs/ApplicationDeploymentJob.php:4927	s:validatedBuildtimeEnvironmentVariableKey	the Railpack environment
+501	app/Jobs/ApplicationDeploymentJob.php:5088	s:DeploymentException	The repository railpack.json is a symbolic link to a file outside of the repository. Commit the file itself instead of a link to it.
+502	app/Jobs/ApplicationDeploymentJob.php:5138	s:addLogEntry	Generated Railpack config:
+503	app/Jobs/ApplicationDeploymentJob.php:5175	s:DeploymentException	Railpack deployments require the Docker buildx CLI plugin on the build server. Install or enable docker buildx and retry the deployment.
+504	app/Jobs/ApplicationDeploymentJob.php:5190	s:DeploymentException	Railpack deployments require the Docker buildx CLI plugin inside the Coolify helper container. The helper could not find buildx at /root/.docker/cli-plugins/docker-buildx. Pull the latest helper image and retry the deployment.
+505	app/Jobs/ApplicationDeploymentJob.php:5204	s:addLogEntry	Generating Railpack build plan.
+506	app/Jobs/ApplicationDeploymentJob.php:5223	s:addLogEntry	Final Railpack plan:
+507	app/Jobs/ApplicationDeploymentJob.php:5230	s:addLogEntry	Building docker image with Railpack.
+508	app/Jobs/ApplicationDeploymentJob.php:5231	s:addLogEntry	To check the current progress, click on Show Debug Logs.
+509	app/Jobs/ApplicationDeploymentJob.php:555	s:\RuntimeException	Invalid dockerfile_target_build: contains forbidden characters.
+510	app/Jobs/ApplicationDeploymentJob.php:5640	s:addLogEntry	GPU options are not a valid key=value list or YAML mapping. They are ignored.
+511	app/Jobs/ApplicationDeploymentJob.php:5676	s:addLogEntry	GPU access is enabled in the GPU settings, so --gpus in Custom Docker Options is ignored.
+512	app/Jobs/ApplicationDeploymentJob.php:5680	s:addLogEntry	Warning: These custom Docker options are not supported and were not applied:
+513	app/Jobs/ApplicationDeploymentJob.php:5790	s:addLogEntry	Warning: Health check command contains invalid characters or exceeds max length. Falling back to HTTP healthcheck.
+514	app/Jobs/ApplicationDeploymentJob.php:5857	s:	, and the response must contain the expected text
+515	app/Jobs/ApplicationDeploymentJob.php:5882	s:addLogEntry	Warning: A HEAD response has no body, so the healthcheck does not check the expected response text.
+516	app/Jobs/ApplicationDeploymentJob.php:5887	s:addLogEntry	Warning: The expected response text of the healthcheck contains control characters or is longer than 255 characters, so the healthcheck does not check it.
+517	app/Jobs/ApplicationDeploymentJob.php:593	s:addLogEntry	Warning: Failed to write deployment configurations:
+518	app/Jobs/ApplicationDeploymentJob.php:5965	s:addLogEntry	Static deployment. Copying static assets to the image.
+519	app/Jobs/ApplicationDeploymentJob.php:6014	s:addLogEntry	Building docker image completed.
+520	app/Jobs/ApplicationDeploymentJob.php:6046	s:validatedBuildtimeEnvironmentVariableKey	the Coolify build environment
+521	app/Jobs/ApplicationDeploymentJob.php:6061	s:addLogEntry	Docker build cache is disabled. It will not be used during the build process.
+522	app/Jobs/ApplicationDeploymentJob.php:6066	s:addLogEntry	Building docker image started.
+523	app/Jobs/ApplicationDeploymentJob.php:6073	s:addLogEntry	Continuing with the building process.
+524	app/Jobs/ApplicationDeploymentJob.php:624	s:addLogEntry	Additional server: pulls the image from the registry, no build server needed.
+525	app/Jobs/ApplicationDeploymentJob.php:6428	s:addLogEntry	WARNING: Dockerfile or Docker Image based deployment detected. The healthcheck needs a curl or wget command to check the health of the application. Please make sure that it is available in the image or turn off healthcheck on Coolify's UI.
+526	app/Jobs/ApplicationDeploymentJob.php:6431	s:	New container is not healthy, rolling back to the old container.
+527	app/Jobs/ApplicationDeploymentJob.php:6440	s:addLogEntry	Removing old containers.
+528	app/Jobs/ApplicationDeploymentJob.php:651	s:DeploymentException	No available dedicated build server was found. Enable a usable build server for this team or allow fallback to the deployment server in the team settings.
+529	app/Jobs/ApplicationDeploymentJob.php:6534	s:addLogEntry	Pulling latest images from the registry.
+530	app/Jobs/ApplicationDeploymentJob.php:654	s:addLogEntry	No suitable build server found. Using the deployment server.
+531	app/Jobs/ApplicationDeploymentJob.php:6593	s:addLogEntry	💡 Tips to resolve build issues:
+532	app/Jobs/ApplicationDeploymentJob.php:6594	s:addLogEntry	1. Set these variables as "Runtime only" in the environment variables settings
+533	app/Jobs/ApplicationDeploymentJob.php:6595	s:addLogEntry	2. Use different values for build-time (e.g., NODE_ENV=development for build)
+534	app/Jobs/ApplicationDeploymentJob.php:6596	s:addLogEntry	3. Consider using multi-stage Docker builds to separate build and runtime environments
+535	app/Jobs/ApplicationDeploymentJob.php:6685	s:validatedBuildtimeEnvironmentVariableKey	the build secret environment
+536	app/Jobs/ApplicationDeploymentJob.php:67	s:	The Git host sent an SSH host key that is not the saved or published key. This can be an attack. Ask the administrator of the Git host if the key changed. Then open Source > SSH host keys, click Fetch current host key, and accept the key only if its fingerprint is the same as the fingerprint from the administrator. For GitHub and Bitbucket Cloud, Fetch current host key also reads the keys that they publish. For GitLab.com, compare the fingerprint with the keys on docs.gitlab.com.
+537	app/Jobs/ApplicationDeploymentJob.php:6850	s:addLogEntry	Skipping Dockerfile ARG injection (disabled in settings).
+538	app/Jobs/ApplicationDeploymentJob.php:6882	s:validatedBuildtimeEnvironmentVariableKey	the generated Dockerfile
+539	app/Jobs/ApplicationDeploymentJob.php:6930	s:addLogEntry	[DEBUG] ARGs to inject:
+540	app/Jobs/ApplicationDeploymentJob.php:7040	s:addLogEntry	Skipping Docker Compose Dockerfile ARG injection (disabled in settings).
+541	app/Jobs/ApplicationDeploymentJob.php:7054	s:addLogEntry	No build-time variables to add to Dockerfiles.
+542	app/Jobs/ApplicationDeploymentJob.php:7183	s:	(multi-stage build, added to
+543	app/Jobs/ApplicationDeploymentJob.php:7277	s:	Change the build context so that it stays inside the repository.
+544	app/Jobs/ApplicationDeploymentJob.php:7296	s:	the service uses an inline Dockerfile (dockerfile_inline)
+545	app/Jobs/ApplicationDeploymentJob.php:7297	s:	the build context is a remote Git URL
+546	app/Jobs/ApplicationDeploymentJob.php:7299	s:	Coolify cannot read the build definition
+547	app/Jobs/ApplicationDeploymentJob.php:7335	s:validatedBuildtimeEnvironmentVariableKey	the Compose build secret environment
+548	app/Jobs/ApplicationDeploymentJob.php:735	s:addLogEntry	Build secrets are enabled and will be used for enhanced security.
+549	app/Jobs/ApplicationDeploymentJob.php:7380	s:addLogEntry	Added build secrets configuration to docker-compose file (using environment variables).
+550	app/Jobs/ApplicationDeploymentJob.php:7409	s:\RuntimeException	Invalid container name: contains forbidden characters.
+551	app/Jobs/ApplicationDeploymentJob.php:7467	s:addLogEntry	Pre-deployment command: No running containers found. Skipping.
+552	app/Jobs/ApplicationDeploymentJob.php:7471	s:addLogEntry	Executing pre-deployment command (see debug log for output/errors).
+553	app/Jobs/ApplicationDeploymentJob.php:7475	s:DeploymentException	Pre-deployment command: Could not find a valid container. Is the container name correct?
+554	app/Jobs/ApplicationDeploymentJob.php:7510	s:addLogEntry	Executing post-deployment command (see debug log for output).
+555	app/Jobs/ApplicationDeploymentJob.php:7514	s:addLogEntry	Post-deployment command: No running containers found. Skipping.
+556	app/Jobs/ApplicationDeploymentJob.php:7521	s:DeploymentException	Post-deployment command: Could not find a valid container. Is the container name correct?
+557	app/Jobs/ApplicationDeploymentJob.php:7547	s:addLogEntry	Post-deployment command failed.
+558	app/Jobs/ApplicationDeploymentJob.php:7603	s:logStatusTransitionSideEffectFailure	Starting the next queued deployment failed
+559	app/Jobs/ApplicationDeploymentJob.php:7815	s:logStatusTransitionSideEffectFailure	Queueing the helper container cleanup failed
+560	app/Jobs/ApplicationDeploymentJob.php:7826	s:logStatusTransitionSideEffectFailure	Queueing the GitHub deployment sync failed
+561	app/Jobs/ApplicationDeploymentJob.php:7833	s:	Unknown error occurred
+562	app/Jobs/ApplicationDeploymentJob.php:7857	s:addLogEntry	Caused by:
+563	app/Jobs/ApplicationDeploymentJob.php:987	s:addLogEntry	Build secrets are configured. Ensure your docker-compose file includes build.secrets configuration for services that need them.
+564	app/Jobs/ApplicationPullRequestUpdateJob.php:0	s:	The preview deployment for **{}** is queued. ⏳
+565	app/Jobs/ApplicationPullRequestUpdateJob.php:0	s:	The preview deployment for **{}** is in progress. 🟡
+566	app/Jobs/ApplicationPullRequestUpdateJob.php:0	s:	The preview deployment for **{}** is ready. 🟢
+567	app/Jobs/ApplicationPullRequestUpdateJob.php:0	s:	The preview deployment for **{}** failed. 🔴
+568	app/Jobs/ApplicationPullRequestUpdateJob.php:0	s:	The preview deployment for **{}** was killed. ⚫
+569	app/Jobs/ApplicationPullRequestUpdateJob.php:0	s:	The preview deployment for **{}** was cancelled. 🚫
+570	app/Jobs/ApplicationPullRequestUpdateJob.php:102	s:	Image scan: passed. [Open in Coolify](
+571	app/Jobs/ApplicationPullRequestUpdateJob.php:75	s:	Last updated at:
+572	app/Jobs/ApplicationPullRequestUpdateJob.php:99	s:	Image scan: blocked. [Open in Coolify](
+573	app/Jobs/CheckAndStartSentinelJob.php:111	s:rememberSentinelPushProblem	Sentinel cannot push to Coolify:
+574	app/Jobs/CheckAndStartSentinelJob.php:61	s:rememberSentinelPushProblem	The Sentinel container was unhealthy. Coolify restarted it.
+575	app/Jobs/CleanupHelperContainersJob.php:67	s:send_internal_notification	CleanupHelperContainersJob failed with error:
+576	app/Jobs/CleanupOrphanedPreviewContainersJob.php:56	s:send_internal_notification	CleanupOrphanedPreviewContainersJob failed with error:
+577	app/Jobs/ConfigureDnsRecordJob.php:0	s:	DNS record added for {}.
+578	app/Jobs/ConfigureDnsRecordJob.php:0	s:	DNS record replaced for {}. It pointed to {}, which no other resource uses.
+579	app/Jobs/ConfigureDnsRecordJob.php:125	s:dispatch	The DNS zone is no longer available.
+580	app/Jobs/ConfigureDnsRecordJob.php:89	s:finished	Another DNS change for this hostname is still in progress. Try again later.
+581	app/Jobs/CoolifyTask.php:112	s:stopAfterTaskFailure	Job permanently failed
+582	app/Jobs/DatabaseBackupJob.php:0	s:\Exception	Invalid database file name: {}
+583	app/Jobs/DatabaseBackupJob.php:0	s:	No database to back up: the container does not set {}. Select "All databases" or enter the databases to back up in the backup settings.
+584	app/Jobs/DatabaseBackupJob.php:1288	s:update	Marked as failed - backup execution exceeded maximum allowed time
+585	app/Jobs/DatabaseBackupJob.php:1327	s:redact	Job permanently failed after
+586	app/Jobs/DatabaseBackupJob.php:163	s:\Exception	Server not found?!
+587	app/Jobs/DatabaseBackupJob.php:180	s:recordSkippedBackup	Skipped: a start, restart or import of this database was in progress. A backup taken now could contain a partly restored database.
+588	app/Jobs/DatabaseBackupJob.php:191	s:\Exception	Invalid database container name.
+589	app/Jobs/DatabaseBackupJob.php:255	s:recordUndeterminedDatabases	MARIADB_DATABASE or MYSQL_DATABASE
+590	app/Jobs/DatabaseBackupJob.php:345	s:\Exception	Unable to generate unique UUID for backup execution after 3 attempts
+591	app/Jobs/DatabaseBackupJob.php:451	s:\Exception	Unsupported database type
+592	app/Jobs/DatabaseBackupJob.php:460	s:\Exception	Local backup file is empty or was not created
+593	app/Jobs/DatabaseBackupJob.php:520	s:	nnWarning: Storage upload failed:
+594	app/Jobs/DatabaseBackupJob.php:521	s:	Warning: Storage upload failed:
+595	app/Jobs/DatabaseBackupJob.php:618	s:\RuntimeException	The backup timeout of
+596	app/Jobs/DatabaseBackupJob.php:618	s:\RuntimeException	seconds has passed.
+597	app/Jobs/DatabaseBackupJob.php:657	s:\Exception	MongoDB credentials not found. Ensure MONGO_INITDB_ROOT_USERNAME and MONGO_INITDB_ROOT_PASSWORD environment variables are available in the container.
+598	app/Jobs/DatabaseBackupJob.php:923	s:	The backup stopped with exit code 124: it did not finish within the backup timeout of
+599	app/Jobs/DatabaseBackupJob.php:924	s:	The timeout counts for the complete run: the dumps and S3 uploads of all databases. Increase the timeout in the backup settings.
+600	app/Jobs/DatabaseBackupJob.php:925	s:	The backup stopped with exit code 137: the dump process or the database container was killed (SIGKILL).
+601	app/Jobs/DatabaseBackupJob.php:926	s:	This is usually the out-of-memory killer: the dump runs inside the database container and shares its memory limit.
+602	app/Jobs/DatabaseBackupJob.php:927	s:	Check the memory limit of the database and the kernel log (dmesg) on the server.
+603	app/Jobs/DatabaseBackupJob.php:928	s:	The backup stopped with exit code 143: the dump process or the database container was terminated (SIGTERM),
+604	app/Jobs/DatabaseBackupJob.php:930	s:	The backup stopped with exit code 255: the SSH connection to the server closed.
+605	app/Jobs/DatabaseBackupJob.php:931	s:	Check the network connection and the SSH server log on the server.
+606	app/Jobs/DatabaseBackupJob.php:984	s:\Exception	Backup storage configuration is missing or has been deleted (storage ID:
+607	app/Jobs/DatabaseBackupJob.php:984	s:\Exception	). Uploads to a backup storage are disabled for this schedule.
+608	app/Jobs/DeleteResourceJob.php:0	s:GeneralNotification	'{}' was removed from Coolify, but its Docker resources could not be removed from server '{}' and may still exist there. Error:
+609	app/Jobs/DeleteResourceJob.php:0	s:GeneralNotification	'{}' was removed from Coolify, but it could not be stopped on server '{}', and its containers may still exist there. Error:
+610	app/Jobs/DeleteResourceJob.php:0	s:GeneralNotification	'{}' was removed from Coolify, but some of its backup files could not be deleted and may still exist on the server or on S3. Coolify no longer manages them. Error:
+611	app/Jobs/DockerCleanupJob.php:0	s:ScheduledJobRecovered	Docker cleanup job works again on {}.
+612	app/Jobs/DockerCleanupJob.php:111	s:update	Server is not functional (unreachable, unusable, or disabled)
+613	app/Jobs/DockerCleanupJob.php:128	s:	Forced
+614	app/Jobs/DockerCleanupJob.php:128	s:	Docker cleanup job executed successfully. Disk usage before:
+615	app/Jobs/DockerCleanupJob.php:150	s:	Docker cleanup job executed successfully, but no disk usage could be determined.
+616	app/Jobs/DockerCleanupJob.php:178	s:	Docker cleanup job executed successfully, but no disk space was saved. Disk usage before:
+617	app/Jobs/DockerCleanupJob.php:191	s:	No cleanup needed for
+618	app/Jobs/DockerCleanupJob.php:211	s:DockerCleanupFailed	Docker cleanup job failed with the following error:
+619	app/Jobs/DockerCleanupJob.php:323	s:remove_iip	Docker cleanup job failed without an exception.
+620	app/Jobs/DockerCleanupJob.php:47	s:	Docker cleanup was interrupted: its worker stopped before the cleanup finished.
+621	app/Jobs/GithubAppPermissionJob.php:41	s:\RuntimeException	Failed to fetch GitHub app permissions:
+622	app/Jobs/GithubAppPermissionJob.php:65	s:send_internal_notification	GithubAppPermissionJob failed with:
+623	app/Jobs/GithubAppPermissionJob.php:81	s:\RuntimeException	Failed to fetch GitHub app installation permissions:
+624	app/Jobs/MigrateServerToInstanceJob.php:66	s:recordStoppedMigration	The transfer job stopped before it finished.
+625	app/Jobs/PrepareFileDownloadJob.php:52	s:\RuntimeException	The file download storage is not available.
+626	app/Jobs/PrepareFileDownloadJob.php:71	s:store	Download failed. The file could not be uploaded to the download storage. Try again, or ask your administrator to check the storage settings.
+627	app/Jobs/ProcessGithubPullRequestWebhook.php:112	s:recordSkippedDeployment	Skipped the preview deployment: the pull request title or the head commit message contains a skip marker ([skip ci] or [skip cd]).
+628	app/Jobs/ProcessGithubPullRequestWebhook.php:120	s:recordSkippedDeployment	Skipped the preview deployment: the pull request comes from a fork and public PR deployments are disabled.
+629	app/Jobs/ProcessGithubPullRequestWebhook.php:147	s:recordSkippedDeployment	Skipped the preview deployment: no changed file matches the watch paths.
+630	app/Jobs/ProcessGithubPullRequestWebhook.php:149	s:recordSkippedDeployment	Watch paths:
+631	app/Jobs/ProcessGithubPullRequestWebhook.php:150	s:recordSkippedDeployment	Changed files (
+632	app/Jobs/ProvisionGithubRunnerJob.php:0	s:remove_iip	Could not start a runner after {} attempts: {}
+633	app/Jobs/ProvisionGithubRunnerJob.php:0	s:remove_iip	Attempt {} of
+634	app/Jobs/ProvisionGithubRunnerJob.php:0	s:remove_iip	failed: {}
+635	app/Jobs/ProvisionGithubRunnerJob.php:170	s:finish	The server was transferred to another Coolify instance.
+636	app/Jobs/ProvisionGithubRunnerJob.php:232	s:RuntimeException	The Docker sidecar did not start within
+637	app/Jobs/PullChangelog.php:78	s:	No release notes available.
+638	app/Jobs/PushServerUpdateJob.php:194	s:\Exception	No data provided
+639	app/Jobs/ReconcileGithubRunnersJob.php:0	s:	No job was assigned to the runner within {} minutes.
+640	app/Jobs/ReconcileGithubRunnersJob.php:0	s:	The job ran longer than {} minutes.
+641	app/Jobs/ReconcileGithubRunnersJob.php:0	s:finish	No runner server had free capacity within {} minutes.
+642	app/Jobs/ReconcileGithubRunnersJob.php:185	s:	Provisioning did not finish in
+643	app/Jobs/ReconcileGithubRunnersJob.php:191	s:	The runner container stopped before GitHub reported a job result.
+644	app/Jobs/RemoveRotatedAuthorizedKeyJob.php:56	s:report	The old key stays on the server, because the server uses it again.
+645	app/Jobs/RemoveRotatedAuthorizedKeyJob.php:61	s:report	The old key stays on the server, because Coolify does not run commands on it.
+646	app/Jobs/RemoveRotatedAuthorizedKeyJob.php:66	s:report	The old key stays on the server, because another server for this host uses it.
+647	app/Jobs/RemoveRotatedAuthorizedKeyJob.php:71	s:report	Moved to the new key. The old key was removed.
+648	app/Jobs/RemoveRotatedAuthorizedKeyJob.php:78	s:	The job stopped.
+649	app/Jobs/RemoveRotatedAuthorizedKeyJob.php:79	s:report	The old key was not removed:
+650	app/Jobs/RotatePrivateKeyJob.php:101	s:storeState	The rotation stopped. Start it again.
+651	app/Jobs/RotatePrivateKeyJob.php:114	s:	The server is disabled or has no IP address.
+652	app/Jobs/RotatePrivateKeyJob.php:121	s:	The old key is not in ~/.ssh/authorized_keys of the SSH user, so Coolify cannot replace it there. Add the new key on the server yourself.
+653	app/Jobs/RotatePrivateKeyJob.php:123	s:	Could not connect:
+654	app/Jobs/RotatePrivateKeyJob.php:124	s:	Could not add the new key:
+655	app/Jobs/RotatePrivateKeyJob.php:139	s:	The new key could not log in. Check the AuthorizedKeysFile setting of sshd.
+656	app/Jobs/RotatePrivateKeyJob.php:151	s:	Moved to the new key. The old key is removed from the server in
+657	app/Jobs/RotatePrivateKeyJob.php:151	s:	, when jobs that started before the rotation have finished.
+658	app/Jobs/RotatePrivateKeyJob.php:63	s:storeState	The new key does not exist anymore.
+659	app/Jobs/ScheduledJobManager.php:0	s:\InvalidArgumentException	Unknown scheduled job type [{}].
+660	app/Jobs/ScheduledJobManager.php:188	s:	Failed to recover stale enqueued occurrences
+661	app/Jobs/ScheduledJobManager.php:189	s:	Failed to recover interrupted occurrences
+662	app/Jobs/ScheduledJobManager.php:190	s:	Failed to publish pending occurrences
+663	app/Jobs/ScheduledTaskJob.php:0	s:ScheduledJobRecovered	Scheduled task ({}) works again.
+664	app/Jobs/ScheduledTaskJob.php:112	s:\RuntimeException	ScheduledTaskJob failed: No resource found.
+665	app/Jobs/ScheduledTaskJob.php:137	s:\RuntimeException	The worker stopped while this task was running. The task is not run again late.
+666	app/Jobs/ScheduledTaskJob.php:194	s:update	Skipped: the resource has no running container.
+667	app/Jobs/ScheduledTaskJob.php:201	s:\Exception	ScheduledTaskJob failed: More than one container exists but no container name was provided.
+668	app/Jobs/ScheduledTaskJob.php:234	s:NonReportableException	ScheduledTaskJob failed: No valid container was found. Is the container name correct?
+669	app/Jobs/SendMessageToSlackJob.php:109	s:post	Coolify Notification
+670	app/Jobs/SendMessageToTelegramJob.php:58	s:contains	chat not found
+671	app/Jobs/ServerCheckJob.php:68	s:	No containers found.
+672	app/Jobs/ServerLimitCheckJob.php:53	s:send_internal_notification	ServerLimitCheckJob failed with:
+673	app/Jobs/ServerStorageCheckJob.php:59	s:	No percentage could be retrieved.
+674	app/Jobs/SyncGithubDeploymentJob.php:225	s:	Deploying with Coolify.
+675	app/Jobs/SyncGithubDeploymentJob.php:226	s:	Deployed with Coolify.
+676	app/Jobs/SyncGithubDeploymentJob.php:227	s:	The Coolify deployment failed.
+677	app/Jobs/SyncGithubDeploymentJob.php:228	s:	The Coolify deployment was cancelled.
+678	app/Jobs/SyncGithubDeploymentJob.php:229	s:	The pull request was closed.
+679	app/Jobs/ValidateAndInstallServerJob.php:0	s:	Prerequisites ({}) could not be installed after {} attempts. Please install them manually before continuing.
+680	app/Jobs/ValidateAndInstallServerJob.php:133	s:	Docker Engine could not be installed after
+681	app/Jobs/ValidateAndInstallServerJob.php:217	s:update	An error occurred during validation:
+682	app/Jobs/ValidateNewCloudServerJob.php:52	s:update	The server did not start or accept SSH connections within
+683	app/Jobs/ValidateNewCloudServerJob.php:52	s:update	minutes after it was created. Validate it manually.
+684	app/Jobs/VolumeBackupJob.php:194	s:\RuntimeException	The storage backup archive is empty or was not created.
+685	app/Jobs/VolumeBackupJob.php:210	s:	Storage upload failed: The selected backup storage no longer exists.
+686	app/Jobs/VolumeBackupJob.php:221	s:	Storage upload failed:
+687	app/Jobs/VolumeBackupJob.php:228	s:	Partial storage upload cleanup failed:
+688	app/Jobs/VolumeBackupJob.php:237	s:	Storage upload succeeded, but the local archive could not be deleted:
+689	app/Jobs/VolumeBackupJob.php:268	s:\RuntimeException	S3-only streaming backup failed:
+690	app/Jobs/VolumeBackupJob.php:279	s:	Archive cleanup failed:
+691	app/Jobs/VolumeBackupJob.php:328	s:ScheduledJobRecovered	Storage backup of
+692	app/Jobs/VolumeBackupJob.php:367	s:redact	Volume backup timed out or was terminated.
+693	app/Jobs/VolumeBackupJob.php:468	s:	Container recovery failed:
+694	app/Jobs/VolumeBackupJob.php:485	s:\RuntimeException	The selected backup storage no longer exists.
+695	app/Jobs/VolumeBackupJob.php:603	s:	&& case "$lock" in *'"enabled":"Enabled"'*) checksum=
+696	app/Jobs/VolumeBackupJob.php:609	s:	if [ -z "$checksum" ] && grep -qi
+697	app/Jobs/VolumeBackupJob.php:96	s:\RuntimeException	The storage backup resource, team, or server no longer exists.
+698	app/Jobs/VolumeBackupRecoveryJob.php:260	s:skipRecovery	Container recovery was skipped because the server or resource no longer exists.
+699	app/Jobs/VolumeBackupRecoveryJob.php:282	s:	if [ -f
+700	app/Jobs/VolumeBackupRecoveryJob.php:284	s:	|| { case "$running" in *"o such object"*|*"o such container"*) continue ;; esac;
+701	app/Jobs/VolumeBackupRecoveryJob.php:288	s:	if [ -s
+702	app/Jobs/VolumeBackupRecoveryJob.php:314	s:skipRecovery	S3 upload cleanup was skipped because the S3 storage or backup filename no longer exists.
+703	app/Jobs/VolumeBackupRecoveryJob.php:44	s:	ssh connection failed
+704	app/Jobs/VolumeBackupRecoveryJob.php:48	s:	no route to host
+705	app/Jobs/VolumeBackupRecoveryJob.php:49	s:	network is unreachable
+706	app/Jobs/VolumeBackupRecoveryJob.php:50	s:	could not resolve hostname
+707	app/Jobs/VolumeBackupRecoveryJob.php:52	s:	host key verification failed
+708	app/Jobs/VolumeCloneJob.php:0	s:\RuntimeException	Volume {} has an invalid driver option name.
+709	app/Jobs/VolumeCloneJob.php:199	s:data_get	Options
+710	app/Listeners/CleanupDatabaseImport.php:184	s:InvalidArgumentException	The database import operation id is invalid.
+711	app/Livewire/Dashboard.php:278	s:	1 resource needs a security update now.
+712	app/Livewire/Forms/ApiTokenForm.php:61	s:	Keep current (
+713	app/Livewire/Help.php:44	s:post	` with subject: `
+714	app/Livewire/Help.php:44	s:post	` has the following problem: `
+715	app/Livewire/ImageScan/FleetVulnerabilities.php:230	s:	Resources with
+716	app/Livewire/ImageScan/FleetVulnerabilities.php:231	s:	Security of
+717	app/Livewire/ImageScan/FleetVulnerabilities.php:307	s:	not scanned, so Coolify cannot tell.
+718	app/Livewire/ImageScan/ServerImageScanning.php:81	s:	(more than this server has)
+719	app/Livewire/ImageScan/Vulnerabilities.php:1029	s:	this server
+720	app/Livewire/ImageScan/Vulnerabilities.php:981	s:	Vulnerabilities of
+721	app/Livewire/Project/Application/Source.php:354	s:withMessages	Coolify always uses the published host keys of
+722	app/Livewire/Project/Database/Heading.php:107	s:js	window.dispatchEvent(new CustomEvent('startdatabase'))
+723	app/Livewire/Project/New/GithubPrivateRepository.php:0	s:\RuntimeException	Failed to load branches of {}/{} with error:
+724	app/Livewire/Project/New/SimpleDockerfile.php:27	s:	FROM nginx EXPOSE 80 CMD ["nginx", "-g", "daemon off;"]
+725	app/Livewire/Project/Service/Heading.php:160	s:js	window.dispatchEvent(new CustomEvent('startservice'))
+726	app/Livewire/Project/Shared/FileBrowser.php:493	s:	The server could not pull the Coolify helper image (
+727	app/Livewire/Project/Shared/FileBrowser.php:493	s:	). Check that the server can reach the registry.
+728	app/Livewire/Project/Shared/ScheduledTask/Add.php:62	s:	run in a shell
+729	app/Livewire/Server/DockerImages.php:175	s:data_get	Reclaimable
+730	app/Livewire/Server/New/ByHostinger.php:303	s:sprintf	%s — %s %.2f for %s, then %s %.2f
+731	app/Livewire/Server/Proxy/NewDynamicConfiguration.php:149	s:\RuntimeException	Caddy rejected the configuration, so it was not saved.
+732	app/Livewire/Server/ValidateAndInstall.php:279	s	Docker Engine could not be installed. Please install Docker manually before continuing:
+733	app/Livewire/Settings/Updates.php:0	s:	if grep -q '^REGISTRY_URL=' {}; then
+734	app/Livewire/Source/Github/Change.php:243	s:str_contains	parse your key
+735	app/Livewire/Storage/Create.php:204	s	<a class="font-medium underline" href="
+736	app/Livewire/Team/InviteLink.php:0	s:handleError	{} is already a member of
+737	app/Livewire/Team/InviteLink.php:169	s:subject	You have been invited to
+738	app/Models/Application.php:0	s:	A resource that a member with access to this application cannot change uses the Docker image {}.
+739	app/Models/Application.php:0	s:	{} also builds the Docker image {}.
+740	app/Models/Application.php:0	s:	Set a different Docker image name for each application in the General settings, for example {}-staging.
+741	app/Models/Application.php:0	s:	{} && cd {} && echo 'Fetching the commit.' && {} {} fetch --depth=1 origin {} && ({} || (echo 'The commit is not a branch tip. Fetching the full history.' && {} {} fetch --unshallow origin {} && {}))
+742	app/Models/Application.php:0	s:	{} && cd {} && echo 'Fetching the commit.' && {} {} fetch --depth=1 origin {} && {}
+743	app/Models/Application.php:0	s:	{} && cd {} && if [ -f .gitmodules ]; then
+744	app/Models/Application.php:0	s:	{} && cd {} && if {} lfs ls-files -n | grep -q .; then echo 'Downloading Git LFS objects.' && {} {} lfs pull; fi
+745	app/Models/Application.php:0	j	Checking out {}
+746	app/Models/Application.php:0	s:	if [ "$mode" = 160000 ]; then case {} in "$path"/*)
+747	app/Models/Application.php:1562	s	Coolify tags each build with the commit SHA (latest for a Dockerfile set in Coolify, pr-
+748	app/Models/Application.php:1780	s:	in progress
+749	app/Models/Application.php:3227	s:str_contains	you have requested strict checking
+750	app/Models/Application.php:3237	s:startsWith	Cloning into
+751	app/Models/Application.php:3239	s:startsWith	Control socket connect(
+752	app/Models/Application.php:3243	s:startsWith	and the repository exists.
+753	app/Models/Application.php:3251	s:contains	RPC failed
+754	app/Models/Application.php:3318	s:implode	case "$mode" in
+755	app/Models/Application.php:3320	s:implode	120000) echo 'The Docker Compose file is a symbolic link.' >&2; exit 1 ;;
+756	app/Models/Application.php:3321	s:implode	*) echo 'No such file' >&2; exit 1 ;;
+757	app/Models/Application.php:3442	s:contains	No such file
+758	app/Models/Application.php:3445	s:contains	does not exist
+759	app/Models/Application.php:3451	s:contains	exceeds the 5 MiB size limit
+760	app/Models/ApplicationDeploymentQueue.php:77	s:	Some environment variable values are hidden in this log. To show values that are not locked, go to Environment Variables > Environment values in logs and select "Hide locked values only".
+761	app/Models/GithubApp.php:105	s:\Exception	You cannot delete this GitHub App because it is in use by
+762	app/Models/LocalFileVolume.php:21	s:	[file too large to display]
+763	app/Models/LocalFileVolume.php:399	s	The following file is a directory on the server, but you are trying to mark it as a file.
+764	app/Models/PrivateKey.php:0	s:\Exception	Failed to generate new {} key:
+765	app/Models/PrivateKey.php:311	s:\Exception	Failed to store SSH key:
+766	app/Models/S3Storage.php:1128	s:\RuntimeException	Could not connect to the
+767	app/Models/S3Storage.php:1133	s:contains	could not resolve
+768	app/Models/S3Storage.php:1137	s:\RuntimeException	server within 15 seconds. Please verify the host, port, credentials, and network/firewall settings.
+769	app/Models/S3Storage.php:560	s:\RuntimeException	S3 endpoint is not allowed:
+770	app/Models/S3Storage.php:563	s:\RuntimeException	S3 bucket name is not allowed:
+771	app/Models/S3Storage.php:573	s:\RuntimeException	Storage settings are not allowed:
+772	app/Models/S3Storage.php:639	s:	the login directory
+773	app/Models/S3Storage.php:641	s:\RuntimeException	Coolify cannot write to
+774	app/Models/S3Storage.php:641	s:\RuntimeException	on the storage:
+775	app/Models/S3Storage.php:74	s:	multipart completion is already in progress
+776	app/Models/S3Storage.php:992	s:	if timeout
+777	app/Models/Server.php:2378	s	Server OS type is not supported. See the
+778	app/Models/Server.php:315	s:addLogEntry	The server was deleted.
+779	app/Models/Service.php:532	s:put	Invoice Ninja
+780	app/Models/StandaloneClickhouse.php:205	s:	{{range .Mounts}}{{if eq .Destination "
+781	app/Rules/ManualWebhookSecret.php:49	s:	The :attribute must be at least
+782	app/Rules/SafeSmtpHost.php:41	s:	The SMTP host points to a local or private address that is not allowed. Configure allowed internal targets:
+783	app/Rules/SafeWebhookUrl.php:118	s:	The :attribute must use the
+784	app/Rules/SafeWebhookUrl.php:203	s:\RuntimeException	Webhook URL DNS pinning is unavailable.
+785	app/Rules/SafeWebhookUrl.php:255	s:ConnectException	Refused the request to
+786	app/Rules/ValidCloudInitYaml.php:41	s:	The :attribute must be valid YAML format. Error:
+787	app/Rules/ValidCloudInitYaml.php:52	s:	The :attribute must be either a valid bash script (starting with #!) or valid cloud-config YAML. YAML parse error:
+788	app/Rules/ValidDnsServers.php:32	s:	The following entries are not valid DNS server IP addresses:
+789	app/Rules/ValidFluentBitConfig.php:0	s:	line {} uses the [{}] section. Allowed sections:
+790	app/Rules/ValidFluentBitConfig.php:107	s:	it has no [INPUT] section with "Name forward". Containers send their logs to this input on port 24224.
+791	app/Rules/ValidIpOrCidr.php:63	s:	The following entries are not valid IP addresses or CIDR notations:
+792	app/Services/AutoUpdateNotifier.php:0	s:notifyFailure	the upgrade to {} stopped with this error: {}. Log: /data/coolify/source/upgrade-*.log
+793	app/Services/AutoUpdateNotifier.php:0	s:notifyFailure	Coolify {} did not start within
+794	app/Services/AutoUpdateNotifier.php:0	s:notifyFailure	minutes. Coolify {} is still running. Log: /data/coolify/source/upgrade-*.log
+795	app/Services/AutoUpdateNotifier.php:0	s:notify	Automatic update failed: {} Fix the cause, then start the update again:
+796	app/Services/ChangelogService.php:0	s:	Successfully cleared {} read status records
+797	app/Services/ComposeIncludeFlattener.php:0	s:DeploymentException	or later on the server. The server has {}.
+798	app/Services/ComposeIncludeFlattener.php:280	j	The Git submodule $sub is not checked out.
+799	app/Services/ComposeIncludeFlattener.php:293	s:DeploymentException	The include section needs Docker Compose
+800	app/Services/ComposeIncludeFlattener.php:80	s:DeploymentException	A Docker Compose file can include and extend at most
+801	app/Services/ContainerFilesystemService.php:119	s:	if [ "$sz" -gt
+802	app/Services/ContainerFilesystemService.php:382	s:	if [ -d
+803	app/Services/ContainerFilesystemService.php:521	s:	--cap-drop ALL
+804	app/Services/DeploymentConfiguration/ApplicationConfigurationSnapshot.php:338	s:collect	Swarm replicas
+805	app/Services/DeploymentConfiguration/ApplicationConfigurationSnapshot.php:402	s:push	Available at build:
+806	app/Services/DeploymentConfiguration/ApplicationConfigurationSnapshot.php:403	s:push	Available at runtime:
+807	app/Services/Dns/DnsResolver.php:0	s:fail	Failed to open socket (code {}: {})
+808	app/Services/Dns/DnsResolver.php:210	s:fail	Failed to write question to socket
+809	app/Services/Dns/DnsResolver.php:217	s:fail	Failed to read data buffer
+810	app/Services/Dns/DnsResolver.php:235	s:fail	Failed to write question to TCP socket
+811	app/Services/Dns/DnsResolver.php:242	s:fail	Failed to read size from TCP socket
+812	app/Services/Dns/DnsResolver.php:67	s:fail	Return buffer too small
+813	app/Services/Dns/DnsResolver.php:77	s:fail	Response too big for UDP, retry with TCP
+814	app/Services/Dns/ResourceDnsRecords.php:0	s:withMessages	Several DNS providers manage {}. Set integration_token_uuid to one of:
+815	app/Services/Dns/ResourceDnsRecords.php:258	s:withMessages	The address must be a public address of the server:
+816	app/Services/DockerRegistryLogins.php:363	s:str_replace	Login did not succeed, error:
+817	app/Services/DockerRegistryLogins.php:369	s:str_contains	cannot perform an interactive login
+818	app/Services/FileDownloadStorageService.php:131	s:RuntimeException	Could not add the auto-delete lifecycle rule to bucket "
+819	app/Services/FileDownloadStorageService.php:131	s:RuntimeException	". The S3 provider must support lifecycle rules, and the key must be allowed to change them. Error:
+820	app/Services/FileDownloadStorageService.php:145	s:RuntimeException	" uses an internal Docker host name. Your servers and browsers cannot reach it. Use an S3 endpoint with a public or LAN address.
+821	app/Services/FileDownloadStorageService.php:152	s:RuntimeException	Could not connect to "
+822	app/Services/FileDownloadStorageService.php:152	s:RuntimeException	". Check the endpoint. Your servers and browsers must reach it too. Error:
+823	app/Services/FileDownloadStorageService.php:160	s:RuntimeException	" allows anonymous listing. Make the bucket private before you use it for file downloads.
+824	app/Services/GithubRunner/GithubRunnerApi.php:110	s:RuntimeException	Could not read the workflow job:
+825	app/Services/GithubRunner/GithubRunnerApi.php:121	s:RuntimeException	Could not cancel the workflow run:
+826	app/Services/GithubRunner/GithubRunnerApi.php:135	s:RuntimeException	Could not remove the runner from GitHub:
+827	app/Services/GithubRunner/GithubRunnerApi.php:37	s:RuntimeException	Could not read the runner group:
+828	app/Services/GithubRunner/GithubRunnerApi.php:47	s:RuntimeException	Could not create a runner group:
+829	app/Services/GithubRunner/GithubRunnerApi.php:70	s:RuntimeException	Could not register the runner on GitHub:
+830	app/Services/GithubRunner/GithubRunnerApi.php:89	s:RuntimeException	Could not read the workflow run:
+831	app/Services/HostingerService.php:116	s:\Exception	is waiting for payment. Finish the VPS setup in hPanel.
+832	app/Services/ImageScan/DeploymentImageScan.php:0	s:addLogEntry	Pulling image ({}) to scan it before the start.
+833	app/Services/ImageScan/DeploymentImageScan.php:0	s:addLogEntry	Could not pull the image ({}) from the registry. Scanning the image that is already on the server.
+834	app/Services/ImageScan/DeploymentImageScan.php:0	s:addLogEntry	Another image scan is running on {}. Waiting up to {} more minutes for it to finish.
+835	app/Services/ImageScan/DeploymentImageScan.php:0	s:addLogEntry	Image scan: the deployment starts the blocked image {}.
+836	app/Services/ImageScan/DeploymentImageScan.php:0	s:addLogEntry	Image scan: the deployment starts {}.
+837	app/Services/ImageScan/DeploymentImageScan.php:0	s:addLogEntry	Deploy anyway by {}.
+838	app/Services/ImageScan/DeploymentImageScan.php:174	s:addLogEntry	Rollback to an image that ran before. The image scan does not block it.
+839	app/Services/ImageScan/DeploymentImageScan.php:393	s:addLogEntry	Pulling the scanned builds of the security update.
+840	app/Services/ImageScan/FindingsExport.php:21	s:	Severity
+841	app/Services/ImageScan/ScannerCommands.php:0	s:InvalidArgumentException	The {} scanner image is not pinned to a sha256 digest.
+842	app/Services/ImageScan/ScannerCommands.php:0	s:	if {}; then echo '
+843	app/Services/ImageScan/ScannerCommands.php:364	s:shell	total=0; failed=0; for p in
+844	app/Services/ImageScan/ScannerCommands.php:364	s:shell	packages-size $failed $total"
+845	app/Services/ImageScan/ScannerCommands.php:530	s:shell	; if [ -n "$ids" ]; then docker inspect --format
+846	app/Services/ImageScan/ScannerCommands.php:698	s:	--cap-drop ALL --security-opt no-new-privileges --read-only --pids-limit 256
+847	app/Services/ImageScan/ScannerCommands.php:753	s:implode	at[k] = ++n; isImage[k] = image; line[n] = $0 }
+848	app/Services/ImageScan/ScannerCommands.php:754	s	END { for (i = 1; i <= n; i++) print line[i] }
+849	app/Services/ImageScan/ScannerCommands.php:887	s:implode	--network none --cap-drop ALL --cap-add CHOWN --cap-add DAC_OVERRIDE --cap-add FOWNER
+850	app/Services/ImageScan/ScannerCommands.php:888	s:implode	--security-opt no-new-privileges --read-only --pids-limit 64
+851	app/Services/ImageScan/SecurityActions.php:0	s:	Upgrade {} to {} or later, then redeploy.
+852	app/Services/ImageScan/SecurityActions.php:183	s:	Pull the newer build of
+853	app/Services/ImageScan/SecurityActions.php:183	s:	this image
+854	app/Services/ImageScan/SecurityActions.php:183	s:	and redeploy.
+855	app/Services/ImageScan/SecurityActions.php:184	s:	and restart.
+856	app/Services/ImageScan/SecurityCard.php:147	s:	this app
+857	app/Services/ImageScan/SecurityCard.php:148	s:	this service
+858	app/Services/ImageScan/SecurityCard.php:149	s:	this database
+859	app/Services/ImageScan/SecurityCard.php:514	s:	no longer gets security fixes.
+860	app/Services/ImageScan/SecurityCard.php:683	s:	Pull the images and restart the service:
+861	app/Services/ImageScan/SecurityGate.php:0	s:	that attackers {}.
+862	app/Services/ImageScan/SecurityGate.php:146	s:trim	This image uses
+863	app/Services/ImageScan/SecurityGate.php:160	s:	are using
+864	app/Services/ImageScan/SecurityGate.php:160	s:	are likely to use
+865	app/Services/ImageScan/SecurityGate.php:161	s:	This image has
+866	app/Services/ImageScan/SecurityGate.php:205	s:	Deploy blocked: this image has
+867	app/Services/ImageScan/SecurityGate.php:233	s:	used by attackers
+868	app/Services/ImageScan/SecurityGate.php:54	s:	Deploy blocked:
+869	app/Services/ImageScan/SecurityGate.php:54	s:	Scan skipped:
+870	app/Services/ImageScan/SecuritySentences.php:0	s:	{} has
+871	app/Services/ImageScan/SecuritySentences.php:0	s:	not in the newest {} image yet.
+872	app/Services/ImageScan/SecuritySentences.php:0	s:	{} Coolify scanned it
+873	app/Services/ImageScan/SecuritySentences.php:0	s:	{} is the newest release of your base image. Coolify scanned it
+874	app/Services/ImageScan/SecuritySentences.php:0	s:	{}: you already run the newest
+875	app/Services/ImageScan/SecuritySentences.php:0	s:	{}, a new major version, fixes
+876	app/Services/ImageScan/SecuritySentences.php:0	s:	in {}
+877	app/Services/ImageScan/SecuritySentences.php:0	s:	{}, and no fixed version of
+878	app/Services/ImageScan/SecuritySentences.php:0	s:	{} has {}.
+879	app/Services/ImageScan/SecuritySentences.php:0	s:	{} has a newer build that fixes {}.
+880	app/Services/ImageScan/SecuritySentences.php:0	s:	to fix {}.
+881	app/Services/ImageScan/SecuritySentences.php:0	s:	{} has {}. {}
+882	app/Services/ImageScan/SecuritySentences.php:111	s:	and 1 more problem that this update fixes
+883	app/Services/ImageScan/SecuritySentences.php:151	s:	that attackers
+884	app/Services/ImageScan/SecuritySentences.php:220	s:	The fixes are
+885	app/Services/ImageScan/SecuritySentences.php:220	s:	The fix is
+886	app/Services/ImageScan/SecuritySentences.php:297	s:	No known attacks on
+887	app/Services/ImageScan/SecuritySentences.php:297	s:	this problem
+888	app/Services/ImageScan/SecuritySentences.php:380	s:	the registry
+889	app/Services/ImageScan/SecuritySentences.php:395	s:	an update
+890	app/Services/ImageScan/SecuritySentences.php:439	s:	Coolify checked
+891	app/Services/ImageScan/SecuritySentences.php:447	s:	newer, but not better.
+892	app/Services/ImageScan/SecuritySentences.php:47	s:	Coolify needs to check this image again:
+893	app/Services/ImageScan/SecuritySentences.php:480	s:	The listed problems are
+894	app/Services/ImageScan/SecuritySentences.php:480	s:	The problem is
+895	app/Services/ImageScan/SecuritySentences.php:480	s:	The problems are
+896	app/Services/ImageScan/SecuritySentences.php:49	s:	the last check is incomplete
+897	app/Services/ImageScan/SecuritySentences.php:666	s:	Attackers are not known to use
+898	app/Services/ImageScan/SecuritySentences.php:704	s:	ignore the problems if the affected parts are not used
+899	app/Services/ImageScan/SecuritySentences.php:704	s:	ignore the problem if the affected part is not used
+900	app/Services/ImageScan/SecuritySentences.php:757	s:	a while ago
+901	app/Services/ImageScan/SecuritySentences.php:90	s:	the scan result was too large to read completely
+902	app/Services/ImageScan/SecuritySentences.php:91	s:	the last check was
+903	app/Services/ImageScan/SecuritySentences.php:92	s:	the vulnerability database is out of date
+904	app/Services/ImageScan/SecuritySentences.php:93	s:	the running image is not the checked image
+905	app/Services/ImageScan/TeamVulnerabilities.php:162	s:	Check again:
+906	app/Services/InfisicalService.php:96	s:\RuntimeException	Infisical login failed:
+907	app/Services/RepositoryDetector.php:71	s:	{dockerfiles: map(select(.kind == "dockerfile") | .file), dockerComposeFiles: map(select(.kind == "compose") | .file), envFiles: (map(select(.kind == "env") | {(.file): .content}) | add // {}), dockerfilePorts: (map(select(.kind == "dockerfile") | {(.file): .port}) | add // {})}
+908	app/Services/ScheduledJobDeliveryService.php:214	s:logOccurrence	Scheduled occurrence publishing again
+909	app/Services/ScheduledJobDeliveryService.php:356	s:logOccurrence	Scheduled occurrence publishing again: its queued job was not started
+910	app/Services/ScheduledJobDeliveryService.php:367	s:	Skipped: the queued job did not start within
+911	app/Services/ScheduledJobDeliveryService.php:490	s:logOccurrence	Scheduled occurrence claimed
+912	app/Services/ScheduledJobDeliveryService.php:490	s:logOccurrence	Scheduled occurrence claim rejected
+913	app/Services/ScheduledJobDeliveryService.php:497	s:logOccurrence	Scheduled occurrence completed
+914	app/Services/ScheduledJobDeliveryService.php:546	s:skip	the previous run of this schedule is still running
+915	app/Services/ScheduledJobDeliveryService.php:562	s:logOccurrence	Scheduled occurrence failed
+916	app/Services/ScheduledJobDeliveryService.php:658	s:logOccurrence	Scheduled occurrence enqueued while the previous occurrence is still open
+917	app/Services/ScheduledJobDeliveryService.php:665	s:logOccurrence	Scheduled occurrence enqueued
+918	app/Services/Security/SensitiveDataRedactor.php:15	s:	[LOG SUPPRESSED: REDACTION FAILED]
+919	app/Services/Security/SensitiveDataRedactor.php:298	s:	/-----BEGIN [A-Z ]*PRIVATE KEY-----[sS]*?-----END [A-Z ]*PRIVATE KEY-----/
+920	app/Services/ServerTransfer/ServerTransferBundle.php:0	s:	The bundle has {} {}. A bundle can have at most
+921	app/Services/ServerTransfer/ServerTransferBundle.php:0	s:	The ssl_certificates.{}.{} must be PEM content, not a file path.
+922	app/Services/ServerTransfer/ServerTransferBundle.php:0	s:	The ssl_certificates.{}.common_name is not a valid certificate name.
+923	app/Services/ServerTransfer/ServerTransferBundle.php:0	s:	The ssl_certificates.{}.common_name must be a valid DNS name for a server certificate.
+924	app/Services/ServerTransfer/ServerTransferBundle.php:0	s:	The ssl_certificates.{}.subject_alternative_names must be a list.
+925	app/Services/ServerTransfer/ServerTransferBundle.php:0	s:	The ssl_certificates.{}.subject_alternative_names.{} is not a valid subject alternative name.
+926	app/Services/ServerTransfer/ServerTransferBundle.php:127	s:	Bundle has no destinations; a default destination will be used.
+927	app/Services/ServerTransfer/ServerTransferBundle.php:97	s:	Missing coolify_version. Export the server again with Coolify
+928	app/Services/ServerTransfer/ServerTransferBundle.php:97	s:	or newer.
+929	app/Services/ServerTransfer/ServerTransferClaimer.php:0	s:GeneralNotification	Server '{}' is now managed by
+930	app/Services/ServerTransfer/ServerTransferCoverage.php:175	s:	The bundle links the record by UUID or by its place in the bundle; the target sets its own ID.
+931	app/Services/ServerTransfer/ServerTransferCoverage.php:177	s:	The target imports into one of its own teams.
+932	app/Services/ServerTransfer/ServerTransferCoverage.php:179	s:	Runtime state: the target sets it again when it manages the server.
+933	app/Services/ServerTransfer/ServerTransferCoverage.php:181	s:	The target sets it again when it parses the Docker Compose file of the service.
+934	app/Services/ServerTransfer/ServerTransferCoverage.php:198	s:	Facts about the host and the transfer state of the source; the target collects its own.
+935	app/Services/ServerTransfer/ServerTransferCoverage.php:199	s:	Place of the server on the servers canvas of the source; the target places it with its own servers.
+936	app/Services/ServerTransfer/ServerTransferCoverage.php:203	s:	The target enables Sentinel when it claims the server.
+937	app/Services/ServerTransfer/ServerTransferCoverage.php:205	s:	The target makes a new Sentinel token when it claims the server.
+938	app/Services/ServerTransfer/ServerTransferCoverage.php:206	s:	The target sets its own URL when it claims the server.
+939	app/Services/ServerTransfer/ServerTransferCoverage.php:207	s:	Exported as cloudflare_tunnel_integration_token_uuid.
+940	app/Services/ServerTransfer/ServerTransferCoverage.php:210	s:	A host key that did not match; the target reads the key again over its own connection.
+941	app/Services/ServerTransfer/ServerTransferCoverage.php:220	s:	The reference is part of its record in the bundle.
+942	app/Services/ServerTransfer/ServerTransferCoverage.php:226	s:	The target makes its own ID.
+943	app/Services/ServerTransfer/ServerTransferCoverage.php:227	s:	Exported as scope_kind and scope_uuid.
+944	app/Services/ServerTransfer/ServerTransferCoverage.php:233	s:	Exported as resource_kind and resource_uuid.
+945	app/Services/ServerTransfer/ServerTransferCoverage.php:235	s:	A user of the source instance; the target leaves it empty.
+946	app/Services/ServerTransfer/ServerTransferCoverage.php:247	s:	The icon file is exported as `icon` (base64 content). The target stores it in its own icon storage and sets the path.
+947	app/Services/ServerTransfer/ServerTransferCoverage.php:248	s:	The target uses its own default icon storage. See icon_path.
+948	app/Services/ServerTransfer/ServerTransferCoverage.php:250	s:	Place of the project on the projects canvas of the source; the target places it with its own projects.
+949	app/Services/ServerTransfer/ServerTransferCoverage.php:254	s:	The link is part of its environment in the bundle.
+950	app/Services/ServerTransfer/ServerTransferCoverage.php:255	s:	Exported as source.kind and source.uuid.
+951	app/Services/ServerTransfer/ServerTransferCoverage.php:257	s:	Exported as target.kind and target.uuid.
+952	app/Services/ServerTransfer/ServerTransferCoverage.php:262	s:	The scope follows from the place of the variable in the bundle.
+953	app/Services/ServerTransfer/ServerTransferCoverage.php:264	s:	The Coolify version that created the variable; the target sets its own.
+954	app/Services/ServerTransfer/ServerTransferCoverage.php:279	s:	Not used: only listed in $fillable.
+955	app/Services/ServerTransfer/ServerTransferCoverage.php:281	s:	The target computes it from fs_path.
+956	app/Services/ServerTransfer/ServerTransferCoverage.php:289	s:	Execution history of the source.
+957	app/Services/ServerTransfer/ServerTransferCoverage.php:301	s:	Calculated again when the target starts the database.
+958	app/Services/ServerTransfer/ServerTransferCoverage.php:334	s:	Not used: SQLite has no public port.
+959	app/Services/ServerTransfer/ServerTransferCoverage.php:351	s:	Instance-wide: the target imports into one of its own teams.
+960	app/Services/ServerTransfer/ServerTransferCoverage.php:352	s:	Instance-wide: users are not moved with a server.
+961	app/Services/ServerTransfer/ServerTransferCoverage.php:353	s:	Team data, not server data.
+962	app/Services/ServerTransfer/ServerTransferCoverage.php:354	s:	Billing of the source instance.
+963	app/Services/ServerTransfer/ServerTransferCoverage.php:355	s:	Settings of the source instance.
+964	app/Services/ServerTransfer/ServerTransferCoverage.php:357	s:	User login data of the source instance.
+965	app/Services/ServerTransfer/ServerTransferCoverage.php:358	s:	API tokens of the source instance.
+966	app/Services/ServerTransfer/ServerTransferCoverage.php:359	s:	User data of the source instance.
+967	app/Services/ServerTransfer/ServerTransferCoverage.php:360	s:	User data of the source instance: users are not moved with a server.
+968	app/Services/ServerTransfer/ServerTransferCoverage.php:361	s:	Audit log of the source instance.
+969	app/Services/ServerTransfer/ServerTransferCoverage.php:362	s:	Runtime state of the source instance.
+970	app/Services/ServerTransfer/ServerTransferCoverage.php:363	s:	Scheduler state of the source instance.
+971	app/Services/ServerTransfer/ServerTransferCoverage.php:365	s:	Team notification settings, not server data.
+972	app/Services/ServerTransfer/ServerTransferCoverage.php:371	s:	Team server-creation templates, not server data.
+973	app/Services/ServerTransfer/ServerTransferCoverage.php:372	s:	Created with the project on the target; it has no settings of its own yet.
+974	app/Services/ServerTransfer/ServerTransferCoverage.php:374	s:	Rebuilt by the next rescan.
+975	app/Services/ServerTransfer/ServerTransferCoverage.php:376	s:	Rebuilt by the next host scan on the target.
+976	app/Services/ServerTransfer/ServerTransferCoverage.php:377	s:	Notification state restarts as a baseline after a transfer.
+977	app/Services/ServerTransfer/ServerTransferCoverage.php:378	s:	Execution history.
+978	app/Services/ServerTransfer/ServerTransferCoverage.php:381	s:	Backup history.
+979	app/Services/ServerTransfer/ServerTransferCoverage.php:384	s:	Execution history. The source stops tracking the runners of the server when it is transferred.
+980	app/Services/ServerTransfer/ServerTransferExporter.php:0	s:	On GitHub, open the settings of GitHub App {}. Set the Webhook URL to {target_url}/webhooks/source/github/events,
+981	app/Services/ServerTransfer/ServerTransferExporter.php:0	s:	In GitLab, open Settings > Webhooks of every project that uses GitLab App {}, and set the webhook URL to {target_url}/webhooks/source/gitlab/events.
+982	app/Services/ServerTransfer/ServerTransferExporter.php:0	s:	In Gitea, open the OAuth2 application of Gitea App {} and set the redirect URI to {target_url}/webhooks/source/gitea/redirect.
+983	app/Services/ServerTransfer/ServerTransferExporter.php:0	s:RuntimeException	Cannot decrypt private key "{}" (uuid={}).
+984	app/Services/ServerTransfer/ServerTransferExporter.php:167	s:	between resources on the environment canvas
+985	app/Services/ServerTransfer/ServerTransferExporter.php:168	s:	not transferred, because one of the linked resources stays on this instance.
+986	app/Services/ServerTransfer/ServerTransferExporter.php:591	s:	If a repository of these applications has a manual webhook to Coolify, change its URL to the target:
+987	app/Services/ServerTransfer/ServerTransferExporter.php:594	s:	or {target_url}/webhooks/source/gitea/events/manual.
+988	app/Services/ServerTransfer/ServerTransferExporter.php:598	s:	the Setup URL to {target_url}/webhooks/source/github/install, and the Callback URL to {target_url}/login/github/app.
+989	app/Services/ServerTransfer/ServerTransferExporter.php:605	s:	Then set the webhook URL of every repository that uses it to {target_url}/webhooks/source/gitea/events.
+990	app/Services/ServerTransfer/ServerTransferExporter.php:608	s:	After the GitHub App sends webhooks to {target_url}, open this server there, check the runner requirements, and enable GitHub runners.
+991	app/Services/ServerTransfer/ServerTransferExporter.php:612	s:	and use Rotate key. It moves the server to a new key and removes the old public key from ~/.ssh/authorized_keys on the server.
+992	app/Services/ServerTransfer/ServerTransferExporter.php:671	s:RuntimeException	This instance APP_KEY does not match the key that encrypted the data
+993	app/Services/ServerTransfer/ServerTransferExporter.php:673	s:RuntimeException	Restore the original APP_KEY or re-save the private key material.
+994	app/Services/ServerTransfer/ServerTransferImporter.php:0	s:GeneralNotification	Server '{}' was transferred to this instance. Open the server to finish the transfer:
+995	app/Services/ServerTransfer/ServerTransferImporter.php:0	s:	The vulnerability ignore for {} was not imported, because
+996	app/Services/ServerTransfer/ServerTransferImporter.php:1049	s:	The GitHub runner settings of this server were not imported, because they are not valid:
+997	app/Services/ServerTransfer/ServerTransferImporter.php:2522	s:	The vulnerability scan rules of
+998	app/Services/ServerTransfer/ServerTransferImporter.php:2522	s:	were not imported, because they are not valid:
+999	app/Services/ServerTransfer/ServerTransferImporter.php:2562	s:	an unknown entry
+1000	app/Services/ServerTransfer/ServerTransferImporter.php:2563	s:	its resource is not in the bundle
+1001	app/Services/ServerTransfer/ServerTransferImporter.php:2563	s:	it is not valid:
+1002	app/Services/ServerTransfer/ServerTransferImporter.php:488	s:	Server imported, but automatic claim failed:
+1003	app/Services/ServerTransfer/ServerTransferImporter.php:541	s:	the team can have one more server
+1004	app/Services/ServerTransfer/ServerTransferImporter.php:547	s:	the archived copy of this server on this instance is replaced
+1005	app/Services/ServerTransfer/ServerTransferImporter.php:547	s:	no server with the same UUID exists
+1006	app/Services/ServerTransfer/ServerTransferImporter.php:553	s:	no server with the same IP and SSH port exists
+1007	app/Services/ServerTransfer/ServerTransferImporter.php:569	s:GeneralNotification	steps to check.
+1008	app/Services/ServerTransfer/ServerTransferImporter.php:766	s:importedIntegrationTokenId	The Cloudflare tunnel of this server: its Cloudflare API token was not found on this instance; select it again in the Cloudflare tunnel settings.
+1009	app/Services/ServerTransfer/ServerTransferImporter.php:978	s:	its content is not valid
+1010	app/Services/ServerTransfer/ServerTransferImporter.php:979	s:	it is larger than 2 MB
+1011	app/Services/ServerTransfer/ServerTransferImporter.php:980	s:	it is not a JPEG image
+1012	app/Services/ServerTransfer/ServerTransferImporter.php:989	s:	the icon storage of this instance is not available
+1013	app/Services/ServerTransfer/ServerTransferMigrator.php:0	s:	FAILED: {}. {}
+1014	app/Services/ServerTransfer/ServerTransferMigrator.php:0	s:	NOT CHECKED: {}. {}
+1015	app/Services/ServerTransfer/ServerTransferMigrator.php:0	s:recordMigration	{} The target manages the server, but this instance could not mark it as transferred. Call POST /api/v1/servers/{}/transfer/complete on this instance.
+1016	app/Services/ServerTransfer/ServerTransferMigrator.php:0	s:recordMigration	{} This instance could not ask {} whether it imported the server.
+1017	app/Services/ServerTransfer/ServerTransferMigrator.php:0	s:recordMigration	Check the server on the target. If the target manages it, call POST /api/v1/servers/{}/transfer/complete on this instance.
+1018	app/Services/ServerTransfer/ServerTransferMigrator.php:0	s:	NOTE: the system-wide {} '{}' of this instance is not transferred, and the target has no matching one.
+1019	app/Services/ServerTransfer/ServerTransferMigrator.php:0	s:map	NOTE: project '{}' also has {}
+1020	app/Services/ServerTransfer/ServerTransferMigrator.php:0	s:RuntimeException	Server was imported on {}, but the target could not take management of it.
+1021	app/Services/ServerTransfer/ServerTransferMigrator.php:0	s:RuntimeException	Server was imported on {}, but this instance could not mark it as transferred: {}.
+1022	app/Services/ServerTransfer/ServerTransferMigrator.php:0	s:resultFromTargetStatus	the target answered with HTTP {}
+1023	app/Services/ServerTransfer/ServerTransferMigrator.php:0	s:RuntimeException	Target import failed (HTTP {}):
+1024	app/Services/ServerTransfer/ServerTransferMigrator.php:0	s:log	Asking the target for the import result (attempt {} of
+1025	app/Services/ServerTransfer/ServerTransferMigrator.php:113	s:	checks failed:
+1026	app/Services/ServerTransfer/ServerTransferMigrator.php:114	s:logEntry	The transfer did not start, because
+1027	app/Services/ServerTransfer/ServerTransferMigrator.php:114	s:logEntry	check(s) failed. Fix them, then transfer again.
+1028	app/Services/ServerTransfer/ServerTransferMigrator.php:156	s:logEntry	Transfer result unknown:
+1029	app/Services/ServerTransfer/ServerTransferMigrator.php:157	s:logEntry	Transfer failed:
+1030	app/Services/ServerTransfer/ServerTransferMigrator.php:215	s:recordMigration	If not, transfer again.
+1031	app/Services/ServerTransfer/ServerTransferMigrator.php:313	s:check	this instance can connect to the server over SSH
+1032	app/Services/ServerTransfer/ServerTransferMigrator.php:315	s:check	This instance cannot connect to the server over SSH:
+1033	app/Services/ServerTransfer/ServerTransferMigrator.php:353	s:check	the server is not the Coolify host
+1034	app/Services/ServerTransfer/ServerTransferMigrator.php:355	s:check	this instance manages the server
+1035	app/Services/ServerTransfer/ServerTransferMigrator.php:357	s:check	no deployment is queued or running on the server
+1036	app/Services/ServerTransfer/ServerTransferMigrator.php:402	s:	These applications need a new git source on the target:
+1037	app/Services/ServerTransfer/ServerTransferMigrator.php:466	s:map	on other servers. They stay on this instance; only the resources of this server are transferred.
+1038	app/Services/ServerTransfer/ServerTransferMigrator.php:533	s:RuntimeException	Target warnings:
+1039	app/Services/ServerTransfer/ServerTransferMigrator.php:552	s:RuntimeException	Call POST /api/v1/servers/{uuid}/transfer/complete on this instance so automations stay disabled here. Do not re-import on the target.
+1040	app/Services/ServerTransfer/ServerTransferMigrator.php:567	s:	Server migrated to
+1041	app/Services/ServerTransfer/ServerTransferMigrator.php:615	s:RuntimeException	This instance cannot reach
+1042	app/Services/ServerTransfer/ServerTransferMigrator.php:620	s:	no details
+1043	app/Services/ServerTransfer/ServerTransferMigrator.php:748	s:resultFromTargetStatus	the request could not reach the target or timed out
+1044	app/Services/ServerTransfer/ServerTransferMigrator.php:749	s:RuntimeException	Could not reach target instance at
+1045	app/Services/ServerTransfer/ServerTransferMigrator.php:751	s:RuntimeException	Transfer to target failed:
+1046	app/Services/ServerTransfer/ServerTransferMigrator.php:760	s:RuntimeException	The target instance does not support server transfer. Upgrade it to Coolify
+1047	app/Services/ServerTransfer/ServerTransferMigrator.php:794	s:	the target instance at
+1048	app/Services/ServerTransfer/ServerTransferMigrator.php:794	s:	can be reached
+1049	app/Services/ServerTransfer/ServerTransferMigrator.php:795	s:check	the checks on the target instance
+1050	app/Services/ServerTransfer/ServerTransferMigrator.php:811	s:check	This instance cannot reach the target instance:
+1051	app/Services/ServerTransfer/ServerTransferMigrator.php:822	s:	the target instance supports server transfer
+1052	app/Services/ServerTransfer/ServerTransferMigrator.php:823	s:	the target instance accepts the API token
+1053	app/Services/ServerTransfer/ServerTransferMigrator.php:824	s:	the API token can create servers on the target instance
+1054	app/Services/ServerTransfer/ServerTransferMigrator.php:824	s:	Use a token with the root permission, or the write and deploy permissions, from an admin or owner. Target response:
+1055	app/Services/ServerTransfer/ServerTransferMigrator.php:839	s:check	the target instance answered the checks
+1056	app/Services/ServerTransfer/ServerTransferMigrator.php:844	s:check	on the target:
+1057	app/Services/ServerTransfer/TransferFinishChecklist.php:201	s:update	Marked as done by
+1058	app/Services/ServerTransfer/TransferFinishChecklist.php:331	s:	Sentinel sent data at
+1059	app/Services/ServerTransfer/TransferFinishChecklist.php:374	s:	GitHub cannot be asked with the App key.
+1060	app/Services/ServerTransfer/TransferFinishChecklist.php:443	s:	; the server is
+1061	app/Services/ServerTransfer/TransferFinishChecklist.php:471	s:RuntimeException	GitHub answered with HTTP
+1062	app/Services/ServerTransfer/TransferFinishChecklist.php:64	s:	Restart Sentinel
+1063	app/Services/TerminalSessionService.php:0	s:	Terminal session {} on {} ({})
+1064	app/Services/TerminalSessionService.php:0	s:	{}docker exec -it {} sh -c
+1065	app/Services/TerminalSessionService.php:236	s:	if [ -f ~/.profile ]; then . ~/.profile; fi &&
+1066	app/Services/TerminalSessionService.php:237	s:	if [ -n "$SHELL" ] && [ -x "$SHELL" ] && [ "${SHELL##*/}" != nologin ] && [ "${SHELL##*/}" != false ]; then exec $SHELL;
+1067	app/Support/DatabaseImport/DatabaseImportCommandBuilder.php:0	s:	new=coolify_restore_new_{} old=coolify_restore_old_{}
+1068	app/Support/DatabaseImport/DatabaseImportCommandBuilder.php:275	j	Blocked PostgreSQL restore: the backup contains a COPY ... PROGRAM, psql shell command, lo_import/lo_export, or ALTER SYSTEM pattern. If you trust this dump, restore it from the database container terminal.
+1069	app/Support/DatabaseImport/DatabaseImportCommandBuilder.php:276	j	Blocked PostgreSQL restore: unable to inspect custom archive.
+1070	app/Support/DatabaseImport/DatabaseImportCommandBuilder.php:365	s:	--no-owner --no-acl
+1071	app/Support/DatabaseImport/DatabaseImportCommandBuilder.php:366	s:	--clean --if-exists
+1072	app/Support/DatabaseImport/DatabaseImportCommandBuilder.php:462	s:	if is_tar; then extract_tar use_single_tar_member || fail 'A tar backup must contain exactly one SQL dump. Nothing was changed.' fi is_text || fail 'Unsupported backup format. Use an SQL dump. Nothing was changed.' if stream | LC_ALL=C grep -Eq {} || stream | LC_ALL=C grep -Eiq {}; then fail 'Blocked restore: the backup contains a {} client command (system, tee, pager, edit or source). If you trust this dump, restore it from the database container terminal. Nothing was changed.' fi
+1073	app/Support/DatabaseImport/DatabaseImportCommandBuilder.php:515	s:	|| echo 'Coolify could not filter the system databases of the backup;'; }
+1074	app/Support/DatabaseImport/DatabaseImportCommandBuilder.php:518	j	awk is required to skip the system databases of the backup. Nothing was changed.
+1075	app/Support/DatabaseImport/UploadStorage.php:118	s:HttpException	The backup uploads of this team use their storage limit of
+1076	app/Support/DnsRecordHints.php:194	s:	s IN %-5s %s
+1077	app/Support/FtpsRequestFailed.php:20	s:__construct	FTPS request failed:
+1078	app/Support/ServiceComposeUrl.php:32	s:	The current request contains duplicate URLs:
+1079	app/Support/SftpConnection.php:746	s:str_contains	Interrupted system call
+1080	app/Support/SftpConnection.php:751	s:connectionLost	The SFTP server did not answer within
+1081	app/Support/SftpConnection.php:778	s:str_contains	no matching host key type found
+1082	app/Support/ValidationPatterns.php:0	s	The {} may not contain shell-unsafe characters (backtick, $, ;, |, &,
+1083	app/Support/ValidationPatterns.php:253	s:\InvalidArgumentException	Invalid environment variable name
+1084	app/Traits/EnvironmentVariableAnalyzer.php:18	j	Available at Buildtime
+1085	app/Traits/EnvironmentVariableAnalyzer.php:36	j	Runtime only
+1086	app/Traits/ExecuteRemoteCommand.php:0	s:	The registry refused access to the image. Deployments use the Docker registry logins of the SSH user ({}) on the server {}. Log in to the registry on the Registries page of this server, then deploy again. If a 'docker pull' of the image on the server also fails, the token cannot read the image: check its scopes.
+1087	app/Traits/ExecuteRemoteCommand.php:21	s:	[command hidden because it contains sensitive data]
+1088	app/Traits/ExecuteRemoteCommand.php:319	s:	nExit code 255 usually means that the SSH connection to the server closed before the command finished. Check the network between Coolify and the server, and the sshd logs and memory usage of the server, then deploy again.
+1089	app/Traits/ExecuteRemoteCommand.php:334	s:	nDocker Engine on this server reports a Docker network gateway with a prefix length, which is a Docker Engine bug fixed in 28.0.1. Run 'systemctl restart docker' on the server (this restarts all containers) or upgrade Docker Engine, then deploy again.
+1090	app/Traits/HandlesNotificationResponse.php:36	s:sprintf	%s notification request to %s failed (%s).
+1091	app/Traits/HasSecretManager.php:0	s:RemoteSecretException	(referenced by {}).
+1092	app/Traits/HasSecretManager.php:362	s:RemoteSecretException	Could not fetch remote secrets:
+1093	app/Traits/HasSecretManagerAutocomplete.php:57	s:\RuntimeException	Too many secret manager key requests. Try again in
+1094	app/Traits/SshRetryable.php:16	s:	Connection reset by peer
+1095	app/Traits/SshRetryable.php:17	s:	Connection refused
+1096	app/Traits/SshRetryable.php:18	s:	Connection timed out
+1097	app/Traits/SshRetryable.php:19	s:	Connection closed by remote host
+1098	app/Traits/SshRetryable.php:21	s:	Bad file descriptor
+1099	app/Traits/SshRetryable.php:23	s:	No route to host
+1100	app/Traits/SshRetryable.php:24	s:	Network is unreachable
+1101	app/Traits/SshRetryable.php:25	s:	Host is down
+1102	app/Traits/SshRetryable.php:26	s:	No buffer space available
+1103	app/Traits/SshRetryable.php:27	s:	Connection reset by
+1104	app/Traits/SshRetryable.php:28	s:	Permission denied, please try again
+1105	app/Traits/SshRetryable.php:29	s:	Received disconnect from
+1106	app/Traits/SshRetryable.php:31	s:	Connection to .* closed
+1107	app/Traits/SshRetryable.php:32	s:	ssh: connect to host .* port .*: Connection
+1108	app/Traits/SshRetryable.php:33	s:	Lost connection
+1109	app/Traits/SshRetryable.php:34	s:	Timeout, server not responding
+1110	app/Traits/SshRetryable.php:35	s:	Cannot assign requested address
+1111	app/Traits/SshRetryable.php:36	s:	Network is down
+1112	app/Traits/SshRetryable.php:37	s:	Operation timed out
+1113	app/Traits/SshRetryable.php:38	s:	Connection closed unexpectedly
+1114	app/Traits/SshRetryable.php:39	s:	Remote host closed connection
+1115	app/Traits/SshRetryable.php:40	s:	Authentication failed
+1116	app/Traits/SshRetryable.php:41	s:	Too many authentication failures
+1117	app/Traits/StagesCloneArchives.php:28	s:RuntimeException	Could not create a clone directory on server
+1118	app/Traits/StagesCloneArchives.php:28	s:RuntimeException	: the name is not a valid directory name.
+1119	app/Traits/StagesCloneArchives.php:51	s:RuntimeException	Could not create a temporary clone directory on server
+1120	app/Traits/TracksDeliveryFailures.php:0	s:GeneralNotification	failed deliveries in a row. Reason: {} Please fix the settings and enable {} notifications again:
+1121	app/Traits/TracksDeliveryFailures.php:74	s:sprintf	%s notifications disabled for team %s after %d failed deliveries.nReason: %s
+1122	bootstrap/helpers/api.php:323	s:	The gpu_options must be key=value pairs or a YAML mapping.
+1123	bootstrap/helpers/api.php:572	s:json	Content-Type must be application/json.
+1124	bootstrap/helpers/applications.php:1014	s:implode	Include ~/.ssh/config /etc/ssh/ssh_config
+1125	bootstrap/helpers/databases.php:0	s:RuntimeException	Backup download of {} failed after {} of {} bytes (exit code {}):
+1126	bootstrap/helpers/databases.php:381	s:RuntimeException	One or more backup files could not be deleted from the
+1127	bootstrap/helpers/docker.php:0	s:InvalidArgumentException	{} must be a timestamp such as 2026-12-17T19:15:00Z, a Unix timestamp, or a duration before now such as 2h or 1h30m.
+1128	bootstrap/helpers/docker.php:655	s:dockerCommandIgnoringError	network .* not found
+1129	bootstrap/helpers/github.php:0	s:RuntimeException	Failed to get installation token for {} with error:
+1130	bootstrap/helpers/github.php:0	s:RuntimeException	Failed to load repositories for {} with error:
+1131	bootstrap/helpers/github.php:239	s:	UTC. See https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api.
+1132	bootstrap/helpers/github.php:316	s:Exception	Source is required for API calls
+1133	bootstrap/helpers/parsers.php:0	s:Exception	Invalid Docker Compose {} "{}"{}. Network names must start with an alphanumeric character and contain only alphanumeric characters, dots, hyphens, and underscores
+1134	bootstrap/helpers/parsers.php:0	s:Exception	Invalid external Docker Compose volume {}. The name must be a Docker volume name (alphanumeric characters, dots, hyphens, and underscores) and can contain variables such as ${NAME} or ${NAME:-default}.
+1135	bootstrap/helpers/parsers.php:0	s:Exception	Set {} in the environment variables of the resource, or add a default, for example ${{}:-/data}.
+1136	bootstrap/helpers/parsers.php:118	s:Exception	Invalid Docker volume definition (array syntax):
+1137	bootstrap/helpers/parsers.php:1284	s:Exception	Invalid Docker volume definition:
+1138	bootstrap/helpers/parsers.php:348	s:Exception	Docker uses the same rule for container names, and Coolify uses the service name at the start of the container name.
+1139	bootstrap/helpers/parsers.php:366	s:Exception	and Docker Compose cannot run more than one container with the same container_name.
+1140	bootstrap/helpers/parsers.php:75	s:Exception	Invalid YAML format:
+1141	bootstrap/helpers/parsers.php:753	s:	, and can use variables such as ${NETWORK:-default}.
+1142	bootstrap/helpers/parsers.php:87	s:Exception	Invalid Docker Compose service name:
+1143	bootstrap/helpers/proxy.php:0	j	Successfully connected coolify-proxy to {} network.
+1144	bootstrap/helpers/proxy.php:0	j	Ensuring network {} exists...
+1145	bootstrap/helpers/proxy.php:0	s:	The {} must not be larger than
+1146	bootstrap/helpers/proxy.php:469	s:collect	if [ -z "$network" ] || [ "$network" = "bridge" ] || [ "$network" = "host" ] || [ "$network" = "none" ] || [ "$network" = "default" ]; then
+1147	bootstrap/helpers/shared.php:0	s:Exception	Invalid {}: directory separators ('/' or '\') are not allowed.
+1148	bootstrap/helpers/shared.php:0	s:	{}=(Hidden, only admins can view)
+1149	bootstrap/helpers/shared.php:0	s:	{}=(Locked Secret, delete and add again to change)
+1150	bootstrap/helpers/shared.php:0	s:	{}=(Multiline environment variable, edit in normal view)
+1151	bootstrap/helpers/shared.php:0	s:	{}=(Value cannot be shown in this view, edit in normal view)
+1152	bootstrap/helpers/shared.php:0	s:InvalidArgumentException	Line {}: unknown flag "{}". Allowed flags:
+1153	bootstrap/helpers/shared.php:190	s:	variable substitution with potential command injection
+1154	bootstrap/helpers/shared.php:2732	s:str_contains	too big for UDP
+1155	bootstrap/helpers/shared.php:3105	s:	No active deployments or scheduled jobs in progress.n
+1156	bootstrap/helpers/shared.php:3138	s:	Total running scheduled jobs:
+1157	bootstrap/helpers/shared.php:3155	s:	Team members:
+1158	bootstrap/helpers/shared.php:3157	s:	Team members: No team members foundn
+1159	bootstrap/helpers/shared.php:4840	s:InvalidArgumentException	Input must be an array or a Collection.
+1160	bootstrap/helpers/shared.php:5102	s:loggy	Rate limit not reached for
+1161	bootstrap/helpers/shared.php:5112	s:loggy	Rate limit reached for
+1162	bootstrap/helpers/shared.php:5761	s:	Too many attempts. Try again in
+1163	components/application/settings-section.blade.php:88	s:resolve	More information about
+1164	components/backup-sidebar.blade.php:80	s:resolve	Back to the
+1165	components/forms/listbox.blade.php:249	h	&& this.value ? String(this.value) :
+1166	components/icon-tooltip.blade.php:1	j	button[title], a[title], [data-tooltip]
+1167	components/icon-tooltip.blade.php:1	j	button, a, [data-tooltip]
+1168	components/image-scan/gate-status.blade.php:101	s:e	Deploy blocked
+1169	components/notification/channel-actions.blade.php:92	s:withAttributes	if ($el.closest('form').reportValidity()) $wire.$call(testMethod)
+1170	components/server/sidebar.blade.php:94	s:	Vulnerabilities
+1171	components/theme-controls.blade.php:638	j	background: color-mix(in oklab, {} 4%, {}); border-color: color-mix(in oklab, {} 14%, {})
+1172	components/theme-controls/swatch.blade.php:45	h	"`border-color: color-mix(in oklab, ${textOn(
+1173	layout.blade.php:125	h	This application is in "maintenance mode". Queued jobs may not be processed unless your worker is using the "force" flag.
+1174	layout.blade.php:38	@title	Auto Load New Entries
+1175	layout.blade.php:38	h	Monitoring
+1176	layout.blade.php:38	h	Completed Jobs
+1177	layout.blade.php:38	h	Failed Jobs
+1178	livewire/dashboard/server-metrics-chart.blade.php:44	h	`; }, }, }); chart.render(); Livewire.on('dashboard-server-metrics-
+1179	livewire/dashboard/traffic-analytics.blade.php:147	s:	Summed across
+1180	livewire/dashboard/traffic-analytics.blade.php:147	s:	servers; visitors seen on multiple servers may be double-counted.
+1181	livewire/fleet/metrics.blade.php:168	s:e	Enable metrics to collect CPU, memory, disk, and network history. This starts Sentinel; your applications keep running.
+1182	livewire/fleet/metrics.blade.php:190	s:e	Enable metrics on
+1183	livewire/global-search.blade.php:1052	j	input, textarea, select
+1184	livewire/image-scan/fleet-vulnerabilities.blade.php:38	s:resolve	servers do not scan images.
+1185	livewire/image-scan/partials/security-image.blade.php:12	s:\Illuminate\Support\HtmlString	$dispatch('open-settings-section', { id: 'all-findings-section' })
+1186	livewire/image-scan/partials/security-image.blade.php:180	h	this update fixes
+1187	livewire/image-scan/server-image-scanning.blade.php:208	s:resolve	Coolify could not pull the scanner images. Check that the server can reach
+1188	livewire/image-scan/vulnerabilities.blade.php:382	s:resolve	All findings (
+1189	livewire/image-scan/vulnerabilities.blade.php:681	h	"Show the findings of
+1190	livewire/partials/smtp-server-picker.blade.php:133	s:resolve	The SMTP server
+1191	livewire/partials/smtp-server-picker.blade.php:133	s:resolve	is deleted. Coolify then uses the next server in the list.
+1192	livewire/project/application/advanced.blade.php:373	s	By default a compose resource only gets its own internal network. Connecting to a Coolify predefined network may require different internal DNS names.
+1193	livewire/project/application/advanced.blade.php:373	s	Production and its preview deployments share this network: a service name such as
+1194	livewire/project/application/advanced.blade.php:373	s	as the hostname to reach the service of the same deployment. More info
+1195	livewire/project/application/backup/index.blade.php:529	h	"Filter by
+1196	livewire/project/application/deployment/index.blade.php:460	s:resolve	Filter by
+1197	livewire/project/application/general.blade.php:0	s	You can also set a different internal port for each domain on the
+1198	livewire/project/application/general.blade.php:1906	s:resolve	Escape special characters ($ becomes $$)
+1199	livewire/project/application/general.blade.php:983	s	Build your application on a dedicated build server. Only servers with the role
+1200	livewire/project/application/general.blade.php:983	s	are used. Servers with the role
+1201	livewire/project/application/general.blade.php:983	s	are not used. If several build servers are connected, Coolify picks an available one automatically.
+1202	livewire/project/application/general.blade.php:983	s	More info in the
+1203	livewire/project/application/heading.blade.php:526	s:resolve	This restart builds a new image, because a build setting changed:
+1204	livewire/project/application/preview-domains.blade.php:90	s:resolve	if ($event.detail.previewId ===
+1205	livewire/project/application/preview/form.blade.php:61	s:resolve	Use {{ random }} for a random subdomain, {{ pr_id }} for the pull request number, or {{ domain }} for the application domain.
+1206	livewire/project/application/source.blade.php:396	s:resolve	The host key
+1207	livewire/project/application/source.blade.php:396	s:resolve	will be removed.
+1208	livewire/project/database/backup-executions.blade.php:258	s:resolve	not uploaded
+1209	livewire/project/index.blade.php:329	s:resolve	`${rangeStart}-${rangeEnd} of ${filteredProjects.length}`
+1210	livewire/project/resource/index.blade.php:629	s:resolve	filteredResources.length === 0 ? '0 resources' : `${rangeStart}-${rangeEnd} of ${filteredResources.length}`
+1211	livewire/project/service/file-storage.blade.php:164	s:resolve	From the next deployment, the storage mounts
+1212	livewire/project/service/file-storage.blade.php:165	s:resolve	Coolify does not move the data from
+1213	livewire/project/service/resource-card.blade.php:22	j	a, button, [role=menu]
+1214	livewire/project/shared/environment-variable/show.blade.php:162	s:resolve	if ($event.detail.envId ===
+1215	livewire/project/shared/environment-variable/show.blade.php:574	s:resolve	Literal (keep $ characters as-is)
+1216	livewire/project/shared/health-checks.blade.php:41	s	If the healthcheck fails, your application will become inaccessible. Review the
+1217	livewire/project/shared/health-checks.blade.php:41	s	Healthchecks guide
+1218	livewire/project/shared/resource-operations.blade.php:408	s:resolve	Dev
+1219	livewire/project/shared/storages/all.blade.php:399	s:array_filter	The next deployment uses the external volume '
+1220	livewire/project/shared/storages/all.blade.php:399	s:array_filter	' instead of this volume.
+1221	livewire/project/shared/storages/all.blade.php:402	s:array_filter	The next deployment mounts the host path '
+1222	livewire/project/shared/storages/all.blade.php:402	s:array_filter	' instead of this volume. Coolify does not copy the data.
+1223	livewire/project/shared/storages/all.blade.php:405	s:e	This volume is still in use by:
+1224	livewire/project/shared/storages/volume-backups/danger.blade.php:27	s:resolve	Enter the
+1225	livewire/project/shared/storages/volume-backups/danger.blade.php:27	s:resolve	identifier to confirm.
+1226	livewire/project/shared/storages/volume-backups/executions.blade.php:132	s:	remote command failed
+1227	livewire/project/shared/webhooks.blade.php:226	s:resolve	Must exactly match the secret configured in
+1228	livewire/project/show.blade.php:335	s:resolve	`${rangeStart}-${rangeEnd} of ${filteredEnvironments.length}`
+1229	livewire/security/api-tokens.blade.php:286	s:resolve	Access of
+1230	livewire/security/api-tokens.blade.php:563	s:resolve	`${firstVisibleRow}-${lastVisibleRow} of ${filteredTokens.length}`
+1231	livewire/security/api-tokens.blade.php:746	s:resolve	if (!modalOpen) issuedToken = null
+1232	livewire/security/integration-token-form.blade.php:411	h	(dp.st.*). It is pinned to one project and config. Create it in Doppler under Project &gt; Config &gt; Access.
+1233	livewire/security/partials/api-token-fields.blade.php:91	j	Selected permissions:
+1234	livewire/security/private-key/show.blade.php:168	s:resolve	if ($event.detail.id ===
+1235	livewire/server/charts.blade.php:540	h	-metrics', [cpuChart, memoryChart, networkChart, loadChart, diskChart]); }); Livewire.on('refreshChartData-
+1236	livewire/server/docker-cleanup.blade.php:131	s:e	at an unknown time
+1237	livewire/server/docker-registries/server-registries.blade.php:288	s:resolve	again. The new values replace the old login.
+1238	livewire/server/docker-registries/server-registries.blade.php:352	s:resolve	Runs docker logout on
+1239	livewire/server/docker-registries/server-registries.blade.php:352	s:resolve	and removes the saved credentials.
+1240	livewire/server/log-drains.blade.php:471	s:implode	Match *
+1241	livewire/server/new/by-hetzner.blade.php:158	s:map	· Out of stock
+1242	livewire/server/proxy/certificates.blade.php:47	s:resolve	certificates that no route and no resource on this server uses:
+1243	livewire/server/security/host-key.blade.php:295	s:e	(set for this server)
+1244	livewire/server/security/host-vulnerabilities.blade.php:323	s:resolve	Image scanning is off for
+1245	livewire/server/security/host-vulnerabilities.blade.php:383	s:resolve	fixed by an update
+1246	livewire/server/security/host-vulnerabilities.blade.php:766	h	"Show details of
+1247	livewire/server/security/host-vulnerabilities.blade.php:893	s:resolve	Update available:
+1248	livewire/server/security/host-vulnerabilities.blade.php:967	s:e	the kernel
+1249	livewire/server/security/patches.blade.php:1038	s:resolve	can restart Docker, the running containers, or core system services, or need a reboot.
+1250	livewire/server/security/patches.blade.php:114	s:resolve	Coolify cannot reach
+1251	livewire/server/security/patches.blade.php:546	s:resolve	is available
+1252	livewire/server/security/patches.blade.php:739	h	; this server uses
+1253	livewire/server/security/patches.blade.php:922	s:e	of them security
+1254	livewire/server/show.blade.php:430	s:	the transfer
+1255	livewire/server/transfer-finish.blade.php:276	s:e	steps are
+1256	livewire/server/transfer.blade.php:489	s:resolve	A check failed. The transfer did not start.
+1257	livewire/settings-oauth.blade.php:27	h	') center / contain no-repeat; -webkit-mask: url('
+1258	livewire/storage/form.blade.php:25	s:resolve	used by database and volume backups.
+1259	livewire/storage/form.blade.php:360	s:resolve	The path of the backup directory on the WebDAV server, for example /remote.php/dav/files/USER/backups for Nextcloud.
+1260	livewire/storage/show.blade.php:201	s:array_filter	backup schedule(s) will stop saving to S3. Existing objects in this storage will not be deleted.
+1261	livewire/tags/show.blade.php:257	s:resolve	`${rangeStart}-${rangeEnd} of ${filteredTags.length}`
+1262	livewire/team/invitations.blade.php:128	s:resolve	The invitation link for
+1263	livewire/team/member/index.blade.php:1	h	"{ search: '', roleFilter: 'all', sortBy: 'name-asc', page: 1, perPage: 10, members:
+1264	livewire/team/member/index.blade.php:361	s:resolve	`${firstVisibleRow}-${lastVisibleRow} of ${filteredMembers.length}`
+1265	livewire/traffic/_breakdown-section.blade.php:20	s:resolve	data for the selected range.
+1266	livewire/traffic/_breakdown-section.blade.php:4	s:	by request count for the selected range.
+1267	livewire/traffic/_device-chart.blade.php:53	h	`; }, }, noData: { text: 'Loading devices…', style: { color: textColor } }, }); chart.render(); Livewire.on('refreshChartData-
+1268	livewire/traffic/_pager.blade.php:1	j	{}–{} of {}
+1269	livewire/traffic/_paths-list.blade.php:40	s:make	95% of requests completed within this response time
+1270	livewire/traffic/_sort-header.blade.php:10	s:e	Sort by
+1271	mcp/authorize.blade.php:10	h	Authorize Application -
+1272	mcp/authorize.blade.php:127	h	Cancel
+1273	mcp/authorize.blade.php:32	@content	Authorize MCP
+1274	mcp/authorize.blade.php:62	h	Authorize
+1275	mcp/authorize.blade.php:66	h	This application will be able to:
+1276	mcp/authorize.blade.php:66	h	Use available MCP functionality.
+1277	mcp/authorize.blade.php:75	h	You will be redirected to
+1278	mcp/authorize.blade.php:87	h	Logged in as:
+1279	resources/js/app.js:0	j	:scope > header :is(h1, h2, h3), :scope > .application-settings-section-header :is(h1, h2, h3)
+1280	resources/js/canvas/deploy/DeployCanvas.svelte:0	h	The canvas is not optimized for mobile yet. It works best on a larger screen.{#if cv.target}{' On a phone, use the '}
+1281	resources/js/canvas/deploy/Dropdown.svelte:0	j	pick the active option
+1282	resources/js/canvas/deploy/state.svelte.js:0	j	button, input, select, textarea
+1283	resources/js/canvas/deploy/state.svelte.js:0	j	Saved {} resource{}. Not deployed.
+1284	resources/js/canvas/environment/AddSection.svelte:0	h	{/if} {#each candidates as candidate (candidate.id)} {@const { title: addTitle, sub } = describe(candidate)}
+1285	resources/js/canvas/environment/Card.svelte:0	h	+{children.length - MAX_CHILDREN} more
+1286	resources/js/canvas/environment/Panel.svelte:0	h	{#if node.missing} {@render note(`This shared variable was deleted. The resources below still reference it and get the text ${node.reference} instead of a value. Add the variable again, or remove the reference.`)} {:else if node.subtitle} {#snippet description()}
+1287	resources/js/deploy-canvas.js:0	j	latest, or the tag in the image
+1288	resources/js/deploy-canvas.js:0	j	FROM nginx:alpine\nCOPY . /usr/share/nginx/html
+1289	resources/js/deploy-canvas.js:0	j	Domains saved{}: {}.
+1290	resources/js/terminal-connection.js:0	j	Invalid SSH command:
+1291	resources/js/terminal-connection.js:0	j	Terminal session ended:
+1292	resources/js/terminal.js:0	j	[Terminal] Ignoring terminal token after authentication was rejected.
+1293	resources/js/terminal.js:0	j	\r\n\x1b[33m── Connection lost at {}, reconnecting... ──\x1b[0m\r\n
+1294	resources/js/terminal.js:0	j	[Terminal] Terminal config not available, using defaults
+1295	resources/js/terminal.js:0	j	[Terminal] Attempting connection to: {}
+1296	resources/js/terminal.js:0	j	[Terminal] Failed to create WebSocket:
+1297	resources/js/terminal.js:0	j	[Terminal] Was clean close:
+1298	resources/js/terminal.js:0	j	(connection failed - max retries exceeded)
+1299	resources/js/terminal.js:0	j	[Terminal] Scheduling reconnect attempt {} in {}ms
+1300	resources/js/terminal.js:0	j	[Terminal] WebSocket not ready, message not sent:
+1301	resources/js/terminal.js:0	j	[Terminal] Write operation failed:
+1302	resources/js/terminal.js:0	j	[Terminal] Clipboard paste failed:
+1303	resources/js/terminal.js:0	j	[Terminal] Clipboard copy failed:
+1304	resources/js/terminal.js:0	j	Heartbeat timeout

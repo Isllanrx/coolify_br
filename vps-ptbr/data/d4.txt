@@ -1,0 +1,51 @@
+) are stripped. To set|) são removidas. Para definir flags, coloque
+, not in the directory of the Compose|, não no diretório do arquivo Compose. Os caminhos relativos no arquivo, como um contexto de build de
+, or use a custom endpoint|, ou use um endpoint personalizado.
+, resolve from the base directory|, são resolvidos a partir do diretório base. Se esses caminhos forem relativos ao arquivo Compose, defina o diretório base como
+. Coolify does not copy it|. O Coolify não os copia e não os exclui quando você exclui este recurso.
+. If that volume does not exist|. Se esse volume não existir, o Docker o cria vazio.
+. The token needs Account|. O token precisa de Account - Cloudflare Tunnel - Edit, Zone - DNS - Edit e Zone - Zone - Read.
+. Visit|. Acesse
+. When the connection works|. Quando a conexão funcionar, o servidor é ativado novamente.
+After the next restart or deployment|Depois do próximo reinício ou deploy, o recurso usa o volume do Docker
+Allow OIDC user creation|Permitir criação de usuários por OIDC
+Allow a successful OIDC login|Permite que um login OIDC bem-sucedido crie um usuário quando o cadastro por senha está desativado.
+Amazon Linux keeps|O Amazon Linux mantém o servidor na versão instalada, por isso as atualizações desta página e as atualizações automáticas de segurança vêm somente dessa versão. Correções mais recentes chegam com uma nova versão. Para atualizar, execute
+Changing your password signs out|Alterar sua senha encerra todas as sessões ativas. Seus tokens de API continuam funcionando, por isso verifique-os na página
+Comes from|Vem de
+Coolify deploys|O Coolify implanta
+Coolify disabled this server|O Coolify desativou este servidor porque ele ficou inacessível por mais de 7 dias. O Coolify não se conecta a ele. Corrija as configurações de conexão e clique em
+Coolify trusts the first host key|O Coolify confia na primeira chave de host do servidor. Depois, uma chave diferente é informada (modo de aviso, o padrão) ou recusada (modo de imposição). A configuração abaixo define o modo de imposição somente para este servidor.<br><br>Um administrador da instância define o modo para todos os servidores com <code>SSH_HOST_KEY_CHECKING=enforce</code> (ou <code>warn</code>, <code>off</code>) em <code>/data/coolify/source/.env</code> e depois reinicia o Coolify.
+Go to project|Ir para o projeto
+If set, Coolify also tags|Se definido, o Coolify também marca a imagem criada com esta tag. A tag com o SHA do commit permanece, e o container a executa. <br><br>Exemplo: se você definir 'latest', o Coolify envia a imagem com a tag do SHA do commit e a tag latest. <br><br>Duas aplicações não podem enviar o mesmo nome de imagem Docker, mesmo com tags diferentes. Use um nome de imagem diferente para cada aplicação, por exemplo, ghcr.io/your-org/your-app-staging.
+Ignore finding|Ignorar achado
+Make this variable available|Torna esta variável disponível durante o processo de build do Docker. Útil para segredos de build e dependências.<br><br>Alterar uma variável de build exige um novo build, porque a variável pode mudar a imagem. Um reinício não consegue aplicá-la. Selecione <b>Não disponível durante o build</b> quando somente a aplicação em execução ler a variável. Assim, um reinício aplica a alteração.
+Mount a Docker volume inside|Monta um volume do Docker dentro do container. O Coolify adiciona o prefixo
+Reason|Motivo
+Run the command with <span|Executa o comando com <span class='font-mono'>sh -c</span>, para que você possa usar variáveis, pipes e redirecionamentos. Desative para containers sem shell (imagens distroless ou scratch): o Coolify então divide o comando em argumentos e o executa diretamente.
+Scopes:|Escopos:
+Sentinel does not run|O Sentinel não é executado em servidores de build ou Swarm.
+Served by|Servido por
+Something went wrong. Please|Algo deu errado. Tente novamente ou
+Switch project|Trocar projeto
+Switch resource|Trocar recurso
+Text to type|Texto a digitar
+The number of active servers|A quantidade de servidores ativos excede o limite coberto pelo seu pagamento. Se não for resolvido, alguns dos seus servidores
+This instance has no domain|Esta instância não tem domínio nem IP público, por isso o GitHub não consegue enviar webhooks para ela. Defina
+This service requires port|Este serviço exige a porta
+This storage keeps its saved|Este armazenamento mantém o caminho salvo no host, por isso os dados não são movidos. A variável no arquivo Compose fornece
+Use a read-only|Use um token somente leitura
+When public, anyone can trigger|Quando público, qualquer pessoa pode disparar deploys de PR. Caso contrário, somente PRs de branches do mesmo repositório são implantados e PRs de forks são bloqueados. Esta configuração se aplica somente enquanto os deploys de preview estão ativados. Quando estão desativados, os previews que você implanta manualmente são tratados como somente membros do repositório.<br><br><span class='font-bold'>Docker Compose:</span> com somente membros do repositório, o preview de uma branch do mesmo repositório implanta o arquivo Compose do PR. Previews públicos, e previews adicionados pelo número do PR ou pela API, implantam o arquivo Compose da branch base.<br><br><span class='font-bold'>Segredos:</span> o código de um PR de fork pode ler todas as variáveis de ambiente do preview. Quando público, os previews não recebem variáveis de preview com o mesmo valor da produção (depois que as variáveis compartilhadas são resolvidas), e as variáveis compartilhadas são resolvidas somente em variáveis de preview, não no arquivo Compose. Isto não é isolamento completo: o preview roda no mesmo servidor da produção. Dê aos previews valores próprios e não use segredos de produção neles.
+Why this does not affect|Por que isto não afeta a aplicação
+Your data stays in|Seus dados permanecem em
+Your subscription is in over-due|Sua assinatura está em atraso. Se o último pagamento não for feito em uma semana, todas as automações
+as base directory|como diretório base
+instead of|em vez de
+is installed and starts after|está instalado e inicia depois de uma reinicialização. O servidor agora executa
+need only a new container|precisam somente de um novo container.
+on the server, after you read|no servidor, depois de ler as
+page and revoke the ones|e revogue os que você não reconhece.
+to check your subscription|para verificar o status da assinatura ou pagar a fatura (ou procure a fatura no seu e-mail).
+to function correctly. One|para funcionar corretamente. Um ou mais dos seus domínios usam a porta
+to the name, so that|ao nome, para que o nome do volume seja único no servidor.
+to update your subscription|para atualizar sua assinatura ou remover alguns servidores.

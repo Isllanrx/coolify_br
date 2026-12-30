@@ -41,13 +41,13 @@ class Show extends Component
     {
         $ownedPrivateKey = PrivateKey::where('team_id', $this->server->team_id)->find(filter_var($privateKeyId, FILTER_VALIDATE_INT, FILTER_NULL_ON_FAILURE));
         if (is_null($ownedPrivateKey)) {
-            $this->dispatch('error', 'You are not allowed to use this private key.');
+            $this->dispatch('error', __('server.you_are_not_allowed_to_use'));
 
             return;
         }
         $this->authorize('update', $this->server);
         if ($this->server->isTransferredAway()) {
-            $this->dispatch('error', 'The private key of a transferred server cannot be changed.');
+            $this->dispatch('error', __('server.the_private_key_of_a_transferred'));
 
             return;
         }
@@ -66,7 +66,7 @@ class Show extends Component
                 }
             });
             $this->loadPrivateKeys();
-            $this->dispatch('success', 'Private key updated successfully.');
+            $this->dispatch('success', __('server.private_key_updated_successfully'));
             $this->dispatch('refreshServerShow');
         } catch (\Exception $e) {
             $this->server->refresh();
@@ -82,7 +82,7 @@ class Show extends Component
             $this->authorize('update', $this->server);
 
             if (! in_array($type, ['ed25519', 'rsa'], true)) {
-                $this->dispatch('error', 'Invalid private key type.');
+                $this->dispatch('error', __('common.invalid_private_key_type'));
 
                 return;
             }
@@ -97,7 +97,7 @@ class Show extends Component
 
             $this->loadPrivateKeys();
             $this->dispatch('copyPublicKeyToClipboard', publicKey: $privateKey->public_key);
-            $this->dispatch('success', 'Private key created successfully.');
+            $this->dispatch('success', __('common.private_key_created_successfully'));
         } catch (\Throwable $e) {
             handleError($e, $this);
         }
@@ -110,7 +110,7 @@ class Show extends Component
             Server::throttleValidation($this->server->team_id, $this->server->ip);
             ['uptime' => $uptime, 'error' => $error] = $this->server->validateConnection();
             if ($uptime) {
-                $this->dispatch('success', 'Server is reachable.');
+                $this->dispatch('success', __('server.server_is_reachable_2'));
                 $this->dispatch('refreshServerShow');
             } else {
                 $this->dispatch('error', $this->unreachableMessage($error));

@@ -1,31 +1,31 @@
 <?php
 $rangeListboxOptions = [
-    ['value' => '24h', 'label' => 'Last 24 hours'],
-    ['value' => '7d', 'label' => 'Last 7 days'],
-    ['value' => '30d', 'label' => 'Last 30 days'],
+    ['value' => '24h', 'label' => __('common.last_24_hours')],
+    ['value' => '7d', 'label' => __('common.last_7_days')],
+    ['value' => '30d', 'label' => __('common.last_30_days')],
 ];
 
 $dimensionLabels = [
-    'referer' => 'Referrers',
-    'browser' => 'Browsers',
-    'os' => 'Operating systems',
+    'referer' => __('common.referrers'),
+    'browser' => __('common.browsers'),
+    'os' => __('common.operating_systems'),
 ];
 
-$approxBadge = fn (string $tooltip) => '<span title="'.e($tooltip).'" class="ml-1.5 inline-flex items-center rounded-full bg-amber-100 px-1.5 py-0.5 text-[9px] font-medium tracking-wide text-amber-700 uppercase dark:bg-amber-500/10 dark:text-amber-400">~ approximate</span>';
+$approxBadge = fn (string $tooltip) => '<span title="'.e($tooltip).'" class="ml-1.5 inline-flex items-center rounded-full bg-amber-100 px-1.5 py-0.5 text-[9px] font-medium tracking-wide text-amber-700 uppercase dark:bg-amber-500/10 dark:text-amber-400">'.e(__('common.approximate')).'</span>';
 
 $serverListboxOptions = array_merge(
-    [['value' => '', 'label' => 'All servers']],
+    [['value' => '', 'label' => __('common.all_servers')]],
     collect($serverOptions)->map(fn ($name, $uuid) => ['value' => $uuid, 'label' => $name])->values()->all(),
 );
 $appListboxOptions = array_merge(
-    [['value' => '', 'label' => 'All resources']],
+    [['value' => '', 'label' => __('common.all_resources')]],
     $appGroupedOptions,
 );
 ?>
 <div class="flex w-full min-w-0 flex-col gap-6">
     @if ($scopedServerUuid === null)
         <x-slot:title>
-            Analytics | Coolify
+            {{ __('common.analytics') }} | Coolify
         </x-slot>
     @endif
 
@@ -33,9 +33,9 @@ $appListboxOptions = array_merge(
     <div class="flex flex-col gap-4">
         @if ($scopedServerUuid === null)
             <div class="min-w-0">
-                <h1 class="min-w-0 text-[24px]! leading-7! font-semibold! tracking-tight!">Analytics</h1>
+                <h1 class="min-w-0 text-[24px]! leading-7! font-semibold! tracking-tight!">{{ __('common.analytics') }}</h1>
                 <p class="mt-1 text-[13px] text-neutral-500 dark:text-fg-dim">
-                    Request traffic across every application and server, reported by Sentinel.
+                    {{ __('common.request_traffic_across_every_application_and') }}
                 </p>
             </div>
         @endif
@@ -45,10 +45,10 @@ $appListboxOptions = array_merge(
                 @if ($scopedServerUuid === null)
                     <div class="relative w-full transition-opacity sm:w-52"
                         wire:loading.class="pointer-events-none opacity-60" wire:target="serverUuid">
-                        <x-forms.listbox id="serverUuid" live :options="$serverListboxOptions" placeholder="All servers" />
+                        <x-forms.listbox id="serverUuid" live :options="$serverListboxOptions" :placeholder="__('common.all_servers')" />
                         <div class="absolute inset-0 hidden items-center justify-center rounded-lg bg-white/70 dark:bg-base/70"
                             wire:loading.flex wire:target="serverUuid">
-                            <x-loading compact aria-label="Loading analytics" />
+                            <x-loading compact :aria-label="__('common.loading_analytics')" />
                         </div>
                     </div>
                 @endif
@@ -56,10 +56,10 @@ $appListboxOptions = array_merge(
                      newly-scoped options (and reset value) instead of showing stale Alpine state. --}}
                 <div class="relative w-full transition-opacity sm:w-52" wire:key="app-filter-{{ $serverUuid }}"
                     wire:loading.class="pointer-events-none opacity-60" wire:target="appUuid">
-                    <x-forms.listbox id="appUuid" live :options="$appListboxOptions" placeholder="All resources" />
+                    <x-forms.listbox id="appUuid" live :options="$appListboxOptions" :placeholder="__('common.all_resources')" />
                     <div class="absolute inset-0 hidden items-center justify-center rounded-lg bg-white/70 dark:bg-base/70"
                         wire:loading.flex wire:target="appUuid">
-                        <x-loading compact aria-label="Loading analytics" />
+                        <x-loading compact :aria-label="__('common.loading_analytics')" />
                     </div>
                 </div>
 
@@ -69,10 +69,10 @@ $appListboxOptions = array_merge(
                         <x-forms.listbox id="range" onChange="setRange" :onChangeArgs="[]" :options="$rangeListboxOptions" />
                         <div class="absolute inset-0 hidden items-center justify-center rounded-lg bg-white/70 dark:bg-base/70"
                             wire:loading.flex wire:target="setRange">
-                            <x-loading compact aria-label="Loading analytics" />
+                            <x-loading compact :aria-label="__('common.loading_analytics')" />
                         </div>
                     </div>
-                    <x-live-toggle :active="$live" storageKey="traffic-live" title="Turn live refresh on or off (updates every 60 seconds)" />
+                    <x-live-toggle :active="$live" storageKey="traffic-live" :title="__('common.turn_live_refresh_on_or_off')" />
                 </div>
             </div>
         @endif
@@ -84,24 +84,24 @@ $appListboxOptions = array_merge(
             class="flex items-start gap-3 rounded-xl border border-neutral-200 bg-white px-4 py-3 shadow-sm dark:border-white/[0.08] dark:bg-white/[0.025]">
             <div class="min-w-0 flex-1">
                 <p class="text-[12px] font-semibold text-black dark:text-fg">
-                    {{ count($eligibleDisabledServers) === 1 ? '1 server can start collecting traffic analytics' : count($eligibleDisabledServers).' servers can start collecting traffic analytics' }}
+                    {{ count($eligibleDisabledServers) === 1 ? __('common.1_server_can_start_collecting_traffic') : __('common.count_servers_can_start_collecting_traffic', ['count' => count($eligibleDisabledServers)]) }}
                 </p>
                 <p class="mt-0.5 text-[11px] text-neutral-500 dark:text-fg-dim">
-                    Enabling regenerates the proxy config and restarts the proxy + Sentinel (a brief blip).
-                    Works with Traefik &amp; Caddy.
+                    {{ __('common.enabling_regenerates_the_proxy_config_and') }}
+                    {{ __('common.works_with_traefik_caddy') }}
                 </p>
             </div>
             <div class="flex shrink-0 items-center gap-2">
                 @if (count($eligibleDisabledServers) === 1)
                     <a class="button" href="{{ route('server.analytics', ['server_uuid' => $eligibleDisabledServers[0]['uuid']]) }}" {{ wireNavigate() }}>
-                        Set up on {{ \Illuminate\Support\Str::limit($eligibleDisabledServers[0]['name'], 16) }}
+                        {{ __('common.set_up_on') }} {{ \Illuminate\Support\Str::limit($eligibleDisabledServers[0]['name'], 16) }}
                     </a>
                 @else
                     <a class="button" href="{{ route('server.index') }}" {{ wireNavigate() }}>
-                        View servers
+                        {{ __('common.view_servers') }}
                     </a>
                 @endif
-                <button type="button" title="Dismiss"
+                <button type="button" title="{{ __('common.dismiss') }}"
                     @click="dismissed = true; localStorage.setItem('traffic-nudge-{{ $nudgeKey }}', '1')"
                     class="flex h-6 w-6 items-center justify-center rounded-md text-neutral-400 transition-colors hover:text-black dark:text-fg-faint dark:hover:text-fg">
                     <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -114,19 +114,19 @@ $appListboxOptions = array_merge(
 
     @if ($servers->isEmpty())
         @if ($scopedServerUuid === null)
-            <x-empty size="sm" title="Traffic analytics is not enabled"
-                description="Enable traffic analytics on a server to see request analytics here."
+            <x-empty size="sm" :title="__('common.traffic_analytics_is_not_enabled')"
+                :description="__('common.enable_traffic_analytics_on_a_server')"
                 icon-name="analytics">
                 <x-slot:contents>
                     <a class="button" href="{{ route('server.index') }}" {{ wireNavigate() }}>
-                        View servers
+                        {{ __('common.view_servers') }}
                     </a>
                 </x-slot:contents>
             </x-empty>
         @endif
     @elseif (! $overview)
-        <x-empty size="sm" title="No analytics data yet"
-            description="We could not load traffic analytics for the selected filters and range. Try a different range or check back shortly."
+        <x-empty size="sm" :title="__('common.no_analytics_data_yet')"
+            :description="__('common.we_could_not_load_traffic_analytics')"
             icon-name="analytics" />
     @else
         @if ($live)
@@ -134,12 +134,12 @@ $appListboxOptions = array_merge(
         @endif
 
         {{-- KPIs --}}
-        <x-application.settings-section id="analytics-overview-section" title="Overview"
-            helper="Aggregate request volume for the selected filters and range.">
+        <x-application.settings-section id="analytics-overview-section" :title="__('common.overview')"
+            :helper="__('common.aggregate_request_volume_for_the_selected')">
             <div class="grid grid-cols-2 gap-px overflow-hidden rounded-lg bg-neutral-200 sm:grid-cols-3 lg:grid-cols-5 dark:bg-white/[0.07]">
                 <div class="flex flex-col bg-[var(--coollabs-base)] px-4 py-3">
-                    <span class="text-[11px] font-medium tracking-wide text-neutral-500 uppercase dark:text-fg-dim">Requests</span>
-                    <span class="mt-1 text-xl font-semibold text-black tabular-nums dark:text-fg" title="{{ number_format($overview['requests'] ?? 0) }} requests">{{ compactNumber($overview['requests'] ?? 0) }}</span>
+                    <span class="text-[11px] font-medium tracking-wide text-neutral-500 uppercase dark:text-fg-dim">{{ __('common.requests') }}</span>
+                    <span class="mt-1 text-xl font-semibold text-black tabular-nums dark:text-fg" title="{{ __('common.count_requests', ['count' => number_format($overview['requests'] ?? 0)]) }}">{{ compactNumber($overview['requests'] ?? 0) }}</span>
                     <div class="mt-auto pt-3">
                         @include('livewire.traffic._sparkline', [
                             'id' => $chartId.'-spark-requests',
@@ -152,12 +152,12 @@ $appListboxOptions = array_merge(
                 </div>
                 <div class="flex flex-col bg-[var(--coollabs-base)] px-4 py-3">
                     <span class="flex items-center text-[11px] font-medium tracking-wide text-neutral-500 uppercase dark:text-fg-dim">
-                        Unique visitors
+                        {{ __('common.unique_visitors') }}
                         @if ($uniquesApproximate)
-                            {!! $approxBadge('Summed across servers or services; visitors seen on more than one may be double-counted.') !!}
+                            {!! $approxBadge(__('common.summed_across_servers_or_services_visitors')) !!}
                         @endif
                     </span>
-                    <span class="mt-1 text-xl font-semibold text-black tabular-nums dark:text-fg" title="{{ number_format($overview['uniqueVisitors'] ?? 0) }} unique visitors">{{ compactNumber($overview['uniqueVisitors'] ?? 0) }}</span>
+                    <span class="mt-1 text-xl font-semibold text-black tabular-nums dark:text-fg" title="{{ __('common.count_unique_visitors', ['count' => number_format($overview['uniqueVisitors'] ?? 0)]) }}">{{ compactNumber($overview['uniqueVisitors'] ?? 0) }}</span>
                     <div class="mt-auto pt-3">
                         @include('livewire.traffic._sparkline', [
                             'id' => $chartId.'-spark-visitors',
@@ -169,7 +169,7 @@ $appListboxOptions = array_merge(
                     </div>
                 </div>
                 <div class="flex flex-col bg-[var(--coollabs-base)] px-4 py-3">
-                    <span class="text-[11px] font-medium tracking-wide text-neutral-500 uppercase dark:text-fg-dim">Bandwidth</span>
+                    <span class="text-[11px] font-medium tracking-wide text-neutral-500 uppercase dark:text-fg-dim">{{ __('common.bandwidth') }}</span>
                     <span class="mt-1 text-xl font-semibold text-black tabular-nums dark:text-fg">{{ formatBytes($this->bandwidthBytes()) }}</span>
                     <div class="mt-auto pt-3">
                         @include('livewire.traffic._sparkline', [
@@ -182,7 +182,7 @@ $appListboxOptions = array_merge(
                     </div>
                 </div>
                 <div class="flex flex-col bg-[var(--coollabs-base)] px-4 py-3">
-                    <span class="text-[11px] font-medium tracking-wide text-neutral-500 uppercase dark:text-fg-dim">Error rate</span>
+                    <span class="text-[11px] font-medium tracking-wide text-neutral-500 uppercase dark:text-fg-dim">{{ __('common.error_rate') }}</span>
                     <span class="mt-1 text-xl font-semibold text-black tabular-nums dark:text-fg">{{ $this->errorRate() }}%</span>
                     <div class="mt-auto pt-3">
                         @include('livewire.traffic._sparkline', [
@@ -196,9 +196,9 @@ $appListboxOptions = array_merge(
                 </div>
                 <div class="col-span-2 flex flex-col bg-[var(--coollabs-base)] px-4 py-3 sm:col-span-1">
                     <span class="flex items-center text-[11px] font-medium tracking-wide text-neutral-500 uppercase dark:text-fg-dim">
-                        p95 latency
+                        {{ __('common.p95_latency') }}
                         @if ($latencyApproximate)
-                            {!! $approxBadge('Highest p95 latency across servers or services; not a true merged percentile.') !!}
+                            {!! $approxBadge(__('common.highest_p95_latency_across_servers_or')) !!}
                         @endif
                     </span>
                     <span class="mt-1 text-xl font-semibold text-black tabular-nums dark:text-fg">{{ formatLatency($overview['latencyP95'] ?? 0) }}</span>
@@ -216,14 +216,14 @@ $appListboxOptions = array_merge(
         </x-application.settings-section>
 
         {{-- Requests over time (single area series). --}}
-        <x-application.settings-section id="analytics-requests-section" title="Requests" flush
-            helper="Total request volume over time for the selected range.">
+        <x-application.settings-section id="analytics-requests-section" :title="__('common.requests')" flush
+            :helper="__('common.total_request_volume_over_time_for')">
             @include('livewire.traffic._requests-chart')
         </x-application.settings-section>
 
         {{-- Status codes: stacked bar of responses by status class. --}}
-        <x-application.settings-section id="analytics-status-codes-section" title="Status codes"
-            helper="Share of responses by HTTP status class for the selected range.">
+        <x-application.settings-section id="analytics-status-codes-section" :title="__('common.status_codes')"
+            :helper="__('common.share_of_responses_by_http_status')">
             @include('livewire.traffic._status-codes')
         </x-application.settings-section>
 
@@ -231,26 +231,26 @@ $appListboxOptions = array_merge(
              When filtered to one app, only Top paths applies. --}}
         <div @class(['grid grid-cols-1 gap-6', 'lg:grid-cols-2' => $appUuid === ''])>
             @if ($appUuid === '')
-                <x-application.settings-section id="analytics-hosts-section" title="Top hosts"
-                    helper="Served hostnames ranked by request volume." flush>
+                <x-application.settings-section id="analytics-hosts-section" :title="__('common.top_hosts')"
+                    :helper="__('common.served_hostnames_ranked_by_request_volume')" flush>
                     @include('livewire.traffic._hosts-list', ['hosts' => $topHosts])
                 </x-application.settings-section>
 
-                <x-application.settings-section id="analytics-apps-section" title="Top applications"
-                    helper="Applications and services ranked by request volume. Open one for its analytics." flush>
+                <x-application.settings-section id="analytics-apps-section" :title="__('common.top_applications')"
+                    :helper="__('common.applications_and_services_ranked_by_request')" flush>
                     @if (empty($topApps))
-                        <x-empty size="sm" title="No application data"
-                            description="No per-application requests were recorded for the selected range."
+                        <x-empty size="sm" :title="__('common.no_application_data')"
+                            :description="__('common.no_per_application_requests_were_recorded')"
                             icon-name="unordered-list" />
                     @else
                         @php $maxAppRequests = max(1, (int) collect($topApps)->max('requests')); @endphp
                         {{-- Keyed so the lazy-load morph does not reuse the placeholder skeleton nodes. --}}
                         <div wire:key="analytics-apps-table" x-data="trafficTable()">
                             <div class="flex items-center gap-3 px-4 py-2 text-[11px] font-medium text-neutral-500 dark:text-fg-dim">
-                                @include('livewire.traffic._sort-header', ['column' => 'name', 'label' => 'Application / service', 'text' => true, 'class' => 'min-w-0 flex-1'])
+                                @include('livewire.traffic._sort-header', ['column' => 'name', 'label' => __('common.application_service'), 'text' => true, 'class' => 'min-w-0 flex-1'])
                                 <span class="hidden w-16 shrink-0 sm:inline" aria-hidden="true"></span>
-                                @include('livewire.traffic._sort-header', ['column' => 'requests', 'label' => 'Requests', 'class' => 'w-16 shrink-0'])
-                                @include('livewire.traffic._sort-header', ['column' => 'bytesOut', 'label' => 'Bandwidth', 'class' => 'hidden w-16 shrink-0 sm:inline-flex', 'title' => 'Total response data sent'])
+                                @include('livewire.traffic._sort-header', ['column' => 'requests', 'label' => __('common.requests'), 'class' => 'w-16 shrink-0'])
+                                @include('livewire.traffic._sort-header', ['column' => 'bytesOut', 'label' => __('common.bandwidth'), 'class' => 'hidden w-16 shrink-0 sm:inline-flex', 'title' => __('common.total_response_data_sent')])
                                 <span class="size-3.5 shrink-0" aria-hidden="true"></span>
                             </div>
                             <div class="flex flex-col">
@@ -267,7 +267,7 @@ $appListboxOptions = array_merge(
                                     <span class="flex min-w-0 flex-1 items-baseline gap-1.5">
                                         <span class="truncate text-[12px] text-black dark:text-fg">{{ $row['name'] }}</span>
                                         @if (! empty($row['isService']))
-                                            <span class="shrink-0 text-[10px] font-medium tracking-wide text-neutral-400 uppercase dark:text-fg-faint">Service</span>
+                                            <span class="shrink-0 text-[10px] font-medium tracking-wide text-neutral-400 uppercase dark:text-fg-faint">{{ __('common.service') }}</span>
                                         @endif
                                         @if (! empty($row['domain']))
                                             <span class="hidden truncate text-[11px] text-neutral-400 sm:inline dark:text-fg-faint">{{ $row['domain'] }}</span>
@@ -277,7 +277,7 @@ $appListboxOptions = array_merge(
                                         <div class="h-full rounded-full bg-[var(--chart-status-3xx)]" style="width: {{ $appWidth }}%;"></div>
                                     </div>
                                     <span class="w-16 shrink-0 text-right text-[12px] font-medium tabular-nums text-black dark:text-fg"
-                                        title="{{ number_format($row['requests']) }} requests">{{ compactNumber($row['requests']) }}</span>
+                                        title="{{ __('common.count_requests', ['count' => number_format($row['requests'])]) }}">{{ compactNumber($row['requests']) }}</span>
                                     <span class="hidden w-16 shrink-0 text-right text-[11px] tabular-nums text-neutral-400 sm:inline dark:text-fg-faint">{{ formatBytes($row['bandwidth']) }}</span>
                                     @if ($appHref)
                                         <svg class="size-3.5 shrink-0 text-neutral-300 dark:text-fg-faint" viewBox="0 0 24 24"
@@ -298,8 +298,8 @@ $appListboxOptions = array_merge(
         </div>
 
         {{-- Top paths (full width). --}}
-        <x-application.settings-section id="analytics-paths-section" title="Top paths"
-            helper="Most requested paths for the selected range." flush>
+        <x-application.settings-section id="analytics-paths-section" :title="__('common.top_paths')"
+            :helper="__('common.most_requested_paths_for_the_selected')" flush>
             @include('livewire.traffic._paths-list', ['paths' => $topPaths])
         </x-application.settings-section>
 
@@ -312,8 +312,8 @@ $appListboxOptions = array_merge(
 
         {{-- Requests by device type (donut) + HTTP versions / cache / status. --}}
         <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            <x-application.settings-section id="analytics-device-section" title="Requests by device type"
-                helper="Share of requests by client device class for the selected range.">
+            <x-application.settings-section id="analytics-device-section" :title="__('common.requests_by_device_type')"
+                :helper="__('common.share_of_requests_by_client_device')">
                 @php $deviceChart = $this->deviceChartData(); @endphp
                 @include('livewire.traffic._device-chart', [
                     'labels' => $deviceChart['labels'],
@@ -323,24 +323,24 @@ $appListboxOptions = array_merge(
 
             @include('livewire.traffic._breakdown-section', [
                 'dimension' => 'protocol',
-                'label' => 'Top HTTP versions',
+                'label' => __('common.top_http_versions'),
                 'rows' => data_get($breakdowns, 'protocol', []),
-                'helper' => 'Request volume by negotiated HTTP protocol version.',
+                'helper' => __('common.request_volume_by_negotiated_http_protocol'),
             ])
         </div>
 
         <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
             @include('livewire.traffic._breakdown-section', [
                 'dimension' => 'cache',
-                'label' => 'Top cache statuses',
+                'label' => __('common.top_cache_statuses'),
                 'rows' => data_get($breakdowns, 'cache', []),
-                'helper' => 'Reverse-proxy cache outcome (hit, miss, bypass, …) by request count.',
+                'helper' => __('common.reverse_proxy_cache_outcome_hit_miss'),
             ])
             @include('livewire.traffic._breakdown-section', [
                 'dimension' => 'status',
-                'label' => 'Top status codes',
+                'label' => __('common.top_status_codes'),
                 'rows' => data_get($breakdowns, 'status', []),
-                'helper' => 'Most frequent HTTP response status codes for the selected range.',
+                'helper' => __('common.most_frequent_http_response_status_codes'),
             ])
         </div>
 
@@ -355,9 +355,9 @@ $appListboxOptions = array_merge(
             @endforeach
             @include('livewire.traffic._breakdown-section', [
                 'dimension' => 'agent',
-                'label' => 'AI agents & bots',
+                'label' => __('common.ai_agents_bots'),
                 'rows' => data_get($breakdowns, 'agent', []),
-                'helper' => 'Bot and AI-crawler traffic (GPTBot, ClaudeBot, Googlebot, …) by request count.',
+                'helper' => __('common.bot_and_ai_crawler_traffic_gptbot'),
             ])
             @php($ipModeEnum = \App\Enums\TrafficIpMode::tryFrom($ipMode) ?? \App\Enums\TrafficIpMode::Full)
             @if ($ipModeEnum !== \App\Enums\TrafficIpMode::Off)
@@ -373,9 +373,9 @@ $appListboxOptions = array_merge(
         {{-- User agents (full width — raw UA strings are long). --}}
         @include('livewire.traffic._breakdown-section', [
             'dimension' => 'useragent',
-            'label' => 'Top user agents',
+            'label' => __('common.top_user_agents'),
             'rows' => data_get($breakdowns, 'useragent', []),
-            'helper' => 'Most frequent raw User-Agent strings for the selected range.',
+            'helper' => __('common.most_frequent_raw_user_agent_strings'),
         ])
     @endif
 </div>

@@ -6,7 +6,7 @@
     <livewire:server.navbar :server="$server" />
 
     <x-process-dialog @startupdate.window="processDialogOpen = true" closeWithX size="xl">
-        <x-slot:title>Package Update Logs</x-slot:title>
+        <x-slot:title>{{ __('server.package_update_logs') }}</x-slot:title>
         <x-slot:content>
             <div class="flex h-full min-h-0 flex-col">
                 <livewire:activity-monitor fullHeight />
@@ -33,13 +33,13 @@
     <div class="application-settings-form flex w-full min-w-0 flex-col gap-6">
         @if (! $server->isFunctional())
             <x-empty size="sm" icon-name="shield-alert" :title="'Coolify cannot reach '.$server->name.'.'"
-                description="Patching runs commands on the server. Validate the server first." />
+                :description="__('server.patching_runs_commands_on_the_server')" />
         @else
         <form wire:submit="submit">
             <x-unsaved-bar action="submit" />
 
-            <x-application.settings-section id="server-patching-overview-section" title="Server patching"
-                helper="Discover and apply operating system package updates.">
+            <x-application.settings-section id="server-patching-overview-section" :title="__('common.server_patching')"
+                :helper="__('server.discover_and_apply_operating_system_package')">
                 <x-slot:badges>
                     @if ($checking)
                         <x-status-badge status="Checking…" type="neutral" spinning />
@@ -47,7 +47,7 @@
                         <x-status-badge status="Check failed" type="error" />
                     @elseif ($checkedAt)
                         @if ($totalUpdates === 0)
-                            <x-status-badge status="Up to date" type="success" />
+                            <x-status-badge :status="__('common.up_to_date')" type="success" />
                         @elseif ($securityUpdates > 0)
                             <x-status-badge :status="$securityUpdates . ' ' . Str::plural('security update', $securityUpdates)" type="error" />
                         @else
@@ -65,32 +65,32 @@
                     @can('update', $server)
                         <x-split-action id="server-patching-actions">
                             <x-slot:main @click="open = ! open" aria-haspopup="menu">
-                                Actions
+                                {{ __('common.actions') }}
                             </x-slot:main>
                             <button type="button" class="listbox-option justify-start! gap-2.5!" role="menuitem"
                                 @click="open = false" wire:click="checkForUpdates" @disabled($checking)>
                                 <x-reicon name="refresh" class="size-3.5 opacity-70" />
-                                Check for updates
+                                {{ __('server.check_for_updates') }}
                             </button>
                             @if (\App\Actions\Server\RemoveUnusedPackages::supports($packageManager))
                                 <button type="button" class="listbox-option justify-start! gap-2.5!" role="menuitem"
                                     @click="open = false; document.getElementById('server-patching-remove-unused-trigger')?.click()">
                                     <x-reicon name="trash" class="size-3.5 opacity-70" />
-                                    Remove unused packages
+                                    {{ __('server.remove_unused_packages') }}
                                 </button>
                             @endif
                             @if ($rebootRequired)
                                 <button type="button" class="listbox-option justify-start! gap-2.5! text-red-500!" role="menuitem"
                                     @click="open = false; document.getElementById('server-patching-reboot-trigger')?.click()">
                                     <x-reicon name="restart" class="size-3.5 opacity-70" />
-                                    Reboot server
+                                    {{ __('server.reboot_server') }}
                                 </button>
                             @endif
                             @if (isDev())
                                 <button type="button" class="listbox-option justify-start! gap-2.5!" role="menuitem"
                                     @click="open = false" wire:click="sendTestEmail">
                                     <x-reicon name="mail" class="size-3.5 opacity-70" />
-                                    Send test email
+                                    {{ __('server.send_test_email') }}
                                 </button>
                             @endif
                         </x-split-action>
@@ -98,19 +98,19 @@
                             <x-server.remove-unused-packages-button :packageManager="$packageManager"
                                 triggerId="server-patching-remove-unused-trigger" />
                             @if ($rebootRequired)
-                                <x-modal-confirmation title="Reboot server?" buttonTitle="Reboot server"
+                                <x-modal-confirmation :title="__('server.reboot_server_2')" :buttonTitle="__('server.reboot_server')"
                                     submitAction="rebootServer"
                                     warningMessage="The containers on this server stop until the server is back." :actions="[
-                                        'The server reboots in a few seconds.',
-                                        'All containers on this server stop, and the containers with a restart policy start again after the reboot.',
-                                        'The server is not reachable for a few minutes.',
+                                        __('server.the_server_reboots_in_a_few'),
+                                        __('server.all_containers_on_this_server_stop'),
+                                        __('server.the_server_is_not_reachable_for'),
                                     ]"
                                     confirmationText="{{ $server->name }}"
-                                    confirmationLabel="Enter the server name to confirm"
-                                    shortConfirmationLabel="Server name" :confirmWithPassword="false"
+                                    :confirmationLabel="__('server.enter_the_server_name_to_confirm')"
+                                    :shortConfirmationLabel="__('common.server_name_2')" :confirmWithPassword="false"
                                     step2ButtonText="Reboot server">
                                     <x-slot:trigger>
-                                        <button id="server-patching-reboot-trigger" type="button">Reboot server</button>
+                                        <button id="server-patching-reboot-trigger" type="button">{{ __('server.reboot_server') }}</button>
                                     </x-slot:trigger>
                                 </x-modal-confirmation>
                             @endif
@@ -122,11 +122,11 @@
 
                     <div class="flex flex-wrap items-center gap-2 text-sm text-neutral-600 dark:text-fg-dim">
                         <span>
-                            Last checked:
+                            {{ __('server.last_checked') }}
                             @if ($checkedAt)
                                 <span title="{{ $checkedAt->toDateTimeString() }}">{{ $checkedAt->diffForHumans() }}</span>
                             @else
-                                never
+                                {{ __('server.never') }}
                             @endif
                         </span>
                     </div>
@@ -138,7 +138,7 @@
                             release. To upgrade, run <code>dnf upgrade --releasever={{ $newerRelease }}</code> on the
                             server, after you read the
                             <a class="underline" target="_blank" rel="noopener noreferrer"
-                                href="https://docs.aws.amazon.com/linux/al2023/release-notes/relnotes-{{ $newerRelease }}.html">release notes</a>.
+                                href="https://docs.aws.amazon.com/linux/al2023/release-notes/relnotes-{{ $newerRelease }}.html">{{ __('server.release_notes') }}</a>.
                         </x-callout>
                     @endif
 
@@ -147,54 +147,54 @@
                     @endphp
                     <div @class(['grid gap-4', 'lg:grid-cols-3' => $autoUpdatesSupported])>
                         <x-forms.input canGate="update" :canResource="$server" id="patchCheckFrequency"
-                            label="Check frequency" placeholder="weekly (default, on Sunday)"
-                            helper="Cron expression or preset such as daily, weekly, or monthly. Leave empty for the default: weekly, at a fixed time on Sunday. Coolify notifies your team when updates are available and when a check starts to fail." />
+                            :label="__('common.check_frequency')" :placeholder="__('server.weekly_default_on_sunday')"
+                            :helper="__('server.cron_expression_or_preset_such_as')" />
                         @if ($autoUpdatesSupported)
                             <div class="w-full">
                             <div class="mb-1.5 flex h-4 w-full items-center gap-1.5">
-                                <label class="mb-0! flex items-center gap-1 text-sm font-medium leading-4">Automatic security updates</label>
-                                <x-helper helper="{{ $packageManager === 'apt' ? 'Uses unattended-upgrades for the security origins only.' : 'Uses dnf-automatic with upgrade_type = security.' }} Turning it off removes the Coolify configuration and keeps the operating system default." />
+                                <label class="mb-0! flex items-center gap-1 text-sm font-medium leading-4">{{ __('server.automatic_security_updates') }}</label>
+                                <x-helper :helper="($packageManager === 'apt' ? __('server.uses_unattended_upgrades_for_the_security') : __('server.uses_dnf_automatic_with_upgrade_type')).' '.__('server.turning_it_off_removes_the_coolify')" />
                             </div>
                             <div class="input flex items-center justify-between gap-2 pr-1!">
                                 <span class="flex min-w-0 items-center gap-2 truncate text-neutral-700 dark:text-fg-dim">
                                     <span @class(['size-1.5 shrink-0 rounded-full', 'bg-emerald-500' => $autoSecurityUpdates, 'bg-neutral-400 dark:bg-neutral-500' => ! $autoSecurityUpdates])></span>
-                                    {{ $autoSecurityUpdates ? 'On, every day' : 'Off' }}
+                                    {{ $autoSecurityUpdates ? __('server.on_every_day') : __('common.off') }}
                                 </span>
                                 @can('update', $server)
                                     <div class="flex shrink-0" wire:key="auto-security-updates-{{ $autoSecurityUpdates ? 'on' : 'off' }}">
                                         @if ($autoSecurityUpdates)
-                                            <x-modal-confirmation title="Turn off automatic security updates?"
+                                            <x-modal-confirmation :title="__('server.turn_off_automatic_security_updates')"
                                                 submitAction="toggleAutomaticSecurityUpdates"
-                                                warningMessage="Security fixes are then not installed automatically by Coolify."
+                                                :warningMessage="__('server.security_fixes_are_then_not_installed')"
                                                 temporaryDisableTwoStepConfirmation :confirmWithText="false"
                                                 :confirmWithPassword="false" :actions="[
-                                                    'Coolify removes its configuration from the server.',
-                                                    'The server uses the default of the operating system again. Check it if you want no automatic updates at all.',
+                                                    __('server.coolify_removes_its_configuration_from_the'),
+                                                    __('server.the_server_uses_the_default_of'),
                                                 ]"
-                                                step2ButtonText="Turn off">
+                                                :step2ButtonText="__('server.turn_off')">
                                                 <x-slot:trigger>
                                                     <button type="button"
                                                         class="h-6 shrink-0 rounded-md border border-neutral-200 bg-white px-2 text-[12px] font-medium text-neutral-800 hover:bg-neutral-50 dark:border-white/[0.1] dark:bg-white/[0.06] dark:text-fg dark:hover:bg-white/[0.1]">
-                                                        Turn off
+                                                        {{ __('server.turn_off') }}
                                                     </button>
                                                 </x-slot:trigger>
                                             </x-modal-confirmation>
                                         @else
-                                            <x-modal-confirmation title="Turn on automatic security updates?"
-                                                warningMessage="Updates run without you. Your resources can stop for a short time during an update. You can turn this off at any time."
+                                            <x-modal-confirmation :title="__('server.turn_on_automatic_security_updates')"
+                                                :warningMessage="__('server.updates_run_without_you_your_resources')"
                                                 submitAction="toggleAutomaticSecurityUpdates"
                                                 temporaryDisableTwoStepConfirmation :confirmWithText="false"
                                                 :confirmWithPassword="false" :actions="[
-                                                    'Every day at the time in Maintenance window (time zone of the server), the server installs security updates without asking.',
-                                                    'If Docker comes from the operating system packages (for example docker.io or moby-engine), a security update of Docker restarts it, and all containers on this server stop and start again. Docker from the Docker repository (docker-ce, as Coolify installs it) has no security updates there and is not updated.',
-                                                    'Services that use an updated library (for example OpenSSL or glibc) can restart.',
-                                                    'A new kernel is installed, but the server is not rebooted. Coolify then shows Reboot required.',
+                                                    __('server.every_day_at_the_time_in'),
+                                                    __('server.if_docker_comes_from_the_operating'),
+                                                    __('server.services_that_use_an_updated_library'),
+                                                    __('server.a_new_kernel_is_installed_but'),
                                                 ]"
-                                                step2ButtonText="Turn on">
+                                                :step2ButtonText="__('common.turn_on')">
                                                 <x-slot:trigger>
                                                     <button type="button" isHighlighted
                                                         class="h-6 shrink-0 rounded-md border px-2 text-[12px] font-medium">
-                                                        Turn on
+                                                        {{ __('common.turn_on') }}
                                                     </button>
                                                 </x-slot:trigger>
                                             </x-modal-confirmation>
@@ -204,17 +204,16 @@
                             </div>
                         </div>
                         <x-forms.input canGate="update" :canResource="$server" id="autoSecurityUpdatesTime"
-                                label="Maintenance window" placeholder="03:00"
-                                helper="Daily start time (24-hour HH:MM) in the time zone of the server. Updates that need a reboot are installed, but the server is not rebooted." />
+                                :label="__('server.maintenance_window')" placeholder="03:00"
+                                :helper="__('server.daily_start_time_24_hour_hh')" />
                         @endif
                     </div>
 
-                    <x-callout type="info" title="Supported package managers">
-                        Automated package discovery currently supports apk, apt, dnf, pacman, and zypper. Automatic
-                        security updates are available for apt and dnf (Debian, Ubuntu, and RHEL family)@if ($packageManager && ! $autoUpdatesSupported); this server uses {{ $packageManager }}@endif.
+                    <x-callout type="info" :title="__('server.supported_package_managers')">
+                        {{ __('server.automated_package_discovery_currently_supports_apk') }}@if ($packageManager && ! $autoUpdatesSupported); this server uses {{ $packageManager }}@endif.
                         Status notifications can be managed from
                         <a class="font-medium underline" href="{{ route('notifications.email') }}"
-                            {{ wireNavigate() }}>notification settings</a>.
+                            {{ wireNavigate() }}>{{ __('server.notification_settings') }}</a>.
                     </x-callout>
                 </div>
             </x-application.settings-section>
@@ -222,32 +221,32 @@
 
         @if ($checking)
             <div wire:poll.10s="loadResult">
-                <x-application.settings-section title="Checking for updates"
-                    helper="Package discovery runs in the background and can take several minutes.">
+                <x-application.settings-section :title="__('server.checking_for_updates')"
+                    :helper="__('server.package_discovery_runs_in_the_background')">
                     <div class="flex items-center gap-3 py-4 text-sm text-neutral-600 dark:text-fg-dim">
                         <x-loading />
-                        Inspecting installed packages…
+                        {{ __('server.inspecting_installed_packages') }}
                     </div>
                 </x-application.settings-section>
             </div>
         @elseif ($error)
-            <x-application.settings-section id="server-package-updates-section" title="Package updates"
-                helper="Available operating system updates for this server.">
-                <x-callout type="danger" title="Could not check for updates">
+            <x-application.settings-section id="server-package-updates-section" :title="__('server.package_updates')"
+                :helper="__('server.available_operating_system_updates_for_this')">
+                <x-callout type="danger" :title="__('server.could_not_check_for_updates')">
                     {{ $error }}
                 </x-callout>
             </x-application.settings-section>
         @elseif ($checkedAt && $totalUpdates === 0)
-            <x-application.settings-section id="server-package-updates-section" title="Package updates"
-                helper="Available operating system updates for this server.">
+            <x-application.settings-section id="server-package-updates-section" :title="__('server.package_updates')"
+                :helper="__('server.available_operating_system_updates_for_this')">
                 <x-slot:badges>
                     <x-status-badge status="Up to date" type="success" />
                 </x-slot:badges>
-                <x-empty size="sm" title="Server is up to date"
-                    description="No package updates are currently available." icon-name="check-circle" />
+                <x-empty size="sm" :title="__('server.server_is_up_to_date')"
+                    :description="__('server.no_package_updates_are_currently_available')" icon-name="check-circle" />
             </x-application.settings-section>
         @elseif ($totalUpdates > 0)
-            <x-application.settings-section id="server-package-updates-section" title="Package updates"
+            <x-application.settings-section id="server-package-updates-section" :title="__('server.package_updates')"
                 helper="{{ $totalUpdates }} {{ Str::plural('update', $totalUpdates) }} available{{ $securityUpdates !== null ? ', ' . $securityUpdates . ' of them security ' . Str::plural('update', $securityUpdates) : '' }}."
                 flush>
                 <x-slot:badges>
@@ -255,7 +254,7 @@
                 </x-slot:badges>
                 <x-slot:actions>
                     <div class="w-56">
-                        <x-table.search placeholder="Search packages" loading-target="search" maxlength="100"
+                        <x-table.search :placeholder="__('common.search_packages')" loading-target="search" maxlength="100"
                             wire:model.live.debounce.300ms="search" />
                     </div>
                     @can('update', $server)
@@ -263,10 +262,10 @@
                             @php
                                 $selectedRisky = collect($updates)->whereIn('package', $selectedPackages)->filter(fn ($update) => filled(data_get($update, 'risk')))->count();
                             @endphp
-                            <x-forms.button type="button" wire:click="$set('selectedPackages', [])">Clear selection</x-forms.button>
+                            <x-forms.button type="button" wire:click="$set('selectedPackages', [])">{{ __('server.clear_selection') }}</x-forms.button>
                             {{-- The dialog has wire:ignore; a new key renders it again when the selection changes. --}}
                             <div wire:key="update-selected-{{ md5(implode(',', $selectedPackages)) }}">
-                            <x-modal-confirmation title="Update selected packages?"
+                            <x-modal-confirmation :title="__('server.update_selected_packages')"
                                 buttonTitle="Update {{ count($selectedPackages) }} selected" isHighlightedButton
                                 submitAction="updateSelectedPackages" :actions="[
                                     'Coolify updates ' . implode(', ', $selectedPackages) . '.',
@@ -278,16 +277,16 @@
                                 :confirmWithText="false" :confirmWithPassword="false" step2ButtonText="Update" />
                             </div>
                         @else
-                        <x-modal-confirmation title="Confirm package update?" buttonTitle="Update all packages"
+                        <x-modal-confirmation :title="__('server.confirm_package_update')" :buttonTitle="__('server.update_all_packages_2')"
                             isHighlightedButton submitAction="updateAllPackages" :actions="[
                                 'All packages will be updated to their latest available versions.',
                                 $riskyUpdates > 0
                                     ? $riskyUpdates . ' ' . Str::plural('update', $riskyUpdates) . ' can restart Docker, the running containers, or core system services, or need a reboot.'
                                     : 'Some services on the server can restart.',
                             ]"
-                            confirmationText="Update All Packages"
+                            :confirmationText="__('server.update_all_packages')"
                             confirmationLabel="Confirm by entering the text below"
-                            shortConfirmationLabel="Confirmation" :confirmWithPassword="false"
+                            :shortConfirmationLabel="__('common.confirmation')" :confirmWithPassword="false"
                             step2ButtonText="Update All Packages" />
                         @endif
                     @endcan
@@ -295,16 +294,16 @@
 
                 @if ($fullUpgradeOnly)
                     <div class="px-4 pt-4">
-                        <x-callout type="info" title="Full system upgrade only">
-                            Arch Linux does not support partial upgrades, so packages cannot be updated one by one.
+                        <x-callout type="info" :title="__('server.full_system_upgrade_only')">
+                            {{ __('server.arch_linux_does_not_support_partial') }}
                         </x-callout>
                     </div>
                 @endif
 
                 @if ($shownUpdates->isEmpty())
                     <div class="p-6">
-                        <x-empty size="sm" title="No matching updates"
-                            description="Try another package name, or clear the search." icon-name="search" />
+                        <x-empty size="sm" :title="__('server.no_matching_updates')"
+                            :description="__('server.try_another_package_name_or_clear')" icon-name="search" />
                     </div>
                 @else
                 <div class="data-table">
@@ -315,12 +314,12 @@
                         <span class="flex items-center">
                             @if ($canSelect)
                                 <input type="checkbox" wire:click="toggleAllPackages" @checked($allMatchingSelected)
-                                    aria-label="Select all packages" wire:loading.attr="disabled"
+                                    aria-label="{{ __('server.select_all_packages') }}" wire:loading.attr="disabled"
                                     class="size-4 cursor-pointer rounded-sm border-neutral-300 text-accent focus:ring-accent dark:border-white/20 dark:bg-transparent" />
                             @endif
                         </span>
-                        <span>Package</span>
-                        <span>New version</span>
+                        <span>{{ __('common.package') }}</span>
+                        <span>{{ __('server.new_version') }}</span>
                     </div>
                     @foreach ($shownUpdates as $update)
                         <div wire:key="package-update-{{ data_get($update, 'package') }}-{{ data_get($update, 'architecture') }}"
@@ -353,7 +352,7 @@
                                 </p>
                                 @if (data_get($update, 'current_version') && data_get($update, 'current_version') !== 'unknown')
                                     <p class="mt-0.5 truncate text-[10px] text-neutral-500 dark:text-fg-faint">
-                                        Current: {{ data_get($update, 'current_version') }}
+                                        {{ __('server.current') }} {{ data_get($update, 'current_version') }}
                                     </p>
                                 @endif
                             </div>
@@ -374,17 +373,17 @@
         @endif
 
         @if (! $checking && ! $error && count($heldUpdates) > 0)
-            <x-application.settings-section id="server-held-updates-section" title="Held back updates"
-                helper="The package manager does not install these updates. Phased rollout: Ubuntu releases the update to a part of all servers at a time, and this server gets it in a later phase. Held: a package hold (apt-mark hold) or a version pin (/etc/apk/world) on the server blocks the update."
+            <x-application.settings-section id="server-held-updates-section" :title="__('server.held_back_updates')"
+                :helper="__('server.the_package_manager_does_not_install')"
                 flush>
                 <x-slot:badges>
                     <x-status-badge :status="count($heldUpdates) . ' held'" type="warning" />
                 </x-slot:badges>
                 <div class="data-table">
                     <div class="data-table-header held-updates-table-grid">
-                        <span>Package</span>
-                        <span>New version</span>
-                        <span class="text-right">Reason</span>
+                        <span>{{ __('common.package') }}</span>
+                        <span>{{ __('server.new_version') }}</span>
+                        <span class="text-right">{{ __('common.reason') }}</span>
                     </div>
                     @foreach ($heldUpdates as $update)
                         <div wire:key="held-update-{{ data_get($update, 'package') }}-{{ data_get($update, 'architecture') }}"
@@ -397,7 +396,7 @@
                                     {{ data_get($update, 'new_version') }}
                                 </p>
                                 <p class="mt-0.5 truncate text-[10px] text-neutral-500 dark:text-fg-faint">
-                                    Current: {{ data_get($update, 'current_version') }}
+                                    {{ __('server.current_update', ['update' => data_get($update, 'current_version')]) }}
                                 </p>
                             </div>
                             <div class="flex justify-end">

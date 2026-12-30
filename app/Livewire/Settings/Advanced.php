@@ -128,7 +128,7 @@ class Advanced extends Component
         $this->server_validation_max_failures_per_ip = $this->settings->server_validation_max_failures_per_ip;
         $this->server_validation_max_failures_per_team = $this->settings->server_validation_max_failures_per_team;
         $this->avatar_storage_options = [
-            ['value' => 'local', 'label' => 'Local storage'],
+            ['value' => 'local', 'label' => __('settings.local_storage')],
             ...S3Storage::query()
                 ->s3Only()
                 ->whereTeamId(0)
@@ -193,13 +193,13 @@ class Advanced extends Component
                 })->filter()->values()->all();
 
                 if (! empty($invalidEntries)) {
-                    $this->dispatch('error', 'Invalid IP addresses or subnets: '.implode(', ', $invalidEntries));
+                    $this->dispatch('error', __('settings.invalid_ip_addresses_or_subnets_entries', ['entries' => implode(', ', $invalidEntries)]));
 
                     return;
                 }
 
                 if (empty($validEntries)) {
-                    $this->dispatch('error', 'No valid IP addresses or subnets provided');
+                    $this->dispatch('error', __('settings.no_valid_ip_addresses_or_subnets'));
 
                     return;
                 }
@@ -267,7 +267,7 @@ class Advanced extends Component
             $this->saveAvatarStorageSetting();
             $this->saveFileDownloadStorageSetting();
             $this->saveAndAudit();
-            $this->dispatch('success', 'Settings updated!');
+            $this->dispatch('success', __('settings.settings_updated'));
         } catch (\Exception $e) {
             return handleError($e, $this);
         }
@@ -290,7 +290,7 @@ class Advanced extends Component
             ->find($storageId);
 
         if (! $storage || $this->avatar_storage !== 's3:'.$storage->id) {
-            throw new \InvalidArgumentException('The selected avatar storage is not available.');
+            throw new \InvalidArgumentException(__('settings.the_selected_avatar_storage_is_not'));
         }
 
         $this->settings->avatar_storage_type = 's3';
@@ -323,7 +323,7 @@ class Advanced extends Component
 
         if (! $storage || $this->file_download_storage !== 's3:'.$storage->id) {
             $this->file_download_storage = 'stream';
-            throw new \InvalidArgumentException('The selected file download storage is not available.');
+            throw new \InvalidArgumentException(__('settings.the_selected_file_download_storage_is'));
         }
 
         try {
@@ -350,7 +350,7 @@ class Advanced extends Component
             $this->settings->domain_connect_private_key = null;
             $this->saveAndAudit();
             $this->domain_connect_private_key = null;
-            $this->dispatch('success', 'Domain Connect private key removed.');
+            $this->dispatch('success', __('settings.domain_connect_private_key_removed'));
         } catch (\Exception $e) {
             handleError($e, $this);
         }
@@ -399,7 +399,7 @@ class Advanced extends Component
 
         $invalidEntries = $entries->reject(fn (string $entry): bool => $this->isValidWebhookAllowlistEntry($entry));
         if ($invalidEntries->isNotEmpty()) {
-            $this->dispatch('error', 'Invalid webhook internal allowlist entries: '.$invalidEntries->implode(', '));
+            $this->dispatch('error', __('settings.invalid_webhook_internal_allowlist_entries_entries', ['entries' => $invalidEntries->implode(', ')]));
 
             return false;
         }

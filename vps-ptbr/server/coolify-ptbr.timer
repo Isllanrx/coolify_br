@@ -1,0 +1,9 @@
+[Unit]
+Description=Verificacao periodica do portugues do Coolify
+
+[Timer]
+OnBootSec=10min
+OnUnitInactiveSec=10min
+
+[Install]
+WantedBy=timers.target

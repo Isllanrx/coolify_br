@@ -42,7 +42,7 @@ class Rollback extends Component
             $this->validate();
             $this->application->settings->docker_images_to_keep = $this->dockerImagesToKeep;
             $this->saveApplicationSettingsWithAudit($this->application);
-            $this->dispatch('success', 'Settings saved.');
+            $this->dispatch('success', __('common.settings_saved'));
         } catch (\Throwable $e) {
             return handleError($e, $this);
         }
@@ -54,7 +54,7 @@ class Rollback extends Component
 
         $commit = validateGitRef($commit, 'rollback commit');
         if (! GetRollbackImages::allowsRollbackTo($this->application, $commit)) {
-            $this->dispatch('error', 'Rollback did not start.', 'The commit is not a rollback image or a successful deployment of this application.');
+            $this->dispatch('error', __('application.rollback_did_not_start'), __('application.the_commit_is_not_a_rollback'));
 
             return;
         }
@@ -70,7 +70,7 @@ class Rollback extends Component
         );
 
         if ($result['status'] === 'queue_full') {
-            $this->dispatch('error', 'Deployment queue full', $result['message']);
+            $this->dispatch('error', __('application.deployment_queue_full'), $result['message']);
 
             return;
         }
@@ -89,7 +89,7 @@ class Rollback extends Component
 
         try {
             ['current' => $this->current, 'images' => $this->images] = GetRollbackImages::run($this->application);
-            $showToast && $this->dispatch('success', 'Images loaded.');
+            $showToast && $this->dispatch('success', __('application.images_loaded'));
 
             return [];
         } catch (\Throwable $e) {

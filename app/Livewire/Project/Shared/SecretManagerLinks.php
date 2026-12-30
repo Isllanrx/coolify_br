@@ -106,7 +106,7 @@ class SecretManagerLinks extends Component
 
             $this->resetKeys();
             $this->loadData();
-            $this->dispatch('success', 'Secret manager source saved. References resolve at the next deployment.');
+            $this->dispatch('success', __('project.secret_manager_source_saved_references_resolve'));
         } catch (ValidationException $e) {
             throw $e;
         } catch (\Throwable $e) {
@@ -151,7 +151,7 @@ class SecretManagerLinks extends Component
             $this->secretManager()->audit('ui', $this->resource, 'settings_updated');
             $this->resetKeys();
             $this->loadData();
-            $this->dispatch('success', 'Secret manager settings saved.');
+            $this->dispatch('success', __('project.secret_manager_settings_saved'));
         } catch (\Throwable $e) {
             handleError($e, $this);
         }
@@ -167,7 +167,7 @@ class SecretManagerLinks extends Component
             $this->settings = [];
             $this->resetKeys();
             $this->loadData();
-            $this->dispatch('success', 'Secret manager source removed. Existing {{vault.*}} references will fail the next deployment until they are removed too.');
+            $this->dispatch('success', __('project.secret_manager_source_removed_existing_vault'));
         } catch (\Throwable $e) {
             handleError($e, $this);
         }
@@ -185,7 +185,7 @@ class SecretManagerLinks extends Component
             $this->keys = $this->secretManager()->keyNames($this->resource, $this->link, 'ui');
             $this->keysLoaded = true;
         } catch (\Throwable $e) {
-            $this->dispatch('error', 'Could not fetch keys: '.$e->getMessage());
+            $this->dispatch('error', __('project.could_not_fetch_keys_error', ['error' => $e->getMessage()]));
         }
     }
 
@@ -207,7 +207,7 @@ class SecretManagerLinks extends Component
             }
 
             $this->dispatch('refreshEnvs')->to(All::class);
-            $this->dispatch('success', "Added {$key} as {{vault.{$key}}}.");
+            $this->dispatch('success', __('project.added_key_as_reference', ['key' => $key, 'reference' => '{{vault.'.$key.'}}']));
         } catch (\Throwable $e) {
             handleError($e, $this);
         }
@@ -238,12 +238,12 @@ class SecretManagerLinks extends Component
     private function importResultMessage(array $imported, array $skipped): string
     {
         if ($imported === [] && $skipped === []) {
-            return 'All remote keys already exist as variables.';
+            return __('project.all_remote_keys_already_exist_as');
         }
 
         $message = $imported === []
-            ? 'No keys imported.'
-            : 'Imported '.count($imported).' keys as {{vault.KEY}} references.';
+            ? __('project.no_keys_imported')
+            : __('project.imported_count_keys_as_vault_key', ['count' => count($imported)]);
 
         if ($skipped === []) {
             return $message;
@@ -251,11 +251,11 @@ class SecretManagerLinks extends Component
 
         $shownNames = array_map(fn (string $key): string => e($key), array_slice($skipped, 0, 10));
         $moreCount = count($skipped) - count($shownNames);
-        $names = implode(', ', $shownNames).($moreCount > 0 ? " and {$moreCount} more" : '');
+        $names = $moreCount > 0 ? __('project.names_and_count_more', ['names' => implode(', ', $shownNames), 'count' => $moreCount]) : implode(', ', $shownNames);
 
         return $message.' '.(count($skipped) === 1
-            ? "Skipped 1 key that is not a valid variable name: {$names}."
-            : 'Skipped '.count($skipped)." keys that are not valid variable names: {$names}.");
+            ? __('project.skipped_1_key_that_is_not', ['names' => $names])
+            : __('project.skipped_count_keys_that_are_not', ['count' => count($skipped), 'names' => $names]));
     }
 
     private function resetKeys(): void

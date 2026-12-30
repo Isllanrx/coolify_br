@@ -268,7 +268,7 @@ class Advanced extends Component
                 if (! $this->application->destination->server->isLogDrainEnabled()) {
                     $this->isLogDrainEnabled = false;
                     $this->syncData(true);
-                    $this->dispatch('error', 'Log drain is not enabled on this server.');
+                    $this->dispatch('error', __('application.log_drain_is_not_enabled_on'));
 
                     return;
                 }
@@ -291,7 +291,7 @@ class Advanced extends Component
                 $this->resetDefaultLabels();
             }
 
-            $this->dispatch('success', 'Settings saved.');
+            $this->dispatch('success', __('common.settings_saved'));
             $this->dispatch('configurationChanged');
         } catch (\Throwable $e) {
             return handleError($e, $this);
@@ -306,22 +306,22 @@ class Advanced extends Component
             $settings = $this->application->settings;
             $gpuSelectionChanged = $this->gpuCount !== $settings->gpu_count || $this->gpuDeviceIds !== $settings->gpu_device_ids;
             if ($gpuSelectionChanged && filled($this->gpuCount) && filled($this->gpuDeviceIds)) {
-                $this->dispatch('error', 'You cannot set both GPU count and GPU device IDs.');
+                $this->dispatch('error', __('application.you_cannot_set_both_gpu_count'));
 
                 return;
             }
             if ($this->gpuCount !== $settings->gpu_count && filled($this->gpuCount) && ! preg_match(ApplicationSetting::GPU_COUNT_PATTERN, trim($this->gpuCount))) {
-                $this->dispatch('error', 'GPU count must be a number or "all".');
+                $this->dispatch('error', __('application.gpu_count_must_be_a_number'));
 
                 return;
             }
             if ($this->gpuOptions !== $settings->gpu_options && ApplicationSetting::parseGpuOptions($this->gpuOptions) === null) {
-                $this->dispatch('error', 'GPU options must be key=value pairs (one per line) or a YAML mapping.');
+                $this->dispatch('error', __('application.gpu_options_must_be_key_value'));
 
                 return;
             }
             $this->syncData(true);
-            $this->dispatch('success', 'Settings saved.');
+            $this->dispatch('success', __('common.settings_saved'));
             $this->dispatch('configurationChanged');
         } catch (\Throwable $e) {
             return handleError($e, $this);
@@ -340,19 +340,19 @@ class Advanced extends Component
             }
             if (is_null($this->customInternalName)) {
                 $this->syncData(true);
-                $this->dispatch('success', 'Custom name saved.');
+                $this->dispatch('success', __('application.custom_name_saved'));
                 $this->dispatch('configurationChanged');
 
                 return;
             }
             if (ApplicationSetting::isContainerNamePrefixInUse($this->customInternalName, $this->application->destination->server, $this->application->id)) {
                 $this->customInternalName = $this->application->settings->custom_internal_name;
-                $this->dispatch('error', 'This custom container name is already in use by another application on this server.');
+                $this->dispatch('error', __('application.this_custom_container_name_is_already'));
 
                 return;
             }
             $this->syncData(true);
-            $this->dispatch('success', 'Custom name saved.');
+            $this->dispatch('success', __('application.custom_name_saved'));
             $this->dispatch('configurationChanged');
         } catch (\Throwable $e) {
             return handleError($e, $this);
@@ -368,13 +368,13 @@ class Advanced extends Component
 
             if ($this->customContainerNamePrefix && ApplicationSetting::isContainerNamePrefixInUse($this->customContainerNamePrefix, $this->application->destination->server, $this->application->id)) {
                 $this->customContainerNamePrefix = $this->application->settings->custom_container_name_prefix;
-                $this->dispatch('error', 'This container name prefix is already in use by another application on this Coolify instance.');
+                $this->dispatch('error', __('application.this_container_name_prefix_is_already'));
 
                 return;
             }
 
             $this->syncData(true);
-            $this->dispatch('success', 'Container name prefix saved.');
+            $this->dispatch('success', __('application.container_name_prefix_saved'));
             $this->dispatch('configurationChanged');
         } catch (\Throwable $e) {
             return handleError($e, $this);
@@ -431,7 +431,7 @@ class Advanced extends Component
                 $this->resetDefaultLabels();
             }
 
-            $this->dispatch('success', 'Certificate resolver saved.');
+            $this->dispatch('success', __('application.certificate_resolver_saved'));
             $this->dispatch('configurationChanged');
         } catch (ValidationException $e) {
             throw $e;
@@ -459,7 +459,7 @@ class Advanced extends Component
             $this->application->settings->save();
             $this->auditSettingsUpdate($changedFields);
 
-            $this->dispatch('success', 'Stop grace period updated.');
+            $this->dispatch('success', __('application.stop_grace_period_updated'));
             $this->dispatch('configurationChanged');
         } catch (ValidationException $e) {
             throw $e;
@@ -484,7 +484,7 @@ class Advanced extends Component
             $this->application->settings->save();
             $this->auditSettingsUpdate($changedFields);
 
-            $this->dispatch('success', 'Rolling update drain time updated.');
+            $this->dispatch('success', __('application.rolling_update_drain_time_updated'));
         } catch (ValidationException $e) {
             throw $e;
         } catch (\Throwable $e) {
@@ -501,7 +501,7 @@ class Advanced extends Component
             ]);
             $this->application->max_restart_count = $this->maxRestartCount;
             $this->application->save();
-            $this->dispatch('success', 'Max restart count saved.');
+            $this->dispatch('success', __('common.max_restart_count_saved'));
         } catch (\Throwable $e) {
             return handleError($e, $this);
         }
@@ -516,7 +516,7 @@ class Advanced extends Component
             }
             $functionalServers = $servers->filter(fn ($server) => $server->isFunctional());
             if ($functionalServers->isEmpty()) {
-                $this->dispatch('error', 'Validate the server connection before you refresh GPUs.');
+                $this->dispatch('error', __('application.validate_the_server_connection_before_you'));
 
                 return;
             }
@@ -524,11 +524,11 @@ class Advanced extends Component
             $failed = $functionalServers->reject(fn ($server) => $server->gatherServerMetadata())->pluck('name');
             $this->application->unsetRelation('destination')->unsetRelation('additional_servers');
             if ($failed->isNotEmpty()) {
-                $this->dispatch('error', 'Could not collect GPUs from '.$failed->implode(', ').'. Check the application logs for the remote command output.');
+                $this->dispatch('error', __('application.could_not_collect_gpus_from_servers', ['servers' => $failed->implode(', ')]));
 
                 return;
             }
-            $this->dispatch('success', 'GPUs refreshed.');
+            $this->dispatch('success', __('application.gpus_refreshed'));
         } catch (\Throwable $e) {
             handleError($e, $this);
         }

@@ -1,0 +1,453 @@
+J0|A requisição falhou (HTTP {}).
+J7|Diminuir zoom
+J8|Redefinir zoom para 100%
+J9|Aumentar zoom
+J10|Ajustar à tela
+J11|Carregar o status mais recente
+J12|Mostrar os nomes das etapas
+J13|Recolher as etapas
+J15|Voltar ao ambiente
+J16|Recomeçar com um canvas vazio
+J17|Fechar este aviso
+J19|Ocultar
+J20|O canvas ainda não está otimizado para celulares. Funciona melhor em uma tela maior.
+J21|Página de novo recurso
+J22|Arraste um item para o canvas
+J23|Abrir no Coolify
+J27|Nenhuma correspondência
+J28|Nenhum ainda
+J29|Clique para remover esta conexão
+J30|Escolha {}
+J31|Escolha primeiro o campo acima
+J32|Remover etapa
+J33|Criar os recursos no Coolify sem iniciá-los
+J34|Processando…
+J35|Somente salvar
+J36|Criar os recursos e implantá-los
+J37|Arraste para conectar a próxima etapa
+J38|Todos os recursos conectados a um Servidor aparecem aqui.
+J39|Conecte depois de uma etapa de origem.
+J40|Arraste e solte para adicionar uma etapa
+J41|Adicionar a próxima etapa
+J42|Nada pode vir depois desta etapa.
+J43|Conexão removida.
+J44|Essa etapa não pode vir depois desta.
+J45|Conecte um Servidor logo depois de Início.
+J46|Conecte uma etapa de origem (repositório Git, imagem Docker, Dockerfile, Serviço ou Banco de dados) a um Servidor.
+J47|Salvando
+J48|Etapas
+J49|Executando…
+J51|Salvo no Coolify. Implante a partir de lá ou daqui.
+J52|Todas as etapas foram concluídas.
+J53|Uma etapa falhou. Corrija-a e tente novamente.
+J54|Você saiu do canvas.
+J55|Iniciado.
+J57|Os logs estão ocultos: somente administradores da equipe podem ver logs de deploy.
+J58|Implantado.
+J59|Desconhecido (servidor inacessível)
+J60|Clique duas vezes para abrir
+J61|Esta variável compartilhada foi excluída, mas ainda há recursos que a referenciam
+J63|Excluído
+J65|Abrir o deploy
+J66|Ignorado
+J67|Mostrar no canvas
+J68|Deploys recentes
+J70|A visão de servidor é somente leitura. Mova cartões e edite conexões no canvas de um ambiente.
+J71|Você pode explorar. Somente administradores da equipe podem mover cartões e editar conexões.
+J72|Clique para abrir esta conexão
+J73|Rótulo salvo.
+J75|Conexão removida.
+J76|Estes recursos já estão conectados.
+J77|Canvas atualizado.
+J78|Arraste para mover este grupo
+J79|Arraste até outro cartão para criar uma conexão
+J80|Nenhum recurso neste servidor ainda
+J81|Nenhum recurso neste ambiente ainda
+J83|Não foi possível carregar o canvas
+J84|Tentar novamente
+J85|Excluir {} de {}
+J86|Remover {} de {}
+J87|Fechar painel
+J88|Esta variável compartilhada foi excluída. Os recursos abaixo ainda a referenciam e recebem o texto {} em vez de um valor. Adicione a variável novamente ou remova a referência.
+J89|Adicionar a recursos
+J90|Adicionar {} a {}
+J92|Projeto / ambiente
+J93|Terminações
+J94|Variáveis em {}
+J95|A variável compartilhada foi excluída. {} recebe o texto {} em vez de um valor.
+J97|Nenhuma conexão. Arraste o ponto na borda direita de um cartão até outro cartão.
+J98|Nenhuma conexão.
+J99|Por exemplo: lê de
+J100|Rótulo da conexão
+J101|Sem rótulo
+J102|Rótulo
+J103|As conexões servem somente para o diagrama. Elas não alteram seus recursos.
+J106|Remover conexão
+J107|Filtrar por projeto
+J108|Todos os projetos
+J109|Filtrar por ambiente
+J111|Arraste para mover esta zona
+J112|Arraste para mover todos os cartões desta zona
+J113|Recursos sem servidor
+J114|Acessível
+J115|O Coolify consegue se conectar a este servidor, mas não pode usá-lo (por exemplo, falta o Docker)
+J116|O Coolify não consegue se conectar a este servidor. O status dos recursos dele é desconhecido.
+J117|Ocultar endereço IP
+J118|Mostrar endereço IP
+J119|Mostrar IP
+J120|Recursos deste servidor por status
+J121|Sistema operacional, arquitetura, CPUs, memória e tempo ativo
+J123|O valor não está disponível.
+J124|O comando de cópia foi rejeitado.
+J125|Não foi possível copiar para a área de transferência.
+J138|Qual projeto e ambiente
+J139|Nome do projeto
+J141|Nome do ambiente
+J142|Projeto e ambiente definidos.
+J143|Onde será executado
+J144|Servidor escolhido.
+J145|Repositório Git
+J146|Fazer build a partir do código-fonte
+J147|Público
+J148|App do GitHub
+J149|Aplicação criada.
+J150|Executar uma imagem pronta
+J151|Fazer build a partir de um Dockerfile
+J153|Modelo de um clique ou Compose
+J154|De
+J156|Serviço criado.
+J157|Um banco de dados gerenciado
+J158|Motor
+J159|Padrão do motor
+J160|Banco de dados criado.
+J161|Configurações de build
+J162|Diretórios e comandos
+J163|Detectado
+J164|Nada para alterar.
+J166|Configurações de build salvas.
+J167|CHAVE=valor, uma por linha
+J169|Nenhuma variável.
+J170|Seus próprios endereços públicos
+J171|Sem esta etapa, o Coolify cria um endereço a partir do domínio curinga do servidor (ou sslip.io).
+J172|Definido na criação: {}.
+J174|Salvar ou implantar todos os recursos
+J175|Sem servidor
+J179|Container não gerenciado
+J180|Variável compartilhada
+J181|Variável
+J182|{} adicionada a {}. Reimplante para usar a variável.
+J183|{} removida de {}. Reimplante para aplicar.
+J184|Nenhum recurso usa esta variável.
+J185|Todos os recursos já usam esta variável.
+J186|Arraste até um recurso para adicionar esta variável a ele
+J187|Este recurso não usa nenhuma variável compartilhada deste escopo.
+J188|Adicionar variáveis compartilhadas
+J189|Nenhuma outra variável compartilhada para adicionar.
+J190|Adicionar cria uma variável {} com o valor {} no recurso. Reimplante ou reinicie o recurso para aplicar as alterações.
+J191|Você pode explorar. Somente administradores da equipe podem adicionar variáveis compartilhadas a recursos.
+J192|Nenhuma variável compartilhada ou recurso ainda
+J193|{} marcado com {}.
+J194|Tag {} removida de {}.
+J195|Marcado
+J196|Nenhum recurso tem esta tag.
+J197|Todos os recursos já têm esta tag.
+J198|Arraste até um recurso para marcá-lo
+J199|Este recurso não tem tag.
+J200|Nenhuma outra tag para adicionar. Crie tags na página Tags.
+J201|O webhook de deploy de uma tag implanta todas as aplicações e serviços marcados.
+J202|Você pode explorar. Somente administradores da equipe podem marcar recursos.
+J203|Nenhuma tag ou recurso ainda
+J204|Falha na requisição do Livewire
+J205|Não foi possível concluir a ação
+J206|O Coolify não recebeu uma resposta. Tente novamente.
+J207|Falha ao preparar os logs para download.
+J208|O acesso ao terminal foi rejeitado. Recarregue a página e tente novamente.
+J209|Não foi possível conectar ao servidor do terminal. Recarregue a página e tente novamente.
+J210|O tempo de conexão com o terminal esgotou. Recarregue a página e tente novamente.
+J214|A sessão expira em {}
+J215|A conexão websocket do terminal foi perdida. Reconectando...
+J218|Colar da área de transferência não está disponível neste navegador.
+J219|A permissão para colar da área de transferência foi negada.
+J220|Selecione um texto do terminal antes de copiar.
+J221|A permissão para copiar para a área de transferência foi negada.
+J224|Encontrar {} nas suas imagens
+J225|Buscar na página Segurança
+B0|Crie a conta root desta instância.
+B1|Crie sua conta para começar.
+B2|Modo de manutenção
+B3|Observar e diagnosticar
+B4|Mais informações sobre 
+B5|Voltar para 
+B6|Recomendação: {}
+B7|Caminho, consulta ou fragmento opcional adicionado depois do domínio e da porta.
+B8|A área de transferência precisa de HTTPS ou localhost.
+B9|Não foi possível copiar a lista.
+B10|Não verificado
+B11|Imagem não verificada
+B12|Todas as imagens
+B13|Segurança: atualize agora
+B14|Segurança: atualização de segurança
+B15|Ligar ou desligar a atualização ao vivo
+B16|Verificação de imagens
+B17|Menu do recurso
+B18|Avisa quando um recurso para inesperadamente (por exemplo, uma falha) ou quando o Coolify o reinicia automaticamente. Paradas feitas pelo Coolify não geram notificação.
+B19|Vulnerabilidades da imagem
+B20|Use para investigar uma resposta HTTP/Livewire lenta ou custosa no Coolify (Laravel).
+B22|Falha ao copiar
+B23|Clique para copiar
+B24|Dump do Server-Timing copiado
+B25|Clique para copiar os detalhes de depuração prontos para IA
+B27|Remove pacotes de que nada mais precisa e kernels antigos.
+B28|O kernel em execução e o kernel mais recente permanecem instalados.
+B29|Ordenar por 
+B30|Mostra mais conteúdo na tela.
+B31|Textos e controles menores.
+B32|O tamanho padrão.
+B34|Erro ao exibir o aviso:
+B35|A autenticação de dois fatores está ativada para esta conta.
+B36|Esta conta não está protegida por autenticação de dois fatores.
+B37|Servidor desconhecido
+B38|Dispensar convite
+B39|Aceitar convite
+B42|Nenhuma conta corresponde a 
+B43|Somado entre 
+B44|Tempo limite do gateway
+B45|Proxy indisponível
+B46|CPU da frota
+B47|Memória da frota
+B48|Disco da frota
+B49|Rede da frota
+B50|Memória usada
+B51|Uso médio de todos os núcleos de CPU deste servidor. 100% significa que todos os núcleos estão totalmente ocupados.
+B52|Uso médio de CPU dos servidores. O valor de cada servidor é a média de todos os seus núcleos, por isso 100% significa que todos estão totalmente ocupados. Os servidores não são ponderados pela quantidade de núcleos.
+B53|Ative as métricas em um servidor para ver aqui o uso de recursos da frota.
+B54|Ative as métricas em 
+B55|Uso atual de recursos do servidor selecionado.
+B56|Uso atual de recursos nos servidores selecionados.
+B57|Ordenar por CPU. 100% significa que todos os núcleos do servidor estão totalmente ocupados.
+B58|Containers com mais uso neste servidor, ordenáveis por uso de recursos.
+B59|Containers com mais uso em toda a frota, ordenáveis por uso de recursos.
+B60|Ordenar por CPU. 100% significa que um núcleo está totalmente ocupado, por isso um container pode passar de 100%.
+B61|Sem dados para este intervalo
+B62|% de disco
+B64|Nenhum pacote encontrado.
+B65|Nenhum pacote correspondente
+B66|Não foi possível ignorar
+B67|Talvez você não tenha permissão para fazer isso. Recarregue a página e tente novamente.
+B68|Este recurso
+B69|Todos os recursos da equipe
+B70|O achado volta a contar para o status, os alertas e Bloquear deploys.
+B71|Detectar automaticamente
+B72|Minha equipe
+B73|Outra pessoa
+B74|Copiar 
+B75|Ainda não corrigido
+B76|Corrigido por esta atualização
+B77|Padrões para todas as equipes. Uma equipe, um servidor ou uma aplicação pode definir o próprio valor.
+B78|Padrões para os servidores e aplicações desta equipe. Um servidor ou uma aplicação pode definir o próprio valor.
+B79|Padrões para as aplicações deste servidor. Uma aplicação pode definir o próprio valor.
+B80|Regras desta aplicação.
+B81|Interrompe um deploy quando a nova imagem tem problemas de segurança.
+B82|Padrão para aplicações. Interrompe um deploy quando a nova imagem tem problemas de segurança.
+B83|Achados ignorados não contam para o status, os alertas ou Bloquear deploys. Ignore um achado em Todos os achados, na página Segurança de um recurso.
+B84|Verifica se as imagens deste servidor têm vulnerabilidades conhecidas antes e depois dos deploys. O Coolify também verifica os pacotes do sistema operacional do servidor todos os dias.
+B85|O Coolify baixa o banco de vulnerabilidades mais recente todos os dias, entre 02:00 e 05:00 no horário do servidor.
+B86|O Coolify remove deste servidor os SBOMs armazenados, o banco de vulnerabilidades e as imagens do scanner.
+B87|Os resultados das verificações permanecem no Coolify. A próxima verificação obtém o scanner novamente.
+B88|Desativar a verificação de imagens?
+B89|Ativar a verificação de imagens?
+B90|Novos deploys e imagens em execução neste servidor não são mais verificados. Você pode ativar novamente a qualquer momento.
+B91|As verificações são executadas neste servidor e usam os recursos dele. Você pode desativar novamente a qualquer momento.
+B92|O Coolify para de verificar as imagens e os pacotes do sistema operacional deste servidor.
+B93|Os resultados e os dados do scanner permanecem no servidor.
+B94|Desativar a verificação de imagens
+B95|Ativar a verificação de imagens
+B96|A verificação de imagens está desativada para 
+B97|Baixando as imagens do scanner.
+B98|As imagens do scanner estão neste servidor.
+B99|O Coolify não conseguiu configurar o armazenamento do scanner no servidor. Verifique se o usuário SSH pode executar comandos do Docker.
+B100|O Coolify não conseguiu se conectar ao servidor. Verifique se o servidor está acessível e tente novamente.
+B101|O Coolify não conseguiu baixar as imagens do scanner. Verifique se o servidor consegue acessar 
+B102|Ainda não concluído.
+B103|Baixando o banco de vulnerabilidades.
+B104|Banco gerado 
+B105|O Coolify não conseguiu baixar o banco de vulnerabilidades.
+B106|Ainda não verificado. O próximo deploy verifica a imagem.
+B107|Ainda não verificado.
+B108|Nenhuma ação necessária
+B109|Todos os achados (
+B110|Por pacote
+B111|Por CVE
+B112|Nenhum achado neste grupo.
+B113|Somente administradores podem enviar um e-mail de teste.
+B114|Salve um provedor de e-mail primeiro.
+B115|O servidor SMTP 
+B116|Verificar novo e-mail
+B117|Alterar e-mail
+B118|Cria um segredo para o seu aplicativo autenticador. A autenticação de dois fatores começa depois que você valida um código.
+B119|Substitui seus códigos de recuperação. Os códigos antigos param de funcionar.
+B120|Remove o segredo do autenticador e os códigos de recuperação. O login não pede mais um código de uso único.
+B121|Este navegador não suporta passkeys.
+B122|Adicionar containers da rede como hosts
+B123|Não adicionar (preserva o cache)
+B124|Cancelar quando chegar um push mais recente
+B125|Implantar cada push
+B126|Deixar o build terminar
+B127|Parar o build quando chegar um push mais recente
+B128|Atualizar agendamento
+B129|Criar agendamento
+B130|Este reinício faz o build de uma nova imagem, porque uma configuração de build mudou: 
+B131|Este reinício não faz build. Ele recria o container a partir da imagem atual.
+B132|Faz o build de uma nova imagem. Um reinício não pode reutilizar a imagem atual, porque a saída do build pode mudar.
+B133|Recria o container com a nova imagem e as configurações atuais de runtime.
+B134|Recria o container a partir da imagem atual.
+B135|Aplica as variáveis de ambiente de runtime, portas, montagens e labels atuais.
+B136|Faz o build somente se a imagem não estiver mais no servidor.
+B137|Este domínio será removido da aplicação.
+B138|A chave de host 
+B139|O próximo deploy salva a chave que o host Git enviar, sem verificação.
+B140|Salvo. Informe um novo valor para substituí-lo.
+B142|Selecione ou solte um arquivo de backup aqui.
+B143|Ocultar comando de importação
+B144|Editar agendamento de backup
+B145|Configurar 
+B146|Filtrar por {}
+B147|A partir do próximo deploy, o armazenamento monta 
+B148|O Coolify não move os dados de 
+B149|O container do banco de dados do serviço selecionado será parado e excluído permanentemente.
+B150|O recurso selecionado será convertido em uma aplicação.
+B151|Implante novamente para fazer o build e aplicar
+B152|Reinicie para aplicar, nenhum build é necessário
+B153|Rebuild necessário
+B154|Interpolar {}
+B155|Disponível durante o build (uma alteração exige rebuild)
+B156|O valor ficará oculto. Você não poderá vê-lo nem copiá-lo novamente.
+B157|Você ainda pode substituir o valor por outro, mas não pode desbloquear a variável.
+B158|Abrindo arquivo...
+B159|Preparando o download da pasta...
+B160|Preparando o download do arquivo...
+B161|Desativar o modo de manutenção?
+B162|Ativar o modo de manutenção?
+B163|Desativar manutenção
+B164|Ativar manutenção
+B165|Os visitantes voltam a acessar este recurso imediatamente.
+B166|Os visitantes não conseguem acessar este recurso até você desativar o modo de manutenção.
+B167|Todos os domínios deste recurso voltam a servi-lo.
+B168|Todos os domínios deste recurso mostram a página de manutenção com status 503.
+B169|Os containers continuam em execução.
+B170|Excluir também, permanentemente, o volume do Docker e todos os seus dados.
+B171|O volume do Docker e seus dados não serão excluídos.
+B172|Isto remove do Coolify somente a entrada obsoleta do volume.
+B173|O próximo deploy usa o volume externo '
+B174|O próximo deploy monta o caminho do host '
+B175|Este volume ainda está em uso por: 
+B176|Exclui permanentemente o volume do Docker e todos os dados nele. O próximo deploy cria o volume novamente com as opções do driver.
+B177|O volume do Docker e seus dados permanecem no servidor. As opções do driver não são aplicadas, porque o Docker continua usando o volume existente.
+B178|Remove do Coolify a entrada do armazenamento.
+B179|As tags existentes são atribuídas automaticamente. Novos nomes criam tags da equipe.
+B180|As tags existentes são atribuídas automaticamente. Criar uma nova tag da equipe exige acesso de escrita em toda a equipe.
+B181|A descrição, as permissões, os escopos e a validade não mudam.
+B182|Manter atual
+B183|Token {} de produção
+B185|Editar {}
+B186|Permissões selecionadas: 
+B187|Incluído em {}
+B188|Projetos, ambientes ou recursos selecionados
+B189|Remover 
+B190|Chave fraca. O GitHub cria chaves de GitHub App somente como RSA 2048. Isso não causa problemas no momento: o Coolify usa esta chave somente para assinar tokens da API do GitHub, não para SSH.
+B191|Chave fraca. Abra-a e troque-a por uma nova chave Ed25519.
+B192|Ocultar chave
+B193|Revelar chave
+B194|Cancelar substituição
+B195|Substituir chave
+B196|Resultado da rotação
+B197|Para hosts que não aceitam Ed25519, por exemplo, hosts FIPS.
+B198|Rotacionar novamente
+B199|Esta chave privada será excluída permanentemente.
+B200|O Coolify não remove a chave pública dos servidores. Para removê-la, rotacione a chave antes de excluí-la.
+B201|Executa docker logout em 
+B202|O servidor não consegue mais baixar imagens privadas deste registro.
+B203|Os deploys que precisam deste registro falham até você fazer login novamente.
+B204|Status do servidor: {}
+B205|Somente builds
+B206|O único papel que faz builds de imagens para outros servidores. Também pode executar runners do GitHub Actions.
+B207|Deploys e builds
+B208|Faz o build e executa somente os recursos deste servidor. Não é usado como servidor de build para outros servidores. Também pode executar runners do GitHub Actions.
+B209|Excluir 
+B210|O Coolify não se conecta até você confiar na chave ou redefini-la.
+B211|O Coolify ainda se conecta (modo de aviso).
+B212|Confiável, 
+B213|O Coolify passa a confiar na nova chave de host e deixa de confiar na antiga.
+B214|Faça isto somente depois de comparar a nova chave com a chave no servidor.
+B215|O Coolify remove a chave confiável e a nova chave.
+B216|O Coolify confia na chave que o servidor enviar na próxima conexão.
+B217|Ativar a verificação da chave de host?
+B218|Desativar a verificação da chave de host?
+B219|Ativar verificação
+B220|Desativar verificação
+B221|O Coolify volta a verificar a chave de host deste servidor.
+B222|O Coolify não verifica a chave de host deste servidor.
+B223|Use somente para um servidor que muda a chave de host com frequência, por exemplo, um endereço de balanceador de carga ou um servidor que você reconstrói com frequência.
+B224|Desativado para este servidor.
+B225|Salva na primeira conexão
+B226|Salva na primeira conexão depois da atualização do Coolify
+B227|Movida com a transferência do servidor
+B228|Salva por um usuário
+B229|Avisar e conectar
+B230|Recusar a conexão (impor)
+B231|Atualização disponível: 
+B232|Atualização de kernel disponível
+B233|O Coolify atualiza 
+B234|O Coolify não consegue acessar 
+B235|Alguns serviços do servidor podem reiniciar.
+B236|Todos os pacotes serão atualizados para as versões mais recentes disponíveis.
+B237|O terminal do painel está disponível
+B238|O terminal do painel está bloqueado
+B239|Versões estáveis
+B240|Betas e release candidates, depois a versão estável
+B241|Acesso antecipado à próxima versão, dois builds por dia. Menos testado
+B242|Imagem personalizada
+B243|Toda a equipe
+B244|Todos os recursos desta equipe.
+B245|Todo o projeto
+B246|Todos os ambientes de um projeto.
+B247|Todo o ambiente
+B248|Recursos de um ambiente.
+B249|Todo o servidor
+B250|Recursos implantados em um servidor.
+B251|App Gitea / Forgejo para 
+B252|Origem privada Gitea / Forgejo
+B253|O App Gitea / Forgejo selecionado será excluído permanentemente.
+B255|Instalado em 
+B256|Não criar deployments do GitHub
+B257|Criar deployments do GitHub
+B258|Os runners do GitHub Actions são registrados no nível da organização. Seu usuário do GitHub deve ser proprietário ou gerente de GitHub Apps da organização.
+B259|Se vazio, seu usuário do GitHub será usado. Para uma organização, seu usuário do GitHub deve ser proprietário ou gerente de GitHub Apps dela. Os runners do GitHub Actions precisam de uma organização.
+B260|Adicionar ao painel
+B261|Salvo. Deixe vazio para manter.
+B262|Ainda não salva. Valide a conexão para salvá-la.
+B263|Buscar armazenamentos
+B264|Excluir minha conta
+B265|Ocultar alterações
+B266|O link de convite de 
+B267|Este usuário perde o acesso a todos os recursos desta equipe.
+B268|Acesso atual: 
+B269|O membro recebe estes escopos quando aceita o convite.
+B270|Ler toda a equipe.
+B271|Escrever e implantar em um projeto.
+B272|Escrever, implantar e excluir em toda a equipe.
+B273|Todos os níveis em toda a equipe.
+B274|O membro convidado
+B275|Este membro
+B276|Incluído em {}.
+B278|Direto / nenhum
+B279|Sem status de resposta (0)
+B280|Ocultar ferramentas de container
+B281|Mostrar {} {} de ferramentas de container (Docker, BuildKit, …)
+B282|Carregando dispositivos…
+B283|% de erros
+B284|Porcentagem de requisições com resposta 4xx ou 5xx
+B285|Carregando requisições…
+B286|A verificação de integridade falhou:
+B287|Verificando a integridade do servidor...
+B289|Site indisponível

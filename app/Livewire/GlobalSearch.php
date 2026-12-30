@@ -663,156 +663,156 @@ class GlobalSearch extends Component
         // Add navigation routes
         $navigation = collect([
             [
-                'name' => 'Dashboard',
+                'name' => __('common.dashboard'),
                 'type' => 'navigation',
-                'description' => 'Go to main dashboard',
+                'description' => __('common.go_to_main_dashboard'),
                 'link' => route('dashboard'),
                 'search_text' => 'dashboard home main overview',
             ],
             [
-                'name' => 'Servers',
+                'name' => __('common.servers'),
                 'type' => 'navigation',
-                'description' => 'View all servers',
+                'description' => __('common.view_all_servers'),
                 'link' => route('server.index'),
                 'search_text' => 'servers all list view',
             ],
             [
-                'name' => 'Projects',
+                'name' => __('common.projects'),
                 'type' => 'navigation',
-                'description' => 'View all projects',
+                'description' => __('common.view_all_projects'),
                 'link' => route('project.index'),
                 'search_text' => 'projects all list view',
             ],
             [
-                'name' => 'Destinations',
+                'name' => __('common.destinations'),
                 'type' => 'navigation',
-                'description' => 'View all destinations',
+                'description' => __('common.view_all_destinations'),
                 'link' => route('destination.index'),
                 'search_text' => 'destinations docker networks',
             ],
             [
-                'name' => 'Keys & Tokens',
+                'name' => __('security.keys_tokens'),
                 'type' => 'navigation',
-                'description' => 'Manage private keys and API tokens',
+                'description' => __('common.manage_private_keys_and_api_tokens'),
                 'link' => route('security.private-key.index'),
                 'search_text' => 'security private keys ssh api tokens cloud-init scripts',
             ],
             $user->can('viewAny', CloudInitScript::class) ? [
-                'name' => 'Cloud-Init Scripts',
+                'name' => __('security.cloud_init_scripts'),
                 'type' => 'navigation',
-                'description' => 'Manage reusable cloud-init scripts',
+                'description' => __('common.manage_reusable_cloud_init_scripts'),
                 'link' => route('security.cloud-init-scripts'),
                 'search_text' => 'cloud-init scripts cloud init cloudinit initialization startup server setup',
             ] : null,
             [
-                'name' => 'Sources',
+                'name' => __('common.sources'),
                 'type' => 'navigation',
-                'description' => 'Manage GitHub apps and Git sources',
+                'description' => __('common.manage_github_apps_and_git_sources'),
                 'link' => route('source.all'),
                 'search_text' => 'sources github apps git repositories',
             ],
             [
-                'name' => 'Storages',
+                'name' => __('storage.storages'),
                 'type' => 'navigation',
-                'description' => 'Manage S3 storage for backups',
+                'description' => __('common.manage_s3_storage_for_backups'),
                 'link' => route('storage.index'),
                 'search_text' => 'storages s3 backups',
             ],
             [
-                'name' => 'Shared Variables',
+                'name' => __('shared_variables.shared_variables'),
                 'type' => 'navigation',
-                'description' => 'View all shared variables',
+                'description' => __('common.view_all_shared_variables'),
                 'link' => route('shared-variables.index'),
                 'search_text' => 'shared variables environment all',
             ],
             [
-                'name' => 'Team Shared Variables',
+                'name' => __('common.team_shared_variables'),
                 'type' => 'navigation',
-                'description' => 'Manage team-wide shared variables',
+                'description' => __('common.manage_team_wide_shared_variables'),
                 'link' => route('shared-variables.team.index'),
                 'search_text' => 'shared variables team environment',
             ],
             [
-                'name' => 'Project Shared Variables',
+                'name' => __('common.project_shared_variables'),
                 'type' => 'navigation',
-                'description' => 'Manage project shared variables',
+                'description' => __('common.manage_project_shared_variables'),
                 'link' => route('shared-variables.project.index'),
                 'search_text' => 'shared variables project environment',
             ],
             [
-                'name' => 'Environment Shared Variables',
+                'name' => __('common.environment_shared_variables'),
                 'type' => 'navigation',
-                'description' => 'Manage environment shared variables',
+                'description' => __('common.manage_environment_shared_variables'),
                 'link' => route('shared-variables.environment.index'),
                 'search_text' => 'shared variables environment',
             ],
             [
-                'name' => 'Tags',
+                'name' => __('common.tags'),
                 'type' => 'navigation',
-                'description' => 'View resources by tags',
+                'description' => __('common.view_resources_by_tags'),
                 'link' => route('tags.show'),
                 'search_text' => 'tags labels organize',
             ],
             $user->can('canAccessTerminal') ? [
-                'name' => 'Terminal',
+                'name' => __('common.terminal'),
                 'type' => 'navigation',
-                'description' => 'Access server terminal',
+                'description' => __('common.access_server_terminal'),
                 'link' => route('terminal'),
                 'search_text' => 'terminal ssh console shell command line',
             ] : null,
             [
-                'name' => 'Profile',
+                'name' => __('profile.profile'),
                 'type' => 'navigation',
-                'description' => 'Manage your profile and preferences',
+                'description' => __('common.manage_your_profile_and_preferences'),
                 'link' => route('profile'),
                 'search_text' => 'profile account user settings preferences',
             ],
             [
-                'name' => 'Team',
+                'name' => __('common.team'),
                 'type' => 'navigation',
-                'description' => 'Manage team members and settings',
+                'description' => __('common.manage_team_members_and_settings'),
                 'link' => route('team.index'),
                 'search_text' => 'team settings members users invitations',
             ],
             [
-                'name' => 'Notifications',
+                'name' => __('common.notifications'),
                 'type' => 'navigation',
-                'description' => 'Configure email, Discord, Telegram notifications',
+                'description' => __('common.configure_email_discord_telegram_notifications'),
                 'link' => route('notifications.email'),
                 'search_text' => 'notifications alerts email discord telegram slack pushover',
             ],
             [
-                'name' => 'Analytics',
+                'name' => __('common.analytics'),
                 'type' => 'navigation',
-                'description' => 'View traffic analytics for your servers',
+                'description' => __('common.view_traffic_analytics_for_your_servers'),
                 'link' => route('analytics'),
                 'search_text' => 'analytics traffic requests visitors metrics',
             ],
             $user->isAdmin() ? [
-                'name' => 'Registries',
+                'name' => __('server.registries'),
                 'type' => 'navigation',
-                'description' => 'Manage Docker registry credentials',
+                'description' => __('common.manage_docker_registry_credentials'),
                 'link' => route('registries.index'),
                 'search_text' => 'registries docker registry credentials login private images',
             ] : null,
             [
-                'name' => 'Server Shared Variables',
+                'name' => __('common.server_shared_variables'),
                 'type' => 'navigation',
-                'description' => 'Manage server shared variables',
+                'description' => __('common.manage_server_shared_variables'),
                 'link' => route('shared-variables.server.index'),
                 'search_text' => 'shared variables server environment',
             ],
             [
-                'name' => 'Team Members',
+                'name' => __('team.team_members'),
                 'type' => 'navigation',
-                'description' => 'Manage team members and invitations',
+                'description' => __('common.manage_team_members_and_invitations'),
                 'link' => route('team.member.index'),
                 'search_text' => 'team members users invitations invite roles',
             ],
             $user->isAdminOfTeam($team->id) ? [
-                'name' => 'Team Audit Log',
+                'name' => __('team.team_audit_log'),
                 'type' => 'navigation',
-                'description' => 'View team activity history',
+                'description' => __('common.view_team_activity_history'),
                 'link' => route('team.audit-log'),
                 'search_text' => 'team audit log activity history events',
             ] : null,
@@ -831,86 +831,86 @@ class GlobalSearch extends Component
                 'search_text' => 'team image scanning vulnerabilities cve scan rules alert block deploys ignored security',
             ],
             isInstanceAdmin() ? [
-                'name' => 'Team Admin View',
+                'name' => __('common.team_admin_view'),
                 'type' => 'navigation',
-                'description' => 'Manage all users of this instance',
+                'description' => __('common.manage_all_users_of_this_instance'),
                 'link' => route('team.admin-view'),
                 'search_text' => 'team admin view users instance delete',
             ] : null,
             $user->can('delete', $team) ? [
-                'name' => 'Team Danger Zone',
+                'name' => __('team.team_danger_zone'),
                 'type' => 'navigation',
-                'description' => 'Delete this team',
+                'description' => __('common.delete_this_team'),
                 'link' => route('team.danger-zone'),
                 'search_text' => 'team danger zone delete remove',
             ] : null,
             [
-                'name' => 'API Tokens',
+                'name' => __('security.api_tokens'),
                 'type' => 'navigation',
-                'description' => 'Manage API tokens',
+                'description' => __('notifications.manage_api_tokens'),
                 'link' => route('security.api-tokens'),
                 'search_text' => 'security api tokens personal access token',
             ],
             $user->can('viewAny', CloudProviderToken::class) ? [
-                'name' => 'Cloud Tokens',
+                'name' => __('security.cloud_tokens'),
                 'type' => 'navigation',
-                'description' => 'Manage cloud provider tokens',
+                'description' => __('common.manage_cloud_provider_tokens'),
                 'link' => route('security.cloud-tokens'),
                 'search_text' => 'security cloud provider tokens hetzner digitalocean',
             ] : null,
             $user->can('viewAny', IntegrationToken::class) ? [
-                'name' => 'Integration Tokens',
+                'name' => __('security.integration_tokens'),
                 'type' => 'navigation',
-                'description' => 'Manage integration tokens',
+                'description' => __('common.manage_integration_tokens'),
                 'link' => route('security.integration-tokens'),
                 'search_text' => 'security integration tokens',
             ] : null,
             [
-                'name' => 'Discord Notifications',
+                'name' => __('notification_settings.discord_notifications'),
                 'type' => 'navigation',
-                'description' => 'Configure Discord notifications',
+                'description' => __('common.configure_discord_notifications'),
                 'link' => route('notifications.discord'),
                 'search_text' => 'notifications alerts discord webhook',
             ],
             [
-                'name' => 'Telegram Notifications',
+                'name' => __('notification_settings.telegram_notifications'),
                 'type' => 'navigation',
-                'description' => 'Configure Telegram notifications',
+                'description' => __('common.configure_telegram_notifications'),
                 'link' => route('notifications.telegram'),
                 'search_text' => 'notifications alerts telegram bot',
             ],
             [
-                'name' => 'Slack Notifications',
+                'name' => __('notification_settings.slack_notifications'),
                 'type' => 'navigation',
-                'description' => 'Configure Slack notifications',
+                'description' => __('common.configure_slack_notifications'),
                 'link' => route('notifications.slack'),
                 'search_text' => 'notifications alerts slack webhook',
             ],
             [
-                'name' => 'Pushover Notifications',
+                'name' => __('notification_settings.pushover_notifications'),
                 'type' => 'navigation',
-                'description' => 'Configure Pushover notifications',
+                'description' => __('common.configure_pushover_notifications'),
                 'link' => route('notifications.pushover'),
                 'search_text' => 'notifications alerts pushover',
             ],
             [
-                'name' => 'Webhook Notifications',
+                'name' => __('notification_settings.webhook_notifications'),
                 'type' => 'navigation',
-                'description' => 'Configure webhook notifications',
+                'description' => __('common.configure_webhook_notifications'),
                 'link' => route('notifications.webhook'),
                 'search_text' => 'notifications alerts webhook http',
             ],
             [
-                'name' => 'Appearance',
+                'name' => __('common.appearance'),
                 'type' => 'navigation',
-                'description' => 'Change theme and display preferences',
+                'description' => __('common.change_theme_and_display_preferences'),
                 'link' => route('profile.appearance'),
                 'search_text' => 'profile appearance theme dark light mode preferences',
             ],
             isCloud() && $user->isAdmin() ? [
-                'name' => 'Subscription',
+                'name' => __('common.subscription'),
                 'type' => 'navigation',
-                'description' => 'Manage your subscription and billing',
+                'description' => __('common.manage_your_subscription_and_billing'),
                 'link' => route('subscription.show'),
                 'search_text' => 'subscription billing plan payment invoices',
             ] : null,
@@ -920,23 +920,23 @@ class GlobalSearch extends Component
         if (! isCloud() && $team->id === 0) {
             $navigation->push(
                 [
-                    'name' => 'Settings',
+                    'name' => __('common.settings'),
                     'type' => 'navigation',
-                    'description' => 'Instance settings and configuration',
+                    'description' => __('common.instance_settings_and_configuration'),
                     'link' => route('settings.index'),
                     'search_text' => 'settings general configuration instance url domain name timezone public ip https redirect',
                 ],
                 [
-                    'name' => 'Advanced Settings',
+                    'name' => __('common.advanced_settings'),
                     'type' => 'navigation',
-                    'description' => 'Registration, API access, MCP server, DNS validation and telemetry',
+                    'description' => __('common.registration_api_access_mcp_server_dns'),
                     'link' => route('settings.advanced'),
                     'search_text' => 'settings advanced registration api access allowed ips mcp server dns validation custom dns domain connect confirmation telemetry sponsorship cdn',
                 ],
                 [
-                    'name' => 'Update Settings',
+                    'name' => __('settings.update_settings'),
                     'type' => 'navigation',
-                    'description' => 'Configure Coolify auto updates',
+                    'description' => __('common.configure_coolify_auto_updates'),
                     'link' => route('settings.updates'),
                     'search_text' => 'settings updates auto update upgrade version frequency',
                 ],
@@ -948,23 +948,23 @@ class GlobalSearch extends Component
                     'search_text' => 'settings image scanning vulnerabilities cve scan rules grype database mirror alert block deploys security',
                 ],
                 [
-                    'name' => 'Instance Backup',
+                    'name' => __('settings.instance_backup'),
                     'type' => 'navigation',
-                    'description' => 'Back up the Coolify instance database',
+                    'description' => __('common.back_up_the_coolify_instance_database'),
                     'link' => route('settings.backup'),
                     'search_text' => 'settings instance backup coolify database restore',
                 ],
                 [
-                    'name' => 'Instance Email',
+                    'name' => __('common.instance_email'),
                     'type' => 'navigation',
-                    'description' => 'Configure SMTP or Resend for system emails',
+                    'description' => __('common.configure_smtp_or_resend_for_system'),
                     'link' => route('settings.email'),
                     'search_text' => 'settings instance email smtp resend transactional mail',
                 ],
                 [
-                    'name' => 'Authentication',
+                    'name' => __('common.authentication'),
                     'type' => 'navigation',
-                    'description' => 'Configure OAuth login providers',
+                    'description' => __('common.configure_oauth_login_providers'),
                     'link' => route('settings.oauth'),
                     'search_text' => 'settings authentication oauth sso login providers github google gitlab azure',
                 ],
@@ -1009,8 +1009,8 @@ class GlobalSearch extends Component
             'db' => ['database', 'type' => 'standalone-postgresql'],
             'database' => ['database', 'type' => 'standalone-postgresql'],
             'databases' => ['database', 'type' => 'standalone-postgresql'],
-            'service' => ['service', 'category' => 'Services'],
-            'services' => ['service', 'category' => 'Services'],
+            'service' => ['service', 'category' => __('common.services')],
+            'services' => ['service', 'category' => __('common.services')],
             'project' => ['project', 'type' => 'project'],
             'projects' => ['project', 'type' => 'project'],
         ];
@@ -1162,11 +1162,11 @@ class GlobalSearch extends Component
         // Project - can be created if user has createAnyResource permission
         if ($user->can('createAnyResource')) {
             $items->push([
-                'name' => 'Project',
-                'description' => 'Create a new project to organize your resources',
+                'name' => __('common.project'),
+                'description' => __('common.create_a_new_project_to_organize'),
                 'quickcommand' => '(type: new project)',
                 'type' => 'project',
-                'category' => 'Quick Actions',
+                'category' => __('common.quick_actions'),
                 'component' => 'project.add-empty',
             ]);
         }
@@ -1174,22 +1174,22 @@ class GlobalSearch extends Component
         // Server - can be created if user is admin or owner
         if ($user->isAdmin() || $user->isOwner()) {
             $items->push([
-                'name' => 'Server',
-                'description' => 'Add a new server to deploy your applications',
+                'name' => __('common.server'),
+                'description' => __('common.add_a_new_server_to_deploy'),
                 'quickcommand' => '(type: new server)',
                 'type' => 'server',
-                'category' => 'Quick Actions',
+                'category' => __('common.quick_actions'),
                 'component' => 'server.create',
             ]);
         }
 
         // Team - can be created by anyone (they become owner of new team)
         $items->push([
-            'name' => 'Team',
-            'description' => 'Create a new team to collaborate with others',
+            'name' => __('common.team'),
+            'description' => __('common.create_a_new_team_to_collaborate'),
             'quickcommand' => '(type: new team)',
             'type' => 'team',
-            'category' => 'Quick Actions',
+            'category' => __('common.quick_actions'),
             'component' => 'team.create',
         ]);
 
@@ -1200,7 +1200,7 @@ class GlobalSearch extends Component
                 'description' => 'Add S3, SFTP, FTPS, or WebDAV storage for backups',
                 'quickcommand' => '(type: new storage)',
                 'type' => 'storage',
-                'category' => 'Quick Actions',
+                'category' => __('common.quick_actions'),
                 'component' => 'storage.create',
             ]);
         }
@@ -1208,11 +1208,11 @@ class GlobalSearch extends Component
         // Private Key - can be created if user is admin or owner
         if ($user->isAdmin() || $user->isOwner()) {
             $items->push([
-                'name' => 'Private Key',
-                'description' => 'Add an SSH private key for server access',
+                'name' => __('common.private_key'),
+                'description' => __('common.add_an_ssh_private_key_for'),
                 'quickcommand' => '(type: new private key)',
                 'type' => 'private-key',
-                'category' => 'Quick Actions',
+                'category' => __('common.quick_actions'),
                 'component' => 'security.private-key.create',
             ]);
         }
@@ -1220,11 +1220,11 @@ class GlobalSearch extends Component
         // GitHub Source - can be created if user can create a GitHub App
         if ($user->can('create', GithubApp::class)) {
             $items->push([
-                'name' => 'GitHub App',
-                'description' => 'Connect a GitHub app for source control',
+                'name' => __('common.github_app'),
+                'description' => __('common.connect_a_github_app_for_source'),
                 'quickcommand' => '(type: new github)',
                 'type' => 'source',
-                'category' => 'Quick Actions',
+                'category' => __('common.quick_actions'),
                 'component' => 'source.github.create',
             ]);
         }
@@ -1232,11 +1232,11 @@ class GlobalSearch extends Component
         // Canvas - deploy resources visually; can be used if user has createAnyResource permission
         if ($user->can('createAnyResource')) {
             $items->push([
-                'name' => 'Canvas',
-                'description' => 'Deploy resources visually on the deploy canvas',
+                'name' => __('common.canvas'),
+                'description' => __('common.deploy_resources_visually_on_the_deploy'),
                 'quickcommand' => '(type: new canvas)',
                 'type' => 'canvas',
-                'category' => 'Quick Actions',
+                'category' => __('common.quick_actions'),
                 'route' => 'deploy-canvas',
             ]);
         }
@@ -1246,66 +1246,66 @@ class GlobalSearch extends Component
         if ($user->can('createAnyResource')) {
             // Git-based applications
             $items->push([
-                'name' => 'Public Git Repository',
-                'description' => 'Deploy from any public Git repository',
+                'name' => __('common.public_git_repository'),
+                'description' => __('common.deploy_from_any_public_git_repository'),
                 'quickcommand' => '(type: new public)',
                 'type' => 'public',
-                'category' => 'Applications',
+                'category' => __('common.applications'),
                 'resourceType' => 'application',
             ]);
 
             $items->push([
-                'name' => 'Private Repository (GitHub App)',
-                'description' => 'Deploy private repositories through GitHub Apps',
+                'name' => __('common.private_repository_github_app'),
+                'description' => __('common.deploy_private_repositories_through_github_apps'),
                 'quickcommand' => '(type: new private github)',
                 'type' => 'private-gh-app',
-                'category' => 'Applications',
+                'category' => __('common.applications'),
                 'resourceType' => 'application',
             ]);
 
             $items->push([
-                'name' => 'Private Repository (Gitea App)',
-                'description' => 'Deploy private repositories through Gitea Apps',
+                'name' => __('common.private_repository_gitea_app'),
+                'description' => __('common.deploy_private_repositories_through_gitea_apps'),
                 'quickcommand' => '(type: new private gitea)',
                 'type' => 'private-gitea-app',
-                'category' => 'Applications',
+                'category' => __('common.applications'),
                 'resourceType' => 'application',
             ]);
 
             $items->push([
-                'name' => 'Private Repository (Deploy Key)',
-                'description' => 'Deploy private repositories with a deploy key',
+                'name' => __('common.private_repository_deploy_key'),
+                'description' => __('common.deploy_private_repositories_with_a_deploy'),
                 'quickcommand' => '(type: new private deploy)',
                 'type' => 'private-deploy-key',
-                'category' => 'Applications',
+                'category' => __('common.applications'),
                 'resourceType' => 'application',
             ]);
 
             // Docker-based applications
             $items->push([
-                'name' => 'Dockerfile',
-                'description' => 'Deploy a simple Dockerfile without Git',
+                'name' => __('common.dockerfile'),
+                'description' => __('common.deploy_a_simple_dockerfile_without_git'),
                 'quickcommand' => '(type: new dockerfile)',
                 'type' => 'dockerfile',
-                'category' => 'Applications',
+                'category' => __('common.applications'),
                 'resourceType' => 'application',
             ]);
 
             $items->push([
-                'name' => 'Docker Compose',
-                'description' => 'Deploy complex applications with Docker Compose',
+                'name' => __('common.docker_compose'),
+                'description' => __('common.deploy_complex_applications_with_docker_compose'),
                 'quickcommand' => '(type: new compose)',
                 'type' => 'docker-compose-empty',
-                'category' => 'Applications',
+                'category' => __('common.applications'),
                 'resourceType' => 'application',
             ]);
 
             $items->push([
-                'name' => 'Docker Image',
-                'description' => 'Deploy an existing Docker image from any registry',
+                'name' => __('common.docker_image'),
+                'description' => __('common.deploy_an_existing_docker_image_from'),
                 'quickcommand' => '(type: new image)',
                 'type' => 'docker-image',
-                'category' => 'Applications',
+                'category' => __('common.applications'),
                 'resourceType' => 'application',
             ]);
         }
@@ -1315,30 +1315,30 @@ class GlobalSearch extends Component
         if ($user->can('createAnyResource')) {
             $items->push([
                 'name' => 'PostgreSQL',
-                'description' => 'Robust, advanced open-source database',
+                'description' => __('common.robust_advanced_open_source_database'),
                 'quickcommand' => '(type: new postgresql)',
                 'type' => 'postgresql',
-                'category' => 'Databases',
+                'category' => __('common.databases'),
                 'logo' => 'svgs/postgresql.svg',
                 'resourceType' => 'database',
             ]);
 
             $items->push([
                 'name' => 'MySQL',
-                'description' => 'Popular open-source relational database',
+                'description' => __('common.popular_open_source_relational_database'),
                 'quickcommand' => '(type: new mysql)',
                 'type' => 'mysql',
-                'category' => 'Databases',
+                'category' => __('common.databases'),
                 'logo' => 'svgs/mysql.svg',
                 'resourceType' => 'database',
             ]);
 
             $items->push([
                 'name' => 'MariaDB',
-                'description' => 'Community-developed fork of MySQL',
+                'description' => __('common.community_developed_fork_of_mysql'),
                 'quickcommand' => '(type: new mariadb)',
                 'type' => 'mariadb',
-                'category' => 'Databases',
+                'category' => __('common.databases'),
                 'logo' => 'svgs/mariadb.svg',
                 'resourceType' => 'database',
             ]);
@@ -1348,57 +1348,57 @@ class GlobalSearch extends Component
                 'description' => 'In-memory data structure store (Redis or Valkey)',
                 'quickcommand' => '(type: new redis or new valkey)',
                 'type' => 'redis',
-                'category' => 'Databases',
+                'category' => __('common.databases'),
                 'logo' => 'svgs/resources/redis-valkey.svg',
                 'resourceType' => 'database',
             ]);
 
             $items->push([
                 'name' => 'KeyDB',
-                'description' => 'High-performance Redis alternative',
+                'description' => __('common.high_performance_redis_alternative'),
                 'quickcommand' => '(type: new keydb)',
                 'type' => 'keydb',
-                'category' => 'Databases',
+                'category' => __('common.databases'),
                 'logo' => 'svgs/keydb.svg',
                 'resourceType' => 'database',
             ]);
 
             $items->push([
                 'name' => 'Dragonfly',
-                'description' => 'Modern in-memory datastore',
+                'description' => __('common.modern_in_memory_datastore'),
                 'quickcommand' => '(type: new dragonfly)',
                 'type' => 'dragonfly',
-                'category' => 'Databases',
+                'category' => __('common.databases'),
                 'logo' => 'svgs/dragonfly.svg',
                 'resourceType' => 'database',
             ]);
 
             $items->push([
                 'name' => 'MongoDB',
-                'description' => 'Document-oriented NoSQL database',
+                'description' => __('common.document_oriented_nosql_database'),
                 'quickcommand' => '(type: new mongodb)',
                 'type' => 'mongodb',
-                'category' => 'Databases',
+                'category' => __('common.databases'),
                 'logo' => 'svgs/mongodb.svg',
                 'resourceType' => 'database',
             ]);
 
             $items->push([
                 'name' => 'Clickhouse',
-                'description' => 'Column-oriented database for analytics',
+                'description' => __('common.column_oriented_database_for_analytics'),
                 'quickcommand' => '(type: new clickhouse)',
                 'type' => 'clickhouse',
-                'category' => 'Databases',
+                'category' => __('common.databases'),
                 'logo' => 'svgs/clickhouse-icon.svg',
                 'resourceType' => 'database',
             ]);
 
             $items->push([
                 'name' => 'SQLite',
-                'description' => 'Lightweight file-based relational database',
+                'description' => __('common.lightweight_file_based_relational_database'),
                 'quickcommand' => '(type: new sqlite)',
                 'type' => 'sqlite',
-                'category' => 'Databases',
+                'category' => __('common.databases'),
                 'logo' => 'svgs/resources/sqlite.svg',
                 'resourceType' => 'database',
             ]);
@@ -1511,7 +1511,7 @@ class GlobalSearch extends Component
         if (! $server) {
             $this->loadingDestinations = false;
 
-            return $this->dispatch('error', message: 'Server not found');
+            return $this->dispatch('error', message: __('common.server_not_found'));
         }
 
         $destinations = $server->destinations();
@@ -1519,7 +1519,7 @@ class GlobalSearch extends Component
         if ($destinations->isEmpty()) {
             $this->loadingDestinations = false;
 
-            return $this->dispatch('error', message: 'No destinations found on this server');
+            return $this->dispatch('error', message: __('common.no_destinations_found_on_this_server'));
         }
 
         $this->availableDestinations = $destinations->map(fn ($d) => [
@@ -1555,7 +1555,7 @@ class GlobalSearch extends Component
         if ($projects->isEmpty()) {
             $this->loadingProjects = false;
 
-            return $this->dispatch('error', message: 'Please create a project first');
+            return $this->dispatch('error', message: __('common.please_create_a_project_first'));
         }
 
         $this->availableProjects = $projects->map(fn ($p) => [
@@ -1596,7 +1596,7 @@ class GlobalSearch extends Component
         if ($environments->isEmpty()) {
             $this->loadingEnvironments = false;
 
-            return $this->dispatch('error', message: 'No environments found in project');
+            return $this->dispatch('error', message: __('common.no_environments_found_in_project'));
         }
 
         $this->availableEnvironments = $environments->map(fn ($e) => [
@@ -1725,19 +1725,19 @@ class GlobalSearch extends Component
     {
         // Map keywords to category names
         $categoryMap = [
-            'server' => 'Quick Actions',
-            'servers' => 'Quick Actions',
-            'app' => 'Applications',
-            'apps' => 'Applications',
-            'application' => 'Applications',
-            'applications' => 'Applications',
-            'db' => 'Databases',
-            'database' => 'Databases',
-            'databases' => 'Databases',
-            'service' => 'Services',
-            'services' => 'Services',
-            'project' => 'Applications',
-            'projects' => 'Applications',
+            'server' => __('common.quick_actions'),
+            'servers' => __('common.quick_actions'),
+            'app' => __('common.applications'),
+            'apps' => __('common.applications'),
+            'application' => __('common.applications'),
+            'applications' => __('common.applications'),
+            'db' => __('common.databases'),
+            'database' => __('common.databases'),
+            'databases' => __('common.databases'),
+            'service' => __('common.services'),
+            'services' => __('common.services'),
+            'project' => __('common.applications'),
+            'projects' => __('common.applications'),
         ];
 
         $category = $categoryMap[$categoryKeyword] ?? null;
@@ -1797,9 +1797,9 @@ class GlobalSearch extends Component
         foreach ($allServices as $serviceKey => $service) {
             $items->push([
                 'name' => str($serviceKey)->headline()->toString(),
-                'description' => data_get($service, 'slogan', 'Deploy '.str($serviceKey)->headline()),
+                'description' => data_get($service, 'slogan', __('common.deploy_name', ['name' => str($serviceKey)->headline()])),
                 'type' => 'one-click-service-'.$serviceKey,
-                'category' => 'Services',
+                'category' => __('common.services'),
                 'resourceType' => 'service',
             ] + service_logo_urls(data_get($service, 'logo')) + array_filter([
                 'amd_only' => data_get($service, 'amd_only') ? true : null,

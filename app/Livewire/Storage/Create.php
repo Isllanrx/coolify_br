@@ -79,15 +79,15 @@ class Create extends Component
         return array_merge(
             ValidationPatterns::combinedMessages(),
             [
-                'region.required' => 'The Region field is required.',
-                'region.max' => 'The Region may not be greater than 255 characters.',
-                'key.required' => 'The Access Key field is required.',
-                'key.max' => 'The Access Key may not be greater than 255 characters.',
-                'secret.required' => 'The Secret Key field is required.',
-                'secret.max' => 'The Secret Key may not be greater than 255 characters.',
-                'bucket.required' => 'The Bucket field is required.',
-                'endpoint.required' => 'The Endpoint field is required.',
-                'endpoint.max' => 'The Endpoint may not be greater than 255 characters.',
+                'region.required' => __('storage.the_region_field_is_required'),
+                'region.max' => __('storage.the_region_may_not_be_greater'),
+                'key.required' => __('storage.the_access_key_field_is_required'),
+                'key.max' => __('storage.the_access_key_may_not_be'),
+                'secret.required' => __('storage.the_secret_key_field_is_required'),
+                'secret.max' => __('storage.the_secret_key_may_not_be'),
+                'bucket.required' => __('storage.the_bucket_field_is_required'),
+                'endpoint.required' => __('storage.the_endpoint_field_is_required'),
+                'endpoint.max' => __('storage.the_endpoint_may_not_be_greater'),
             ]
         );
     }
@@ -153,7 +153,7 @@ class Create extends Component
 
             return redirectRoute($this, 'storage.show', [$this->storage->uuid]);
         } catch (\Throwable $e) {
-            $this->dispatch('error', 'Failed to create storage.', $this->connectionErrorDescription($e));
+            $this->dispatch('error', __('storage.failed_to_create_storage'), $this->connectionErrorDescription($e));
             // return handleError($e, $this);
         }
     }

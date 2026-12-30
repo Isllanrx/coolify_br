@@ -71,9 +71,9 @@ class EditCompose extends Component
             $this->authorize('update', $this->service);
             $isValid = validateComposeFile((string) $this->dockerComposeRaw, $this->service->server, $this->service->workdir());
             if ($isValid !== 'OK') {
-                $this->dispatch('error', "Invalid docker-compose file.\n$isValid");
+                $this->dispatch('error', __('service.invalid_docker_compose_file_is_valid', ['is_valid' => $isValid]));
             } else {
-                $this->dispatch('success', 'Docker compose is valid.');
+                $this->dispatch('success', __('service.docker_compose_is_valid'));
             }
         } catch (\Throwable $e) {
             return handleError($e, $this);
@@ -101,7 +101,7 @@ class EditCompose extends Component
             $this->service->refresh()->update([
                 'is_container_label_escape_enabled' => $this->isContainerLabelEscapeEnabled,
             ]);
-            $this->dispatch('success', 'Service updated successfully');
+            $this->dispatch('success', __('service.service_updated_successfully'));
         } catch (\Throwable $e) {
             return handleError($e, $this);
         }

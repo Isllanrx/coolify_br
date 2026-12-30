@@ -41,7 +41,7 @@ class Delete extends Component
     public function delete($password, $selectedActions = [])
     {
         if (! verifyPasswordConfirmation($password, $this)) {
-            return 'The provided password is incorrect.';
+            return __('common.the_provided_password_is_incorrect');
         }
 
         if (! empty($selectedActions)) {
@@ -68,13 +68,13 @@ class Delete extends Component
         try {
             $this->authorize('delete', $this->server);
             if ($this->server->is_coolify_host) {
-                $this->dispatch('error', 'The Coolify host server cannot be deleted.');
+                $this->dispatch('error', __('server.the_coolify_host_server_cannot_be'));
 
                 return;
             }
             $resources = $this->server->primaryResources();
             if ($resources->isNotEmpty() && ! $this->force_delete_resources) {
-                $this->dispatch('error', 'Server has defined resources. Please delete them first or select "Delete all resources".');
+                $this->dispatch('error', __('server.server_has_defined_resources_please_delete'));
 
                 return;
             }
@@ -124,12 +124,12 @@ class Delete extends Component
     private function removeSshKey(): bool
     {
         if ($this->server->definedResources()->isNotEmpty()) {
-            $this->dispatch('error', 'Delete the resources of the server first, then delete the server and remove the SSH key.');
+            $this->dispatch('error', __('server.delete_the_resources_of_the_server'));
 
             return false;
         }
         if (! $this->server->settings->is_reachable) {
-            $this->dispatch('error', 'The server is not reachable, so the SSH key cannot be removed from it. Clear the option to delete the server without removing the key.');
+            $this->dispatch('error', __('server.the_server_is_not_reachable_so_the'));
 
             return false;
         }
@@ -144,7 +144,7 @@ class Delete extends Component
             $removed = AuthorizedKeys::remove($this->server, $this->server->privateKey);
         } catch (\Throwable $e) {
             auditLog('ui.server.ssh_key_removed', [...$context, 'result' => 'failed'], 'warning');
-            $this->dispatch('error', 'The SSH key was not removed from the server, so the server was not deleted. Clear the option to delete the server without removing the key.<br><br>Error: '.htmlspecialchars(remove_iip($e->getMessage()), ENT_QUOTES, 'UTF-8'));
+            $this->dispatch('error', __('server.the_ssh_key_was_not_removed', ['error' => htmlspecialchars(remove_iip($e->getMessage()), ENT_QUOTES, 'UTF-8')]));
 
             return false;
         }
@@ -164,7 +164,7 @@ class Delete extends Component
             $checkboxes[] = [
                 'id' => 'force_delete_resources',
                 'label' => "Delete all resources ({$resourcesToDelete->count()} total): ".$resourcesToDelete->pluck('name')->implode(', '),
-                'default_warning' => 'Server cannot be deleted while it has resources.',
+                'default_warning' => __('server.server_cannot_be_deleted_while_it'),
             ];
             $checkboxes[] = [
                 'id' => 'remove_resources_from_server',
@@ -186,32 +186,32 @@ class Delete extends Component
         if ($canDeleteFromProvider && $this->server->hetzner_server_id) {
             $checkboxes[] = [
                 'id' => 'delete_from_hetzner',
-                'label' => 'Also delete server from Hetzner Cloud',
-                'default_warning' => 'The actual server on Hetzner Cloud will NOT be deleted.',
+                'label' => __('server.also_delete_server_from_hetzner_cloud'),
+                'default_warning' => __('server.the_actual_server_on_hetzner_cloud'),
             ];
         }
 
         if ($canDeleteFromProvider && $this->server->vultr_instance_id) {
             $checkboxes[] = [
                 'id' => 'delete_from_vultr',
-                'label' => 'Also delete server from Vultr',
-                'default_warning' => 'The actual server on Vultr will NOT be deleted.',
+                'label' => __('server.also_delete_server_from_vultr'),
+                'default_warning' => __('server.the_actual_server_on_vultr_will'),
             ];
         }
 
         if ($canDeleteFromProvider && $this->server->digitalocean_droplet_id) {
             $checkboxes[] = [
                 'id' => 'delete_from_digitalocean',
-                'label' => 'Also delete droplet from DigitalOcean',
-                'default_warning' => 'The actual droplet on DigitalOcean will NOT be deleted.',
+                'label' => __('server.also_delete_droplet_from_digitalocean'),
+                'default_warning' => __('server.the_actual_droplet_on_digitalocean_will'),
             ];
         }
 
         if ($canDeleteFromProvider && $this->server->hostinger_virtual_machine_id) {
             $checkboxes[] = [
                 'id' => 'delete_from_hostinger',
-                'label' => 'Also delete VPS from Hostinger (at the end of the paid period)',
-                'default_warning' => 'The VPS on Hostinger will NOT be deleted, and Hostinger will keep billing for it.',
+                'label' => __('server.also_delete_vps_from_hostinger_at'),
+                'default_warning' => __('server.the_vps_on_hostinger_will_not'),
             ];
         }
 
