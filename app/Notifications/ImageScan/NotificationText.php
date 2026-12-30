@@ -53,8 +53,8 @@ final class NotificationText
         $severity = ucfirst(strtolower(self::plain($entry['severity'])));
         $score = $entry['score'] === null ? $severity : number_format((float) $entry['score'], 1).' '.$severity;
         $label = match ($entry['signal']) {
-            SecurityRules::EXPLOITED => ' Used by attackers.',
-            SecurityRules::LIKELY => ' Likely to be exploited.',
+            SecurityRules::EXPLOITED => __(' Used by attackers.'),
+            SecurityRules::LIKELY => __(' Likely to be exploited.'),
             default => '',
         };
 
@@ -84,7 +84,7 @@ final class NotificationText
         $count = count($lines);
         foreach ($lines as $index => $line) {
             $remaining = $count - $index - 1;
-            $reserve = $remaining > 0 ? mb_strlen("\nAnd {$remaining} more.") : 0;
+            $reserve = $remaining > 0 ? mb_strlen(__("\nAnd :p1 more.", ['p1' => $remaining])) : 0;
             $length = mb_strlen($line) + ($kept === [] ? 0 : 1);
             if ($used + $length + $reserve > $budget) {
                 break;
@@ -95,7 +95,7 @@ final class NotificationText
 
         $more = $count - count($kept);
         if ($more > 0) {
-            $kept[] = "And {$more} more.";
+            $kept[] = __('And :p1 more.', ['p1' => $more]);
         }
 
         return $kept;

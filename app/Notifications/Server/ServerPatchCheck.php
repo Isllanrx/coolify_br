@@ -350,7 +350,7 @@ class ServerPatchCheck extends CustomEmailNotification
         if (isset($this->patchData['error'])) {
             return [
                 'success' => false,
-                'message' => 'Failed to check patches',
+                'message' => __('Failed to check patches'),
                 'event' => 'server_patch_check_error',
                 'server_name' => $this->server->name,
                 'server_uuid' => $this->server->uuid,

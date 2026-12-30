@@ -101,7 +101,7 @@ class BackupFailed extends CustomEmailNotification implements ThrottledNotificat
 
     public function toTelegram(): array
     {
-        $message = "Coolify: Database backup for {$this->name} (db:{$this->database_name}) with frequency of {$this->frequency} was FAILED.\nTrigger: {$this->trigger->label()}\n\nReason:\n{$this->output}";
+        $message = __("Coolify: Database backup for :p1 (db::p2) with frequency of :p3 was FAILED.\nTrigger: :p4\n\nReason:\n:p5", ['p1' => $this->name, 'p2' => $this->database_name, 'p3' => $this->frequency, 'p4' => $this->trigger->label(), 'p5' => $this->output]);
 
         return [
             'message' => $message,

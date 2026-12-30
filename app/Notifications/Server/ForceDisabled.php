@@ -85,7 +85,7 @@ class ForceDisabled extends CustomEmailNotification
     {
         return [
             'success' => false,
-            'message' => "Server ({$this->server->name}) disabled because it is not paid! All automations and integrations are stopped.",
+            'message' => __('Server (:p1) disabled because it is not paid! All automations and integrations are stopped.', ['p1' => $this->server->name]),
             'event' => 'server_force_disabled',
             'server_name' => $this->server->name,
             'server_uuid' => $this->server->uuid,

@@ -123,7 +123,7 @@ class EmailChannel
                     // The Resend SDK only throws for error names it knows; any other API error is returned as a response.
                     if (blank($response->getAttribute('id'))) {
                         $error = $response->toArray();
-                        $error['message'] = $error['message'] ?? 'Resend did not accept the email.';
+                        $error['message'] = $error['message'] ?? __('Resend did not accept the email.');
 
                         throw new ErrorException($error);
                     }

@@ -119,7 +119,7 @@ class Test extends Notification implements ShouldQueue
     {
         return [
             'success' => true,
-            'message' => 'This is a test webhook notification from Coolify.',
+            'message' => __('This is a test webhook notification from Coolify.'),
             'event' => 'test',
             'url' => base_url(),
         ];

@@ -105,7 +105,7 @@ class ApiTokenExpiringNotification extends CustomEmailNotification
     {
         return [
             'success' => false,
-            'message' => "API token '{$this->tokenName}' expires on {$this->expiresAt}. Rotate this token before it expires to avoid API outages.",
+            'message' => __('API token \':p1\' expires on :p2. Rotate this token before it expires to avoid API outages.', ['p1' => $this->tokenName, 'p2' => $this->expiresAt]),
             'event' => 'api_token_expiring',
             'token_name' => $this->tokenName,
             'expires_at' => $this->expiresAt,

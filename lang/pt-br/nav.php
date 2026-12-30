@@ -8,7 +8,7 @@ return [
     'authentication' => 'Autenticação',
     'backup' => 'Backup',
     'danger_zone' => 'Zona de perigo',
-    'dashboard' => 'Dashboard',
+    'dashboard' => 'Painel',
     'destinations' => 'Destinos',
     'email' => 'E-mail',
     'environments' => 'Ambientes',

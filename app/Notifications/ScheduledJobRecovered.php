@@ -74,7 +74,7 @@ class ScheduledJobRecovered extends CustomEmailNotification
     public function toTelegram(): array
     {
         return [
-            'message' => "Coolify: {$this->title}\n\nThe last run succeeded after failed runs.",
+            'message' => __("Coolify: :p1\n\nThe last run succeeded after failed runs.", ['p1' => $this->title]),
         ];
     }
 
@@ -84,7 +84,7 @@ class ScheduledJobRecovered extends CustomEmailNotification
             title: $this->title,
             level: 'success',
             message: __('notifications.the_last_run_succeeded_after_failed'),
-            buttons: $this->url ? [['text' => 'Open in Coolify', 'url' => $this->url]] : [],
+            buttons: $this->url ? [['text' => __('Open in Coolify'), 'url' => $this->url]] : [],
         );
     }
 

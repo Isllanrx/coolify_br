@@ -93,8 +93,8 @@ class HighDiskUsage extends CustomEmailNotification implements ThrottledNotifica
             level: 'warning',
             message: __('notifications.server_name_high_disk_usage_detected', ['name' => $this->server->name]).'<br/><br/><b>'.__('notifications.disk_usage').'</b> '.$this->disk_usage.'%.<br/><b>'.__('notifications.threshold_2').'</b> '.$this->server_disk_usage_notification_threshold.'%.<br/>'.__('notifications.please_cleanup_your_disk_to_prevent'),
             buttons: [
-                'Change settings' => base_url().'/server/'.$this->server->uuid.'#advanced',
-                'Tips for cleanup' => 'https://coolify.io/docs/knowledge-base/server/automated-cleanup',
+                __('Change settings') => base_url().'/server/'.$this->server->uuid.'#advanced',
+                __('Tips for cleanup') => 'https://coolify.io/docs/knowledge-base/server/automated-cleanup',
             ],
         );
     }

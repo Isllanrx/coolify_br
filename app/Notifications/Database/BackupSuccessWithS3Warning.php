@@ -111,10 +111,10 @@ class BackupSuccessWithS3Warning extends CustomEmailNotification implements Thro
 
     public function toTelegram(): array
     {
-        $message = "Coolify: Database backup for {$this->name} (db:{$this->database_name}) with frequency of {$this->frequency} succeeded locally but failed to upload to the backup storage.\nTrigger: {$this->trigger->label()}\n\nStorage Error:\n{$this->s3_error}";
+        $message = __("Coolify: Database backup for :p1 (db::p2) with frequency of :p3 succeeded locally but failed to upload to the backup storage.\nTrigger: :p4\n\nStorage Error:\n:p5", ['p1' => $this->name, 'p2' => $this->database_name, 'p3' => $this->frequency, 'p4' => $this->trigger->label(), 'p5' => $this->s3_error]);
 
         if ($this->s3_storage_url) {
-            $message .= "\n\nCheck Storage Configuration: {$this->s3_storage_url}";
+            $message .= __("\n\nCheck Storage Configuration: :p1", ['p1' => $this->s3_storage_url]);
         }
 
         return [
@@ -124,7 +124,7 @@ class BackupSuccessWithS3Warning extends CustomEmailNotification implements Thro
 
     public function toPushover(): PushoverMessage
     {
-        $message = "Database backup for {$this->name} (db:{$this->database_name}) was created successfully on local storage, but failed to upload to the backup storage.<br/><br/><b>Frequency:</b> {$this->frequency}.<br/><b>Trigger:</b> {$this->trigger->label()}<br/><b>Storage Error:</b> {$this->s3_error}";
+        $message = __('Database backup for :p1 (db::p2) was created successfully on local storage, but failed to upload to the backup storage.<br/><br/><b>Frequency:</b> :p3.<br/><b>Trigger:</b> :p4<br/><b>Storage Error:</b> :p5', ['p1' => $this->name, 'p2' => $this->database_name, 'p3' => $this->frequency, 'p4' => $this->trigger->label(), 'p5' => $this->s3_error]);
 
         if ($this->s3_storage_url) {
             $message .= "<br/><br/><a href=\"{$this->s3_storage_url}\">Check Storage Configuration</a>";
@@ -140,7 +140,7 @@ class BackupSuccessWithS3Warning extends CustomEmailNotification implements Thro
     public function toSlack(): SlackMessage
     {
         $title = 'Database backup succeeded locally, storage upload failed';
-        $description = "Database backup for {$this->name} (db:{$this->database_name}) was created successfully on local storage, but failed to upload to the backup storage.";
+        $description = __('Database backup for :p1 (db::p2) was created successfully on local storage, but failed to upload to the backup storage.', ['p1' => $this->name, 'p2' => $this->database_name]);
 
         $description .= "\n\n*".__('notifications.frequency').'* '.$this->frequency;
         $description .= "\n\n*Trigger:* {$this->trigger->label()}";
@@ -163,7 +163,7 @@ class BackupSuccessWithS3Warning extends CustomEmailNotification implements Thro
 
         $data = [
             'success' => true,
-            'message' => 'Database backup succeeded locally, S3 upload failed',
+            'message' => __('Database backup succeeded locally, S3 upload failed'),
             'event' => 'backup_success_with_s3_warning',
             'database_name' => $this->name,
             'database_uuid' => $this->database->uuid,

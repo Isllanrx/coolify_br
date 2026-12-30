@@ -96,9 +96,9 @@ class HostKeyChanged extends CustomEmailNotification
 
     private function text(): string
     {
-        return "The SSH host key of your server '{$this->server->name}' does not match the key that Coolify trusts. "
-            .'This occurs when the server was reinstalled, or when another machine answers at its address. '
-            .'Compare the new key with the key on the server, then trust it or reset it.';
+        return __('The SSH host key of your server \':p1\' does not match the key that Coolify trusts. ', ['p1' => $this->server->name])
+            .__('This occurs when the server was reinstalled, or when another machine answers at its address. ')
+            .__('Compare the new key with the key on the server, then trust it or reset it.');
     }
 
     private function url(): string

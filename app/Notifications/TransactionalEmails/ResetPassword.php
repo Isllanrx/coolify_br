@@ -37,7 +37,7 @@ class ResetPassword extends Notification
     {
         $type = set_transanctional_email_settings();
         if (blank($type)) {
-            throw new Exception('No email settings found.');
+            throw new Exception(__('No email settings found.'));
         }
 
         return ['mail'];

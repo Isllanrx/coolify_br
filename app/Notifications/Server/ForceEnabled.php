@@ -76,7 +76,7 @@ class ForceEnabled extends CustomEmailNotification
     {
         return [
             'success' => true,
-            'message' => "Server ({$this->server->name}) enabled again!",
+            'message' => __('Server (:p1) enabled again!', ['p1' => $this->server->name]),
             'event' => 'server_force_enabled',
             'server_name' => $this->server->name,
             'server_uuid' => $this->server->uuid,

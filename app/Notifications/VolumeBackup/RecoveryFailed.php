@@ -28,8 +28,8 @@ class RecoveryFailed extends CustomEmailNotification
         $this->onQueue('high');
         $backup = $execution->scheduledVolumeBackup;
         $resource = $backup?->targetResource();
-        $this->resourceName = $resource?->name ?? 'Unknown resource';
-        $this->target = $backup ? $backup->targetType().' '.$backup->targetName() : 'Unknown storage';
+        $this->resourceName = $resource?->name ?? __('Unknown resource');
+        $this->target = $backup ? $backup->targetType().' '.$backup->targetName() : __('Unknown storage');
         $this->reason = match ($execution->recovery_error) {
             VolumeBackupRecoveryJob::CATEGORY_S3_AUTH => __('notifications.s3_credentials_were_rejected'),
             VolumeBackupRecoveryJob::CATEGORY_S3_BUCKET => __('notifications.s3_bucket_is_missing'),

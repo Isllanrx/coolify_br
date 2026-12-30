@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'a_server_with_this_ip_domain' => 'Já existe um servidor com este IP/domínio e porta SSH.',
     'about_remote_servers' => 'Sobre servidores remotos',
     'about_this_machine' => 'Sobre esta máquina',
     'action_required' => 'Ação necessária',
@@ -115,6 +116,7 @@ return [
     'ssh_port' => 'Porta SSH',
     'ssh_user' => 'Usuário SSH',
     'start_validation' => 'Iniciar validação',
+    'supports_ed25519_ecdsa_and_rsa_2048' => 'Aceita chaves dos tipos ED25519, ECDSA e RSA (2048 bits ou mais) no formato OpenSSH.',
     'system_configuration' => 'Configuração do sistema:',
     'technical_details' => 'Detalhes técnicos',
     'test_ssh_connection' => 'Testar conexão SSH',

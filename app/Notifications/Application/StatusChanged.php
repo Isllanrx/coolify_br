@@ -109,7 +109,7 @@ class StatusChanged extends CustomEmailNotification implements ThrottledNotifica
     public function toTelegram(): array
     {
         return [
-            'message' => "Coolify: {$this->resource_name} has stopped.",
+            'message' => __('Coolify: :p1 has stopped.', ['p1' => $this->resource_name]),
             'buttons' => [
                 [
                     'text' => 'Open Resource in Coolify',

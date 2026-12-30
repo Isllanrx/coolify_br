@@ -127,7 +127,7 @@ class ContainerRestarted extends CustomEmailNotification implements ThrottledNot
     {
         $data = [
             'success' => true,
-            'message' => 'Resource restarted automatically',
+            'message' => __('Resource restarted automatically'),
             'event' => 'container_restarted',
             'container_name' => $this->name,
             'server_name' => $this->server->name,

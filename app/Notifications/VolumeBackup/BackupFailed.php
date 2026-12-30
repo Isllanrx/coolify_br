@@ -29,7 +29,7 @@ class BackupFailed extends CustomEmailNotification implements ThrottledNotificat
     {
         $this->onQueue('high');
         $resource = $backup->targetResource();
-        $this->resourceName = $resource?->name ?? 'Unknown resource';
+        $this->resourceName = $resource?->name ?? __('Unknown resource');
         $this->target = $backup->targetType().' '.$backup->targetName();
         $this->frequency = $backup->frequency;
 

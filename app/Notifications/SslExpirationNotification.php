@@ -133,7 +133,7 @@ class SslExpirationNotification extends CustomEmailNotification
 
         return [
             'success' => false,
-            'message' => "SSL certificates have been renewed for: {$resourceNames->join(', ')}. These resources need to be redeployed manually for the new SSL certificates to take effect.",
+            'message' => __('SSL certificates have been renewed for: :p1. These resources need to be redeployed manually for the new SSL certificates to take effect.', ['p1' => $resourceNames->join(', ')]),
             'event' => 'ssl_certificate_renewal',
             'resources' => $resourceNames->values()->all(),
             'urls' => $this->urls,

@@ -74,10 +74,10 @@ class DeploymentFailed extends CustomEmailNotification
     {
         $headline = rtrim(NotificationText::plain(mb_substr($headline, 0, 300)), '.');
         if ($headline === '') {
-            return 'Deploy blocked by the image scan';
+            return __('Deploy blocked by the image scan');
         }
 
-        return str_starts_with($headline, 'Deploy blocked') ? $headline : "Deploy blocked: {$headline}";
+        return str_starts_with($headline, __('Deploy blocked')) ? $headline : __('Deploy blocked: :p1', ['p1' => $headline]);
     }
 
     public function mailResource(object $notifiable): ?Model
@@ -182,7 +182,7 @@ class DeploymentFailed extends CustomEmailNotification
     {
         if ($this->blockedChatTitle !== null) {
             $title = $this->blockedChatTitle;
-            $message = 'The image scan blocked the deployment of '.NotificationText::html($this->application_name).'.';
+            $message = __('The image scan blocked the deployment of ').NotificationText::html($this->application_name).'.';
         } elseif ($this->preview) {
             $title = __('notifications.pull_request_id_deployment_failed', ['id' => $this->preview->pull_request_id]);
             $message = __('notifications.pull_request_deployment_failed_for_name', ['name' => $this->application_name]);
@@ -224,7 +224,7 @@ class DeploymentFailed extends CustomEmailNotification
 
         if ($this->blockedChatTitle !== null) {
             $title = $this->blockedChatTitle;
-            $description = 'The image scan blocked the deployment of '.NotificationText::slack($this->application_name).'.';
+            $description = __('The image scan blocked the deployment of ').NotificationText::slack($this->application_name).'.';
         }
 
         $description .= "\n\n*".__('notifications.project').'* '.data_get($this->application, 'environment.project.name');
