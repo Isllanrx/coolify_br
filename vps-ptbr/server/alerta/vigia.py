@@ -11,6 +11,7 @@ DOENTE_S = 300
 SILENCIO_S = 6 * 3600
 NOVA_TENTATIVA_S = 600
 PHP = "/data/coolify-alerta/enviar.php"
+SOB_DEMANDA = "/data/coolify-alerta/sob-demanda.json"
 
 
 def log(**campos):
@@ -26,13 +27,20 @@ def identificar(atributos):
 
 
 class Vigia:
-    def __init__(self, enviar):
+    def __init__(self, enviar, sob_demanda=None, ligar=None):
         self.enviar = enviar
+        self.sob_demanda = sob_demanda or {}
+        self.ligar = ligar
         self.inicios = defaultdict(deque)
         self.doentes = {}
         self.bloqueado = {}
 
     def evento(self, acao, container, atributos, agora):
+        unidade = self.sob_demanda.get(f"{atributos.get('coolify.projectName')}/{atributos.get('coolify.environmentName')}")
+        if unidade:
+            if acao == "start":
+                self.ligar(unidade)
+            return
         if acao == "start":
             fila = self.inicios[container]
             fila.append(agora)
@@ -90,20 +98,34 @@ def enviar(aviso):
     return ok
 
 
+def ligar(unidade):
+    r = subprocess.run(["systemctl", "start", "--no-block", unidade], capture_output=True, text=True, timeout=20)
+    if r.returncode:
+        log(nivel="erro", unidade=unidade, erro=r.stderr.strip()[-200:])
+
+
+def ler_sob_demanda():
+    try:
+        with open(SOB_DEMANDA, encoding="utf-8") as arquivo:
+            return json.load(arquivo)
+    except FileNotFoundError:
+        return {}
+
+
 def main():
-    vigia = Vigia(enviar)
+    vigia = Vigia(enviar, ler_sob_demanda(), ligar)
     comando = ["docker", "events", "--filter", "type=container", "--format", "{{json .}}"]
     for acao in ("start", "die", "destroy", "health_status"):
         comando += ["--filter", f"event={acao}"]
     fluxo = subprocess.Popen(comando, stdout=subprocess.PIPE)
     presos = subprocess.run(["docker", "ps", "--no-trunc", "--filter", "health=unhealthy", "--format",
-                             '{{.ID}}|{{.Names}}|{{.Label "coolify.projectName"}}|{{.Label "coolify.resourceName"}}|{{.Label "coolify.applicationUuid"}}'],
+                             '{{.ID}}|{{.Names}}|{{.Label "coolify.projectName"}}|{{.Label "coolify.resourceName"}}|{{.Label "coolify.applicationUuid"}}|{{.Label "coolify.environmentName"}}'],
                             capture_output=True, text=True, timeout=60)
     for linha in presos.stdout.splitlines():
-        container, nome, projeto, recurso, uuid = linha.split("|")
+        container, nome, projeto, recurso, uuid, ambiente = linha.split("|")
         vigia.evento("health_status: unhealthy", container,
                      {"name": nome, "coolify.projectName": projeto, "coolify.resourceName": recurso,
-                      "coolify.applicationUuid": uuid}, time.time())
+                      "coolify.applicationUuid": uuid, "coolify.environmentName": ambiente}, time.time())
     log(nivel="info", msg="vigia iniciado")
     seletor = selectors.DefaultSelector()
     seletor.register(fluxo.stdout, selectors.EVENT_READ)

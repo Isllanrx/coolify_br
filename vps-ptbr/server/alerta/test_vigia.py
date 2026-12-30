@@ -47,6 +47,15 @@ class Testes(unittest.TestCase):
         self.v.verificar(950)
         self.assertEqual(len(self.enviados), 2)
 
+    def test_ambiente_sob_demanda_liga_e_nao_avisa(self):
+        ligados = []
+        v = vigia.Vigia(lambda aviso: self.enviados.append(aviso) or True, {"gcar/staging": "x.service"}, ligados.append)
+        for t in range(5):
+            v.evento("start", "c1", {**A, "coolify.environmentName": "staging"}, t)
+        v.evento("health_status: unhealthy", "c1", {**A, "coolify.environmentName": "staging"}, 5)
+        v.verificar(1000)
+        self.assertEqual((self.enviados, set(ligados)), ([], {"x.service"}))
+
 
 if __name__ == "__main__":
     unittest.main()
