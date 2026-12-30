@@ -128,7 +128,7 @@ return [
     'use_selected_project' => 'Usar projeto selecionado',
     'use_this_machine_or_connect_a' => 'Use esta máquina ou conecte um servidor que você já gerencia.',
     'uses_public_key_cryptography_for_secure' => 'Usa criptografia de chave pública para acesso seguro ao servidor sem senha.',
-    'validate_and_configure_the_deployment_runtime' => 'Valide e configure o ambiente de execução de implantação.',
+    'validate_and_configure_the_deployment_runtime' => 'Valide e configure o ambiente de execução do deploy.',
     'validate_connection' => 'Validar conexão',
     'verify_key_based_authentication' => 'Verificar autenticação por chave',
     'verify_supported_linux_distribution' => 'Verificar distribuição Linux compatível',

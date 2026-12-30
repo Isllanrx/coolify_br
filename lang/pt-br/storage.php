@@ -69,7 +69,7 @@ return [
     'this_storage_destination_cannot_be_restored' => '• Este destino de armazenamento não pode ser restaurado pelo Coolify após a exclusão.',
     'this_storage_was_removed_from_the' => 'Este armazenamento foi removido dos destinos do agendamento.',
     'turn_this_off_for_providers_that' => 'Desative para provedores que só aceitam URLs no estilo virtual-hosted (bucket.endpoint). O Coolify desativa isso para Alibaba Cloud OSS, Tencent Cloud COS e Volcengine TOS, e quando o provedor rejeita URLs no estilo path.',
-    'turn_this_on_only_for_an' => 'Ative somente para um endpoint com certificado autoassinado ou de CA privada. O Coolify e o helper de backup passam a aceitar qualquer certificado, por isso um atacante no caminho da rede pode ler ou alterar seus backups. Os navegadores que baixam arquivos deste armazenamento ainda precisam confiar no certificado.',
+    'turn_this_on_only_for_an' => 'Ative somente para um endpoint com certificado autoassinado ou de CA privada. O Coolify e o helper de backup passam a aceitar qualquer certificado, por isso um invasor no caminho da rede pode ler ou alterar seus backups. Os navegadores que baixam arquivos deste armazenamento ainda precisam confiar no certificado.',
     'use_path_style_urls' => 'Usar URLs no estilo path',
     'validate_connection_continue' => 'Validar conexão e continuar',
     'validate_the_connection_to_save_the' => 'Valide a conexão para salvar a chave de host atual do servidor.',

@@ -23,7 +23,7 @@ return [
     'search' => 'Buscar',
     'servers' => 'Servidores',
     'shared_variables' => 'Variáveis compartilhadas',
-    'sources' => 'Fontes',
+    'sources' => 'Origens',
     'updates' => 'Atualizações',
     'workspace' => 'Espaço de trabalho',
 ];
