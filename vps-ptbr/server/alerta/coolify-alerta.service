@@ -1,0 +1,14 @@
+[Unit]
+Description=Email quando um container entra em loop ou deixa de responder
+After=docker.service
+Requires=docker.service
+
+[Service]
+ExecStart=/usr/bin/python3 -I /data/coolify-alerta/vigia.py
+Restart=always
+RestartSec=10
+Nice=10
+MemoryMax=64M
+
+[Install]
+WantedBy=multi-user.target

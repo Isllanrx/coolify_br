@@ -39,6 +39,19 @@ php vps-ptbr/audit/extract.php . > texts.json
 node vps-ptbr/audit/filter.mjs texts.json untranslated.txt
 ```
 
+## Email alerts
+
+`server/alerta` is a small service, installed in `/data/coolify-alerta`, that covers what Coolify does not detect: a container that starts 3 times in one hour, or that stays unhealthy for 5 minutes. It listens to `docker events` and sends the email through Coolify, with the recipients, the provider and the "status change" switch of the panel. The same alert is sent at most once every 6 hours.
+
+```
+install -d /data/coolify-alerta
+install -m 644 vigia.py enviar.php /data/coolify-alerta/
+install -m 644 coolify-alerta.service /etc/systemd/system/
+systemctl enable --now coolify-alerta
+```
+
+Tests: `python -m unittest test_vigia`, in `server/alerta`. The email layout is `resources/views/components/emails/layout.blade.php`.
+
 ## Package
 
 `python vps-ptbr/pack.py v4.7.13 <output folder>` writes `package.tgz` with `base/`, `ptbr/` and the server files. It packs the last commit.

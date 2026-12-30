@@ -1,9 +1,6 @@
-<x-emails.layout>
-{{ __('emails.a_resource_container_has_been_restarted', ['container' => $containerName, 'server' => $serverName]) }}
-
+<x-emails.layout tom="aviso" situacao="Reiniciado" :titulo="$containerName.' foi reiniciado'" :link="$url ?? base_url()" :dados="['Servidor' => $serverName, 'Horário' => now()->setTimezone('America/Sao_Paulo')->format('d/m/Y H:i')]">
+Parou sozinho e o Coolify o ligou de novo.
 @if ($containerName === 'coolify-proxy')
-{{ __('emails.coolify_proxy_should_run_on_your') }}
-
-{{ __('emails.if_you_dont_want_to_use') }}
+Os sites podem ter ficado fora do ar por alguns segundos.
 @endif
 </x-emails.layout>
