@@ -73,7 +73,7 @@
 
     function resolve(key, isAttribute, depth) {
         if (key.startsWith('[Coolify] ')) return `[Coolify] ${value(key.slice(10), depth)}`;
-        return exact.get(key) ?? timed(key) ?? state(key) ?? counted(key, depth) ?? matched(key, isAttribute, depth) ?? composed(key, depth) ?? (depth < 2 ? sentences(key, depth) : null);
+        return exact.get(key) ?? timed(key) ?? state(key) ?? counted(key, depth) ?? (isAttribute && key.includes(' — ') ? composed(key, depth) : null) ?? matched(key, isAttribute, depth) ?? composed(key, depth) ?? (depth < 2 ? sentences(key, depth) : null);
     }
 
     const lookup = (text, isAttribute = false, isAudit = false) => {
