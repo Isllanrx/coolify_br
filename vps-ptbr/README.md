@@ -31,6 +31,12 @@ python vps-ptbr/build_dict.py
 
 Add new sentences to `data/frases.txt`, one per line, as `English {} => Português {}`. Set the `PHP` environment variable if `php` is not in the path.
 
+`revisao.py` holds the vocabulary, applied to every text by context, for example "deploy" and not "implantação", "container", "saúde" for a health check, "origem" for a source. `data/revisao.txt` fixes single texts, as `English => Português`, and wins over every other file. After a change there, or after new texts arrive in `lang/pt-br`, run this before `build_dict.py`:
+
+```
+python vps-ptbr/revisar_lang.py
+```
+
 ## Find texts that are still in English
 
 ```
@@ -49,6 +55,8 @@ install -m 644 vigia.py enviar.php /data/coolify-alerta/
 install -m 644 coolify-alerta.service /etc/systemd/system/
 systemctl enable --now coolify-alerta
 ```
+
+`/data/coolify-alerta/sob-demanda.json` is optional. It maps `project/environment` to a systemd unit: when a container of that environment starts, the unit is started, and the environment sends no alert. It keeps a test environment off until something is deployed to it.
 
 Tests: `python -m unittest test_vigia`, in `server/alerta`. The email layout is `resources/views/components/emails/layout.blade.php`.
 

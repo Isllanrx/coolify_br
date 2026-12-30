@@ -509,7 +509,7 @@
 899|Um ou mais arquivos de backup não puderam ser excluídos do armazenamento {}.
 914|O domínio {} já está em uso pela aplicação '{}'{}
 916|Canal {}
-918|Todos os achados ({})
+918|Todas as ocorrências ({})
 920|O Coolify não consegue acessar {}.
 921|O Amazon Linux {} está disponível
 923|Atualizar {} selecionados

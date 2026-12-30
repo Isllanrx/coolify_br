@@ -23,7 +23,7 @@ return [
     'find_this_in_the_pushover_dashboard' => 'Encontre esta informação no painel do Pushover.',
     'from_address_is_required' => 'O endereço do remetente é obrigatório.',
     'from_name_is_required' => 'O nome do remetente é obrigatório.',
-    'include_commit_details_in_deployment_emails' => 'Incluir detalhes do commit nos e-mails de implantação',
+    'include_commit_details_in_deployment_emails' => 'Incluir detalhes do commit nos e-mails de deploy',
     'mention_here' => 'Mencionar @here',
     'mention_here_when_a_critical_event' => 'Mencionar @here quando ocorrer um evento crítico.',
     'please_enter_a_valid_email_address' => 'Informe um endereço de e-mail válido.',

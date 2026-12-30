@@ -275,7 +275,7 @@ B105|O Coolify não conseguiu baixar o banco de vulnerabilidades.
 B106|Ainda não verificado. O próximo deploy verifica a imagem.
 B107|Ainda não verificado.
 B108|Nenhuma ação necessária
-B109|Todos os achados (
+B109|Todas as ocorrências (
 B110|Por pacote
 B111|Por CVE
 B112|Nenhum achado neste grupo.

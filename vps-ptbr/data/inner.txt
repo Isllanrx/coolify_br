@@ -24,8 +24,8 @@ image|imagem
 images|imagens
 package|pacote
 packages|pacotes
-finding|achado
-findings|achados
+finding|ocorrência
+findings|ocorrências
 problem|problema
 problems|problemas
 fix|correção
@@ -168,7 +168,7 @@ this problem|este problema
 a security problem|um problema de segurança
 a serious problem|um problema grave
 already running|já em execução
-used by attackers|usado por atacantes
+used by attackers|usado por invasores
 likely to be exploited|provavelmente explorado
 known exploited|exploração conhecida
 the last check is incomplete|a última verificação está incompleta
@@ -199,3 +199,8 @@ deleted|excluído
 shared|compartilhada
 a while ago|há algum tempo
 Attention required|Atenção necessária
+bandwidth|tráfego
+memory|memória
+disk|disco
+network|rede
+error %|% de erros

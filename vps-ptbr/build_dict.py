@@ -1,6 +1,7 @@
 import json,os,re,subprocess,sys
 from pathlib import Path
 from html.parser import HTMLParser
+from revisao import revisar
 HERE=Path(__file__).resolve().parent; R=f'{HERE.parent.as_posix()}/'; T=f'{HERE.as_posix()}/data/'
 sys.stdout.reconfigure(encoding='utf-8')
 left=json.load(open(T+'left.json',encoding='utf-8'))
@@ -32,6 +33,7 @@ inner=dict(l.split('|',1) for l in rd('inner.txt')); actions=dict(l.split('|',1)
 for k in ('resources','resource','environments','environment','projects','servers','sources','variables','deployments','again.'):
     if k in inner: src.append(('W',k,inner[k]))
 src+=[('Q',a,b) for a,b in [('{} icon','Ícone de {}'),('Open {}','Abrir {}'),('Copy {}','Copiar {}'),('Delete {}','Excluir {}'),('Search {}','Buscar {}'),('Select {}','Selecionar {}'),('Show {}','Mostrar {}'),('Hide {}','Ocultar {}')]]
+src=[(k,s,revisar(s,t)) for k,s,t in src]
 ph=lambda s: re.sub(r'(?<![\w:]):(attribute|max|min|value|size|other|values)\b','{}',s)
 pairs={}
 bad=0

@@ -8,6 +8,7 @@
     const skipped = 'script,style,code,pre,textarea,svg,.xterm,.monaco-editor,[contenteditable="true"],[data-no-translate]';
     const units = { s: 's', m: ' min', h: ' h', d: ' d', w: ' sem', mo: ' meses', y: ' a' };
     const plurals = new Map(Object.entries({ parado: 'parados', encerrado: 'encerrados', degradado: 'degradados', 'saudável': 'saudáveis', 'não saudável': 'não saudáveis', desconhecido: 'desconhecidos', pausado: 'pausados', cancelado: 'cancelados', 'concluído': 'concluídos', 'crítico': 'críticos', alto: 'altos', baixo: 'baixos', 'médio': 'médios', pendente: 'pendentes' }));
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
     const cache = new Map();
 
     const value = (text, depth) => inner.get(text) ?? exact.get(text) ?? (depth < 3 ? resolve(text, true, depth + 1) : null) ?? text;
@@ -33,6 +34,16 @@
     const timed = (key) => {
         const match = /^(\d+)(s|m|h|d|w|mo|y) ago$/.exec(key);
         return match ? `há ${match[1]}${units[match[2]]}` : null;
+    };
+
+    const dated = (key) => {
+        const match = /^(?:[A-Z][a-z]{2}, )?([A-Z][a-z]{2}) (\d{1,2}), (\d{4})(?: (\d{1,2}):(\d{2})(?: ([AP])M)?)?$/.exec(key);
+        const month = match ? months.indexOf(match[1]) + 1 : 0;
+        if (!month) return null;
+        const date = `${match[2].padStart(2, '0')}/${String(month).padStart(2, '0')}/${match[3]}`;
+        if (!match[4]) return date;
+        const hour = match[6] ? (Number(match[4]) % 12) + (match[6] === 'P' ? 12 : 0) : Number(match[4]);
+        return `${date} ${String(hour).padStart(2, '0')}:${match[5]}`;
     };
 
     const state = (key) => {
@@ -73,7 +84,7 @@
 
     function resolve(key, isAttribute, depth) {
         if (key.startsWith('[Coolify] ')) return `[Coolify] ${value(key.slice(10), depth)}`;
-        return exact.get(key) ?? timed(key) ?? state(key) ?? counted(key, depth) ?? (isAttribute && key.includes(' — ') ? composed(key, depth) : null) ?? matched(key, isAttribute, depth) ?? composed(key, depth) ?? (depth < 2 ? sentences(key, depth) : null);
+        return exact.get(key) ?? timed(key) ?? dated(key) ?? state(key) ?? counted(key, depth) ?? (isAttribute && key.includes(' — ') ? composed(key, depth) : null) ?? matched(key, isAttribute, depth) ?? composed(key, depth) ?? (depth < 2 ? sentences(key, depth) : null);
     }
 
     const lookup = (text, isAttribute = false, isAudit = false) => {
@@ -140,6 +151,23 @@
             else record.addedNodes.forEach(translateTree);
         }
     }).observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: attributes });
+
+    const shortMonths = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+    window.Apex = window.Apex ?? {};
+    window.Apex.chart = {
+        ...window.Apex.chart,
+        defaultLocale: 'pt-br',
+        locales: [{
+            name: 'pt-br',
+            options: {
+                months: ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'],
+                shortMonths,
+                days: ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'],
+                shortDays: ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'],
+                toolbar: { exportToSVG: 'Baixar SVG', exportToPNG: 'Baixar PNG', exportToCSV: 'Baixar CSV', menu: 'Menu', selection: 'Seleção', selectionZoom: 'Zoom da seleção', zoomIn: 'Aumentar zoom', zoomOut: 'Diminuir zoom', pan: 'Mover', reset: 'Redefinir zoom' },
+            },
+        }],
+    };
 
     window.coolifyPtBr = { lookup };
     translateTree(document.documentElement);

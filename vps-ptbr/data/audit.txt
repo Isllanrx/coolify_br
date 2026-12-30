@@ -80,10 +80,10 @@ Password Changed|senha alterada
 Password Reset|senha redefinida
 Paused|pausado
 Policy Denied|negado pela política
-Preview Created|preview criado
-Preview Deleted|preview excluído
-Preview Stopped|preview parado
-Preview Updated|preview atualizado
+Preview Created|prévia criada
+Preview Deleted|prévia excluída
+Preview Stopped|prévia parada
+Preview Updated|prévia atualizada
 Profile Updated|perfil atualizado
 Queued|na fila
 Rebuild|rebuild

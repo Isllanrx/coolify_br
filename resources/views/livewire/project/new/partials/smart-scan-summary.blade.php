@@ -12,8 +12,8 @@
     };
     $nestedFiles = collect([
         count($detectedDockerfiles) ? count($detectedDockerfiles).' '.Str::plural('Dockerfile', count($detectedDockerfiles)) : null,
-        count($detectedDockerComposeFiles) ? count($detectedDockerComposeFiles).' '.Str::plural(__('new_resource.compose_file'), count($detectedDockerComposeFiles)) : null,
-    ])->filter()->join(' and ');
+        count($detectedDockerComposeFiles) ? count($detectedDockerComposeFiles).' '.(count($detectedDockerComposeFiles) === 1 ? 'arquivo Compose' : 'arquivos Compose') : null,
+    ])->filter()->join(' e ');
     $showPort = $detectionRan && $build_pack === 'dockerfile' && in_array($selectedDockerfile, $detectedDockerfiles, true);
 @endphp
 

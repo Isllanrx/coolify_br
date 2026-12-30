@@ -42,7 +42,7 @@
         if (!el) { return; }
         const cssVar = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
         const accent = () => cssVar('--chart-status-3xx') || '#3b82f6';
-        const compactNumber = new Intl.NumberFormat(undefined, { notation: 'compact', maximumFractionDigits: 1 });
+        const compactNumber = new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 });
         const gridColor = () =>cssVar('--chart-geo-empty') || 'rgba(128,128,128,0.15)';
 
         // `24h` buckets are hourly, `7d`/`30d` daily — pick a matching axis/tooltip format.
