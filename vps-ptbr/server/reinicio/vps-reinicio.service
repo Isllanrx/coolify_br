@@ -1,0 +1,8 @@
+[Unit]
+Description=Reinício diário da VPS, sem interromper deploy nem backup
+After=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/vps-reinicio reiniciar
+TimeoutStartSec=3h

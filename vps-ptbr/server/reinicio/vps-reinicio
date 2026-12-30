@@ -1,0 +1,155 @@
+#!/usr/bin/python3 -I
+import json
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+ESTADO = Path("/var/lib/vps-reinicio")
+LISTA = ESTADO / "containers.txt"
+PENDENTE = ESTADO / "pendente"
+ENVIAR = Path("/data/coolify-alerta/enviar.php")
+ESPERA_MAXIMA_S = 2 * 3600
+INTERVALO_S = 30
+AQUECIMENTO_S = 120
+TENTATIVAS = 14
+UNIDADES = ["apt-daily.service", "apt-daily-upgrade.service", "gcar-infra-backup.service", "gcar-hmg-ligar.service", "gcar-hmg-desligar.service", "coolify-ptbr.service"]
+FILA = r"""
+$n = App\Models\ApplicationDeploymentQueue::whereIn('status', ['in_progress', 'queued'])->count()
+    + App\Models\ScheduledDatabaseBackupExecution::where('status', 'running')->where('created_at', '>', now()->subHours(6))->count();
+echo 'FILA='.$n.';';
+"""
+
+
+def log(texto):
+    print(texto, flush=True)
+
+
+def rodar(*comando, limite=60):
+    try:
+        return subprocess.run(comando, capture_output=True, text=True, timeout=limite)
+    except (OSError, subprocess.TimeoutExpired) as erro:
+        return subprocess.CompletedProcess(comando, 1, "", str(erro)[:200])
+
+
+def ocupado():
+    for unidade in UNIDADES:
+        if rodar("systemctl", "show", "-p", "ActiveState", "--value", unidade).stdout.strip() in ("active", "activating"):
+            return unidade
+    if rodar("fuser", "/var/lib/dpkg/lock-frontend").returncode == 0:
+        return "instalação de pacotes"
+    r = rodar("docker", "exec", "coolify", "php", "artisan", "tinker", f"--execute={FILA}", limite=90)
+    if "FILA=0;" in r.stdout:
+        return None
+    return "deploy ou backup" if "FILA=" in r.stdout else "painel sem resposta"
+
+
+def esperar():
+    fim = time.monotonic() + ESPERA_MAXIMA_S
+    while motivo := ocupado():
+        if time.monotonic() >= fim:
+            return motivo
+        log(f"aguardando: {motivo}")
+        time.sleep(INTERVALO_S)
+    return None
+
+
+def defeito_no_boot():
+    if rodar("/usr/sbin/sshd", "-t").returncode:
+        return "configuração do SSH inválida"
+    if rodar("dpkg", "--audit").stdout.strip():
+        return "pacotes instalados pela metade"
+    for nome in ("vmlinuz", "initrd.img"):
+        arquivo = Path("/boot") / nome
+        if not arquivo.exists() or arquivo.stat().st_size < 1_000_000:
+            return f"/boot/{nome} ausente ou incompleto"
+    if shutil.disk_usage("/").free < 2 * 1024**3:
+        return "menos de 2 GB livres em disco"
+    return None
+
+
+def avisar(titulo, texto, dados):
+    aviso = {"assunto": titulo, "situacao": "Atenção", "tom": "erro", "titulo": titulo, "texto": texto, "uuid": "", "dados": dados}
+    r = rodar("docker", "exec", "-e", f"ALERTA={json.dumps(aviso, ensure_ascii=False)}", "coolify",
+              "php", "artisan", "tinker", f"--execute={ENVIAR.read_text(encoding='utf-8')}", limite=90)
+    log(f"email: {'enviado' if 'ALERTA_OK' in r.stdout else 'não enviado'}")
+
+
+def containers():
+    ids = rodar("docker", "ps", "-q").stdout.split()
+    if not ids:
+        return []
+    linhas = rodar("docker", "inspect", "--format", "{{.HostConfig.RestartPolicy.Name}} {{.Name}}", *ids).stdout.splitlines()
+    return sorted(nome.lstrip("/") for politica, nome in (linha.split(" ", 1) for linha in linhas) if politica in ("always", "unless-stopped"))
+
+
+def gravar_bancos(nomes):
+    for nome in nomes:
+        rodar("docker", "exec", nome, "sh", "-c",
+              'command -v postgres >/dev/null && psql -w -U "${POSTGRES_USER:-postgres}" -d "${POSTGRES_DB:-postgres}" -qc CHECKPOINT', limite=30)
+    rodar("sync", limite=120)
+
+
+def reiniciar(simular):
+    if motivo := esperar():
+        return log(f"reinício de hoje cancelado: {motivo}")
+    if motivo := defeito_no_boot():
+        log(f"reinício de hoje cancelado: {motivo}")
+        return avisar("Reinício da VPS cancelado", f"A VPS não foi reiniciada: {motivo}.", {})
+    nomes = containers()
+    if not nomes:
+        return log("reinício de hoje cancelado: lista de containers vazia")
+    gravar_bancos(nomes)
+    if motivo := ocupado():
+        return log(f"reinício de hoje cancelado: {motivo}")
+    log(f"{len(nomes)} containers no ar; {'simulação, sem reiniciar' if simular else 'reiniciando'}")
+    if simular:
+        return None
+    ESTADO.mkdir(exist_ok=True)
+    LISTA.write_text("\n".join(nomes) + "\n", encoding="utf-8")
+    PENDENTE.touch()
+    rodar("systemctl", "stop", "coolify-alerta")
+    rodar("sync", limite=120)
+    rodar("systemctl", "reboot")
+
+
+def problemas(nomes):
+    estados = {}
+    for nome in nomes:
+        r = rodar("docker", "inspect", "--format", "{{.State.Status}} {{with .State.Health}}{{.Status}}{{end}}", nome)
+        if r.returncode == 0:
+            estado, _, saude = r.stdout.strip().partition(" ")
+            if estado != "running" or saude in ("unhealthy", "starting"):
+                estados[nome] = estado if estado != "running" else saude
+    return estados
+
+
+def conferir():
+    nomes = LISTA.read_text(encoding="utf-8").split()
+    time.sleep(AQUECIMENTO_S)
+    for _ in range(TENTATIVAS):
+        ruins = problemas(nomes)
+        if not ruins:
+            break
+        for nome, estado in ruins.items():
+            if estado in ("exited", "created"):
+                r = rodar("docker", "start", nome)
+                log(f"religando {nome}: {'ok' if r.returncode == 0 else r.stderr.strip()[-200:]}")
+        time.sleep(INTERVALO_S)
+    else:
+        ruins = problemas(nomes)
+    PENDENTE.unlink(missing_ok=True)
+    log(f"conferência: {len(nomes) - len(ruins)} de {len(nomes)} containers no ar")
+    if ruins:
+        avisar("Container não voltou após o reinício da VPS", "Veja no painel do Coolify.", dict(list(ruins.items())[:10]))
+
+
+if __name__ == "__main__":
+    acao = sys.argv[1] if len(sys.argv) > 1 else ""
+    if acao == "conferir":
+        conferir()
+    elif acao in ("reiniciar", "simular"):
+        reiniciar(acao == "simular")
+    else:
+        sys.exit("uso: vps-reinicio reiniciar|simular|conferir")

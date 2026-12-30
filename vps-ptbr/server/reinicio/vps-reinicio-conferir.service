@@ -1,0 +1,12 @@
+[Unit]
+Description=Confere os containers depois do reinício diário
+After=docker.service
+Requires=docker.service
+ConditionPathExists=/var/lib/vps-reinicio/pendente
+
+[Service]
+Type=simple
+ExecStart=/usr/local/sbin/vps-reinicio conferir
+
+[Install]
+WantedBy=multi-user.target

@@ -60,6 +60,20 @@ systemctl enable --now coolify-alerta
 
 Tests: `python -m unittest test_vigia`, in `server/alerta`. The email layout is `resources/views/components/emails/layout.blade.php`.
 
+## Daily reboot
+
+`server/reinicio` reboots the VPS every day at 03:00 in Brasília. It waits up to 2 hours for deployments, database backups and package installs to finish, and skips the day if they do not. It also skips it, with an email, when the SSH configuration, the packages or the boot files are broken. After the boot it starts the containers that did not come back, and sends an email only if one still fails.
+
+```
+install -m 755 vps-reinicio /usr/local/sbin/
+install -m 644 vps-reinicio.service vps-reinicio.timer vps-reinicio-conferir.service /etc/systemd/system/
+systemctl daemon-reload
+systemctl enable vps-reinicio-conferir.service
+systemctl enable --now vps-reinicio.timer
+```
+
+`vps-reinicio simular` runs every step except the reboot. Log: `journalctl -u vps-reinicio -u vps-reinicio-conferir`. Turn it off with `systemctl disable --now vps-reinicio.timer`.
+
 ## Package
 
 `python vps-ptbr/pack.py v4.7.13 <output folder>` writes `package.tgz` with `base/`, `ptbr/` and the server files. It packs the last commit.

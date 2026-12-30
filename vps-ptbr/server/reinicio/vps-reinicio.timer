@@ -1,0 +1,10 @@
+[Unit]
+Description=Reinício diário da VPS às 3h de Brasília
+
+[Timer]
+OnCalendar=*-*-* 03:00:00 America/Sao_Paulo
+AccuracySec=1s
+Persistent=false
+
+[Install]
+WantedBy=timers.target
