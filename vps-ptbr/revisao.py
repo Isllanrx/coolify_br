@@ -52,7 +52,8 @@ TERMOS = [(r"\bGitHub Apps\b", "Apps do GitHub"), (r"\bGitHub App\b", "App do Gi
           (r"\b(nome do|um|o) resolver\b(?= (?:pode|personalizado))", r"\1 resolvedor"),
           (r"\batualização contínua \(rolling update\)", "atualização gradual (rolling update)"),
           (r"\b(vers(?:ão|ões)) menor(?:es)?\b", r"\1 secundária"), (r"\bmenu Healthcheck\b", "menu Verificação de saúde"),
-          (r"\bas roles dele\b", "as funções dele")]
+          (r"\bas roles dele\b", "as funções dele"),
+          (r"(?<![-/:.])\bSentinel\b(?![-/:])", "Sentinela")]
 
 PREVIAS = [(r"\bum preview manual\b", "uma prévia manual"), (r"\b(d|n|)o preview\b", r"\1a prévia"), (r"\b(d|n|)os previews\b", r"\1as prévias"),
            (r"\baos previews\b", "às prévias"), (r"\bum preview\b", "uma prévia"), (r"\beste preview\b", "esta prévia"),

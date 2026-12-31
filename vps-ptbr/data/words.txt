@@ -334,3 +334,4 @@ Zambia|Zâmbia
 Zimbabwe|Zimbábue
 Turkey|Turquia
 Türkiye|Turquia
+Sentinel|Sentinela
