@@ -117,7 +117,8 @@
         window.customThemePresets = [
             // The built-in Dark theme, not a custom theme. Its colors start the fields when the user edits it. The sidebar is
             // the color that the Dark sidebar shows: #120e1a with its 9% purple wash.
-            { name: 'Coolify', theme: null, swatch: { sidebar: '#1a0f2d', selected: '#1c1c1c', accent: '#6b16ed', background: '#0a0a0a' } },
+            { name: 'Original', theme: null, swatch: { sidebar: '#1a0f2d', selected: '#1c1c1c', accent: '#6b16ed', background: '#0a0a0a' } },
+            { name: 'Atlas', theme: { sidebar: '#0a1b33', selected: '#1c3a5f', accent: '#cfa63a', background: '#081323' } },
             { name: 'Midnight', theme: { sidebar: '#0f172a', selected: '#2e4a7d', accent: '#f2458f', background: '#1a2338' } },
             { name: 'Forest', theme: { sidebar: '#12342b', selected: '#2c6e57', accent: '#f4b860', background: '#1b2a25' } },
             { name: 'Ember', theme: { sidebar: '#3b1410', selected: '#8f2d1f', accent: '#ffb86b', background: '#241816' } },
@@ -162,6 +163,13 @@
         window.storedUiScale = () => ['80', '90', '100'].includes(localStorage.uiScale) ? localStorage.uiScale : '100';
         window.applyStoredTheme = () => {
             const root = document.documentElement;
+            if (!localStorage.atlasTheme) {
+                if (!['light', 'system'].includes(localStorage.theme)) {
+                    localStorage.customTheme = window.serializeCustomTheme(window.customThemePresets.find(({ name }) => name === 'Atlas').theme);
+                    localStorage.theme = 'custom';
+                }
+                localStorage.atlasTheme = '1';
+            }
             const theme = localStorage.theme === 'purple' ? 'custom' : (localStorage.theme || 'dark');
             root.dataset.navStyle = localStorage.navStyle === 'floating' ? 'floating' : 'default';
             root.dataset.navItems = localStorage.navItems === 'flat' ? 'flat' : '3d';
@@ -416,6 +424,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <script src="/ptbr/ptbr.js?v={{ filemtime(public_path('ptbr/ptbr.js')) }}" data-navigate-once></script>
     @vite(['resources/js/app.js', 'resources/css/app.css'])
+    <link rel="stylesheet" href="/atlas/atlas.css?v={{ filemtime(public_path('atlas/atlas.css')) }}" />
     <script>
         // Update theme-color meta tag (non-critical, can run async)
         const isDark = document.documentElement.classList.contains('dark');

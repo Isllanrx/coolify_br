@@ -22,7 +22,7 @@ return [
     'registries' => 'Registros',
     'search' => 'Buscar',
     'servers' => 'Servidores',
-    'shared_variables' => 'Variáveis compartilhadas',
+    'shared_variables' => 'Variáveis',
     'sources' => 'Origens',
     'updates' => 'Atualizações',
     'workspace' => 'Espaço de trabalho',

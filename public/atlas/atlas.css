@@ -1,0 +1,62 @@
+.button {
+    text-transform: none;
+}
+
+html[data-theme="light"] {
+    --color-brand: #12365f;
+    --color-brand-hover: #1a4677;
+    --color-brand-press: #0d2a4b;
+    --color-brand-depth: #081d35;
+    --color-brand-ring: #2a5c96;
+    --color-brand-light: #12365f;
+    --color-accent: #12365f;
+    --color-coollabs: #12365f;
+    --color-coollabs-100: #1a4677;
+    --color-coollabs-200: #12365f;
+    --color-coollabs-300: #0d2a4b;
+}
+
+html[data-theme="custom"].dark,
+html[data-theme="custom"].dark :is(.app-sidebar, .app-topbar-brand, .mobile-sidebar-sheet [role="dialog"]) {
+    --color-fg-dim: color-mix(in oklab, var(--t-text) 80%, var(--t-bg));
+    --color-fg-faint: color-mix(in oklab, var(--t-text) 68%, var(--t-bg));
+    --color-nav-text: color-mix(in oklab, var(--t-text) 80%, var(--t-bg));
+    --color-nav-muted: color-mix(in oklab, var(--t-text) 68%, var(--t-bg));
+}
+
+.app-topbar-brand > .items-baseline {
+    align-items: center;
+}
+
+.auth-shell {
+    position: relative;
+    overflow: hidden;
+}
+
+.auth-shell::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("/atlas/atlas-claro.png") center / min(120vh, 1100px) no-repeat;
+    opacity: 0.05;
+    pointer-events: none;
+}
+
+.dark .auth-shell::before {
+    background-image: url("/atlas/atlas-escuro.png");
+    opacity: 0.06;
+}
+
+.auth-shell-content {
+    position: relative;
+}
+
+:has(> .bg-\[rgb\(30\,144\,255\)\]),
+:has(> .bg-\[rgb\(168\,85\,247\)\]) {
+    container-type: inline-size;
+}
+
+.bg-\[rgb\(30\,144\,255\)\],
+.bg-\[rgb\(168\,85\,247\)\] {
+    background: linear-gradient(90deg, #22c55e 0%, #22c55e 50%, #eab308 72%, #ef4444 90%, #ef4444 100%) left / 100cqw 100% no-repeat;
+}
