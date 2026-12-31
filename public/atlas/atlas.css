@@ -60,3 +60,7 @@ html[data-theme="custom"].dark :is(.app-sidebar, .app-topbar-brand, .mobile-side
 .bg-\[rgb\(168\,85\,247\)\] {
     background: linear-gradient(90deg, #22c55e 0%, #22c55e 50%, #eab308 72%, #ef4444 90%, #ef4444 100%) left / 100cqw 100% no-repeat;
 }
+
+.view-toggle a > .bg-coollabs {
+    display: none;
+}
