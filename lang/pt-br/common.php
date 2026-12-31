@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'coolify' => 'Atlas',
     '0_0_or_daily' => '0 0 * * * ou diariamente',
     '1_server_can_start_collecting_traffic' => '1 servidor pode começar a coletar análises de tráfego',
     '24_hours' => '24 horas',

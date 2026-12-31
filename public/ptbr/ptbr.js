@@ -99,6 +99,8 @@
         return translated;
     };
 
+    const brand = (text) => text.replace(/\bCoolify\b(?! Cloud)/g, 'Atlas');
+
     const isAudit = () => location.pathname.endsWith('/audit-log');
     const done = new WeakMap();
 
@@ -115,8 +117,8 @@
         if (parent.closest(skipped)) return;
         if (parent.tagName === 'OPTION' && !parent.hasAttribute('value')) return;
         const translated = lookup(node.data, false, isAudit());
-        if (translated === null) return;
-        const next = node.data.match(/^\s*/)[0] + translated + node.data.match(/\s*$/)[0];
+        if (translated === null && !node.data.includes('Coolify')) return;
+        const next = brand(translated === null ? node.data : node.data.match(/^\s*/)[0] + translated + node.data.match(/\s*$/)[0]);
         done.set(node, next);
         if (next !== node.data) node.data = next;
     };
@@ -125,8 +127,9 @@
         for (const name of attributes) {
             const current = element.getAttribute(name);
             if (!current || done.get(element)?.[name] === current) continue;
-            const translated = lookup(current, true, isAudit());
-            if (translated === null) continue;
+            const found = lookup(current, true, isAudit());
+            if (found === null && !current.includes('Coolify')) continue;
+            const translated = brand(found ?? current);
             done.set(element, { ...done.get(element), [name]: translated });
             element.setAttribute(name, translated);
         }

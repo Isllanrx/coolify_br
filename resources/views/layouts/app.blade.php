@@ -50,9 +50,9 @@
                     <div class="flex items-baseline gap-1.5 min-w-0">
                         <a href="/" {{ wireNavigate() }} title="{{ __('common.coolify') }}"
                             class="flex shrink-0 items-center hover:opacity-80 transition-opacity">
-                            <img x-show="collapsed" x-cloak src="/coolify-logo.svg" alt="Coolify"
-                                class="size-5" />
-                            <span x-show="!collapsed" class="text-[15px] font-semibold tracking-tight text-black dark:text-white">{{ __('common.coolify') }}</span>
+                            <img src="/atlas/atlas-mini-claro.png" alt="Atlas" class="size-5 dark:hidden" />
+                            <img src="/atlas/atlas-mini-escuro.png" alt="Atlas" class="hidden size-5 dark:block" />
+                            <span x-show="!collapsed" style="margin-left: 8px" class="text-[15px] font-semibold tracking-tight text-black dark:text-white">{{ __('common.coolify') }}</span>
                         </a>
                         <x-version x-show="!collapsed" title="v{{ config('constants.coolify.version') }}"
                             class="min-w-0 truncate !text-[10.5px] font-medium text-neutral-400 dark:text-fg-faint !opacity-100 hover:!opacity-100 dark:hover:text-fg hover:text-black" />
@@ -140,7 +140,8 @@
                 <div class="flex min-w-0 flex-1 items-center gap-2.5">
                     <a href="/"
                         class="flex size-8 shrink-0 items-center justify-center rounded-lg bg-neutral-100 transition-opacity hover:opacity-80 dark:bg-white/[0.06]">
-                        <img src="/coolify-logo.svg" alt="Coolify" class="w-[18px] h-[18px]" />
+                        <img src="/atlas/atlas-mini-claro.png" alt="Atlas" class="size-5 dark:hidden" />
+                        <img src="/atlas/atlas-mini-escuro.png" alt="Atlas" class="hidden size-5 dark:block" />
                     </a>
                     <div class="min-w-0" x-data="{ collapsed: false }">
                         <livewire:switch-team />

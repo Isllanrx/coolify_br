@@ -403,14 +403,14 @@
             }
         }
     @endphp
-    <title>{{ $name }}{{ $title ?? 'Coolify' }}</title>
+    <title>{{ str_replace('Coolify', 'Atlas', ($name === '[Coolify] ' ? '' : $name) . ($title ?? 'Coolify')) }}</title>
     @env('local')
         <link rel="icon" href="{{ asset('coolify-logo-dev-transparent.png') }}" type="image/png" />
     @else
-        <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="32x32" />
-        <link rel="icon" href="{{ asset('coolify-logo.svg') }}" type="image/svg+xml" />
+        <link rel="icon" href="{{ asset('atlas/atlas.ico') }}" sizes="32x32" />
+        <link rel="icon" href="{{ asset('atlas/atlas-icone.png') }}" type="image/png" />
     @endenv
-    <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}" />
+    <link rel="apple-touch-icon" href="{{ asset('atlas/atlas-apple.png') }}" />
     <link rel="manifest" href="{{ asset('site.webmanifest') }}" />
     <meta name="apple-mobile-web-app-title" content="Coolify" />
     <meta name="csrf-token" content="{{ csrf_token() }}">

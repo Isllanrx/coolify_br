@@ -45,6 +45,10 @@ php vps-ptbr/audit/extract.php . > texts.json
 node vps-ptbr/audit/filter.mjs texts.json untranslated.txt
 ```
 
+## Name on the screen
+
+The panel shows "Atlas" instead of Coolify, only on the screen. `brand()` in `ptbr.src.js` replaces the visible word, except in "Coolify Cloud". The page title is in `layouts/base.blade.php` and the logos are in `public/atlas`. Containers, images, paths, `APP_NAME` and the updater keep the name Coolify.
+
 ## Email alerts
 
 `server/alerta` is a small service, installed in `/data/coolify-alerta`, that covers what Coolify does not detect: a container that starts 3 times in one hour, or that stays unhealthy for 5 minutes. It listens to `docker events` and sends the email through Coolify, with the recipients, the provider and the "status change" switch of the panel. The same alert is sent at most once every 6 hours.
